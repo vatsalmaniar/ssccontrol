@@ -40,6 +40,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Partners', href: ROUTES.partners },
       { label: 'Contact Us', href: ROUTES.contact },
       { label: 'Downloads', href: ROUTES.downloads },
+      { label: 'Insights', href: ROUTES.insights },
       { label: 'Careers', href: '/careers' },
     ],
   },

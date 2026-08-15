@@ -1,5 +1,6 @@
 import { brandSlugs } from '@/data/brands';
 import { PRODUCT_PAGES } from '@/data/products';
+import { getPostSlugs } from '@/lib/insights';
 
 export const dynamic = 'force-static';
 
@@ -16,6 +17,7 @@ const STATIC_ROUTES = [
   '/careers',
   '/contact',
   '/downloads',
+  '/insights',
   '/partners',
   '/privacy',
   '/terms',
@@ -35,6 +37,8 @@ function priorityFor(path) {
   if (path.startsWith('/partners/')) return 0.8; // brand + product pages
   if (path.startsWith('/solutions')) return 0.8;
   if (path === '/partners' || path === '/about' || path === '/contact') return 0.7;
+  if (path === '/insights') return 0.7;
+  if (path.startsWith('/insights/')) return 0.6; // individual posts
   return 0.5; // legal / sub-pages
 }
 
@@ -44,8 +48,9 @@ export default function sitemap() {
   const brandRoutes = brandSlugs.map((s) => `/partners/${s}`);
   // PRODUCT_PAGES keys are already `${brandSlug}/${productSlug}`.
   const productRoutes = Object.keys(PRODUCT_PAGES).map((k) => `/partners/${k}`);
+  const insightRoutes = getPostSlugs().map((s) => `/insights/${s}`);
 
-  const allRoutes = [...STATIC_ROUTES, ...brandRoutes, ...productRoutes];
+  const allRoutes = [...STATIC_ROUTES, ...brandRoutes, ...productRoutes, ...insightRoutes];
 
   return allRoutes.map((path) => ({
     url: `${BASE}${path}/`,

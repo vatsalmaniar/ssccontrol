@@ -2,6 +2,7 @@
 // Keyed by brand slug → reused on brand pages, the About page, and the home strip.
 export const AWARDS = {
   mitsubishi: [
+    { title: 'All-India Highest Sales FY25, Final Distribution Products', year: '2025' },
     { title: 'Special Recognition, Multifold Growth', year: '2024' },
     { title: 'All-India Highest Sales, Control Gear', year: '2024' },
     { title: 'All-India Highest Sales, LVS', year: '2023' },
