@@ -28,3 +28,8 @@ export const brands = {
 };
 
 export const brandSlugs = Object.keys(brands);
+
+// Look up a brand by URL slug. Only own keys count, so inherited names such as
+// "constructor" or "__proto__" never resolve to a brand.
+export const getBrand = (slug) =>
+  typeof slug === 'string' && Object.hasOwn(brands, slug) ? brands[slug] : undefined;

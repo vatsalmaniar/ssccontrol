@@ -1,18 +1,22 @@
 import { ImageResponse } from 'next/og';
-import { brands } from '@/data/brands';
-import { PRODUCT_PAGES } from '@/data/products';
+import { getBrand } from '@/data/brands';
+import { PRODUCT_PAGES, getProductPage } from '@/data/products';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const alt = 'SSC Control — Authorised Channel Partner';
 
+// All slugs are known at build time; any other path is a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug }));
 }
 
-export default function Image({ params }) {
-  const product = PRODUCT_PAGES[`${params.brand}/${params.product}`];
-  const b = brands[params.brand];
+export default async function Image(props) {
+  const params = await props.params;
+  const product = getProductPage(params.brand, params.product);
+  const b = getBrand(params.brand);
   const brandName = b?.name || 'SSC Control';
   const category = product?.category || 'Industrial Products';
   const accent = b?.accent || '#4d9be6';

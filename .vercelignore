@@ -1,0 +1,15 @@
+# Keep local-only files out of CLI deployments (`vercel deploy`).
+# Git-based deploys already exclude untracked/ignored files.
+.env*
+catalogue/
+legacy/
+out/
+*.mov
+*.mp4
+/*.pdf
+/*.jpeg
+/*.jpg
+/*.png
+/*.webp
+/Heritage/
+/Leadership/

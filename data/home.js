@@ -14,7 +14,7 @@ export function toEmbedSrc(url) {
   if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
   m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return `https://player.vimeo.com/video/${m[1]}`;
-  return url; // assume it's already an embeddable URL
+  return ''; // only YouTube/Vimeo links are embedded; any other URL is never used as an iframe src
 }
 
 // Companies shown in the "Trusted by" logo wall on the home page.

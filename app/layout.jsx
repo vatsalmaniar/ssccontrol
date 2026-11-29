@@ -7,6 +7,7 @@ import Analytics from '@/components/Analytics';
 import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import CookieConsent from '@/components/CookieConsent';
+import { jsonLd as toJsonLd } from '@/lib/jsonLd';
 import { COMPANY } from '@/data/site';
 
 const SITE_URL = 'https://www.ssccontrol.com';
@@ -128,8 +129,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(localBusinessLd) }} />
         <Analytics />
         <ScrollReveal />
         <EnquiryProvider>

@@ -1,15 +1,20 @@
 import { notFound } from 'next/navigation';
-import { brands } from '@/data/brands';
-import { PRODUCT_PAGES } from '@/data/products';
+import { getBrand } from '@/data/brands';
+import { PRODUCT_PAGES, getProductPage } from '@/data/products';
 import ProductDetail from '@/components/ProductDetail';
+import { jsonLd } from '@/lib/jsonLd';
+
+// All slugs are known at build time; any other path is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const product = PRODUCT_PAGES[`${params.brand}/${params.product}`];
-  const brand = brands[params.brand];
+export async function generateMetadata(props) {
+  const params = await props.params;
+  const product = getProductPage(params.brand, params.product);
+  const brand = getBrand(params.brand);
   if (!product || !brand) return {};
   const seriesNames = product.series.map((s) => s.name).join(', ');
   const title = `${brand.name} ${product.category}, Full Series & Lineup`;
@@ -34,9 +39,10 @@ export function generateMetadata({ params }) {
 
 const BASE = 'https://www.ssccontrol.com';
 
-export default function Page({ params }) {
-  const product = PRODUCT_PAGES[`${params.brand}/${params.product}`];
-  const brand = brands[params.brand];
+export default async function Page(props) {
+  const params = await props.params;
+  const product = getProductPage(params.brand, params.product);
+  const brand = getBrand(params.brand);
   if (!product || !brand) notFound();
 
   const url = `${BASE}/partners/${params.brand}/${params.product}/`;
@@ -71,8 +77,8 @@ export default function Page({ params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productLd) }} />
       <ProductDetail product={product} brand={brand} />
     </>
   );

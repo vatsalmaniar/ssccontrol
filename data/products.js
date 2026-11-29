@@ -6561,3 +6561,9 @@ export const PRODUCT_PAGES = {
 };
 
 export const PRODUCT_KEYS = Object.keys(PRODUCT_PAGES);
+
+// Look up a product page by brand + product slug (own keys only).
+export const getProductPage = (brand, product) => {
+  const key = `${brand}/${product}`;
+  return Object.hasOwn(PRODUCT_PAGES, key) ? PRODUCT_PAGES[key] : undefined;
+};

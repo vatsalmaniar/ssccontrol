@@ -1,14 +1,19 @@
 import { notFound } from 'next/navigation';
 import BrandPage from '@/components/BrandPage';
-import { brands, brandSlugs } from '@/data/brands';
+import { brandSlugs, getBrand } from '@/data/brands';
 import { buildBrandFaq } from '@/lib/brandFaq';
+import { jsonLd } from '@/lib/jsonLd';
+
+// All slugs are known at build time; any other path is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return brandSlugs.map((brand) => ({ brand }));
 }
 
-export function generateMetadata({ params }) {
-  const b = brands[params.brand];
+export async function generateMetadata(props) {
+  const params = await props.params;
+  const b = getBrand(params.brand);
   if (!b) return {};
   const title = `${b.name} Authorised Channel Partner & Distributor`;
   const description = `SSC Control, authorised channel partner, distributor and dealer for ${b.name} (${b.titleEm}) in Ahmedabad, Baroda (Vadodara), Gujarat and across India. ${b.heroSub}`;
@@ -36,8 +41,9 @@ export function generateMetadata({ params }) {
 
 const BASE = 'https://www.ssccontrol.com';
 
-export default function Page({ params }) {
-  const b = brands[params.brand];
+export default async function Page(props) {
+  const params = await props.params;
+  const b = getBrand(params.brand);
   if (!b) notFound();
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -59,8 +65,8 @@ export default function Page({ params }) {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd) }} />
       <BrandPage brand={b} />
     </>
   );

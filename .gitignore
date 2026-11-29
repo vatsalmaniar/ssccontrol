@@ -12,8 +12,9 @@
 # debug
 npm-debug.log*
 
-# env
-.env*.local
+# env (any .env file can hold secrets such as RESEND_API_KEY)
+.env*
+!.env.example
 
 # archived original static site (also in git history)
 /legacy/
@@ -22,3 +23,9 @@ npm-debug.log*
 *.mp4
 /legacy/
 .vercel
+
+# local catalogue tooling: keep only the two scripts trackable; never commit
+# customer documents, PDFs, generated HTML or the image cache
+/catalogue/*
+!/catalogue/generate.mjs
+!/catalogue/fetch-images.mjs

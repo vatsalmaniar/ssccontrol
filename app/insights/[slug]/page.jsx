@@ -2,8 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import '../insights.css';
 import { getPost, getPostSlugs, getRelatedPosts, formatDate } from '@/lib/insights';
+import { jsonLd } from '@/lib/jsonLd';
 
 export const dynamic = 'force-static';
+// Only posts that exist at build time are served; any other slug is a 404.
+export const dynamicParams = false;
 
 const SITE_URL = 'https://www.ssccontrol.com';
 
@@ -81,8 +84,8 @@ export default async function InsightPost({ params }) {
 
   return (
     <main className="page-insights">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
 
       {/* HERO */}
       <div className="hero hero-sub">
