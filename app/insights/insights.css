@@ -98,6 +98,22 @@
 }
 .ins-post-meta span.dot{color:var(--ink-3);}
 
+.ins-draft{margin:0 0 24px;padding:10px 16px;border-radius:12px;background:#fff4d6;color:#7a5200;font-size:14px;font-weight:600;}
+
+/* Key takeaways: answer-first summary above the body */
+.ins-summary{margin:0 0 40px;padding:24px 28px;background:var(--surface);border-radius:22px;}
+.ins-summary h2{font-size:15px;font-weight:600;letter-spacing:0;text-transform:uppercase;color:var(--ink-2);margin:0 0 12px;}
+.ins-summary ul{margin:0 0 0 20px;font-size:17px;line-height:1.55;color:var(--ink);}
+.ins-summary li{margin-bottom:8px;}
+.ins-summary li:last-child{margin-bottom:0;}
+
+/* FAQ at the foot of the post (mirrors FAQPage JSON-LD) */
+.ins-faq{margin:56px 0 0;}
+.ins-faq h2{font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-0.03em;line-height:1.2;color:var(--ink);margin:0 0 20px;}
+.ins-faq-item{padding:20px 0;border-top:1px solid var(--fill);}
+.ins-faq-item h3{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin:0 0 8px;}
+.ins-faq-item p{font-size:17px;line-height:1.55;color:var(--ink-2);margin:0;}
+
 .ins-cover{margin:0 0 40px;}
 .ins-cover img{width:100%;border-radius:22px;display:block;}
 .ins-cover figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center;line-height:1.45;}
@@ -111,6 +127,13 @@
 .ins-body ul,.ins-body ol{margin:0 0 24px 24px;}
 .ins-body li{margin-bottom:10px;}
 .ins-body figure{margin:36px 0;}
+.ins-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.ins-body table{width:100%;border-collapse:collapse;margin:8px 0 32px;font-size:15px;line-height:1.45;}
+.ins-body th,.ins-body td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--fill);vertical-align:top;}
+.ins-body th{font-weight:600;color:var(--ink);background:var(--surface);white-space:nowrap;}
+.ins-body td{color:var(--ink-2);}
+.ins-body blockquote{margin:0 0 24px;padding:16px 20px;background:var(--surface);border-radius:14px;font-size:17px;color:var(--ink-2);}
+.ins-body blockquote p:last-child{margin-bottom:0;}
 .ins-body figure img,.ins-body img{width:100%;border-radius:22px;display:block;}
 .ins-body figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center;}
 .ins-body blockquote{

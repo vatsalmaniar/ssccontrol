@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import '../insights.css';
 import { getPost, getPostSlugs, getRelatedPosts, formatDate } from '@/lib/insights';
-import { jsonLd } from '@/lib/jsonLd';
-import { ORG_ID } from '@/lib/schema';
+import JsonLd from '@/components/JsonLd';
+import { COMPANY } from '@/data/site';
+import { ORG_ID, WEBSITE_ID, orgRef, graph, breadcrumbNode } from '@/lib/schema';
 
 export const dynamic = 'force-static';
 // Only posts that exist at build time are served; any other slug is a 404.
@@ -54,40 +55,65 @@ export default async function InsightPost({ params }) {
 
   const related = getRelatedPosts(slug, post.category);
 
-  const articleLd = {
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    dateModified: post.date,
-    ...(post.cover ? { image: [`${SITE_URL}${post.cover}`] } : {}),
-    author: { '@type': 'Organization', '@id': ORG_ID, name: 'SSC Control Pvt Ltd', url: SITE_URL },
-    publisher: {
-      '@type': 'Organization',
-      '@id': ORG_ID,
-      name: 'SSC Control Pvt Ltd',
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/ssc-60th-logo-color.png` },
-    },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/insights/${slug}/` },
-    articleSection: post.category,
-    keywords: post.tags.join(', '),
-  };
+  const url = `${SITE_URL}/insights/${slug}/`;
+  // Guides are technical articles; announcements are news.
+  const articleType =
+    post.category === 'Technical Guides' ? 'TechArticle' : post.category === 'News & Awards' ? 'NewsArticle' : 'Article';
+  // A named engineer is a Person who works for SSC; a team byline is the company itself.
+  const isOrgByline = /^SSC Control/i.test(post.author);
+  const author = isOrgByline
+    ? { '@type': 'Organization', '@id': ORG_ID, name: COMPANY.name, url: `${SITE_URL}/` }
+    : {
+        '@type': 'Person',
+        name: post.author,
+        ...(post.authorRole ? { jobTitle: post.authorRole } : {}),
+        worksFor: orgRef,
+      };
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE_URL}/insights/` },
-      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_URL}/insights/${slug}/` },
-    ],
-  };
+  const ld = graph(
+    {
+      '@type': articleType,
+      '@id': `${url}#article`,
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      dateModified: post.updated || post.date,
+      ...(post.cover ? { image: [`${SITE_URL}${post.cover}`] } : {}),
+      author,
+      ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy, worksFor: orgRef } } : {}),
+      publisher: {
+        '@type': 'Organization',
+        '@id': ORG_ID,
+        name: COMPANY.name,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/ssc-60th-logo-color.png` },
+      },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      isPartOf: { '@id': WEBSITE_ID },
+      inLanguage: 'en-IN',
+      articleSection: post.category,
+      keywords: post.tags.join(', '),
+      ...(post.summary.length ? { abstract: post.summary.join(' ') } : {}),
+      wordCount: post.markdown.trim().split(/\s+/).length,
+    },
+    breadcrumbNode([
+      ['Home', '/'],
+      ['Insights', '/insights'],
+      [post.title, `/insights/${slug}`],
+    ]),
+    post.faq.length && {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: post.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  );
 
   return (
     <main className="page-insights">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
+      <JsonLd data={ld} />
 
       {/* HERO */}
       <div className="hero hero-sub">
@@ -107,11 +133,37 @@ export default async function InsightPost({ params }) {
       <article className="ins-post">
         <div className="ins-post-meta">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {post.updated && post.updated !== post.date && (
+            <>
+              <span className="dot">·</span>
+              Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+            </>
+          )}
           <span className="dot">·</span>
           {post.readMins} min read
           <span className="dot">·</span>
           {post.author}
+          {post.authorRole && `, ${post.authorRole}`}
+          {post.reviewedBy && (
+            <>
+              <span className="dot">·</span>
+              Reviewed by {post.reviewedBy}
+            </>
+          )}
         </div>
+
+        {post.draft && <div className="ins-draft">Draft: visible on the local dev server only, not published.</div>}
+
+        {post.summary.length > 0 && (
+          <aside className="ins-summary" aria-label="Key takeaways">
+            <h2>Key takeaways</h2>
+            <ul>
+              {post.summary.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </aside>
+        )}
 
         {post.cover && (
           <figure className="ins-cover">
@@ -121,6 +173,18 @@ export default async function InsightPost({ params }) {
         )}
 
         <div className="ins-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+        {post.faq.length > 0 && (
+          <section className="ins-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            {post.faq.map((f) => (
+              <div className="ins-faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
 
         {post.tags.length > 0 && (
           <div className="ins-tags">
