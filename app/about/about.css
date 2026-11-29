@@ -90,13 +90,13 @@
 /* LEADERSHIP — flat tiles, 22px-radius photo, no hover lift */
 .page-about .lead-section{background:#fff;padding:104px 22px;}
 .page-about .lead-inner{max-width:1200px;margin:0 auto;}
-.page-about .lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;}
-.page-about .lead-card{background:var(--surface);border:0;border-radius:22px;overflow:hidden;}
-.page-about .lead-photo{width:100%;aspect-ratio:4 / 5;background:#e8e8ed;overflow:hidden;border-radius:22px 22px 0 0;}
+.page-about .lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px;margin-top:44px;}
+.page-about .lead-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;}
+.page-about .lead-photo{width:100%;aspect-ratio:4 / 5;background:#e8e8ed;overflow:hidden;border-radius:18px;}
 .page-about .lead-photo img{width:100%;height:100%;object-fit:cover;display:block;}
-.page-about .lead-info{padding:20px 22px 24px;}
-.page-about .lead-name{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px;}
-.page-about .lead-role{font-size:15px;color:var(--ink-2);}
+.page-about .lead-info{padding:20px 4px 0;}
+.page-about .lead-name{font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.25;color:var(--ink);margin-bottom:6px;}
+.page-about .lead-role{font-size:14px;line-height:1.4;color:var(--ink-2);}
 
 /* CTA — plain, centred, with one faint ladder rung behind */
 .page-about .cta-section{position:relative;overflow:hidden;background:#fff;padding:120px 22px 128px;text-align:center;}
@@ -183,8 +183,8 @@
   .page-about .cta-section{padding:88px 20px 96px;}
   .page-about .vm-card{padding:30px 24px;}
   .page-about .wwd-grid,.page-about .values-grid{grid-template-columns:1fr;}
-  .page-about .lead-grid{grid-template-columns:1fr 1fr;gap:12px;}
-  .page-about .lead-info{padding:14px 14px 18px;}
+  .page-about .lead-grid{grid-template-columns:1fr 1fr;gap:28px 14px;}
+  .page-about .lead-info{padding:14px 2px 0;}
   .page-about .lead-name{font-size:16px;}
   .page-about .lead-role{font-size:13px;}
   .page-about .founders-grid > div{padding:22px 20px 8px;}
