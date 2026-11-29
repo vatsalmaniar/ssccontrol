@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import BrandPage from '@/components/BrandPage';
 import { brandSlugs, getBrand } from '@/data/brands';
 import { buildBrandFaq } from '@/lib/brandFaq';
-import { jsonLd } from '@/lib/jsonLd';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, webPageNode, abs, productUrlFor } from '@/lib/schema';
 
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
@@ -39,34 +40,48 @@ export async function generateMetadata(props) {
   };
 }
 
-const BASE = 'https://www.ssccontrol.com';
-
 export default async function Page(props) {
   const params = await props.params;
   const b = getBrand(params.brand);
   if (!b) notFound();
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Partners', item: `${BASE}/partners/` },
-      { '@type': 'ListItem', position: 3, name: b.name, item: `${BASE}/partners/${params.brand}/` },
-    ],
-  };
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: buildBrandFaq(b).map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
+  const path = `/partners/${params.brand}`;
+  const ld = graph(
+    breadcrumbNode([
+      ['Home', '/'],
+      ['Partners', '/partners'],
+      [b.name, path],
+    ]),
+    webPageNode({
+      type: 'CollectionPage',
+      path,
+      name: `${b.name} authorised channel partner, SSC Control`,
+      description: b.partnerNote || b.heroSub,
+      extra: { about: { '@type': 'Brand', name: b.name }, mainEntity: { '@id': `${abs(path)}#lines` } },
+    }),
+    {
+      '@type': 'ItemList',
+      '@id': `${abs(path)}#lines`,
+      name: `${b.name} product lines supplied by SSC Control`,
+      itemListElement: (b.categories || []).map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${b.name} ${c.name}`,
+        description: c.desc,
+        url: abs(productUrlFor(b.slug, c.slug)),
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: buildBrandFaq(b).map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  );
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd) }} />
+      <JsonLd data={ld} />
       <BrandPage brand={b} />
     </>
   );

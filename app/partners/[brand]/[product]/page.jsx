@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import { getBrand } from '@/data/brands';
 import { PRODUCT_PAGES, getProductPage } from '@/data/products';
 import ProductDetail from '@/components/ProductDetail';
-import { jsonLd } from '@/lib/jsonLd';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
+import { quotePath } from '@/lib/routes';
 
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
@@ -48,37 +50,50 @@ export default async function Page(props) {
   const url = `${BASE}/partners/${params.brand}/${params.product}/`;
   const seriesNames = product.series.map((s) => s.name).join(', ');
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Partners', item: `${BASE}/partners/` },
-      { '@type': 'ListItem', position: 3, name: brand.name, item: `${BASE}/partners/${params.brand}/` },
-      { '@type': 'ListItem', position: 4, name: product.category, item: url },
-    ],
-  };
+  const path = `/partners/${params.brand}/${params.product}`;
+  const name = `${brand.name} ${product.category}`;
+  const description = `${name}: ${seriesNames}. Available from SSC Control, authorised channel partner and distributor in Ahmedabad, Vadodara, Gujarat and across India.`;
 
-  const productLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `${brand.name} ${product.category}`,
-    category: product.category,
-    description: `${brand.name} ${product.category}: ${seriesNames}. Available from SSC Control, authorised channel partner and distributor in Ahmedabad, Vadodara, Gujarat and across India.`,
-    brand: { '@type': 'Brand', name: brand.name },
-    url,
-    offers: {
-      '@type': 'AggregateOffer',
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'INR',
-      seller: { '@type': 'Organization', name: 'SSC Control Pvt Ltd' },
+  const ld = graph(
+    breadcrumbNode([
+      ['Home', '/'],
+      ['Partners', '/partners'],
+      [brand.name, `/partners/${params.brand}`],
+      [product.category, path],
+    ]),
+    webPageNode({ type: 'ItemPage', path, name, description, extra: { mainEntity: { '@id': `${url}#product` } } }),
+    {
+      '@type': 'Product',
+      '@id': `${url}#product`,
+      name,
+      category: product.category,
+      description,
+      brand: { '@type': 'Brand', name: brand.name },
+      url,
+      ...(product.heroImage ? { image: product.heroImage } : {}),
+      // Each series is a model line within this category.
+      hasVariant: product.series.map((s) => ({
+        '@type': 'Product',
+        name: s.name,
+        description: s.desc,
+        brand: { '@type': 'Brand', name: brand.name },
+      })),
+      // Prices are quoted per enquiry, so the offer says who sells it and where,
+      // and points at the pre-filled quote form.
+      offers: {
+        '@type': 'Offer',
+        seller: orgRef,
+        availability: 'https://schema.org/InStock',
+        priceCurrency: 'INR',
+        areaServed: { '@type': 'Country', name: 'India' },
+        url: `${BASE}${quotePath(name)}`,
+      },
     },
-  };
+  );
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productLd) }} />
+      <JsonLd data={ld} />
       <ProductDetail product={product} brand={brand} />
     </>
   );

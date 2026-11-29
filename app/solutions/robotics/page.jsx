@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
@@ -103,9 +105,24 @@ const STRENGTHS = [
   'On-site commissioning, operator training and long-term support',
 ];
 
+const ld = graph(
+  breadcrumbNode([
+    ['Home', '/'],
+    ['Robotics', '/solutions/robotics'],
+  ]),
+  serviceNode({
+    path: '/solutions/robotics',
+    name: 'Robotics, SSC Control',
+    serviceType: 'Robotic automation and machine vision integration',
+    description: metadata.description,
+    brandsUsed: ['Mitsubishi Electric', 'Sensopart'],
+  }),
+);
+
 export default function RoboticsPage() {
   return (
     <main className="page-solution">
+      <JsonLd data={ld} />
       {/* HERO */}
       <div className="sol-hero">
         <CadBackdrop variant="robotics" align="right" />

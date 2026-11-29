@@ -7,10 +7,9 @@ import Analytics from '@/components/Analytics';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import CookieConsent from '@/components/CookieConsent';
 import RouteProgress from '@/components/RouteProgress';
-import { COMPANY } from '@/data/site';
-import { jsonLd as toJsonLd } from '@/lib/jsonLd';
-
-const SITE_URL = 'https://www.ssccontrol.com';
+import { COMPANY, SITE_URL } from '@/data/site';
+import JsonLd from '@/components/JsonLd';
+import { graph, organizationNode, websiteNode } from '@/lib/schema';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -59,78 +58,13 @@ export const viewport = {
   themeColor: '#00489c',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: COMPANY.name,
-  legalName: COMPANY.legalName,
-  url: SITE_URL,
-  logo: `${SITE_URL}/ssc-60th-logo-color.png`,
-  image: `${SITE_URL}/og-image.png`,
-  foundingDate: '1966',
-  description:
-    '60 years of trust in industrial automation, electrical distribution, safety, and cooling.',
-  email: COMPANY.email,
-  telephone: COMPANY.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'E-12, Siddhivinayak Tower, S.G. Highway, Makarba',
-    addressLocality: 'Ahmedabad',
-    addressRegion: 'Gujarat',
-    postalCode: '380051',
-    addressCountry: 'IN',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: COMPANY.phone,
-    contactType: 'sales',
-    email: COMPANY.email,
-    areaServed: 'IN',
-  },
-  sameAs: [COMPANY.social.instagram, COMPANY.social.linkedin],
-};
-
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE_URL}/#localbusiness`,
-  name: COMPANY.name,
-  image: `${SITE_URL}/og-image.png`,
-  url: SITE_URL,
-  telephone: COMPANY.phone,
-  email: COMPANY.email,
-  priceRange: '₹₹',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'E-12, Siddhivinayak Tower, S.G. Highway, Makarba',
-    addressLocality: 'Ahmedabad',
-    addressRegion: 'Gujarat',
-    postalCode: '380051',
-    addressCountry: 'IN',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 23.0152,
-    longitude: 72.5095,
-  },
-  areaServed: ['Ahmedabad', 'Vadodara', 'Gujarat', 'India'],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:30',
-      closes: '18:30',
-    },
-  ],
-  sameAs: [COMPANY.social.instagram, COMPANY.social.linkedin],
-};
+const siteGraph = graph(organizationNode, websiteNode);
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(localBusinessLd) }} />
+        <JsonLd data={siteGraph} />
         <Analytics />
         <RouteProgress />
         <EnquiryProvider>

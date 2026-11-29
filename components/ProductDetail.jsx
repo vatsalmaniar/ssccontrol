@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import './product.css';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES, quotePath } from '@/lib/routes';
 import CadBackdrop from '@/components/CadBackdrop';
 import EnquireButton from '@/components/EnquireButton';
 
@@ -98,7 +98,7 @@ export default function ProductDetail({ product, brand }) {
           <p>{product.ctaText}</p>
           <div className="pd-cta-btns">
             <EnquireButton subject={`${brand.name} ${product.category}`} className="pd-btn-white">Enquire Now</EnquireButton>
-            <Link href={ROUTES.contact} className="pd-btn-ow">Contact Sales Team</Link>
+            <Link href={quotePath(`${brand.name} ${product.category}`)} className="pd-btn-ow">Request a Quote</Link>
           </div>
         </div>
       </div>

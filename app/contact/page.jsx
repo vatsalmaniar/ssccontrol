@@ -183,6 +183,29 @@ export default function ContactPage() {
 
   const isProduct = form.inquiryType === 'product';
 
+  // Pre-fill from the URL, e.g. /contact/?product=ABB+MCCB&quantity=10&city=Pune.
+  // Lets product pages, shared links and AI agents open a ready-to-send enquiry.
+  // Values are length-capped; nothing is sent until the visitor submits.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const pick = (k, max) => (q.get(k) || '').trim().slice(0, max);
+    const prefill = {
+      product: pick('product', 120),
+      quantity: pick('quantity', 40),
+      city: pick('city', 60),
+      company: pick('company', 120),
+      message: pick('message', 2000),
+    };
+    const type = q.get('type');
+    const filled = Object.fromEntries(Object.entries(prefill).filter(([, v]) => v));
+    if (!Object.keys(filled).length && type !== 'general' && type !== 'product') return;
+    setForm((prev) => ({
+      ...prev,
+      ...filled,
+      inquiryType: type === 'general' ? 'general' : 'product',
+    }));
+  }, []);
+
   // Load the Cloudflare Turnstile widget (only if a site key is configured).
   useEffect(() => {
     if (!turnstileEnabled() || submitted) return;
@@ -470,13 +493,13 @@ export default function ContactPage() {
                     <label htmlFor="fname">
                       First Name <span>*</span>
                     </label>
-                    <input type="text" id="fname" name="fname" className="form-input" placeholder="Rajesh" required value={form.fname} onChange={handleChange} />
+                    <input type="text" id="fname" name="fname" autoComplete="given-name" className="form-input" placeholder="Rajesh" required value={form.fname} onChange={handleChange} />
                   </div>
                   <div className="form-field">
                     <label htmlFor="lname">
                       Last Name <span>*</span>
                     </label>
-                    <input type="text" id="lname" name="lname" className="form-input" placeholder="Patel" required value={form.lname} onChange={handleChange} />
+                    <input type="text" id="lname" name="lname" autoComplete="family-name" className="form-input" placeholder="Patel" required value={form.lname} onChange={handleChange} />
                   </div>
                 </div>
 
@@ -485,13 +508,13 @@ export default function ContactPage() {
                     <label htmlFor="email">
                       Email Address <span>*</span>
                     </label>
-                    <input type="email" id="email" name="email" className="form-input" placeholder="rajesh@company.com" required value={form.email} onChange={handleChange} />
+                    <input type="email" id="email" name="email" autoComplete="email" className="form-input" placeholder="rajesh@company.com" required value={form.email} onChange={handleChange} />
                   </div>
                   <div className="form-field">
                     <label htmlFor="phone">
                       Phone Number {isProduct && <span>*</span>}
                     </label>
-                    <input type="tel" id="phone" name="phone" className="form-input" placeholder="+91 98765 43210" required={isProduct} value={form.phone} onChange={handleChange} />
+                    <input type="tel" id="phone" name="phone" autoComplete="tel" className="form-input" placeholder="+91 98765 43210" required={isProduct} value={form.phone} onChange={handleChange} />
                   </div>
                 </div>
 
@@ -501,7 +524,7 @@ export default function ContactPage() {
                     <div className="form-row">
                       <div className="form-field">
                         <label htmlFor="company">Company Name</label>
-                        <input type="text" id="company" name="company" className="form-input" placeholder="Patel Industries Pvt Ltd" value={form.company} onChange={handleChange} />
+                        <input type="text" id="company" name="company" autoComplete="organization" className="form-input" placeholder="Patel Industries Pvt Ltd" value={form.company} onChange={handleChange} />
                       </div>
                       <div className="form-field">
                         <label htmlFor="product">
@@ -517,7 +540,7 @@ export default function ContactPage() {
                       </div>
                       <div className="form-field">
                         <label htmlFor="city">City / Location</label>
-                        <input type="text" id="city" name="city" className="form-input" placeholder="Ahmedabad" value={form.city} onChange={handleChange} />
+                        <input type="text" id="city" name="city" autoComplete="address-level2" className="form-input" placeholder="Ahmedabad" value={form.city} onChange={handleChange} />
                       </div>
                     </div>
                   </>

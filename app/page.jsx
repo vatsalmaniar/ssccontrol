@@ -4,6 +4,8 @@ import { CLIENTS, TESTIMONIALS, REEL, toEmbedSrc } from '@/data/home';
 import AwardsShowcase from '@/components/AwardsShowcase';
 import CadBackdrop from '@/components/CadBackdrop';
 import CountUp from '@/components/CountUp';
+import JsonLd from '@/components/JsonLd';
+import { graph, webPageNode, offerCatalogNode, orgRef } from '@/lib/schema';
 
 export const metadata = {
   title: { absolute: 'Industrial Automation & Electrical Solutions | SSC Control' },
@@ -11,9 +13,20 @@ export const metadata = {
     'SSC Control Pvt Ltd, 60 years in industrial automation, electrical distribution, machine safety, industrial software and panel manufacturing. Authorised partner for Mitsubishi Electric, ABB, Schmersal and more, serving OEMs, panel builders and industry from Ahmedabad and Baroda (Vadodara), across India.',
 };
 
+const ld = graph(
+  webPageNode({
+    path: '/',
+    name: 'SSC Control Pvt Ltd, industrial automation and electrical distribution',
+    description: metadata.description,
+    extra: { about: orgRef },
+  }),
+  offerCatalogNode(),
+);
+
 export default function HomePage() {
   return (
     <main className="page-home">
+      <JsonLd data={ld} />
 
       {/* HERO */}
       <div className="hero">

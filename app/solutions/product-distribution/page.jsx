@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 import { brands } from '@/data/brands';
 
@@ -87,9 +89,24 @@ const STRENGTHS = [
   '60 years serving OEMs, panel builders and industry across Gujarat & beyond',
 ];
 
+const ld = graph(
+  breadcrumbNode([
+    ['Home', '/'],
+    ['Product Distribution', '/solutions/product-distribution'],
+  ]),
+  serviceNode({
+    path: '/solutions/product-distribution',
+    name: 'Product Distribution, SSC Control',
+    serviceType: 'Industrial electrical and automation product distribution',
+    description: metadata.description,
+    brandsUsed: [],
+  }),
+);
+
 export default function ProductDistributionPage() {
   return (
     <main className="page-solution">
+      <JsonLd data={ld} />
       {/* HERO */}
       <div className="sol-hero">
         <CadBackdrop variant="distribution" align="right" />

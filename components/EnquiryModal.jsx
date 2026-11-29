@@ -52,14 +52,14 @@ export function EnquiryProvider({ children }) {
             </div>
             <form className="enq-form" onSubmit={onSubmit}>
               <div className="enq-row">
-                <input name="name" placeholder="Full Name *" required />
-                <input name="company" placeholder="Company" />
+                <input name="name" aria-label="Full name" autoComplete="name" placeholder="Full Name *" required />
+                <input name="company" aria-label="Company" autoComplete="organization" placeholder="Company" />
               </div>
               <div className="enq-row">
-                <input name="email" type="email" placeholder="Email *" required />
-                <input name="phone" placeholder="Phone" />
+                <input name="email" type="email" aria-label="Email" autoComplete="email" placeholder="Email *" required />
+                <input name="phone" type="tel" aria-label="Phone" autoComplete="tel" placeholder="Phone" />
               </div>
-              <textarea name="message" rows={4} placeholder="Tell us about your requirement…" />
+              <textarea name="message" aria-label="Your requirement" rows={4} placeholder="Tell us about your requirement…" />
               <button type="submit" className="enq-submit">
                 Send Enquiry
               </button>

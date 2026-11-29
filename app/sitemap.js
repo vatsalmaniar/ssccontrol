@@ -1,6 +1,6 @@
 import { brandSlugs } from '@/data/brands';
 import { PRODUCT_PAGES } from '@/data/products';
-import { getPostSlugs } from '@/lib/insights';
+import { getAllPosts } from '@/lib/insights';
 
 export const dynamic = 'force-static';
 
@@ -48,13 +48,16 @@ export default function sitemap() {
   const brandRoutes = brandSlugs.map((s) => `/partners/${s}`);
   // PRODUCT_PAGES keys are already `${brandSlug}/${productSlug}`.
   const productRoutes = Object.keys(PRODUCT_PAGES).map((k) => `/partners/${k}`);
-  const insightRoutes = getPostSlugs().map((s) => `/insights/${s}`);
+  const posts = getAllPosts();
+  const postDates = Object.fromEntries(posts.map((p) => [`/insights/${p.slug}`, p.date]));
+  const insightRoutes = Object.keys(postDates);
 
   const allRoutes = [...STATIC_ROUTES, ...brandRoutes, ...productRoutes, ...insightRoutes];
 
   return allRoutes.map((path) => ({
     url: `${BASE}${path}/`,
-    lastModified,
+    // Posts carry their real publish date; everything else the build date.
+    lastModified: postDates[path] ? new Date(postDates[path]) : lastModified,
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: priorityFor(path),
   }));

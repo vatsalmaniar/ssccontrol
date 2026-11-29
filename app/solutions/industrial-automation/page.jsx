@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
@@ -94,9 +96,24 @@ const STRENGTHS = [
   'On-site commissioning, operator training and long-term spares support',
 ];
 
+const ld = graph(
+  breadcrumbNode([
+    ['Home', '/'],
+    ['Industrial Automation', '/solutions/industrial-automation'],
+  ]),
+  serviceNode({
+    path: '/solutions/industrial-automation',
+    name: 'Industrial Automation, SSC Control',
+    serviceType: 'Industrial automation engineering',
+    description: metadata.description,
+    brandsUsed: ['Mitsubishi Electric'],
+  }),
+);
+
 export default function IndustrialAutomationPage() {
   return (
     <main className="page-solution">
+      <JsonLd data={ld} />
       {/* HERO */}
       <div className="sol-hero">
         <CadBackdrop variant="automation" align="right" />

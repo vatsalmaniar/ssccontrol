@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
@@ -103,9 +105,24 @@ const LEVELS = [
   { n: 1, short: 'Device · Field', name: 'Level 1, Device (Field)', w: '100%', color: '#0d2b52', desc: 'Sensors, actuators, drives and field devices connected to the network, the data foundation.', ssc: 'Genuine field devices & components' },
 ];
 
+const ld = graph(
+  breadcrumbNode([
+    ['Home', '/'],
+    ['Industrial Software', '/solutions/industrial-software'],
+  ]),
+  serviceNode({
+    path: '/solutions/industrial-software',
+    name: 'Industrial Software, SSC Control',
+    serviceType: 'Industrial software, SCADA and MES',
+    description: metadata.description,
+    brandsUsed: ['Mitsubishi Electric', 'ICONICS'],
+  }),
+);
+
 export default function IndustrialSoftwarePage() {
   return (
     <main className="page-solution">
+      <JsonLd data={ld} />
       {/* HERO */}
       <div className="sol-hero">
         <CadBackdrop variant="software" align="right" />

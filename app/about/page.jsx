@@ -3,6 +3,8 @@ import './about.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import AboutNav from '@/components/AboutNav';
 import CountUp from '@/components/CountUp';
+import JsonLd from '@/components/JsonLd';
+import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
 
 export const metadata = {
   title: 'About Us, Company Overview',
@@ -61,9 +63,18 @@ const PILLARS = [
   { t: 'Innovation-Driven Growth', s: 'Evolving beyond distribution into full solutions' },
 ];
 
+const ld = graph(
+  breadcrumbNode([
+    ['Home', '/'],
+    ['About', '/about'],
+  ]),
+  webPageNode({ type: 'AboutPage', path: '/about', name: 'About SSC Control', description: metadata.description, extra: { mainEntity: orgRef } }),
+);
+
 export default function AboutPage() {
   return (
     <main className="page-about">
+      <JsonLd data={ld} />
 
       {/* HERO — centred statement over the drafting grid */}
       <div className="ab-hero ab-hero-center">

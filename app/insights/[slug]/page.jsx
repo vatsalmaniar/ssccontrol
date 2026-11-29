@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import '../insights.css';
 import { getPost, getPostSlugs, getRelatedPosts, formatDate } from '@/lib/insights';
 import { jsonLd } from '@/lib/jsonLd';
+import { ORG_ID } from '@/lib/schema';
 
 export const dynamic = 'force-static';
 // Only posts that exist at build time are served; any other slug is a 404.
@@ -61,9 +62,10 @@ export default async function InsightPost({ params }) {
     datePublished: post.date,
     dateModified: post.date,
     ...(post.cover ? { image: [`${SITE_URL}${post.cover}`] } : {}),
-    author: { '@type': 'Organization', name: 'SSC Control Pvt Ltd', url: SITE_URL },
+    author: { '@type': 'Organization', '@id': ORG_ID, name: 'SSC Control Pvt Ltd', url: SITE_URL },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'SSC Control Pvt Ltd',
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/ssc-60th-logo-color.png` },
     },

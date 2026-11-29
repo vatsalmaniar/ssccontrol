@@ -63,3 +63,34 @@ export const FOOTER_COLUMNS = [
     ],
   },
 ];
+
+export const SITE_URL = 'https://www.ssccontrol.com';
+
+// Machine-readable office list. The contact page renders its own richer JSX;
+// this plain copy feeds structured data and /llms.txt so agents get exact addresses.
+export const OFFICES = [
+  {
+    id: 'ho',
+    name: 'SSC Control Pvt Ltd, Head Office',
+    type: 'Head office & sales',
+    street: 'E-12, Siddhivinayak Tower, S.G. Highway, Makarba',
+    city: 'Ahmedabad',
+    postalCode: '380051',
+  },
+  {
+    id: 'kaveri',
+    name: 'SSC Control Pvt Ltd, Kaveri Fulfilment Centre',
+    type: 'Inventory & fulfilment centre',
+    street: '17(A) Ashwamegh Warehouse, Sarkhej Bavla Highway, Sarkhej',
+    city: 'Ahmedabad',
+    postalCode: '382210',
+  },
+  {
+    id: 'baroda',
+    name: 'SSC Control Pvt Ltd, Baroda Branch & Godawari Fulfilment Centre',
+    type: 'Branch office & fulfilment centre',
+    street: '31, GIDC Estate, Makarpura',
+    city: 'Vadodara',
+    postalCode: '390010',
+  },
+];
