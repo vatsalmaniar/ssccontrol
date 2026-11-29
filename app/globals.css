@@ -88,14 +88,17 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--white);-web
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
 
-/* Mobile menu: full-screen sheet with large links */
+/* Mobile menu: full-screen solid sheet with large links. Uses the dynamic viewport
+   height so it reaches the bottom on iOS Safari (toolbar shows/hides). */
 .mobile-nav{
-  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:99;
-  flex-direction:column;gap:2px;padding:20px 40px 40px;overflow-y:auto;
-  background:rgba(255,255,255,.97);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;height:calc(100dvh - var(--nav-h));z-index:950;
+  flex-direction:column;gap:2px;padding:20px 40px calc(40px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+  background:#fff;
 }
 .mobile-nav.open{display:flex;}
+/* while the menu is open: page doesn't scroll, floating buttons step aside */
+body.menu-open{overflow:hidden;}
+body.menu-open .wa-fab,body.menu-open .cookie-bar{display:none;}
 .mobile-nav a{padding:9px 0;font-size:26px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);text-decoration:none;}
 .mobile-nav a.active{color:var(--action);}
 .mobile-nav .nav-cta{align-self:flex-start;margin-top:22px;padding:11px 22px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#fff;}

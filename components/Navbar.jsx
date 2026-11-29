@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS } from '@/lib/routes';
@@ -122,6 +122,14 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(null);
   const pathname = usePathname() || '/';
+
+  // Lock page scroll and hide floating buttons while the mobile menu is open;
+  // close the menu whenever the route changes.
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open);
+    return () => document.body.classList.remove('menu-open');
+  }, [open]);
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <>
