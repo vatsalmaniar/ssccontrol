@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import './about.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 
 export const metadata = {
   title: 'About Us, Company Overview',
@@ -15,12 +15,11 @@ export default function AboutPage() {
 
       {/* HERO */}
       <div className="hero">
-        <div className="hero-bg"></div>
-        <div className="hero-deco">60</div>
+        <CadBackdrop variant="automation" align="right" />
         <div className="hero-inner">
           <div className="breadcrumb">
             <Link href="/">Home</Link><span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.65)' }}>About Us</span>
+            <span>About Us</span>
           </div>
           <div className="hero-tag">Established 1966</div>
           <h1>Engineering Industries.<br /><em>Powering Progress.</em></h1>
@@ -36,7 +35,6 @@ export default function AboutPage() {
 
       {/* WHO WE ARE */}
       <div className="section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="section-inner">
           <div className="sec-label">Who We Are</div>
           <div className="sec-title">India's Trusted Engineering Partner</div>
@@ -74,15 +72,14 @@ export default function AboutPage() {
       </div>
 
       {/* CORE VALUES */}
-      <div className="section" style={{ background: 'var(--white)' }}>
-        <FlowLines className="ink" opacity={0.9} />
+      <div className="section">
         <div className="section-inner">
           <div className="sec-label">What We Stand For</div>
           <div className="sec-title">Our Core Values</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '20px', marginTop: '36px' }} className="values-grid">
+          <div className="values-grid">
 
             <div className="value-card">
-              <div className="value-icon" style={{ background: 'rgba(30,95,170,0.08)', color: '#1e5faa' }}>
+              <div className="value-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
@@ -92,7 +89,7 @@ export default function AboutPage() {
             </div>
 
             <div className="value-card">
-              <div className="value-icon" style={{ background: 'rgba(20,102,196,0.1)', color: '#1466c4' }}>
+              <div className="value-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
                 </svg>
@@ -102,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="value-card">
-              <div className="value-icon" style={{ background: 'rgba(230,0,18,0.07)', color: '#E60012' }}>
+              <div className="value-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
@@ -112,7 +109,7 @@ export default function AboutPage() {
             </div>
 
             <div className="value-card">
-              <div className="value-icon" style={{ background: 'rgba(0,148,68,0.08)', color: '#009444' }}>
+              <div className="value-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
@@ -182,7 +179,6 @@ export default function AboutPage() {
 
       {/* COMMITMENT */}
       <div className="commit-section">
-        <FlowLines opacity={0.5} />
         <div className="commit-inner">
           <div>
             <div className="commit-label">Our Commitment</div>
@@ -232,6 +228,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <div className="cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Let's Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>

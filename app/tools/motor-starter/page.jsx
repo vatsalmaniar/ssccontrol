@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 import './motor-starter.css';
+import CadBackdrop from '@/components/CadBackdrop';
 
 /* ─── SELECTION DATA (preserved exactly from type2_selection_tool.html) ─── */
 const DATA = {
@@ -237,9 +238,12 @@ export default function MotorStarterPage() {
     <main className="page-motor-starter">
       {/* HERO */}
       <div className="page-hero">
-        <div className="hero-tag">ABB &middot; IEC Type 2 &middot; 400/415V &middot; 50kA</div>
-        <h1>Motor Starter Selection Tool</h1>
-        <p>Instantly find the correct contactor, overload relay, and SCPD combination for your motor. Select your starting method, protection type, and motor rating below.</p>
+        <CadBackdrop variant="starter" align="right" />
+        <div className="page-hero-inner">
+          <div className="hero-tag">ABB &middot; IEC Type 2 &middot; 400/415V &middot; 50kA</div>
+          <h1>Motor Starter Selection Tool</h1>
+          <p>Instantly find the correct contactor, overload relay, and SCPD combination for your motor. Select your starting method, protection type, and motor rating below.</p>
+        </div>
       </div>
 
       <div className="tool-wrapper">
@@ -256,13 +260,13 @@ export default function MotorStarterPage() {
               >
                 <div className="ts-slider"></div>
                 <div className={'ts-option' + (startMode === 'DOL-NS' ? ' active' : '')}>
-                  DOL-NS<br /><small style={{ fontWeight: 400, fontSize: '10px' }}>Direct On Line</small>
+                  DOL-NS<br /><small className="ts-sub">Direct On Line</small>
                 </div>
                 <div className={'ts-option' + (startMode === 'SD-NS' ? ' active' : '')}>
-                  SD-NS<br /><small style={{ fontWeight: 400, fontSize: '10px' }}>Star Delta</small>
+                  SD-NS<br /><small className="ts-sub">Star Delta</small>
                 </div>
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--gray)', marginTop: '8px', padding: '8px 10px', background: 'var(--light)', borderRadius: '6px' }}>
+              <div className="step-desc">
                 {START_DESC[startMode]}
               </div>
             </div>
@@ -351,7 +355,7 @@ export default function MotorStarterPage() {
                     <strong>Configuration:</strong> {tableData.specs}
                   </span>
                 </div>
-                <div style={{ padding: '0 24px 20px' }}>
+                <div className="rc-actions">
                   <button className="btn-download" onClick={downloadReport}>
                     &#8659; Download Report
                   </button>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import './partners.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 
 const FILTERS = [
   { key: 'all', label: 'All Partners' },
@@ -192,6 +192,8 @@ export default function PartnersPage() {
     <main className="page-partners">
 
       <div className="hero">
+        <CadBackdrop variant="distribution" align="right" />
+        <div className="hero-inner">
         <div className="hero-tag">15+ Authorised Partnerships</div>
         <h1>Working with the<br />World's Best Brands</h1>
         <p>SSC Control is an authorised channel partner for leading global manufacturers in industrial automation, electrical distribution, safety, and cooling.</p>
@@ -201,9 +203,11 @@ export default function PartnersPage() {
           <div><div className="stat-num"><em>100</em>%</div><div className="stat-label">Genuine Products</div></div>
           <div><div className="stat-num"><em>5</em>+</div><div className="stat-label">Industry Verticals</div></div>
         </div>
+        </div>
       </div>
 
       <div className="fbar">
+        <div className="fbar-inner">
         <span className="flabel">Filter:</span>
         {FILTERS.map(f => (
           <button
@@ -214,10 +218,11 @@ export default function PartnersPage() {
             {f.label}
           </button>
         ))}
+        </div>
       </div>
 
       <div className="pwrap">
-        <FlowLines className="ink" opacity={0.9} />
+        <div className="pwrap-inner">
         <div className="slabel">Our Partners</div>
         <div className="stitle">Authorised Channel Partners</div>
         <div className="ssub">Every brand below comes with full manufacturer warranty, technical support, and genuine certification.</div>
@@ -243,9 +248,11 @@ export default function PartnersPage() {
             </div>
           ))}
         </div>
+        </div>
       </div>
 
       <div className="cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Need a specific product or brand?</h2>
           <p>Get in touch for pricing, availability, and technical guidance from our team.</p>

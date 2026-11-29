@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS } from '@/lib/routes';
 import { COMPANY } from '@/data/site';
-import { InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
 
 function isActive(pathname, href) {
   if (!href || href === '#') return false;
@@ -126,16 +125,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="topbar">
-        <a href={COMPANY.social.instagram} target="_blank" rel="noopener noreferrer">
-          <InstagramIcon size={15} /> Instagram
-        </a>
-        <a href={COMPANY.social.linkedin} target="_blank" rel="noopener noreferrer">
-          <LinkedinIcon size={15} /> LinkedIn
-        </a>
-      </div>
-
-      <div className="nav-shell" onMouseLeave={() => setMega(null)}>
+      <div className={`nav-shell${mega ? ' mega-open' : ''}`} onMouseLeave={() => setMega(null)}>
         <nav>
           <Link href={ROUTES.home} onMouseEnter={() => setMega(null)}>
             <img src="/ssc-60th-logo-color.png" className="logo-img" alt={`${COMPANY.name} logo`} />
@@ -189,6 +179,8 @@ export default function Navbar() {
           </div>
         )}
       </div>
+
+      {mega && <div className="mega-scrim" aria-hidden="true" />}
 
       <div className={`mobile-nav${open ? ' open' : ''}`}>
         {NAV_LINKS.map((l) => (

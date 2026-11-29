@@ -1,10 +1,9 @@
 import './home.css';
 import Link from 'next/link';
 import { CLIENTS, TESTIMONIALS, REEL, toEmbedSrc } from '@/data/home';
-import { ALL_AWARDS } from '@/data/awards';
-import { AwardGrid } from '@/components/Awards';
-import FlowLines from '@/components/FlowLines';
-import HeroSlideshow from '@/components/HeroSlideshow';
+import AwardsShowcase from '@/components/AwardsShowcase';
+import CadBackdrop from '@/components/CadBackdrop';
+import CountUp from '@/components/CountUp';
 
 export const metadata = {
   title: { absolute: 'Industrial Automation & Electrical Solutions | SSC Control' },
@@ -15,29 +14,28 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main className="page-home">
-      {/* Preload the first hero slide — it's the LCP element but set as a CSS
-          background by a client component, so it isn't otherwise discoverable early. */}
-      <link rel="preload" as="image" href="/hero/automation.jpg" fetchPriority="high" />
 
       {/* HERO */}
       <div className="hero">
-        <HeroSlideshow />
-        <div className="hero-bg"></div>
+        <CadBackdrop />
         <div className="hero-content">
           <div className="hero-tag">60 Years of Excellence</div>
           <h1>Empowering Industries with <span>Electrical Automation</span> Solutions</h1>
           <div className="hero-sub">Powering Progress.</div>
           <p>At SSC Control Pvt Ltd, we specialize in providing cutting-edge industrial automation, safety solutions, and AI-driven technologies to enhance productivity, efficiency, and safety for businesses.</p>
           <div className="hero-btns">
-            <a href="#solutions" className="btn-primary">Explore Solutions</a>
-            <Link href="/about" className="btn-outline" aria-label="Learn more about SSC Control">Learn More</Link>
+            <a href="#solutions" className="ui-btn ui-btn-primary">Explore Solutions</a>
+            <Link href="/about" className="ui-btn ui-btn-outline" aria-label="Learn more about SSC Control">Learn More</Link>
           </div>
         </div>
+        {/* Hero photo hidden for review (owner, Nov 2026) — restore by un-commenting:
+        <div className="hero-media">
+          <img className="hero-photo" src="/hero/automation.jpg" alt="SSC Control automation panel" fetchPriority="high" decoding="async" />
+        </div> */}
       </div>
 
       {/* SOLUTIONS */}
       <div className="solutions-section" id="solutions">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="two-col-header">
           <div>
             <div className="tcl-label">Businesses</div>
@@ -47,74 +45,62 @@ export default function HomePage() {
         </div>
         <div className="sol-grid">
           <div className="sol-img-card"><Link href="/solutions/industrial-automation" className="sol-card-link" aria-label="Industrial Automation"></Link>
-            <img className="sol-bg" src="/solution-industrial-automation.jpg" alt="Industrial Automation" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-industrial-automation.jpg" alt="Industrial Automation" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Industrial Automation</h3>
               <p>SSC&rsquo;s Industrial Automation Solutions bring advanced technology to manufacturing, making processes smarter and more efficient. By integrating PLCs, Drives, and HMI, we help industries improve productivity, accuracy, and real-time monitoring.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
           <div className="sol-img-card"><Link href="/solutions/product-distribution" className="sol-card-link" aria-label="Product Distribution"></Link>
-            <img className="sol-bg" src="/solution-product-distribution.jpg" alt="Product Distribution" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-product-distribution.jpg" alt="Product Distribution" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Product Distribution</h3>
               <p>SSC understands what the industry needs. As a trusted partner, we work with leading MNCs including ABB, Mitsubishi, Connectwell, Hicool, and more, committed to top-quality products and reliable service for OEMs, Panel Builders, and End Users.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
           <div className="sol-img-card"><Link href="/solutions/industrial-safety" className="sol-card-link" aria-label="Safety Solutions"></Link>
-            <img className="sol-bg" src="/solution-industrial-safety.jpg" alt="Safety Solutions" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-industrial-safety.jpg" alt="Safety Solutions" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Safety Solutions</h3>
               <p>We work closely with OEMs &amp; End Users to ensure man-machine safety. We provide electromechanical safety solutions from Schmersal, helping achieve PLe compliance, CE certification, and international safety regulations.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
           <div className="sol-img-card"><a href="https://sscautomation.com" target="_blank" rel="noopener noreferrer" className="sol-card-link" aria-label="Panel Manufacturing"></a>
-            <img className="sol-bg" src="/solution-panel-manufacturing.jpg" alt="Panel Manufacturing" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-panel-manufacturing.jpg" alt="Panel Manufacturing" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Panel Manufacturing</h3>
               <p>SSC Automation delivers high-quality control panels for robust industrial applications. Our panels integrate advanced technology, ensuring seamless operation, safety, and efficiency with expert engineering and customised solutions.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
           <div className="sol-img-card"><Link href="/solutions/industrial-software" className="sol-card-link" aria-label="Industrial Software"></Link>
-            <img className="sol-bg" src="/solution-industrial-software.webp" alt="Industrial software solutions" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-industrial-software.webp" alt="Industrial software solutions" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Industrial Software</h3>
               <p>SSC AI Labs specialises in SCADA, MES, and IIoT platforms from Mitsubishi and ICONICS, enhancing real-time monitoring, process optimisation, and data-driven decision-making for smart manufacturing.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
           <div className="sol-img-card"><Link href="/solutions/robotics" className="sol-card-link" aria-label="Robotics"></Link>
-            <img className="sol-bg" src="/solution-robotics.jpg" alt="Robotics solutions" loading="lazy" decoding="async" />
-            <div className="sol-overlay"></div>
-            <div className="sol-card-body">
+            <div className="sol-media"><img className="sol-bg" src="/solution-robotics.jpg" alt="Robotics solutions" loading="lazy" decoding="async" /></div>
+                        <div className="sol-card-body">
               <h3>Robotics</h3>
               <p>SSC is a trusted partner of Mitsubishi Robotics, offering advanced pick-and-place solutions and vision system integration to enhance precision, efficiency, and productivity across industrial operations.</p>
               <div className="sol-card-row">
                 <span className="sol-read">Read More</span>
-                <div className="sol-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
               </div>
             </div>
           </div>
@@ -229,15 +215,23 @@ export default function HomePage() {
       {/* 60 YEARS REEL */}
       {REEL.url && (
         <div className="reel-section">
-          <FlowLines opacity={0.5} />
           <div className="reel-inner">
-            <div className="reel-label">Since 1966</div>
-            <h2 className="reel-title">Celebrating 60 Years of Excellence</h2>
-            <p className="reel-text">
-              From our beginnings in 1966 to becoming one of India&apos;s most trusted names in
-              industrial automation and electrical distribution, a look back at six decades of
-              powering progress.
-            </p>
+            <div className="reel-dim" aria-hidden="true">
+              <span className="reel-dim-year">1966</span>
+              <span className="reel-dim-line"><span className="reel-dim-label">60 YEARS</span></span>
+              <span className="reel-dim-year">2026</span>
+            </div>
+            <div className="reel-head">
+              <div>
+                <div className="reel-label">Since 1966</div>
+                <h2 className="reel-title">Celebrating 60 Years of Excellence</h2>
+              </div>
+              <p className="reel-text">
+                From our beginnings in 1966 to becoming one of India&apos;s most trusted names in
+                industrial automation and electrical distribution, a look back at six decades of
+                powering progress.
+              </p>
+            </div>
             <div className="reel-frame">
               <iframe
                 className="reel-video"
@@ -255,29 +249,33 @@ export default function HomePage() {
       {/* TRUSTED BY */}
       <div className="clients-section">
         <div className="clients-inner">
-          <div className="clients-label">Trusted by leading manufacturers &amp; industries</div>
+          <h2 className="clients-label">Trusted by leading manufacturers &amp; industries</h2>
           <div className="clients-grid">
-            {CLIENTS.map((c) => (
+            {CLIENTS.map((c, i) => (
               <div className="client-logo" key={c.name} title={c.name}>
-                {c.logo ? <img src={c.logo} alt={c.name} /> : <span>{c.name}</span>}
+                {c.logo ? <img src={c.logo} alt={c.name} loading="lazy" decoding="async" /> : <span>{c.name}</span>}
+                <span className="client-tag" aria-hidden="true">{String(i + 1).padStart(2, '0')} · {c.name}</span>
               </div>
+            ))}
+            {/* crosshair marks where the cell lines meet (4 × 2 layout) */}
+            {[25, 50, 75].map((x) => (
+              <span key={x} className="clients-mark" style={{ left: `${x}%` }} aria-hidden="true" />
             ))}
           </div>
         </div>
       </div>
 
       {/* STATS */}
-      <div className="stats-section">
-        <FlowLines opacity={0.6} />
+      <div className="stats-section grid-paper">
         <div className="stats-tagline">
           <div className="stats-tagline-title">Quality, Performance, Reliability</div>
           <div className="stats-tagline-desc">Delivering best-in-class products and solutions with precision engineering, superior functionality, and long-term dependability to empower industries with seamless automation and electrical innovations.</div>
         </div>
         <div className="stats-inner">
-          <div className="stat-item"><div className="stat-num"><em>2000</em>+</div><div className="stat-label">Orders Processed</div><div className="stat-sub">And growing every year</div></div>
-          <div className="stat-item"><div className="stat-num"><em>60</em></div><div className="stat-label">Years of Legacy</div><div className="stat-sub">Trusted since 1966</div></div>
-          <div className="stat-item"><div className="stat-num"><em>50</em>+</div><div className="stat-label">Team Members</div><div className="stat-sub">Experts across automation</div></div>
-          <div className="stat-item"><div className="stat-num"><em>5</em>+</div><div className="stat-label">Industry Verticals</div><div className="stat-sub">Automotive, pharma &amp; more</div></div>
+          <div className="stat-item"><div className="stat-num"><em><CountUp to={2000} /></em>+</div><div className="stat-label">Orders Processed</div><div className="stat-sub">And growing every year</div></div>
+          <div className="stat-item"><div className="stat-num"><em><CountUp to={60} /></em></div><div className="stat-label">Years of Legacy</div><div className="stat-sub">Trusted since 1966</div></div>
+          <div className="stat-item"><div className="stat-num"><em><CountUp to={50} /></em>+</div><div className="stat-label">Team Members</div><div className="stat-sub">Experts across automation</div></div>
+          <div className="stat-item"><div className="stat-num"><em><CountUp to={5} /></em>+</div><div className="stat-label">Industry Verticals</div><div className="stat-sub">Automotive, pharma &amp; more</div></div>
         </div>
       </div>
 
@@ -311,24 +309,24 @@ export default function HomePage() {
 
       {/* AWARDS */}
       <div className="awards-home">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="awards-home-inner">
           <div className="awards-home-head">
             <div className="testi-label">Awards &amp; Recognition</div>
             <h2 className="testi-title">Recognised by the brands we represent</h2>
           </div>
-          <AwardGrid items={ALL_AWARDS} showBrand />
+          <AwardsShowcase />
         </div>
       </div>
 
       {/* CTA */}
       <div className="cta-section" id="contact">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Ready to Enhance Your Operations?</h2>
           <p>Discover how our industrial automation solutions can elevate your business performance and safety standards. Contact us today to schedule a consultation.</p>
           <div className="cta-btns">
-            <a href="mailto:sales@ssccontrol.com" className="btn-white">Schedule Consultation</a>
-            <Link href="/contact" className="btn-ow">Contact Sales</Link>
+            <a href="mailto:sales@ssccontrol.com" className="ui-btn ui-btn-primary">Schedule Consultation</a>
+            <Link href="/contact" className="ui-btn ui-btn-outline">Contact Sales</Link>
           </div>
         </div>
       </div>

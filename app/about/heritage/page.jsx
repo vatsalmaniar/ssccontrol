@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '../about.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import Timeline from '@/components/Timeline';
 
 export const metadata = {
@@ -16,13 +16,12 @@ export default function HeritagePage() {
 
       {/* HERO */}
       <div className="hero hero-sub">
-        <div className="hero-bg"></div>
-        <div className="hero-deco">60</div>
+        <CadBackdrop variant="heritage" align="right" />
         <div className="hero-inner">
           <div className="breadcrumb">
             <Link href="/">Home</Link><span>/</span>
             <Link href="/about">About</Link><span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.65)' }}>Heritage</span>
+            <span>Heritage</span>
           </div>
           <div className="hero-tag">Since 1966</div>
           <h1>Our Heritage</h1>
@@ -39,26 +38,26 @@ export default function HeritagePage() {
             <div>
               <div className="founders-col-title">Founders</div>
               <div className="founder-row">
-                <div className="f-av" style={{ background: 'linear-gradient(135deg,#1466c4,#3f8ae0)' }}>SM</div>
+                <div className="f-av">SM</div>
                 <div><div className="f-name">Sushila Maniar</div><div className="f-sub">Co-Founder</div></div>
               </div>
               <div className="founder-row">
-                <div className="f-av" style={{ background: 'linear-gradient(135deg,#1e5faa,#2471cc)' }}>JM</div>
+                <div className="f-av">JM</div>
                 <div><div className="f-name">Jayant Maniar</div><div className="f-sub">Co-Founder</div></div>
               </div>
             </div>
             <div>
               <div className="founders-col-title">Former Partners</div>
               <div className="founder-row">
-                <div className="f-av" style={{ background: 'linear-gradient(135deg,#1e5faa,#2471cc)' }}>JM</div>
+                <div className="f-av">JM</div>
                 <div><div className="f-name">Jayant Maniar</div><div className="f-sub">Former Partner</div></div>
               </div>
               <div className="founder-row">
-                <div className="f-av" style={{ background: 'linear-gradient(135deg,#133579,#1e5faa)' }}>AM</div>
+                <div className="f-av">AM</div>
                 <div><div className="f-name">Arvind Maniar</div><div className="f-sub">Former Partner</div></div>
               </div>
               <div className="founder-row">
-                <div className="f-av" style={{ background: 'linear-gradient(135deg,#009444,#00b857)' }}>JI</div>
+                <div className="f-av">JI</div>
                 <div><div className="f-name">Jitendra Maniar</div><div className="f-sub">Former Partner</div></div>
               </div>
             </div>
@@ -68,7 +67,6 @@ export default function HeritagePage() {
 
       {/* ARCHIVES */}
       <div className="archive-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="archive-inner">
           <div className="sec-label">From the Archives</div>
           <div className="sec-title">Where It All Began</div>
@@ -101,7 +99,6 @@ export default function HeritagePage() {
 
       {/* TIMELINE */}
       <div className="timeline-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="timeline-inner">
           <div className="sec-label">Our Journey</div>
           <div className="sec-title">60 Years in the Making</div>
@@ -111,6 +108,7 @@ export default function HeritagePage() {
 
       {/* CTA */}
       <div className="cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Let's Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>

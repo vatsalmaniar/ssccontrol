@@ -1,5 +1,6 @@
 'use client';
 import './vfd.css';
+import CadBackdrop from '@/components/CadBackdrop';
 import { useState, useRef, useCallback } from 'react';
 
 // ── VFD DATA (Mitsubishi FR-A840 / FR-A842, 400V 3-phase)
@@ -215,20 +216,20 @@ Thank you.`;
       );
     }
     const r = result;
-    const seriesColor = r.model.startsWith('FR-A842') ? '#fca5a5' : '#93c5fd';
+    const seriesColor = r.model.startsWith('FR-A842') ? '#c81e1e' : 'var(--action)';
     const mailBody = encodeURIComponent(buildEmailBody());
     return (
       <>
         <div className="result-cards">
           <div className="result-card">
             <div className="rc-label">Motor Power</div>
-            <div className="rc-value" style={{ color: 'var(--navy)' }}>{parseFloat(r.currentKw).toFixed(2)} kW</div>
+            <div className="rc-value">{parseFloat(r.currentKw).toFixed(2)} kW</div>
             <div className="rc-sub">{r.hp} HP</div>
           </div>
           <div className="result-card">
             <div className="rc-label">VFD Model</div>
             <div className="rc-value model">{r.model}</div>
-            <div className="rc-sub" style={{ color: seriesColor, fontWeight: 600 }}>{r.model.startsWith('FR-A842') ? 'FR-A842 Series' : 'FR-A840 Series'}</div>
+            <div className="rc-sub" style={{ color: seriesColor, fontWeight: 500 }}>{r.model.startsWith('FR-A842') ? 'FR-A842 Series' : 'FR-A840 Series'}</div>
           </div>
           <div className="result-card">
             <div className="rc-label">Rated Output</div>
@@ -242,7 +243,7 @@ Thank you.`;
           </div>
           <div className="result-card">
             <div className="rc-label">Power Headroom</div>
-            <div className="rc-value" style={{ color: r.headroom > 0 ? '#16a34a' : 'var(--blue2)' }}>
+            <div className="rc-value" style={{ color: r.headroom > 0 ? '#15803d' : 'var(--action)' }}>
               {r.headroom > 0 ? '+' : ''}{r.headroom.toFixed(2)} kW
             </div>
             <div className="rc-sub">above requirement</div>
@@ -253,8 +254,8 @@ Thank you.`;
           <div className="rec-inner">
             <div>
               <div className="rec-mitsu-badge">
-                <img src={MITSU_LOGO} style={{ height: '16px', filter: 'brightness(0) invert(1)', opacity: 0.8 }} alt="Mitsubishi" />
-                <span style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.04em' }}>MITSUBISHI ELECTRIC · FR-A840 Series</span>
+                <img src={MITSU_LOGO} alt="Mitsubishi" />
+                <span className="rec-mitsu-label">MITSUBISHI ELECTRIC · FR-A840 Series</span>
               </div>
               <div className="rec-title">Recommended VFD Model</div>
               <div className="rec-model">{r.model}</div>
@@ -305,7 +306,7 @@ Thank you.`;
       <table>
         <thead>
           <tr>
-            <th rowSpan={2} style={{ background: 'var(--navy)' }}>Model</th>
+            <th rowSpan={2} className="group-model">Model</th>
             <th colSpan={2} className="group-sld">SLD &#8212; Slight Light Duty (40°C) · 110%/1min · 120%/3sec</th>
             <th colSpan={2} className="group-ld">LD &#8212; Light Duty (50°C) · 120%/1min · 150%/3sec</th>
             <th colSpan={2} className="group-nd">ND &#8212; Normal Duty (50°C) · 150%/1min · 200%/3sec</th>
@@ -320,8 +321,7 @@ Thank you.`;
           {VFD.map((r, i) => (
             <tr
               key={r[0]}
-              className={i === hi ? 'highlighted' : ''}
-              style={r[0].startsWith('FR-A842') ? { background: 'rgba(255,100,100,0.04)' } : {}}
+              className={(i === hi ? 'highlighted' : '') + (r[0].startsWith('FR-A842') ? ' series-a842' : '')}
             >
               <td>{r[0]}</td>
               <td>{r[1]}</td><td>{r[2]}</td>
@@ -344,6 +344,8 @@ Thank you.`;
     <main className="page-vfd">
       {/* HERO */}
       <div className="page-hero">
+        <CadBackdrop variant="vfd" align="right" />
+        <div className="page-hero-inner">
         <div className="hero-tag">Variable Frequency Drive Selection</div>
         <h1>VFD Selection Tool</h1>
         <p>Find the correct Mitsubishi FR-A840 series VFD for your motor. Enter rated motor power in kW or HP, select the application duty type, and get instant model recommendation with rated current and overload capacity.</p>
@@ -352,11 +354,11 @@ Thank you.`;
           <div className="mitsu-logo-wrap">
             <img
               src={MITSU_LOGO}
-              style={{ height: '22px', width: 'auto', filter: 'brightness(0) invert(1)', opacity: 0.85 }}
               alt="Mitsubishi Electric"
             />
           </div>
-          <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.35)' }}>FR-A840 Series · 400V 3-Phase · 0.75 kW – 630 kW</span>
+          <span className="hero-partner-range">FR-A840 Series · 400V 3-Phase · 0.75 kW – 630 kW</span>
+        </div>
         </div>
       </div>
 
@@ -439,15 +441,15 @@ Thank you.`;
           <div className="step-card">
             <div className="step-num">Step 3</div>
             <div className="step-title">Quick Power Select</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <div className="slider-quick">
+              <div className="slider-readout">
                 <div>
                   <span className="slider-kw-display">{sliderKwDisplay}</span>
-                  <span style={{ fontSize: '13px', color: 'var(--gray)' }}> kW</span>
+                  <span className="slider-unit-lbl"> kW</span>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span className="slider-hp-display">{sliderHpDisplay}</span>
-                  <span style={{ fontSize: '12px', color: 'var(--gray)' }}> HP</span>
+                  <span className="slider-unit-lbl"> HP</span>
                 </div>
               </div>
               <input

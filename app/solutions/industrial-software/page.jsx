@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '../solution.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
@@ -108,13 +108,14 @@ export default function IndustrialSoftwarePage() {
     <main className="page-solution">
       {/* HERO */}
       <div className="sol-hero">
+        <CadBackdrop variant="software" align="right" />
         <div className="sol-hero-inner">
           <div className="breadcrumb">
             <Link href={ROUTES.home}>Home</Link>
             <span>/</span>
             <span>Solutions</span>
             <span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.7)' }}>Industrial Software</span>
+            <span>Industrial Software</span>
           </div>
           <div className="hero-tag">Solutions</div>
           <h1>Industrial Software</h1>
@@ -132,7 +133,6 @@ export default function IndustrialSoftwarePage() {
 
       {/* APPROACH */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Our Approach</div>
           <h2 className="sec-title">From machine data to decisions</h2>
@@ -164,7 +164,6 @@ export default function IndustrialSoftwarePage() {
 
       {/* AUTOMATION PYRAMID */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-wrap">
           <div className="sec-label center">The Big Picture</div>
           <h2 className="sec-title center">Where it fits: the ISA-95 automation pyramid</h2>
@@ -245,7 +244,6 @@ export default function IndustrialSoftwarePage() {
 
       {/* WHY SSC */}
       <section className="sol-section alt">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Why SSC Control</div>
           <h2 className="sec-title">Software partners who can also build</h2>
@@ -264,6 +262,7 @@ export default function IndustrialSoftwarePage() {
 
       {/* CTA */}
       <div className="sol-cta">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="sol-cta-inner">
           <h2>Want to digitise your factory?</h2>
           <p>

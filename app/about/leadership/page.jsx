@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '../about.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 
 export const metadata = {
   title: 'Leadership Team',
@@ -15,13 +15,12 @@ export default function LeadershipPage() {
 
       {/* HERO */}
       <div className="hero hero-sub">
-        <div className="hero-bg"></div>
-        <div className="hero-deco">60</div>
+        <CadBackdrop variant="grid" align="right" />
         <div className="hero-inner">
           <div className="breadcrumb">
             <Link href="/">Home</Link><span>/</span>
             <Link href="/about">About</Link><span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.65)' }}>Leadership</span>
+            <span>Leadership</span>
           </div>
           <div className="hero-tag">Our Team</div>
           <h1>Leadership</h1>
@@ -31,7 +30,6 @@ export default function LeadershipPage() {
 
       {/* LEADERSHIP */}
       <div className="lead-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="lead-inner">
           <div className="sec-label">Leadership Team</div>
           <div className="sec-title">Driving SSC Forward</div>
@@ -70,6 +68,7 @@ export default function LeadershipPage() {
 
       {/* CTA */}
       <div className="cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Let's Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>

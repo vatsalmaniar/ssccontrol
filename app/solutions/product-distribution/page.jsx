@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '../solution.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import { ROUTES } from '@/lib/routes';
 import { brands } from '@/data/brands';
 
@@ -92,13 +92,14 @@ export default function ProductDistributionPage() {
     <main className="page-solution">
       {/* HERO */}
       <div className="sol-hero">
+        <CadBackdrop variant="distribution" align="right" />
         <div className="sol-hero-inner">
           <div className="breadcrumb">
             <Link href={ROUTES.home}>Home</Link>
             <span>/</span>
             <span>Solutions</span>
             <span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.7)' }}>Product Distribution</span>
+            <span>Product Distribution</span>
           </div>
           <div className="hero-tag">Solutions</div>
           <h1>Product Distribution</h1>
@@ -116,7 +117,6 @@ export default function ProductDistributionPage() {
 
       {/* APPROACH */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Our Approach</div>
           <h2 className="sec-title">Solution providers, not box-sellers</h2>
@@ -156,7 +156,6 @@ export default function ProductDistributionPage() {
 
       {/* FOCUSED PARTNERS */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-wrap">
           <div className="sec-label center">Focused Partners</div>
           <h2 className="sec-title center">A curated line-up, mastered, not a catalogue</h2>
@@ -212,7 +211,6 @@ export default function ProductDistributionPage() {
 
       {/* WHY SSC */}
       <section className="sol-section alt">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Why SSC Control</div>
           <h2 className="sec-title">More than a supplier</h2>
@@ -229,6 +227,7 @@ export default function ProductDistributionPage() {
 
       {/* CTA */}
       <div className="sol-cta">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="sol-cta-inner">
           <h2>Need the right components for your build?</h2>
           <p>

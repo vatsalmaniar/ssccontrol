@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import './brand.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import { ROUTES } from '@/lib/routes';
 import { useEnquiry } from '@/components/EnquiryModal';
 import { AWARDS } from '@/data/awards';
@@ -33,6 +33,7 @@ export default function BrandPage({ brand }) {
   return (
     <main className="page-brand" style={{ '--brand': accent }}>
       <div className="hero">
+        <CadBackdrop variant="grid" align="right" />
         <div className="hero-inner">
           <div className="hero-left">
             <div className="breadcrumb">
@@ -40,7 +41,7 @@ export default function BrandPage({ brand }) {
               <span>/</span>
               <Link href={ROUTES.partners}>Partners</Link>
               <span>/</span>
-              <span style={{ color: 'rgba(255,255,255,0.65)' }}>{brand.name}</span>
+              <span className="bc-current">{brand.name}</span>
             </div>
             <div className="hero-tag">{brand.heroTag.replace(/^[^A-Za-z0-9(]+\s*/, '')}</div>
             <h1>
@@ -67,7 +68,7 @@ export default function BrandPage({ brand }) {
                   style={{ maxHeight: brand.logoMaxH || 36, width: 'auto', maxWidth: 200, display: 'block' }}
                 />
               ) : (
-                <span style={{ fontSize: 28, fontWeight: 900, letterSpacing: '-0.01em', color: accent }}>
+                <span className="hero-logo-text">
                   {brand.logoText || brand.name}
                 </span>
               )}
@@ -88,7 +89,6 @@ export default function BrandPage({ brand }) {
       </div>
 
       <div className="cats-wrap">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="slabel">{brand.catsLabel}</div>
         <div className="stitle">{brand.catsTitle}</div>
         <div className="ssub">{brand.catsSub}</div>
@@ -117,7 +117,7 @@ export default function BrandPage({ brand }) {
                       dangerouslySetInnerHTML={{ __html: c.icon }}
                     />
                   )}
-                  <div className="cat-label" style={{ color }}>
+                  <div className="cat-label">
                     {c.label}
                   </div>
                 </div>
@@ -132,12 +132,12 @@ export default function BrandPage({ brand }) {
                     ))}
                   </div>
                   {c.slug ? (
-                    <Link href={`/partners/${brand.slug}/${c.slug}`} className="cat-know" style={{ color }}>
+                    <Link href={`/partners/${brand.slug}/${c.slug}`} className="cat-know">
                       Know More
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </Link>
                   ) : (
-                    <button className="cat-btn" style={{ background: color }} onClick={() => open(c.name)}>
+                    <button className="cat-btn" onClick={() => open(c.name)}>
                       {MAIL_ICON}
                       Enquire Now
                     </button>
@@ -229,7 +229,7 @@ export default function BrandPage({ brand }) {
       </div>
 
       <div className="cta">
-        <FlowLines className="ink" opacity={0.9} />
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>{brand.ctaTitle}</h2>
           <p>{brand.ctaText}</p>

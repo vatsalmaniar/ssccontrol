@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import './careers.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 
 export const metadata = {
   title: 'Careers',
@@ -14,8 +14,7 @@ export default function CareersPage() {
 
       {/* HERO */}
       <div className="careers-hero">
-        <div className="careers-hero-bg"></div>
-        <div className="careers-hero-deco">CAREERS</div>
+        <CadBackdrop variant="software" align="right" />
         <div className="careers-hero-inner">
           <div className="hero-tag">Careers</div>
           <h1>Build Your Career<br /><em>with SSC Control</em></h1>
@@ -46,14 +45,13 @@ export default function CareersPage() {
 
       {/* WHY JOIN US */}
       <div className="careers-section careers-why">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="careers-inner">
           <div className="sec-label">Why Join Us</div>
           <div className="sec-title">What Makes SSC Different</div>
           <div className="why-grid">
 
             <div className="why-card">
-              <div className="why-icon" style={{ background: 'rgba(20,102,196,0.1)', color: 'var(--blue)' }}>
+              <div className="why-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 8v4l3 3" />
@@ -68,7 +66,7 @@ export default function CareersPage() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon" style={{ background: 'rgba(30,95,170,0.1)', color: 'var(--blue2)' }}>
+              <div className="why-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2" />
                   <line x1="8" y1="21" x2="16" y2="21" />
@@ -84,7 +82,7 @@ export default function CareersPage() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon" style={{ background: 'rgba(0,148,68,0.1)', color: '#009444' }}>
+              <div className="why-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                   <polyline points="17 6 23 6 23 12" />
@@ -99,7 +97,7 @@ export default function CareersPage() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon" style={{ background: 'rgba(20,102,196,0.08)', color: 'var(--blue)' }}>
+              <div className="why-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
@@ -167,7 +165,6 @@ export default function CareersPage() {
 
       {/* CURRENT OPENINGS */}
       <div className="careers-section careers-openings">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="careers-inner">
           <div className="sec-label">Current Openings</div>
           <div className="sec-title">Join the Team</div>
@@ -208,6 +205,7 @@ export default function CareersPage() {
 
       {/* CLOSING CTA */}
       <div className="careers-cta">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="careers-cta-inner">
           <div className="careers-cta-label">Ready to contribute?</div>
           <h2>Grow with a Company That Has Stood the Test of Time</h2>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '../solution.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
@@ -99,13 +99,14 @@ export default function IndustrialAutomationPage() {
     <main className="page-solution">
       {/* HERO */}
       <div className="sol-hero">
+        <CadBackdrop variant="automation" align="right" />
         <div className="sol-hero-inner">
           <div className="breadcrumb">
             <Link href={ROUTES.home}>Home</Link>
             <span>/</span>
             <span>Solutions</span>
             <span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.7)' }}>Industrial Automation</span>
+            <span>Industrial Automation</span>
           </div>
           <div className="hero-tag">Solutions</div>
           <h1>Industrial Automation</h1>
@@ -123,7 +124,6 @@ export default function IndustrialAutomationPage() {
 
       {/* APPROACH */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Our Approach</div>
           <h2 className="sec-title">Engineering-led automation, not just supply</h2>
@@ -156,7 +156,6 @@ export default function IndustrialAutomationPage() {
 
       {/* MITSUBISHI RANGE */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-wrap">
           <div className="sol-split">
             <div className="sol-split-copy">
@@ -203,7 +202,6 @@ export default function IndustrialAutomationPage() {
 
       {/* WHY SSC */}
       <section className="sol-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="sol-narrow">
           <div className="sec-label">Why SSC Control</div>
           <h2 className="sec-title">A partner that owns the outcome</h2>
@@ -222,6 +220,7 @@ export default function IndustrialAutomationPage() {
 
       {/* CTA */}
       <div className="sol-cta">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="sol-cta-inner">
           <h2>Planning an automation project?</h2>
           <p>

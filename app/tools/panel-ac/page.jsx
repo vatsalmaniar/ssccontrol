@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import './panel-ac.css';
+import CadBackdrop from '@/components/CadBackdrop';
 
 /* ─── Constants (copied exactly from original) ─── */
 const MATERIAL_DESC = {
@@ -224,13 +225,16 @@ export default function PanelACPage() {
     <main className="page-panel-ac">
       {/* Hero */}
       <div className="page-hero">
-        <div className="hero-tag">Panel Thermal Management</div>
-        <h1>Panel AC Selection Tool</h1>
-        <p>
-          Calculate the exact heat load inside your electrical enclosure and get the right nVent Hoffman
-          air conditioning unit, based on material, dimensions, internal equipment heat, altitude, and
-          temperature requirements.
-        </p>
+        <CadBackdrop variant="panelAc" align="right" />
+        <div className="page-hero-inner">
+          <div className="hero-tag">Panel Thermal Management</div>
+          <h1>Panel AC Selection Tool</h1>
+          <p>
+            Calculate the exact heat load inside your electrical enclosure and get the right nVent Hoffman
+            air conditioning unit, based on material, dimensions, internal equipment heat, altitude, and
+            temperature requirements.
+          </p>
+        </div>
       </div>
 
       <div className="tool-wrapper">
@@ -254,7 +258,7 @@ export default function PanelACPage() {
               </select>
               <span className="select-arrow"><ChevronDown /></span>
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--gray)', background: 'var(--light)', padding: '8px 10px', borderRadius: '6px' }}>
+            <div className="step-desc">
               {MATERIAL_DESC[material]}
             </div>
           </div>
@@ -270,14 +274,14 @@ export default function PanelACPage() {
               <div className="ts-slider"></div>
               <div className={`ts-option${mountMode === 'floor' ? ' active' : ''}`}>
                 Floor Standing<br />
-                <small style={{ fontWeight: '400', fontSize: '10px' }}>All 6 faces exposed</small>
+                <small className="ts-sub">All 6 faces exposed</small>
               </div>
               <div className={`ts-option${mountMode === 'wall' ? ' active' : ''}`}>
                 Wall Mount<br />
-                <small style={{ fontWeight: '400', fontSize: '10px' }}>5 faces exposed</small>
+                <small className="ts-sub">5 faces exposed</small>
               </div>
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--gray)', background: 'var(--light)', padding: '8px 10px', borderRadius: '6px' }}>
+            <div className="step-desc">
               {mountMode === 'floor'
                 ? 'Floor Standing: all six surfaces exposed to ambient air, maximum heat transfer area.'
                 : 'Wall Mount: back face against wall, 5 faces contribute to heat transfer.'}
@@ -329,12 +333,12 @@ export default function PanelACPage() {
                 <div className="dim-unit">mm</div>
               </div>
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--gray)' }}>{areaDisplay}</div>
+            <div className="area-note">{areaDisplay}</div>
           </div>
         </div>
 
         {/* ROW 2 */}
-        <div className="row-label" style={{ marginTop: '8px' }}>Thermal &amp; Site Parameters</div>
+        <div className="row-label second">Thermal &amp; Site Parameters</div>
         <div className="steps-row">
 
           {/* Step 4: Temperature */}
@@ -391,7 +395,7 @@ export default function PanelACPage() {
                   <span className="slider-val-badge">{heatLoad}</span>
                   <span className="slider-unit-lbl"> W</span>
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--gray)', textAlign: 'right' }}>
+                <div className="slider-side-note">
                   Total equipment<br />heat dissipation
                 </div>
               </div>
@@ -414,16 +418,15 @@ export default function PanelACPage() {
           <div className="step-card">
             <div className="step-num">Step 6</div>
             <div className="step-title">Altitude &amp; Safety Factor</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="alt-safety">
               <div>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
+                <div className="field-label">
                   Installation Altitude
                 </div>
                 <div className="custom-select-wrap">
                   <select
-                    className="custom-select"
+                    className="custom-select compact"
                     value={altitude}
-                    style={{ paddingTop: '8px', paddingBottom: '8px', fontSize: '13px' }}
                     onChange={e => setAltitude(e.target.value)}
                   >
                     {ALT_OPTIONS.map(o => (
@@ -434,7 +437,7 @@ export default function PanelACPage() {
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+                <div className="field-label">
                   Safety Factor: {safetyFactor}%
                 </div>
                 <input
@@ -505,7 +508,7 @@ export default function PanelACPage() {
                       Required: {res.Qtotal.toFixed(0)} W &nbsp;&middot;&nbsp; Unit: {res.rec.wLabel}
                     </span>
                     <div className="rec-note">
-                      SSC Control recommends <strong style={{ color: '#fff' }}>nVent Hoffman</strong> Panel Air
+                      SSC Control recommends <strong>nVent Hoffman</strong> Panel Air
                       Conditioning units for reliable enclosure cooling.{' '}
                       {res.rec.w > 0 && res.rec.w < 99999
                         ? `This ${res.rec.label} provides ${(res.rec.w - res.Qtotal).toFixed(0)} W headroom above your calculated load.`

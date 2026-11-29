@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import './product.css';
 import { ROUTES } from '@/lib/routes';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import EnquireButton from '@/components/EnquireButton';
 
 const CHECK = (
@@ -17,6 +17,7 @@ export default function ProductDetail({ product, brand }) {
 
       {/* HERO */}
       <div className="pd-hero">
+        <CadBackdrop variant="grid" align="right" />
         <div className="pd-hero-inner">
           <div className="pd-hero-left">
             <div className="pd-breadcrumb">
@@ -46,7 +47,6 @@ export default function ProductDetail({ product, brand }) {
 
       {/* SERIES LINEUP */}
       <div className="pd-series-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="pd-inner">
           <div className="pd-label">{product.seriesLabel}</div>
           <div className="pd-title">{product.seriesTitle}</div>
@@ -92,6 +92,7 @@ export default function ProductDetail({ product, brand }) {
 
       {/* CTA */}
       <div className="pd-cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="pd-cta-inner">
           <h2>{product.ctaTitle}</h2>
           <p>{product.ctaText}</p>
