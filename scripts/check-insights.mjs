@@ -30,8 +30,15 @@ function knownRoutes() {
   for (const m of block.slice(0, block.indexOf('};')).matchAll(/^\s*([a-z0-9]+),/gm)) routes.add(`/partners/${m[1]}`);
   const products = fs.readFileSync(path.join(ROOT, 'data/products.js'), 'utf8');
   for (const m of products.matchAll(/^\s*['"]([a-z0-9-]+\/[a-z0-9-]+)['"]\s*:/gm)) routes.add(`/partners/${m[1]}`);
-  for (const f of fs.readdirSync(DIR)) if (f.endsWith('.md')) routes.add(`/insights/${f.slice(0, -3)}`);
-  return routes;
+  // Drafts aren't built in production, so only a draft may link to another draft.
+  const drafts = new Set();
+  for (const f of fs.readdirSync(DIR)) {
+    if (!f.endsWith('.md')) continue;
+    const r = `/insights/${f.slice(0, -3)}`;
+    if (matter(fs.readFileSync(path.join(DIR, f), 'utf8')).data.draft) drafts.add(r);
+    else routes.add(r);
+  }
+  return { routes, drafts };
 }
 
 const norm = (href) => href.split(/[?#]/)[0].replace(/\/$/, '') || '/';
@@ -95,7 +102,10 @@ function check(file, routes) {
   const bodyLinks = [...content.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]);
   for (const href of [...related.map((r) => r.href), ...bodyLinks]) {
     if (typeof href !== 'string' || !href.startsWith('/')) err(`link must be a site path: ${href}`);
-    else if (!href.startsWith('/downloads/') && !routes.has(norm(href))) err(`broken internal link: ${href}`);
+    else if (!href.startsWith('/downloads/') && !routes.has(norm(href))) {
+      if (routes.drafts?.has(norm(href))) (fm.draft ? warn : err)(`links to a draft post (404 in production until it is published): ${href}`);
+      else err(`broken internal link: ${href}`);
+    }
   }
   const all = [...related.map((r) => r.href), ...bodyLinks].filter(Boolean);
   if (guide && !all.some((h) => h.startsWith('/partners/'))) err('guide links to no product page (/partners/...)');
@@ -112,7 +122,8 @@ function check(file, routes) {
   return out;
 }
 
-const routes = knownRoutes();
+const { routes: known, drafts } = knownRoutes();
+const routes = Object.assign(known, { drafts });
 const args = process.argv.slice(2).map((a) => path.basename(a));
 const files = (args.length ? args : fs.readdirSync(DIR)).filter((f) => f.endsWith('.md'));
 let errors = 0;
