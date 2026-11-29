@@ -116,19 +116,34 @@ body.menu-open .wa-fab,body.menu-open .cookie-bar{display:none;}
 .mobile-nav .mnav-sub a.active{color:var(--action);}
 .mobile-nav .nav-cta{align-self:flex-start;margin-top:22px;padding:11px 22px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#fff;}
 
-/* Mega menu: drops from the bar, page behind blurs */
+/* Mega menu: unrolls from under the bar while the page behind blurs.
+   Open ~360ms with the ease-out token (a large panel, so a little longer than a
+   small dropdown); close faster (~220ms) - exits are quicker than entrances.
+   visibility flips last on close, so a closed panel can't be tabbed into. */
 .mega-panel{
   position:absolute;top:100%;left:0;right:0;z-index:1;
   background:rgba(255,255,255,.96);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid rgba(0,0,0,.08);
-  transform-origin:top center;
+  opacity:0;visibility:hidden;transform:translateY(-8px);clip-path:inset(0 0 100% 0);
+  transition:opacity .2s ease,transform .22s var(--ease-out),clip-path .22s var(--ease-out),visibility 0s linear .22s;
 }
+.mega-panel.open{
+  opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);
+  transition:opacity .3s ease-out,transform .36s var(--ease-out),clip-path .36s var(--ease-out),visibility 0s;
+}
+/* the content settles a beat after the panel opens */
+.mega-panel .mega-inner{opacity:0;transform:translateY(-4px);transition:opacity .15s ease,transform .2s var(--ease-out);}
+.mega-panel.open .mega-inner{opacity:1;transform:none;transition:opacity .3s ease-out .08s,transform .36s var(--ease-out) .08s;}
 .mega-scrim{
   position:fixed;inset:0;z-index:90;pointer-events:none;
   background:rgba(232,232,237,.4);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  
+  opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;
+}
+.mega-scrim.open{opacity:1;visibility:visible;transition:opacity .36s ease-out,visibility 0s;}
+@media(prefers-reduced-motion:reduce){
+  .mega-panel,.mega-panel.open,.mega-panel .mega-inner,.mega-panel.open .mega-inner,.mega-scrim,.mega-scrim.open{transition:none;}
 }
 .mega-inner{max-width:1200px;margin:0 auto;padding:36px 22px 52px;display:grid;grid-template-columns:1fr 320px;gap:56px;}
 .mega-head{font-size:12px;font-weight:400;color:var(--ink-2);margin-bottom:14px;}
@@ -425,5 +440,41 @@ span.aws-item-logo{font-size:12px;color:var(--ink-2);height:auto;}
 @media(prefers-reduced-motion:reduce){
   .page-enter{animation:none;}
   .route-progress.loading{animation:none;transform:scaleX(.6);}
+}
+
+/* ══════ Phone fixes (Nov 2026 mobile audit at 390px) ══════ */
+@media(max-width:768px){
+  /* iOS Safari zooms the page when a field's text is under 16px: keep fields at 16px */
+  main input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  main select, main textarea,
+  .enq-form input, .enq-form textarea{font-size:16px !important;}
+
+  /* text links get a taller tap area (invisible padding; layout unchanged) */
+  main[class*="page-"] .ui-link,
+  main[class*="page-"] .plink,
+  main[class*="page-"] .cat-know,
+  main[class*="page-"] .sol-link,
+  main[class*="page-"] .sol-read,
+  main[class*="page-"] .pc-link,
+  main[class*="page-"] .openings-email,
+  .page-contact a[href^="tel:"],
+  .page-contact a[href^="mailto:"],
+  .page-contact .info-list-item a{display:inline-flex;align-items:center;min-height:44px;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-12px;}
+
+  /* filter chips: comfortable thumb size */
+  main[class*="page-"] .fbtn{min-height:36px;padding-top:8px;padding-bottom:8px;}
+
+  /* Contact office tabs: one line, scroll sideways inside the bar if needed */
+  main[class*="page-"] .loc-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  main[class*="page-"] .loc-tabs::-webkit-scrollbar{display:none;}
+  main[class*="page-"] .loc-tab{flex-shrink:0;white-space:nowrap;}
+
+  /* cookie bar: compact, buttons side by side */
+  .cookie-bar{padding:12px 14px;gap:10px;border-radius:16px;}
+  .cookie-bar p{font-size:12px;line-height:1.45;}
+}
+@media(max-width:600px){
+  .cookie-bar{flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left;}
+  .cookie-bar p{flex:1 1 100%;}
 }
 

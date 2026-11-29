@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS } from '@/lib/routes';
@@ -128,7 +128,20 @@ const MOBILE_SUBS = {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [mega, setMega] = useState(null);
+  const [mega, setMegaNow] = useState(null);
+  // Hover intent: a short wait before a panel OPENS (sweeping across the bar
+  // doesn't flash panels); switching between open menus and closing are immediate.
+  const intent = useRef(null);
+  // The panel is always in the page (closed) so even the first open animates;
+  // it keeps showing the last menu's content while it closes.
+  const lastMega = useRef('solutions');
+  const setMega = (key) => {
+    clearTimeout(intent.current);
+    if (key && !mega) intent.current = setTimeout(() => setMegaNow(key), 80);
+    else setMegaNow(key);
+  };
+  if (mega) lastMega.current = mega;
+  useEffect(() => () => clearTimeout(intent.current), []);
   const [sub, setSub] = useState(null); // which mobile sub-menu is expanded
   const pathname = usePathname() || '/';
 
@@ -203,14 +216,12 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {mega && (
-          <div className="mega-panel">
-            <MegaPanel which={mega} onNavigate={() => setMega(null)} />
-          </div>
-        )}
+        <div className={`mega-panel${mega ? ' open' : ''}`} aria-hidden={!mega}>
+          <MegaPanel which={lastMega.current} onNavigate={() => setMega(null)} />
+        </div>
       </div>
 
-      {mega && <div className="mega-scrim" aria-hidden="true" />}
+      <div className={`mega-scrim${mega ? ' open' : ''}`} aria-hidden="true" />
 
       <div className={`mobile-nav${open ? ' open' : ''}`}>
         {NAV_LINKS.map((l) =>
