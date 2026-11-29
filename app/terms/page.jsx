@@ -112,8 +112,8 @@ export default function TermsPage() {
           </p>
           <p>
             All third-party brand names, product names, logos, and trademarks referenced on this
-            Site, including but not limited to ABB, Mitsubishi Electric, Schmersal, Lovato
-            Electric, and Axelon, are the property of their respective owners. Their appearance
+            Site, including but not limited to ABB, Mitsubishi Electric, Schmersal, and Lovato
+            Electric, are the property of their respective owners. Their appearance
             on this Site does not imply any endorsement by or affiliation with SSC Control beyond
             the fact that SSC Control is an authorised channel partner and/or distributor of
             those brands in the regions in which it operates.

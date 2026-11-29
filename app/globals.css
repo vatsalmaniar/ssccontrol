@@ -342,3 +342,50 @@ main[class*="page-"] .hero-tag::before{display:none;}
 .grid-paper{position:relative;isolation:isolate;}
 .grid-paper::before{z-index:-1;opacity:.7;-webkit-mask-image:none;mask-image:none;}
 
+/* ══════ Awards showcase (components/AwardsShowcase.jsx): home + About › Awards ══════
+   Sits on a grey band: tiles are white. */
+.aws-feature{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;}
+.aws-tile{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:30px 30px 32px;min-width:0;}
+.aws-side{display:grid;grid-template-rows:1fr 1fr;gap:16px;}
+.aws-tile-hero{padding:0;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;}
+.aws-photo{background:#e8e8ed;min-height:100%;}
+.aws-photo img{display:block;width:100%;height:100%;object-fit:cover;}
+.aws-body{display:flex;flex-direction:column;padding:32px 32px 34px;}
+.aws-logo{display:block;height:26px;width:auto;max-width:150px;object-fit:contain;object-position:left center;margin-bottom:auto;}
+span.aws-logo{font-size:14px;font-weight:600;color:var(--ink-2);}
+.aws-year{
+  margin-top:28px;font-size:clamp(44px,4.6vw,64px);font-weight:600;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums;
+  background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content;
+}
+.aws-title{margin-top:12px;font-size:19px;font-weight:600;letter-spacing:-0.02em;line-height:1.3;color:var(--ink);text-wrap:balance;}
+.aws-tile-hero .aws-title{font-size:22px;}
+.aws-brand{margin-top:6px;font-size:14px;color:var(--ink-2);}
+.aws-story{margin-top:18px;}
+
+/* earlier years: a busbar with a junction dot per year */
+.aws-earlier{margin-top:64px;}
+.aws-earlier-label{font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:22px;}
+.aws-line{list-style:none;position:relative;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:24px;}
+.aws-line::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:#c9d3e1;border-radius:2px;}
+.aws-node{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.aws-dot{width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px #9fb0c8;flex-shrink:0;}
+.aws-node-year{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--surface);padding-right:8px;}
+.aws-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.aws-item{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:16px 18px;}
+.aws-item-title{font-size:14px;font-weight:600;letter-spacing:-0.01em;line-height:1.35;color:var(--ink);}
+.aws-item-logo{display:block;height:16px;width:auto;max-width:96px;object-fit:contain;object-position:left center;}
+span.aws-item-logo{font-size:12px;color:var(--ink-2);height:auto;}
+
+@media(max-width:1024px){
+  .aws-feature{grid-template-columns:1fr;}
+  .aws-side{grid-template-rows:none;grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .aws-tile-hero{grid-template-columns:1fr;}
+  .aws-photo{aspect-ratio:4/3;}
+  .aws-side{grid-template-columns:1fr;}
+  /* timeline turns vertical: the busbar runs down the left */
+  .aws-line{grid-template-columns:1fr;gap:28px;padding-left:26px;}
+  .aws-line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;}
+  .aws-node{margin-left:-26px;}
+}

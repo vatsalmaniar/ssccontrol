@@ -1,74 +1,122 @@
-/* Downloads page — scoped under .page-downloads (Nov 2026 refresh).
-   Light header with an engineering drawing (CadBackdrop, right), segmented
-   tabs, filled search field, flat #f5f5f7 tiles (no border / no shadow).
-   Tokens live in app/globals.css. */
+/* ══════════════════════════════════════════════════════════════════════════
+   DOWNLOADS (Nov 2026 refresh, redesign). Scoped to .page-downloads.
+   Light header with drawing, segmented tabs + filled search on one row, the
+   combined catalogue as a feature tile with a drawn cover, then a document
+   register (logo · document · edition · size · download). No UI motion.
+   ══════════════════════════════════════════════════════════════════════════ */
 
 .page-downloads{background:#fff;color:var(--ink);}
 
-/* HEADER */
-.page-downloads .dl-hero{position:relative;overflow:hidden;isolation:isolate;background:#fff;padding:72px 22px 88px;border-bottom:1px solid rgba(0,0,0,.06);}
-.page-downloads .dl-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
-.page-downloads .breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
-.page-downloads .breadcrumb a,.page-downloads .breadcrumb span{color:var(--ink-3);font-size:13px;text-decoration:none;}
+/* Header */
+.page-downloads .dl-hero{position:relative;overflow:hidden;isolation:isolate;background:#fff;padding:72px 22px 80px;}
+.page-downloads .dl-hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;}
+.page-downloads .breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px;font-size:13px;}
+.page-downloads .breadcrumb a,.page-downloads .breadcrumb span{color:var(--ink-3);text-decoration:none;}
 .page-downloads .breadcrumb a:hover{color:var(--ink);text-decoration:underline;}
 .page-downloads .breadcrumb span:last-child{color:var(--ink-2);}
-.page-downloads .dl-hero .hero-tag{color:var(--action);font-size:17px;font-weight:600;letter-spacing:-0.01em;margin-bottom:10px;}
-.page-downloads .dl-hero .hero-tag::before{display:none;}
-.page-downloads .dl-hero h1{font-family:var(--font-sans);font-size:clamp(40px,5.4vw,64px);font-weight:600;color:var(--ink);letter-spacing:-0.04em;line-height:1.05;margin-bottom:18px;}
-.page-downloads .dl-hero-sub{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);line-height:1.45;letter-spacing:-0.01em;max-width:560px;}
+.page-downloads .dl-hero h1{font-size:clamp(42px,5.6vw,72px);font-weight:600;letter-spacing:-0.045em;line-height:1.04;color:var(--ink);margin:0 0 18px;}
+.page-downloads .dl-hero-sub{font-size:clamp(17px,1.6vw,21px);line-height:1.5;letter-spacing:-0.01em;color:var(--ink-2);max-width:600px;}
 
-/* CONTENT */
-.page-downloads .dl-section{background:#fff;padding:72px 22px 104px;min-height:40vh;}
+/* Section */
+.page-downloads .dl-section{background:#fff;padding:24px 22px 120px;border-top:1px solid rgba(0,0,0,.06);}
 .page-downloads .dl-wrap{max-width:1200px;margin:0 auto;}
-.page-downloads .dl-cat{margin-bottom:40px;}
-.page-downloads .dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
 
-/* ---- Segmented control (Catalogues / Price Lists) ---- */
-.page-downloads .dl-tabs{display:inline-flex;gap:2px;background:rgba(118,118,128,.12);border:0;border-radius:980px;padding:3px;box-shadow:none;}
-.page-downloads .dl-tab{display:inline-flex;align-items:center;gap:8px;border:none;background:transparent;cursor:pointer;font-family:var(--font-sans);font-size:15px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);padding:9px 20px;border-radius:980px;transition:background-color .2s ease,color .2s ease;}
-.page-downloads .dl-tab:hover{background:rgba(255,255,255,.55);}
-.page-downloads .dl-tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);}
-.page-downloads .dl-tab-count{font-size:13px;font-weight:500;color:var(--ink-2);background:none;min-width:0;height:auto;padding:0;font-variant-numeric:tabular-nums;}
-.page-downloads .dl-tab.active .dl-tab-count{color:var(--ink-2);background:none;}
-
-/* ---- Toolbar: blurb + filled search field ---- */
-.page-downloads .dl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:28px 0 24px;flex-wrap:wrap;}
-.page-downloads .dl-blurb{font-size:17px;color:var(--ink-2);line-height:1.5;letter-spacing:-0.01em;max-width:600px;margin:0;}
-.page-downloads .dl-search{display:flex;align-items:center;gap:9px;background:rgba(118,118,128,.1);border:0;border-radius:12px;padding:0 14px;height:44px;min-width:280px;transition:background-color .2s ease,box-shadow .2s ease;}
+/* Toolbar: segmented tabs left, search right */
+.page-downloads .dl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;}
+.page-downloads .dl-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:980px;background:rgba(118,118,128,.12);}
+.page-downloads .dl-tab{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:0;border-radius:980px;background:transparent;cursor:pointer;
+  font-family:var(--font-sans);font-size:14px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);
+  transition:background-color .2s ease;
+}
+.page-downloads .dl-tab:hover{background:rgba(255,255,255,.5);}
+.page-downloads .dl-tab.active{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+.page-downloads .dl-tab-count{font-size:12px;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.page-downloads .dl-search{
+  display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:220px;
+  background:rgba(118,118,128,.1);border-radius:12px;padding:0 14px;height:40px;
+  transition:background-color .2s ease,box-shadow .2s ease;
+}
 .page-downloads .dl-search:focus-within{background:#fff;box-shadow:0 0 0 1px var(--link),0 0 0 4px rgba(10,98,217,.18);}
-.page-downloads .dl-search svg{width:17px;height:17px;color:var(--ink-3);flex-shrink:0;}
-.page-downloads .dl-search input{border:none;outline:none;background:transparent;font-family:var(--font-sans);font-size:15px;color:var(--ink);width:100%;}
+.page-downloads .dl-search svg{width:16px;height:16px;color:var(--ink-3);flex-shrink:0;}
+.page-downloads .dl-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:var(--font-sans);font-size:15px;color:var(--ink);}
 .page-downloads .dl-search input::placeholder{color:var(--ink-3);}
-.page-downloads .dl-empty{font-size:15px;color:var(--ink-2);padding:32px 4px;}
+.page-downloads .dl-blurb{margin:16px 0 32px;font-size:15px;color:var(--ink-2);}
 
-/* ---- Flat tiles ---- */
-.page-downloads .dl-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:0;border-radius:18px;padding:24px;text-decoration:none;height:100%;transition:background-color .2s ease;}
-.page-downloads .dl-card:hover{background:var(--surface-hover);}
-.page-downloads .dl-top{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;margin-bottom:18px;}
-.page-downloads .dl-ic{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--action);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.page-downloads .dl-ic svg{width:21px;height:21px;}
-.page-downloads .dl-brand{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-2);}
-.page-downloads .dl-brand-logo{height:28px;width:auto;max-width:130px;object-fit:contain;display:block;}
-.page-downloads .dl-title{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1.3;}
-.page-downloads .dl-meta{font-size:13px;color:var(--ink-2);margin-top:8px;margin-bottom:20px;line-height:1.45;}
-.page-downloads .dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--action);color:#fff;border:0;padding:9px 18px;border-radius:980px;font-size:14px;font-weight:500;margin-top:auto;transition:background-color .2s ease;}
-.page-downloads .dl-card:hover .dl-btn{background:var(--action-hover);color:#fff;}
-.page-downloads .dl-btn svg{width:15px;height:15px;}
-.page-downloads .dl-note{font-size:15px;color:var(--ink-2);margin-top:40px;}
-.page-downloads .dl-note a{color:var(--link);font-weight:500;text-decoration:none;}
-.page-downloads .dl-note a:hover{text-decoration:underline;text-underline-offset:3px;}
+/* Featured catalogue */
+.page-downloads .dl-feature{
+  display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px;
+  background:var(--surface);border-radius:28px;padding:48px 52px;margin-bottom:40px;text-decoration:none;color:inherit;
+  transition:background-color .2s ease;
+}
+.page-downloads .dl-feature:hover{background:var(--surface-hover);}
+.page-downloads .dl-feature-label{font-size:17px;font-weight:600;color:var(--action);margin-bottom:10px;}
+.page-downloads .dl-feature-title{font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-0.035em;line-height:1.08;color:var(--ink);text-wrap:balance;}
+.page-downloads .dl-feature-meta{margin-top:12px;font-size:15px;color:var(--ink-2);}
+.page-downloads .dl-feature-btn{margin-top:28px;}
+.page-downloads .dl-feature-btn svg{width:16px;height:16px;}
+.page-downloads .dl-feature:hover .dl-feature-btn{background:var(--action-hover);}
+.page-downloads .dl-feature-art{display:flex;justify-content:center;}
+.page-downloads .dl-cover{width:min(220px,100%);height:auto;}
+.page-downloads .dl-cover-sheet{fill:#fff;stroke:#9fb0c8;stroke-width:1.5;stroke-linejoin:round;}
+.page-downloads .dl-cover-line{fill:none;stroke:#b9c6d8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.page-downloads .dl-cover-fill{fill:var(--action);opacity:.9;}
 
-/* Coming-soon download (no file yet) */
-.page-downloads .dl-card-soon{cursor:default;}
-.page-downloads .dl-card-soon:hover{background:var(--surface);}
-.page-downloads .dl-btn-soon,.page-downloads .dl-card-soon:hover .dl-btn-soon{background:var(--fill);color:var(--ink-2);}
-.page-downloads .dl-card-soon .dl-ic{background:#fff;color:var(--ink-3);}
+/* Register (document list) */
+.page-downloads .dl-register{display:flex;flex-direction:column;}
+.page-downloads .dl-row{
+  display:grid;grid-template-columns:150px 1fr 220px 110px 130px;align-items:center;gap:20px;
+  padding:16px 14px;border-radius:12px;text-decoration:none;color:inherit;
+  transition:background-color .15s ease;
+}
+.page-downloads .dl-register > .dl-row:nth-child(even){background:var(--surface);}
+.page-downloads a.dl-row:hover{background:var(--surface-hover);}
+.page-downloads .dl-row-head{padding-top:0;padding-bottom:12px;border-radius:0;border-bottom:1px solid var(--hair);margin-bottom:6px;font-size:13px;font-weight:500;color:var(--ink-2);}
+.page-downloads .dl-register > .dl-row-head{background:none !important;}
+.page-downloads .dl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+.page-downloads .dl-cell-brand{display:flex;align-items:center;height:32px;}
+.page-downloads .dl-logo{display:block;max-height:28px;max-width:120px;width:auto;object-fit:contain;object-position:left center;}
+.page-downloads .dl-logo-text{font-size:14px;font-weight:600;color:var(--ink);}
+.page-downloads .dl-cell-title{font-size:16px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink);}
+.page-downloads .dl-cell-sub{display:none;}
+.page-downloads .dl-cell-ed,.page-downloads .dl-cell-size{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+.page-downloads .dl-cell-act{display:flex;justify-content:flex-end;}
+.page-downloads .dl-get{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:980px;
+  background:transparent;box-shadow:inset 0 0 0 1px var(--action);color:var(--action);font-size:14px;font-weight:500;
+  transition:background-color .2s ease,color .2s ease;
+}
+.page-downloads .dl-get svg{width:14px;height:14px;}
+.page-downloads a.dl-row:hover .dl-get{background:var(--action);color:#fff;}
+.page-downloads .dl-row-soon .dl-cell-title,.page-downloads .dl-row-soon .dl-logo{opacity:.55;}
+.page-downloads .dl-soon{padding:6px 12px;border-radius:980px;background:var(--fill);font-size:13px;font-weight:500;color:var(--ink-2);}
 
+.page-downloads .dl-empty{padding:48px 0;text-align:center;font-size:17px;color:var(--ink-2);}
+.page-downloads .dl-note{margin-top:48px;text-align:center;font-size:15px;color:var(--ink-2);}
+.page-downloads .dl-note a{color:var(--link);text-decoration:none;font-weight:500;}
+.page-downloads .dl-note a:hover{text-decoration:underline;}
+
+/* Responsive */
+@media(max-width:1024px){
+  .page-downloads .dl-row{grid-template-columns:130px 1fr 110px 130px;}
+  .page-downloads .dl-row > .dl-cell-ed,.page-downloads .dl-row-head > span:nth-child(3){display:none;}
+}
 @media(max-width:768px){
   .page-downloads .dl-hero{padding:48px 20px 56px;}
-  .page-downloads .dl-section{padding:48px 20px 72px;}
-  .page-downloads .dl-tabs{display:flex;width:100%;}
-  .page-downloads .dl-tab{flex:1;justify-content:center;padding:9px 12px;font-size:14px;}
-  .page-downloads .dl-toolbar{flex-direction:column;align-items:stretch;gap:14px;}
-  .page-downloads .dl-search{width:100%;min-width:0;}
+  .page-downloads .dl-section{padding:12px 20px 88px;}
+  .page-downloads .dl-toolbar{flex-direction:column;align-items:stretch;}
+  .page-downloads .dl-tabs{align-self:flex-start;}
+  .page-downloads .dl-search{flex-basis:auto;}
+  .page-downloads .dl-feature{grid-template-columns:1fr;padding:30px 24px 32px;border-radius:22px;}
+  .page-downloads .dl-feature-art{display:none;}
+  /* register rows stack: logo + title + meta, download on the right */
+  .page-downloads .dl-row-head{display:none;}
+  .page-downloads .dl-row{grid-template-columns:1fr auto;grid-template-areas:"brand act" "title act";gap:6px 14px;padding:16px;}
+  .page-downloads .dl-cell-brand{grid-area:brand;height:24px;}
+  .page-downloads .dl-logo{max-height:22px;}
+  .page-downloads .dl-cell-title{grid-area:title;font-size:15px;}
+  .page-downloads .dl-cell-sub{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--ink-2);}
+  .page-downloads .dl-row > .dl-cell-ed,.page-downloads .dl-row > .dl-cell-size{display:none;}
+  .page-downloads .dl-cell-act{grid-area:act;}
+  .page-downloads .dl-get{padding:8px 12px;}
 }

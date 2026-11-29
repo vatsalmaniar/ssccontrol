@@ -131,6 +131,7 @@ const CARDS = [
       logo: (<img src="/logos/novotecnik-card.gif" alt="Novotechnik" className="pimg" style={{maxHeight: "44px", maxWidth: "150px", width: "auto", height: "auto"}} />),
       link: (<Link href="/partners/novotecnik" className="plink">Know More →</Link>),
     },
+    /* Axelon hidden for now (owner, 29 Nov 2026), restore by un-commenting:
     {
       brand: 'axelon',
       bc: '#E81820',
@@ -141,6 +142,7 @@ const CARDS = [
       logo: (<img src="/logos/axelon.png" alt="Axelon" className="psvg" style={{maxHeight: "38px", maxWidth: "150px", width: "auto", height: "auto"}} />),
       link: (<Link href="/partners/axelon" className="plink">Know More →</Link>),
     },
+    */
     {
       brand: 'secure',
       bc: '#782050',

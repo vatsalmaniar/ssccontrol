@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import AboutNav from '@/components/AboutNav';
 
 export const metadata = {
   title: 'Leadership Team',
@@ -27,6 +28,8 @@ export default function LeadershipPage() {
           <div className="hero-tagline">Three generations of the Maniar family, driving SSC forward with engineering depth, a service-first mindset, and a relentless focus on shared success.</div>
         </div>
       </div>
+
+      <AboutNav />
 
       {/* LEADERSHIP */}
       <div className="lead-section">
@@ -62,6 +65,20 @@ export default function LeadershipPage() {
                 <div className="lead-role">Chief Revenue Officer</div>
               </div>
             </div>
+            <div className="lead-card">
+              <div className="lead-photo"><img src="/leadership/portrait/ankit.jpg" alt="Ankit Dave, Head of Operations &amp; People at SSC Control" width={560} height={700} loading="lazy" /></div>
+              <div className="lead-info">
+                <div className="lead-name">Ankit Dave</div>
+                <div className="lead-role">Head of Operations &amp; People</div>
+              </div>
+            </div>
+            <div className="lead-card">
+              <div className="lead-photo"><img src="/leadership/portrait/jaypal.jpg" alt="Jaypal Jadeja, Head of Growth at SSC Control" width={560} height={700} loading="lazy" /></div>
+              <div className="lead-info">
+                <div className="lead-name">Jaypal Jadeja</div>
+                <div className="lead-role">Head of Growth</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -70,10 +87,10 @@ export default function LeadershipPage() {
       <div className="cta-section">
         <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
-          <h2>Let's Build Something Great Together</h2>
+          <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Get in Touch</Link>
+            <Link href="/contact" className="ui-btn ui-btn-primary">Get in Touch</Link>
           </div>
         </div>
       </div>

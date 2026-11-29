@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
-import { ALL_AWARDS } from '@/data/awards';
-import { AwardGrid } from '@/components/Awards';
+import AboutNav from '@/components/AboutNav';
+import AwardsShowcase from '@/components/AwardsShowcase';
 
 export const metadata = {
   title: 'Awards & Recognitions',
@@ -30,16 +30,18 @@ export default function AwardsPage() {
         </div>
       </div>
 
+      <AboutNav />
+
       {/* AWARDS */}
-      <div className="section">
+      <div className="section section-grey">
         <div className="section-inner">
           <div className="sec-label">Awards &amp; Recognition</div>
           <h2 className="sec-title">Recognised by the brands we represent</h2>
-          <p className="sec-body" style={{ marginBottom: '38px' }}>
+          <p className="sec-body sec-body-intro">
             Our principals have repeatedly recognised SSC Control for sales performance, growth and
             partnership, a reflection of the trust we&apos;ve built over six decades.
           </p>
-          <AwardGrid items={ALL_AWARDS} showBrand />
+          <AwardsShowcase />
         </div>
       </div>
 
@@ -47,10 +49,10 @@ export default function AwardsPage() {
       <div className="cta-section">
         <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
-          <h2>Let's Build Something Great Together</h2>
+          <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Get in Touch</Link>
+            <Link href="/contact" className="ui-btn ui-btn-primary">Get in Touch</Link>
           </div>
         </div>
       </div>

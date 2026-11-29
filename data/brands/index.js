@@ -12,9 +12,12 @@ import nvent from './nvent';
 import schmersal from './schmersal';
 import unison from './unison';
 
+// Hidden for now (owner, 29 Nov 2026): axelon. Its data file stays; to show it again,
+// add `axelon` back into this object (and its card / menu / download entries).
+void axelon;
+
 export const brands = {
   abb,
-  axelon,
   connectwell,
   gic,
   hicool,

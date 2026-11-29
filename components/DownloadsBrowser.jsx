@@ -2,16 +2,6 @@
 
 import { useMemo, useState } from 'react';
 
-const PdfIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-    <polyline points="14 2 14 8 20 8" />
-    <line x1="8" y1="13" x2="16" y2="13" />
-    <line x1="8" y1="17" x2="16" y2="17" />
-    <line x1="8" y1="9" x2="10" y2="9" />
-  </svg>
-);
-
 const DownloadIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -25,11 +15,30 @@ const SearchIcon = () => (
   </svg>
 );
 
+// A catalogue cover drawn in the site's engineering-drawing style (static).
+const CoverDrawing = () => (
+  <svg className="dl-cover" viewBox="0 0 220 280" aria-hidden="true">
+    <path className="dl-cover-sheet" d="M20 10 H160 L200 50 V270 H20 Z" />
+    <path className="dl-cover-line" d="M160 10 V50 H200" />
+    <rect className="dl-cover-fill" x="40" y="44" width="34" height="34" rx="8" />
+    <path className="dl-cover-line" d="M40 98 H150 M40 112 H120" />
+    {/* a tiny single-line diagram on the cover */}
+    <path className="dl-cover-line" d="M110 140 V160 M70 160 H150 M80 160 V196 M110 160 V196 M140 160 V196" />
+    <circle className="dl-cover-line" cx="80" cy="208" r="12" />
+    <circle className="dl-cover-line" cx="110" cy="208" r="12" />
+    <circle className="dl-cover-line" cx="140" cy="208" r="12" />
+    <path className="dl-cover-line" d="M40 244 H180 M40 244 V252 M180 244 V252" />
+  </svg>
+);
+
 // One-line helper shown under the tabs, per category.
 const BLURBS = {
   Catalogues: 'Product brochures for each brand we represent, plus the complete combined catalogue.',
   'Price Lists': 'The latest manufacturer price lists. Prices are subject to change, GST extra.',
 };
+
+const BrandMark = ({ d }) =>
+  d.logoSrc ? <img className="dl-logo" src={d.logoSrc} alt={d.brand} loading="lazy" decoding="async" /> : <span className="dl-logo-text">{d.brand}</span>;
 
 export default function DownloadsBrowser({ items, categories }) {
   const [active, setActive] = useState(categories[0]);
@@ -50,28 +59,31 @@ export default function DownloadsBrowser({ items, categories }) {
     );
   }, [items, active, query]);
 
+  // The combined SSC catalogue is featured on top (when not searching); the rest
+  // are listed in the register below.
+  const featured = !query.trim() ? visible.find((d) => d.brand === 'SSC Control' && !d.comingSoon) : null;
+  const rows = featured ? visible.filter((d) => d !== featured) : visible;
+
   return (
     <div className="dl-browser">
-      <div className="dl-tabs" role="tablist">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            role="tab"
-            aria-selected={active === cat}
-            className={`dl-tab${active === cat ? ' active' : ''}`}
-            onClick={() => {
-              setActive(cat);
-              setQuery('');
-            }}
-          >
-            {cat}
-            <span className="dl-tab-count">{counts[cat]}</span>
-          </button>
-        ))}
-      </div>
-
       <div className="dl-toolbar">
-        <p className="dl-blurb">{BLURBS[active] || ''}</p>
+        <div className="dl-tabs" role="tablist">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              role="tab"
+              aria-selected={active === cat}
+              className={`dl-tab${active === cat ? ' active' : ''}`}
+              onClick={() => {
+                setActive(cat);
+                setQuery('');
+              }}
+            >
+              {cat}
+              <span className="dl-tab-count">{counts[cat]}</span>
+            </button>
+          ))}
+        </div>
         <div className="dl-search">
           <SearchIcon />
           <input
@@ -83,50 +95,65 @@ export default function DownloadsBrowser({ items, categories }) {
           />
         </div>
       </div>
+      <p className="dl-blurb">{BLURBS[active] || ''}</p>
 
-      {visible.length === 0 ? (
+      {featured && (
+        <a className="dl-feature" href={featured.file} target="_blank" rel="noopener noreferrer" download>
+          <div className="dl-feature-body">
+            <div className="dl-feature-label">{featured.brand}</div>
+            <h2 className="dl-feature-title">{featured.title}</h2>
+            <div className="dl-feature-meta">{featured.effective} &middot; {featured.type} &middot; {featured.size}</div>
+            <span className="ui-btn ui-btn-primary dl-feature-btn">
+              <DownloadIcon />
+              Download
+            </span>
+          </div>
+          <div className="dl-feature-art">
+            <CoverDrawing />
+          </div>
+        </a>
+      )}
+
+      {rows.length === 0 && !featured ? (
         <p className="dl-empty">No {active.toLowerCase()} match “{query}”.</p>
-      ) : (
-        <div className="dl-grid">
-          {visible.map((d) => {
-            const body = (
+      ) : rows.length > 0 ? (
+        <div className="dl-register" role="table" aria-label={`${active}`}>
+          <div className="dl-row dl-row-head" role="row">
+            <span role="columnheader">Brand</span>
+            <span role="columnheader">Document</span>
+            <span role="columnheader">Edition</span>
+            <span role="columnheader">Size</span>
+            <span role="columnheader" className="dl-sr">Download</span>
+          </div>
+          {rows.map((d) => {
+            const cells = (
               <>
-                <div className="dl-top">
-                  <div className="dl-ic">
-                    <PdfIcon />
-                  </div>
-                  {d.logoSrc ? (
-                    <img className="dl-brand-logo" src={d.logoSrc} alt={d.brand} />
+                <span className="dl-cell-brand" role="cell"><BrandMark d={d} /></span>
+                <span className="dl-cell-title" role="cell">
+                  {d.title}
+                  <span className="dl-cell-sub">{d.comingSoon ? 'Available soon' : <>{d.effective} &middot; {d.type} &middot; {d.size}</>}</span>
+                </span>
+                <span className="dl-cell-ed" role="cell">{d.comingSoon ? 'Available soon' : d.effective}</span>
+                <span className="dl-cell-size" role="cell">{d.comingSoon ? '—' : `${d.type} · ${d.size}`}</span>
+                <span className="dl-cell-act" role="cell">
+                  {d.comingSoon ? (
+                    <span className="dl-soon">Coming soon</span>
                   ) : (
-                    <div className="dl-brand">{d.brand}</div>
+                    <span className="dl-get"><DownloadIcon />Download</span>
                   )}
-                </div>
-                <div className="dl-title">{d.title}</div>
-                <div className="dl-meta">
-                  {d.comingSoon ? 'Available soon' : <>{d.effective} &middot; {d.type} &middot; {d.size}</>}
-                </div>
-                {d.comingSoon ? (
-                  <span className="dl-btn dl-btn-soon">Coming soon</span>
-                ) : (
-                  <span className="dl-btn">
-                    <DownloadIcon />
-                    Download
-                  </span>
-                )}
+                </span>
               </>
             );
             return d.comingSoon ? (
-              <div className="dl-card dl-card-soon" key={d.title}>
-                {body}
-              </div>
+              <div className="dl-row dl-row-soon" role="row" key={d.title}>{cells}</div>
             ) : (
-              <a className="dl-card" key={d.title} href={d.file} target="_blank" rel="noopener noreferrer" download>
-                {body}
+              <a className="dl-row" role="row" key={d.title} href={d.file} target="_blank" rel="noopener noreferrer" download>
+                {cells}
               </a>
             );
           })}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

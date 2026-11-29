@@ -1,6 +1,5 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
+// Heritage timeline: milestones on a vertical busbar, grouped by decade.
+// Static (no motion); server component. Styles: .tl-* in app/about/about.css.
 
 const ITEMS = [
   { year: '1966', color: '#E60012', event: 'Founded, Ludhiana, Punjab', detail: 'SSC Control was established by Jayant Maniar and Sushila Maniar. Jayant led sales while Sushila managed accounts and operations, a partnership that would define SSC for decades.' },
@@ -31,59 +30,33 @@ const ITEMS = [
 ];
 
 export default function Timeline() {
-  const trackRef = useRef(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.classList.add('tl-ready');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      track.querySelectorAll('.tl-item').forEach((el) => el.classList.add('tl-in'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('tl-in');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { root: track, threshold: 0.35 }
-    );
-    track.querySelectorAll('.tl-item').forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  const scrollBy = (dir) => {
-    const track = trackRef.current;
-    if (track) track.scrollBy({ left: dir * Math.min(track.clientWidth * 0.8, 640), behavior: 'smooth' });
-  };
+  const decades = [];
+  ITEMS.forEach((it) => {
+    const d = `${it.year.slice(0, 3)}0s`;
+    const last = decades[decades.length - 1];
+    if (last && last.d === d) last.items.push(it);
+    else decades.push({ d, items: [it] });
+  });
 
   return (
-    <div className="tl-wrap">
-      <div className="tl-hint">
-        <span>Scroll to explore six decades</span>
-        <div className="tl-arrows">
-          <button type="button" aria-label="Scroll timeline left" onClick={() => scrollBy(-1)}>&larr;</button>
-          <button type="button" aria-label="Scroll timeline right" onClick={() => scrollBy(1)}>&rarr;</button>
-        </div>
-      </div>
-      <div className="timeline-h" ref={trackRef}>
-        {ITEMS.map((it, i) => (
-          <div className={`tl-item${i % 2 === 0 ? ' tl-up' : ' tl-down'}`} key={`${it.year}-${i}`} style={{ '--tl-color': it.color }}>
-            <div className="tl-rail" />
-            <div className="tl-dot" />
-            <div className="tl-card">
-              <div className="tl-year">{it.year}</div>
-              <div className="tl-event">{it.event}</div>
-              <div className="tl-detail">{it.detail}</div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="tl">
+      {decades.map((g) => (
+        <section className="tl-decade" key={g.d}>
+          <h3 className="tl-decade-label">{g.d}</h3>
+          <ol className="tl-list">
+            {g.items.map((it, i) => (
+              <li className="tl-row" key={`${it.year}-${i}`}>
+                <div className="tl-year">{it.year}</div>
+                <span className="tl-node" aria-hidden="true" />
+                <div className="tl-body">
+                  <div className="tl-event">{it.event}</div>
+                  <p className="tl-detail">{it.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   );
 }

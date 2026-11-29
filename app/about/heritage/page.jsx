@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import AboutNav from '@/components/AboutNav';
 import Timeline from '@/components/Timeline';
 
 export const metadata = {
@@ -28,6 +29,8 @@ export default function HeritagePage() {
           <div className="hero-tagline">From a 1966 founding to a future-ready engineering company, six decades of milestones, partnerships, and the Maniar family legacy.</div>
         </div>
       </div>
+
+      <AboutNav />
 
       {/* FOUNDERS */}
       <div className="founders-section">
@@ -110,10 +113,10 @@ export default function HeritagePage() {
       <div className="cta-section">
         <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
-          <h2>Let's Build Something Great Together</h2>
+          <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Get in Touch</Link>
+            <Link href="/contact" className="ui-btn ui-btn-primary">Get in Touch</Link>
           </div>
         </div>
       </div>
