@@ -3,7 +3,9 @@ title: "How to Size a Panel AC: Heat Load Calculation with a Worked Example"
 metaTitle: 'Panel AC Sizing: Heat Load Calculation Guide'
 date: 2026-11-29
 category: Technical Guides
-author: SSC Control Technical Team
+author: Jay
+authorRole: Engineer
+reviewedBy: Ashish
 summary:
   - 'Panel AC capacity = (heat through the walls + internal heat load) × altitude factor × (1 + safety margin).'
   - 'Heat through the walls is k × A × ΔT, where k is 5.5 W/m²·°C for painted mild steel.'

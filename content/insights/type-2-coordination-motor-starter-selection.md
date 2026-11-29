@@ -3,7 +3,9 @@ title: "Type-2 Coordination Explained: How to Select the MCCB, Contactor and Ove
 metaTitle: 'Type-2 Coordination: Motor Starter Selection Guide'
 date: 2026-11-29
 category: Technical Guides
-author: SSC Control Technical Team
+author: Ajay
+authorRole: Engineer
+reviewedBy: Mehul
 summary:
   - 'Type-2 coordination (IEC 60947-4-1) means the contactor and overload relay survive a short circuit and return to service after inspection.'
   - 'Type-2 is a property of a tested breaker, contactor and overload relay combination, not of any single device.'

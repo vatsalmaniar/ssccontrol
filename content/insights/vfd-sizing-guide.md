@@ -3,7 +3,9 @@ title: "VFD Sizing Guide: Why Motor kW Alone Isn't Enough"
 metaTitle: 'How to Select a VFD: Sizing by Current, Duty & Derating'
 date: 2026-11-29
 category: Technical Guides
-author: SSC Control Technical Team
+author: Ashish
+authorRole: Engineer
+reviewedBy: Mehul
 summary:
   - 'Size a VFD so its rated output current at the required duty is at least the motor nameplate current.'
   - 'Fans and centrifugal pumps can use a light-duty rating; conveyors, mixers, crushers and hoists need normal duty.'
