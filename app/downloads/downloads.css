@@ -120,3 +120,31 @@
   .page-downloads .dl-cell-act{grid-area:act;}
   .page-downloads .dl-get{padding:8px 12px;}
 }
+
+/* ── Download glyph: same control as the ERP export button ───────────────
+   Arrow in a ring. busy: a quarter of the ring spins round the arrow (fades in
+   after 120ms); done: the ring closes and the arrow gives way to a green tick. */
+.page-downloads .dlg{position:relative;width:18px;height:18px;flex:none;display:inline-flex;}
+.page-downloads .dlg svg{position:relative;width:18px;height:18px;overflow:visible;}
+.page-downloads .dlg-track{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.32;transition:opacity .2s;}
+.page-downloads .dlg-ring{position:absolute;inset:1px;border-radius:50%;border:1.8px solid transparent;opacity:0;transition:opacity .15s ease-out,border-color .25s ease-out;}
+.page-downloads .dlg-arrow path,.page-downloads .dlg-tick{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.page-downloads .dlg-arrow{transition:opacity .18s ease-out,transform .25s cubic-bezier(.32,.72,0,1);}
+.page-downloads .dlg-tick{stroke-dasharray:12;stroke-dashoffset:12;opacity:0;transition:stroke-dashoffset .3s cubic-bezier(.32,.72,0,1) .12s,opacity .1s .1s;}
+.page-downloads .is-busy .dlg-ring{opacity:1;border-top-color:currentColor;border-right-color:currentColor;animation:dlgSpin .8s linear infinite;transition:opacity .15s ease-out .12s,border-color .25s ease-out;}
+@keyframes dlgSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.page-downloads .is-done .dlg-ring{opacity:1;border-color:currentColor;}
+.page-downloads .is-done .dlg-track{opacity:0;}
+.page-downloads .is-done .dlg-arrow{opacity:0;transform:translateY(3px);}
+.page-downloads .is-done .dlg-tick{stroke-dashoffset:0;opacity:1;}
+/* button colours while it works: blue while busy, green when done */
+.page-downloads .dl-get.dlb-busy,.page-downloads a.dl-row:hover .dl-get.dlb-busy{background:transparent;color:var(--action);box-shadow:inset 0 0 0 1px var(--action);}
+.page-downloads .dl-get.dlb-done,.page-downloads a.dl-row:hover .dl-get.dlb-done{background:transparent;color:#15803d;box-shadow:inset 0 0 0 1px #15803d;}
+.page-downloads .dl-feature-btn.dlb-done{background:#15803d;}
+.page-downloads .dl-get .dlg{width:16px;height:16px;}
+.page-downloads .dl-get .dlg svg{width:16px;height:16px;}
+@media(prefers-reduced-motion:reduce){
+  .page-downloads .dlg-ring,.page-downloads .dlg-arrow,.page-downloads .dlg-tick,.page-downloads .dlg-track{transition:none;}
+  .page-downloads .is-busy .dlg-ring{animation:none;}
+}
+

@@ -71,7 +71,7 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--white);-web
 }
 .nav-links a:hover{color:var(--ink);}
 .nav-links a.active{color:var(--ink);font-weight:500;}
-.nav-caret{margin-left:3px;opacity:.5;transition:,opacity .2s ease;}
+.nav-caret{margin-left:3px;opacity:.5;transition:opacity .2s ease;}
 .nav-links a.nav-mega-link{display:inline-flex;align-items:center;}
 .nav-links a.nav-mega-link.mega-active{color:var(--ink);}
 .nav-links a.nav-mega-link.mega-active .nav-caret{opacity:.9;}
@@ -83,7 +83,7 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--white);-web
 .nav-cta:hover{background:var(--action-hover);color:#fff;}
 
 .hamburger{display:none;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;margin-right:-10px;cursor:pointer;background:none;border:none;}
-.hamburger span{display:block;width:18px;height:1.5px;margin:0 auto;background:var(--ink);border-radius:2px;transition:,opacity .2s ease;}
+.hamburger span{display:block;width:18px;height:1.5px;margin:0 auto;background:var(--ink);border-radius:2px;}
 .hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
@@ -99,8 +99,21 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--white);-web
 /* while the menu is open: page doesn't scroll, floating buttons step aside */
 body.menu-open{overflow:hidden;}
 body.menu-open .wa-fab,body.menu-open .cookie-bar{display:none;}
+/* the mobile menu never shows on wide screens (e.g. opened narrow, then the window is widened) */
+@media(min-width:861px){.mobile-nav,.mobile-nav.open{display:none !important;}}
 .mobile-nav a{padding:9px 0;font-size:26px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);text-decoration:none;}
 .mobile-nav a.active{color:var(--action);}
+.mobile-nav .mnav-group{display:flex;flex-direction:column;}
+.mobile-nav .mnav-toggle{
+  display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 0;border:0;background:none;cursor:pointer;text-align:left;
+  font-family:var(--font-sans);font-size:26px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);
+}
+.mobile-nav .mnav-toggle.active{color:var(--action);}
+.mobile-nav .mnav-toggle .nav-caret{width:18px;height:18px;margin-left:12px;opacity:.45;}
+.mobile-nav .mnav-toggle.open .nav-caret{transform:rotate(180deg);opacity:.8;}
+.mobile-nav .mnav-sub{display:flex;flex-direction:column;padding:2px 0 12px 2px;margin-bottom:4px;border-bottom:1px solid var(--hair);}
+.mobile-nav .mnav-sub a{padding:7px 0;font-size:17px;font-weight:500;letter-spacing:-0.01em;color:var(--ink-2);}
+.mobile-nav .mnav-sub a.active{color:var(--action);}
 .mobile-nav .nav-cta{align-self:flex-start;margin-top:22px;padding:11px 22px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#fff;}
 
 /* Mega menu: drops from the bar, page behind blurs */
@@ -389,3 +402,28 @@ span.aws-item-logo{font-size:12px;color:var(--ink-2);height:auto;}
   .aws-line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;}
   .aws-node{margin-left:-26px;}
 }
+
+/* ══════ Page change: loading bar + soft entrance ══════
+   The owner asked for loading feedback and smooth page changes (Nov 2026):
+   a thin top bar while the next page loads (components/RouteProgress.jsx) and a
+   short fade-and-rise as each page appears (app/template.jsx). */
+.route-progress{
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:2000;pointer-events:none;
+  background:var(--action);transform-origin:left center;transform:scaleX(0);opacity:0;
+}
+/* progress = constant motion -> linear. Waits 120ms before showing, so fast
+   page changes never flash a bar. */
+.route-progress.loading{opacity:1;animation:rpGrow 7s linear 120ms both;}
+.route-progress.done{opacity:0;transform:scaleX(1);transition:transform .18s ease-out,opacity .22s ease .16s;}
+@keyframes rpGrow{0%{transform:scaleX(0);}12%{transform:scaleX(.45);}40%{transform:scaleX(.7);}100%{transform:scaleX(.92);}}
+/* Page entrance: navigation happens many times per visit -> fast and subtle.
+   Purpose: prevent a jarring content swap. ease-out token, under 300ms, small rise.
+   fill-mode "backwards": no transform is left on the wrapper afterwards, so
+   fixed/sticky elements inside pages keep working. */
+.page-enter{animation:pageIn .24s var(--ease-out) backwards;}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){
+  .page-enter{animation:none;}
+  .route-progress.loading{animation:none;transform:scaleX(.6);}
+}
+

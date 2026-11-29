@@ -1,12 +1,40 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-const DownloadIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-  </svg>
+// Download glyph (same control as the ERP's export button): an arrow inside a
+// ring; on press a quarter of the ring spins round the arrow, then the ring
+// closes and the arrow becomes a green tick. The ring is an HTML layer rotated
+// with a CSS transform so the spin runs on the compositor.
+const Glyph = ({ phase }) => (
+  <span className={`dlg is-${phase}`} aria-hidden="true">
+    <span className="dlg-ring" />
+    <svg viewBox="0 0 20 20">
+      <circle className="dlg-track" cx="10" cy="10" r="8.25" />
+      <g className="dlg-arrow"><path d="M10 5.5v7.2" /><path d="M6.9 9.9L10 13l3.1-3.1" /></g>
+      <path className="dlg-tick" d="M6.4 10.3l2.4 2.4 4.8-5" />
+    </svg>
+  </span>
 );
+
+// The browser takes over a static file download at once, so the ring spins
+// briefly to acknowledge the press, then the tick confirms the download started.
+function useDownloadPhase() {
+  const [state, setState] = useState({ key: null, phase: 'idle' });
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const start = (key) => {
+    if (state.phase !== 'idle') return; // one press = one file
+    timers.current.forEach(clearTimeout);
+    setState({ key, phase: 'busy' });
+    timers.current = [
+      setTimeout(() => setState({ key, phase: 'done' }), 700),
+      setTimeout(() => setState({ key: null, phase: 'idle' }), 2300),
+    ];
+  };
+  const phaseOf = (key) => (state.key === key ? state.phase : 'idle');
+  return { start, phaseOf };
+}
 
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,6 +71,7 @@ const BrandMark = ({ d }) =>
 export default function DownloadsBrowser({ items, categories }) {
   const [active, setActive] = useState(categories[0]);
   const [query, setQuery] = useState('');
+  const dl = useDownloadPhase();
 
   const counts = useMemo(() => {
     const c = {};
@@ -98,13 +127,13 @@ export default function DownloadsBrowser({ items, categories }) {
       <p className="dl-blurb">{BLURBS[active] || ''}</p>
 
       {featured && (
-        <a className="dl-feature" href={featured.file} target="_blank" rel="noopener noreferrer" download>
+        <a className="dl-feature" href={featured.file} target="_blank" rel="noopener noreferrer" download onClick={() => dl.start(featured.file)}>
           <div className="dl-feature-body">
             <div className="dl-feature-label">{featured.brand}</div>
             <h2 className="dl-feature-title">{featured.title}</h2>
             <div className="dl-feature-meta">{featured.effective} &middot; {featured.type} &middot; {featured.size}</div>
-            <span className="ui-btn ui-btn-primary dl-feature-btn">
-              <DownloadIcon />
+            <span className={`ui-btn ui-btn-primary dl-feature-btn dlb-${dl.phaseOf(featured.file)}`}>
+              <Glyph phase={dl.phaseOf(featured.file)} />
               Download
             </span>
           </div>
@@ -139,7 +168,7 @@ export default function DownloadsBrowser({ items, categories }) {
                   {d.comingSoon ? (
                     <span className="dl-soon">Coming soon</span>
                   ) : (
-                    <span className="dl-get"><DownloadIcon />Download</span>
+                    <span className={`dl-get dlb-${dl.phaseOf(d.file)}`}><Glyph phase={dl.phaseOf(d.file)} />Download</span>
                   )}
                 </span>
               </>
@@ -147,7 +176,7 @@ export default function DownloadsBrowser({ items, categories }) {
             return d.comingSoon ? (
               <div className="dl-row dl-row-soon" role="row" key={d.title}>{cells}</div>
             ) : (
-              <a className="dl-row" role="row" key={d.title} href={d.file} target="_blank" rel="noopener noreferrer" download>
+              <a className="dl-row" role="row" key={d.title} href={d.file} target="_blank" rel="noopener noreferrer" download onClick={() => dl.start(d.file)}>
                 {cells}
               </a>
             );

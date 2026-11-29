@@ -6,6 +6,7 @@ import { EnquiryProvider } from '@/components/EnquiryModal';
 import Analytics from '@/components/Analytics';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import CookieConsent from '@/components/CookieConsent';
+import RouteProgress from '@/components/RouteProgress';
 import { COMPANY } from '@/data/site';
 import { jsonLd as toJsonLd } from '@/lib/jsonLd';
 
@@ -131,6 +132,7 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(localBusinessLd) }} />
         <Analytics />
+        <RouteProgress />
         <EnquiryProvider>
           <Navbar />
           {children}

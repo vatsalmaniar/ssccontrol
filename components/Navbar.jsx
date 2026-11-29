@@ -118,9 +118,18 @@ function MegaPanel({ which, onNavigate }) {
   );
 }
 
+// Mobile menu sub-items (same lists as the desktop mega menus).
+const MOBILE_SUBS = {
+  solutions: SOLUTION_LINKS,
+  partners: [{ label: 'All partners', href: ROUTES.partners }, ...BRAND_LINKS],
+  tools: TOOL_LINKS,
+  about: ABOUT_LINKS,
+};
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(null);
+  const [sub, setSub] = useState(null); // which mobile sub-menu is expanded
   const pathname = usePathname() || '/';
 
   // Lock page scroll and hide floating buttons while the mobile menu is open;
@@ -130,6 +139,19 @@ export default function Navbar() {
     return () => document.body.classList.remove('menu-open');
   }, [open]);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const here = Object.keys(MOBILE_SUBS).find((k) => MOBILE_SUBS[k].some((x) => isActive(pathname, x.href)));
+    setSub(here || null);
+  }, [open, pathname]);
+  // Widening the window past the mobile breakpoint closes the menu (its close
+  // button only exists on small screens), which also unlocks page scroll.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 861px)');
+    const onChange = (e) => { if (e.matches) setOpen(false); };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <>
@@ -191,16 +213,50 @@ export default function Navbar() {
       {mega && <div className="mega-scrim" aria-hidden="true" />}
 
       <div className={`mobile-nav${open ? ' open' : ''}`}>
-        {NAV_LINKS.map((l) => (
-          <Link
-            key={l.label}
-            href={l.href}
-            className={isActive(pathname, l.href) ? 'active' : undefined}
-            onClick={() => setOpen(false)}
-          >
-            {l.label}
-          </Link>
-        ))}
+        {NAV_LINKS.map((l) =>
+          l.mega && MOBILE_SUBS[l.mega] ? (
+            <div className="mnav-group" key={l.label}>
+              <button
+                type="button"
+                className={`mnav-toggle${sub === l.mega ? ' open' : ''}${isActive(pathname, l.href) || MOBILE_SUBS[l.mega].some((x) => isActive(pathname, x.href)) ? ' active' : ''}`}
+                aria-expanded={sub === l.mega}
+                onClick={() => setSub((v) => (v === l.mega ? null : l.mega))}
+              >
+                {l.label}
+                <Caret />
+              </button>
+              {sub === l.mega && (
+                <div className="mnav-sub">
+                  {MOBILE_SUBS[l.mega].map((x) =>
+                    x.external ? (
+                      <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                        {x.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={x.label}
+                        href={x.href}
+                        className={isActive(pathname, x.href) ? 'active' : undefined}
+                        onClick={() => setOpen(false)}
+                      >
+                        {x.label}
+                      </Link>
+                    )
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              key={l.label}
+              href={l.href}
+              className={isActive(pathname, l.href) ? 'active' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {l.label}
+            </Link>
+          )
+        )}
         <Link href={ROUTES.contact} className="nav-cta" onClick={() => setOpen(false)}>
           Get in Touch
         </Link>
