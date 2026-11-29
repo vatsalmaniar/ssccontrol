@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import './contact.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import { CONTACT, turnstileEnabled } from '@/lib/contactConfig';
 
 const LOCATIONS = {
@@ -268,13 +268,16 @@ export default function ContactPage() {
     <main className="page-contact">
       {/* HERO */}
       <div className="page-hero">
-        <div className="hero-tag">3 Locations across Gujarat</div>
-        <h1>Get in Touch with SSC Control</h1>
-        <p>
-          Reach our sales, technical, and support teams across our Head Office in
-          Ahmedabad, our Baroda branch in Vadodara, and fulfilment centres in Sarkhej
-          and Vadodara. We typically respond within 2 business hours.
-        </p>
+        <CadBackdrop variant="contact" align="right" />
+        <div className="page-hero-inner">
+          <div className="hero-tag">3 Locations across Gujarat</div>
+          <h1>Get in Touch with SSC Control</h1>
+          <p>
+            Reach our sales, technical, and support teams across our Head Office in
+            Ahmedabad, our Baroda branch in Vadodara, and fulfilment centres in Sarkhej
+            and Vadodara. We typically respond within 2 business hours.
+          </p>
+        </div>
       </div>
 
       {/* QUICK CONTACT STRIP */}
@@ -324,7 +327,6 @@ export default function ContactPage() {
 
       {/* MAIN CONTENT */}
       <div className="contact-wrapper">
-        <FlowLines className="ink" opacity={0.9} />
         {/* LOCATIONS */}
         <div className="section-label">Our Locations</div>
         <div className="section-title">Find Us Across Gujarat</div>
@@ -363,7 +365,7 @@ export default function ContactPage() {
           </div>
           <div className="loc-info">
             <div>
-              <div className="loc-badge" style={loc.badgeStyle}>
+              <div className="loc-badge">
                 {loc.badgeText}
               </div>
               <div className="loc-name" style={{ marginTop: '10px' }}>
@@ -619,10 +621,7 @@ export default function ContactPage() {
             {/* Follow Us */}
             <div className="info-card">
               <div className="info-card-header">
-                <div
-                  className="info-card-icon"
-                  style={{ background: 'rgba(225,48,108,0.1)' }}
-                >
+                <div className="info-card-icon">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"

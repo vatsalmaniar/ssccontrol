@@ -2,6 +2,7 @@ import Link from 'next/link';
 import './insights.css';
 import { getAllPosts, formatDate } from '@/lib/insights';
 import InsightsList from '@/components/InsightsList';
+import CadBackdrop from '@/components/CadBackdrop';
 
 export const dynamic = 'force-static';
 
@@ -28,11 +29,11 @@ export default function InsightsPage() {
 
       {/* HERO */}
       <div className="hero hero-sub">
-        <div className="hero-bg"></div>
+        <CadBackdrop variant="grid" align="right" />
         <div className="hero-inner">
           <div className="breadcrumb">
             <Link href="/">Home</Link><span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.65)' }}>Insights</span>
+            <span>Insights</span>
           </div>
           <div className="hero-tag">Insights</div>
           <h1>News, Awards &amp; Engineering Notes</h1>
@@ -52,6 +53,7 @@ export default function InsightsPage() {
 
       {/* CTA */}
       <div className="cta-section">
+        <CadBackdrop variant="rung" grid={false} />
         <div className="cta-inner">
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>

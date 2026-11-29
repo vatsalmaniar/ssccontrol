@@ -69,7 +69,7 @@ export default function InsightsList({ posts }) {
             <span className="ins-cat">{lead.category}</span>
             <h2>{lead.title}</h2>
             <p>{lead.excerpt}</p>
-            <div className="ins-card-meta" style={{ marginBottom: 14 }}>
+            <div className="ins-card-meta ins-featured-meta">
               {lead.displayDate}
               <span>·</span>
               {lead.readMins} min read

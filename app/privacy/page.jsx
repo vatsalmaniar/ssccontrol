@@ -1,4 +1,5 @@
 import './privacy.css';
+import CadBackdrop from '@/components/CadBackdrop';
 
 export const metadata = {
   title: 'Privacy Policy',
@@ -10,9 +11,12 @@ export default function PrivacyPage() {
   return (
     <main className="page-privacy">
       <div className="page-hero">
-        <div className="hero-tag">Legal</div>
-        <h1>Privacy Policy</h1>
-        <p className="hero-updated">Last updated: April 2025</p>
+        <CadBackdrop variant="grid" align="right" />
+        <div className="page-hero-inner">
+          <div className="hero-tag">Legal</div>
+          <h1>Privacy Policy</h1>
+          <p className="hero-updated">Last updated: April 2025</p>
+        </div>
       </div>
 
       <div className="privacy-content">

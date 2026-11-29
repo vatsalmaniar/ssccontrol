@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import './downloads.css';
-import FlowLines from '@/components/FlowLines';
+import CadBackdrop from '@/components/CadBackdrop';
 import DownloadsBrowser from '@/components/DownloadsBrowser';
 import { ROUTES } from '@/lib/routes';
 import { DOWNLOADS, DOWNLOAD_CATEGORIES } from '@/data/downloads';
@@ -24,11 +24,12 @@ export default function DownloadsPage() {
   return (
     <main className="page-downloads">
       <div className="dl-hero">
+        <CadBackdrop variant="distribution" align="right" />
         <div className="dl-hero-inner">
           <div className="breadcrumb">
             <Link href={ROUTES.home}>Home</Link>
             <span>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.7)' }}>Downloads</span>
+            <span>Downloads</span>
           </div>
           <div className="hero-tag">Resources</div>
           <h1>Downloads</h1>
@@ -40,7 +41,6 @@ export default function DownloadsPage() {
       </div>
 
       <section className="dl-section">
-        <FlowLines className="ink" opacity={0.9} />
         <div className="dl-wrap">
           <DownloadsBrowser items={ITEMS} categories={DOWNLOAD_CATEGORIES} />
 

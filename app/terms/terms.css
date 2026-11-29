@@ -1,127 +1,63 @@
 /* =========================================================
-   Terms of Use page — all rules scoped to .page-terms
+   Terms of Use page — scoped to .page-terms (Nov 2026 refresh).
+   Light header with a drafting grid, readable legal column,
+   ink headings, no dark fills.
    ========================================================= */
 
-/* ---- Hero ---- */
-.page-terms .page-hero {
-  background-color: var(--navy);
-  color: #fff;
-  padding: 4rem 2rem 3rem;
-  text-align: center;
-}
+.page-terms{background:#fff;color:var(--ink);}
 
-.page-terms .hero-tag {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 2rem;
-  padding: 0.3rem 1rem;
-  margin-bottom: 1rem;
+/* ---- Header ---- */
+.page-terms .page-hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:#fff;padding:72px 22px 88px;
+  border-bottom:1px solid rgba(0,0,0,.06);
 }
+.page-terms .page-hero-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+.page-terms .page-hero .hero-tag{
+  color:var(--action);font-size:17px;font-weight:600;letter-spacing:-0.01em;margin-bottom:10px;
+}
+.page-terms .page-hero .hero-tag::before{display:none;}
+.page-terms .page-hero h1{
+  font-family:var(--font-sans);font-size:clamp(40px,5.4vw,64px);font-weight:600;
+  color:var(--ink);letter-spacing:-0.04em;line-height:1.05;margin:0 0 16px;
+}
+.page-terms .hero-updated{font-family:var(--font-sans);font-size:15px;color:var(--ink-2);margin:0;}
 
-.page-terms .page-hero h1 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 700;
-  color: #fff;
-  margin: 0 0 0.75rem;
-  line-height: 1.2;
-}
-
-.page-terms .hero-updated {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.55);
-  margin: 0;
-}
-
-/* ---- Content container ---- */
-.page-terms .terms-content {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 3rem 2rem 5rem;
-}
+/* ---- Content column ---- */
+.page-terms .terms-content{box-sizing:content-box;max-width:680px;margin:0 auto;padding:72px 22px 104px;}
 
 /* ---- Sections ---- */
-.page-terms section {
-  margin-bottom: 2.5rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.page-terms section:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
+.page-terms section{margin-bottom:44px;padding-bottom:44px;border-bottom:1px solid var(--hair);}
+.page-terms section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
 
 /* ---- Headings ---- */
-.page-terms h2 {
-  font-family: var(--font-sans);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 0.85rem;
+.page-terms h2{
+  font-family:var(--font-sans);font-size:24px;font-weight:600;letter-spacing:-0.025em;
+  color:var(--ink);line-height:1.25;margin:0 0 14px;
+}
+.page-terms h3{
+  font-family:var(--font-sans);font-size:19px;font-weight:600;letter-spacing:-0.015em;
+  color:var(--ink);margin:28px 0 8px;
 }
 
 /* ---- Body text ---- */
-.page-terms p {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.75;
-  color: var(--text);
-  margin: 0 0 0.85rem;
+.page-terms p,.page-terms li{
+  font-family:var(--font-sans);font-size:17px;line-height:1.6;letter-spacing:-0.01em;color:var(--ink-2);
 }
-
-.page-terms p:last-child {
-  margin-bottom: 0;
-}
-
-/* ---- Lists ---- */
-.page-terms ul {
-  margin: 0.5rem 0 1rem 1.25rem;
-  padding: 0;
-}
-
-.page-terms li {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.75;
-  color: var(--text);
-  margin-bottom: 0.35rem;
-}
-
-.page-terms li strong {
-  color: var(--navy);
-}
+.page-terms p{margin:0 0 14px;}
+.page-terms p:last-child{margin-bottom:0;}
+.page-terms ul{margin:8px 0 16px 22px;padding:0;}
+.page-terms li{margin-bottom:6px;}
+.page-terms p strong,.page-terms li strong{color:var(--ink);font-weight:600;}
 
 /* ---- Links ---- */
-.page-terms a {
-  color: var(--blue);
-  text-decoration: none;
-}
-
-.page-terms a:hover {
-  text-decoration: underline;
-}
+.page-terms .terms-content a{color:var(--link);text-decoration:none;}
+.page-terms .terms-content a:hover{text-decoration:underline;text-underline-offset:3px;}
 
 /* ---- Responsive ---- */
-@media (max-width: 600px) {
-  .page-terms .page-hero {
-    padding: 3rem 1.25rem 2.25rem;
-  }
-
-  .page-terms .terms-content {
-    padding: 2rem 1.25rem 3.5rem;
-  }
-
-  .page-terms h2 {
-    font-size: 1.1rem;
-  }
+@media (max-width: 768px){
+  .page-terms .page-hero{padding:48px 20px 56px;}
+  .page-terms .terms-content{padding:48px 20px 72px;}
+  .page-terms section{margin-bottom:36px;padding-bottom:36px;}
+  .page-terms h2{font-size:21px;}
 }

@@ -4,11 +4,10 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { EnquiryProvider } from '@/components/EnquiryModal';
 import Analytics from '@/components/Analytics';
-import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import CookieConsent from '@/components/CookieConsent';
-import { jsonLd as toJsonLd } from '@/lib/jsonLd';
 import { COMPANY } from '@/data/site';
+import { jsonLd as toJsonLd } from '@/lib/jsonLd';
 
 const SITE_URL = 'https://www.ssccontrol.com';
 
@@ -132,7 +131,6 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(localBusinessLd) }} />
         <Analytics />
-        <ScrollReveal />
         <EnquiryProvider>
           <Navbar />
           {children}
