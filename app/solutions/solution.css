@@ -165,3 +165,7 @@
 .page-solution a.cap-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:background-color .2s ease;}
 .page-solution .sol-section.alt a.cap-card:hover{background:#fafafa;}
 .page-solution a.cap-card .sol-link{margin-top:16px;}
+
+/* Machine Builders: industries list */
+.page-solution .mb-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+.page-solution .sol-section.alt .mb-tags .sol-badge{background:#fff;}

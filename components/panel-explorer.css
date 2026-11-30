@@ -290,3 +290,14 @@
 .pe-switch-btn{flex-shrink:0;white-space:nowrap;}
 @media(max-width:600px){.pe-switch-btn{padding:8px 14px;font-size:14px;}}
 .pd-key-s{fill:#4a525c;}
+.pe-ph{fill:var(--surface);}
+.pe-ph-t{font-family:var(--font-sans);font-size:16px;fill:var(--ink-3);}
+/* eight callouts a side: tighter boxes */
+.pe-stage.is-dense .pe-call{padding:5px 14px;gap:0;}
+/* back to the whole machine after zooming in on a part */
+.p3-reset{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;padding:8px 16px;border:0;border-radius:980px;cursor:pointer;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(0,0,0,.12);
+  font-family:var(--font-sans);font-size:14px;font-weight:500;color:var(--ink);}
+.p3-reset:hover{background:#fff;}
+/* nothing from the 3D overlay may spill outside the stage */
+.p3,.p3-overlay{overflow:hidden;}

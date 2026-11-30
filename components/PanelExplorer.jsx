@@ -5,6 +5,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import './panel-explorer.css';
 import { OPEN_SPECS, doorPoint } from './panel-specs';
+import { MACHINES } from './machines-data';
 
 // 3D view: separate chunk, loaded only when the panel nears the viewport
 const Panel3D = dynamic(() => import('./Panel3D'), { ssr: false });
@@ -33,7 +34,7 @@ const LOGOS = {
 };
 
 // callout rows: spread evenly down the stage for however many are on a side
-const rowsFor = (n) => Array.from({ length: n }, (_, i) => (n === 1 ? 300 : 84 + (i * 450) / (n - 1)));
+const rowsFor = (n) => Array.from({ length: n }, (_, i) => (n === 1 ? 300 : n > 7 ? 46 + (i * 568) / (n - 1) : 84 + (i * 450) / (n - 1)));
 
 
 // hotspot for a VFD / APFC callout: centre of its first part, or its door item
@@ -824,10 +825,20 @@ function SpecDrawing({ kind, hl }) {
   );
 }
 
-export default function PanelExplorer() {
-  const [panelKey, setPanelKey] = useState('control');
-  const panel = PANELS[panelKey];
+// placeholder for machines while the 3D scene loads (or without WebGL)
+const MachinePlaceholder = () => (
+  <g aria-hidden="true">
+    <rect x="330" y="120" width="540" height="420" rx="22" className="pe-ph" />
+    <text x="600" y="336" textAnchor="middle" className="pe-ph-t">Loading the 3D machine…</text>
+  </g>
+);
+
+export default function PanelExplorer({ set = 'panels' }) {
+  const ALL = set === 'machines' ? MACHINES : PANELS;
+  const [panelKey, setPanelKey] = useState(Object.keys(ALL)[0]);
+  const panel = ALL[panelKey];
   const [active, setActive] = useState(panel.parts[0].id);
+  const [focus, setFocus] = useState(null); // click = zoom to a part (machines)
   const [narrow, setNarrow] = useState(false);
   const stageRef = useRef(null);
   const atlasRef = useRef(null);
@@ -854,7 +865,7 @@ export default function PanelExplorer() {
   const switchPanel = (k) => {
     setPanelKey(k);
     setReady3d(false);
-    setActive(PANELS[k].parts[0].id);
+    setActive(ALL[k].parts[0].id);
   };
 
   const parts = panel.parts.map((p, i) => ({ ...p, n: i + 1 }));
@@ -862,13 +873,14 @@ export default function PanelExplorer() {
   const right = parts.filter((p) => p.side === 'R');
   const part = parts.find((p) => p.id === active) || parts[0];
 
+  const pick = (id) => { setActive(id); setFocus({ id, k: Date.now() }); };
   const select = (id) => ({
     onMouseEnter: () => setActive(id),
     onFocus: () => setActive(id),
-    onClick: () => setActive(id),
+    onClick: () => pick(id),
   });
 
-  const Drawing = panelKey === 'control' ? ControlDrawing : panelKey === 'power' ? PowerDrawing : (props) => <SpecDrawing kind={panelKey} {...props} />;
+  const Drawing = set === 'machines' ? MachinePlaceholder : panelKey === 'control' ? ControlDrawing : panelKey === 'power' ? PowerDrawing : (props) => <SpecDrawing kind={panelKey} {...props} />;
   const callY = (p) => (p.side === 'L' ? rowsFor(left.length)[left.indexOf(p)] : rowsFor(right.length)[right.indexOf(p)]);
   const use3d = near && !failed3d;
   const show3d = use3d && ready3d;
@@ -877,7 +889,7 @@ export default function PanelExplorer() {
   return (
     <div className="pe">
       <div className="pe-switch" role="tablist" aria-label="Panel type">
-        {Object.entries(PANELS).filter(([, v]) => !v.hidden).map(([k, v]) => (
+        {Object.entries(ALL).filter(([, v]) => !v.hidden).map(([k, v]) => (
           <button key={k} type="button" role="tab" aria-selected={panelKey === k}
             className={`pe-switch-btn${panelKey === k ? ' active' : ''}`} onClick={() => switchPanel(k)}>
             {v.label}
@@ -890,7 +902,7 @@ export default function PanelExplorer() {
         {use3d && (
           <>
             {/* hidden: the 2D layer serialised into the 3D texture atlas */}
-            {panelKey === 'vfd' || panelKey === 'apfc' ? null : panelKey === 'control' ? (
+            {set === 'machines' || panelKey === 'vfd' || panelKey === 'apfc' ? null : panelKey === 'control' ? (
               <svg key="atlas-c" ref={atlasRef} className="pe-atlas" viewBox="410 50 380 510" width="380" height="510" aria-hidden="true">
                 <ControlDrawing hl={null} layer="plate" />
               </svg>
@@ -899,14 +911,14 @@ export default function PanelExplorer() {
                 <PowerDrawing hl={null} layer="front" />
               </svg>
             )}
-            <Panel3D key={panelKey} kind={panelKey} layout={layout3d} active={active} onActive={setActive} narrow={narrow} atlasRef={atlasRef}
+            <Panel3D key={panelKey} kind={panelKey} layout={layout3d} active={active} onActive={setActive} focus={focus} narrow={narrow} atlasRef={atlasRef}
               onReady={() => setReady3d(true)} onFail={() => setFailed3d(true)} />
           </>
         )}
         <svg className="pe-svg" viewBox={narrow ? '322 30 556 600' : `0 0 ${VB_W} ${VB_H}`} aria-hidden="true">
           <Drawing hl={active} />
           {/* leader lines (desktop) */}
-          {!narrow && parts.map((p) => {
+          {!narrow && parts.filter((p) => p.hx != null).map((p) => {
             const y = callY(p);
             const x0 = p.side === 'L' ? 314 : 886;
             const xBend = p.side === 'L' ? Math.min(p.hx - 18, 404) : Math.max(p.hx + 18, 796);
@@ -916,7 +928,7 @@ export default function PanelExplorer() {
             );
           })}
           {/* hotspots */}
-          {parts.map((p) => (
+          {parts.filter((p) => p.hx != null).map((p) => (
             <g key={p.id} className={`pe-hot${active === p.id ? ' is-active' : ''}`} {...select(p.id)}>
               <circle className="pe-hot-halo" cx={p.hx} cy={p.hy} r="14" />
               <circle className="pe-hot-ring" cx={p.hx} cy={p.hy} r="9" />
@@ -965,7 +977,7 @@ export default function PanelExplorer() {
           {parts.map((p) => (
             <li key={p.id}>
               <button type="button" className={`pe-list-item${active === p.id ? ' is-active' : ''}`}
-                aria-pressed={active === p.id} onClick={() => setActive(p.id)}>
+                aria-pressed={active === p.id} onClick={() => pick(p.id)}>
                 <span className="pe-call-n">{String(p.n).padStart(2, '0')}</span>
                 <span className="pe-list-name">{p.name}</span>
               </button>

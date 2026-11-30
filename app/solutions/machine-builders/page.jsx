@@ -1,0 +1,88 @@
+import Link from 'next/link';
+import '../solution.css';
+import CadBackdrop from '@/components/CadBackdrop';
+import PanelExplorer from '@/components/PanelExplorer';
+import { ROUTES } from '@/lib/routes';
+
+export const metadata = {
+  title: 'For Machine Builders (OEMs)',
+  alternates: { canonical: '/solutions/machine-builders' },
+  description:
+    'Automation, safety, switchgear and control components for machine builders, from one authorised partner: Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, Novotechnik, Hicool, Hummel and Secure Meters. Explore a machine component by component.',
+};
+
+const MORE = [
+  'Plastics & extrusion', 'Pharma & packaging', 'Food & beverage', 'Textiles', 'Printing & converting',
+  'Material handling', 'Ready-mix concrete', 'Ceramics & glass', 'Metal processing', 'Water & wastewater', 'EV charging',
+];
+
+export default function MachineBuildersPage() {
+  return (
+    <main className="page-solution">
+      <div className="sol-hero">
+        <CadBackdrop variant="automation" align="right" />
+        <div className="sol-hero-inner">
+          <div className="breadcrumb">
+            <Link href={ROUTES.home}>Home</Link>
+            <span>/</span>
+            <span>Solutions</span>
+            <span>/</span>
+            <span>Machine Builders</span>
+          </div>
+          <div className="hero-tag">Who We Serve</div>
+          <h1>For Machine Builders</h1>
+          <p className="sol-hero-sub">
+            Control, motion, safety and switchgear for the machines you build, from one authorised
+            partner, with engineering support from selection to commissioning.
+          </p>
+          <div className="sol-hero-badges">
+            <span className="sol-badge">Automation & motion</span>
+            <span className="sol-badge">Machine safety</span>
+            <span className="sol-badge">Switchgear & control</span>
+          </div>
+        </div>
+      </div>
+
+      {/* INTERACTIVE MACHINE */}
+      <section className="sol-section">
+        <div className="sol-wrap">
+          <div className="sec-label">Inside the Machine</div>
+          <h2 className="sec-title">Everything a machine needs, one partner</h2>
+          <p className="sec-body" style={{ maxWidth: '680px', marginBottom: '32px' }}>
+            Hover or tap any part of the machine to see what it does and the brands we supply for it.
+          </p>
+          <PanelExplorer set="machines" />
+        </div>
+      </section>
+
+      {/* MORE INDUSTRIES */}
+      <section className="sol-section alt">
+        <div className="sol-wrap">
+          <div className="sec-label">And Many More</div>
+          <h2 className="sec-title">These are just a few examples</h2>
+          <p className="sec-body" style={{ maxWidth: '720px' }}>
+            The machines above are only a few of the applications we support. We work with machine
+            builders across many more industries, and the same range of automation, safety and
+            switchgear goes into all of them.
+          </p>
+          <div className="mb-tags">
+            {MORE.map((m) => <span key={m} className="sol-badge">{m}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <div className="sol-cta">
+        <CadBackdrop variant="rung" grid={false} />
+        <div className="sol-cta-inner">
+          <h2>Building a machine? Talk to our engineers.</h2>
+          <p>Share your machine and its I/O, motion and safety needs, and we will put together the right selection.</p>
+          <div className="sol-cta-btns">
+            <Link href={ROUTES.contact} className="btn-w">Get in Touch</Link>
+            <Link href={ROUTES.partners} className="btn-ghost">View All Partners</Link>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

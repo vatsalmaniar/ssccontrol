@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { makeParts } from './panel3d-parts';
 import { OPEN_SPECS } from './panel-specs';
+import { buildImm, buildExtrusion, buildPharma, buildRmc, buildEv } from './machines3d';
+
+const MACHINE_BUILDERS = { imm: buildImm, extrusion: buildExtrusion, pharma: buildPharma, rmc: buildRmc, ev: buildEv };
 
 // Real-time 3D panels (three.js; loaded only on this page, only when the panel
 // scrolls into view). kind="control": an open double-door PLC panel. kind="power":
@@ -20,6 +23,11 @@ const MODELS = {
   power: { atlas: { x: 376, y: 54, w: 448, h: 536 }, floorY: 604, target: [0, 10.8, 0], azimuth: 0.36, visH: 27.5, turn: 0.5 },
   vfd: { atlas: null, floorY: 622, target: [0, 11.6, 0], azimuth: 0, visH: 31, turn: 0.42 },
   apfc: { atlas: null, floorY: 622, target: [0, 11.6, 0], azimuth: 0, visH: 31, turn: 0.42 },
+  extrusion: { atlas: null, floorY: 622, target: [-1.6, 3.2, 0.4], azimuth: 0.4, polar: 0.24, visH: 11, fitW: 35, narrowW: 30, turn: 0.6, focus: true },
+  pharma: { atlas: null, floorY: 622, target: [1.6, 3.8, 0.3], azimuth: 0.38, polar: 0.24, visH: 11, fitW: 34, narrowW: 30, turn: 0.6, focus: true },
+  rmc: { atlas: null, floorY: 622, target: [0.6, 6.4, 0.8], azimuth: 0.5, polar: 0.2, visH: 18, fitW: 40, narrowW: 30, turn: 0.6, focus: true },
+  ev: { atlas: null, floorY: 622, target: [0, 5.0, 0.8], azimuth: 0.42, polar: 0.18, visH: 13, fitW: 16, narrowW: 14, turn: 0.6, focus: true },
+  imm: { atlas: null, floorY: 622, target: [-0.6, 3.6, 0.4], azimuth: 0.42, polar: 0.26, visH: 14, fitW: 40, narrowW: 27, turn: 0.6, focus: true },
 };
 
 // ── control panel layout (2D rects: x, y, w, h), depth off the plate, side colour, part ──
@@ -112,7 +120,7 @@ function perfTexture(THREE) {
   return t;
 }
 
-export default function Panel3D({ kind = 'control', layout, active, onActive, narrow, atlasRef, onReady, onFail }) {
+export default function Panel3D({ kind = 'control', layout, active, onActive, focus, narrow, atlasRef, onReady, onFail }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const overlayRef = useRef(null);
@@ -121,12 +129,16 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
   const layoutRef = useRef(layout);
   const narrowRef = useRef(narrow);
   const highlightRef = useRef(() => {});
+  const focusRef = useRef(() => {});
+  const resetRef = useRef(() => {});
+  const [zoomed, setZoomed] = useState(false);
   activeRef.current = active;
   onActiveRef.current = onActive;
   layoutRef.current = layout;
   narrowRef.current = narrow;
 
   useEffect(() => { highlightRef.current(active); }, [active]);
+  useEffect(() => { if (focus) focusRef.current(focus.id); }, [focus]);
 
   useEffect(() => {
     let disposed = false;
@@ -215,7 +227,11 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
       const anchors = {};
       let keepGlow = null;
 
-      if (kind !== 'power') {
+      if (MACHINE_BUILDERS[kind]) {
+        const addMats = (id, mats) => { (byPart[id] ||= []).push(...mats); };
+        const pts = MACHINE_BUILDERS[kind](THREE, { std, add, boxMesh, cyl, scene, tag, addMats, makeParts });
+        layoutRef.current.forEach((p) => { if (pts[p.id]) anchors[p.id] = { pos: pts[p.id] }; });
+      } else if (kind !== 'power') {
         const spec = OPEN_SPECS[kind];
         const partTop = {};
         // cabinet
@@ -533,9 +549,17 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
       // per-frame extras (data-link dashes on the MCC); off under reduced motion
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let tick = null;
-      if (kind === 'power' && !still) {
-        const ln = scene.children.find((o) => o.isLine);
-        if (ln) { const base = ln.geometry.attributes.lineDistance.array.slice(); let off = 0; tick = () => { off = (off + 0.012) % 0.5; const a = ln.geometry.attributes.lineDistance.array; for (let k = 0; k < a.length; k++) a[k] = base[k] - off; ln.geometry.attributes.lineDistance.needsUpdate = true; }; }
+      if (!still) {
+        // animated dashed data links (MCC GOC → cloud, RMC SCADA → plant)
+        const lines = scene.children.filter((o) => o.isLine && o.geometry.attributes.lineDistance);
+        if (lines.length) {
+          const bases = lines.map((ln) => ln.geometry.attributes.lineDistance.array.slice());
+          let off = 0;
+          tick = () => {
+            off = (off + 0.012) % 0.46;
+            lines.forEach((ln, i) => { const a = ln.geometry.attributes.lineDistance.array; for (let k = 0; k < a.length; k++) a[k] = bases[i][k] - off; ln.geometry.attributes.lineDistance.needsUpdate = true; });
+          };
+        }
       }
 
       // highlight: soft blue emissive tint on the active part
@@ -550,8 +574,30 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
       };
       highlightRef.current(activeRef.current);
 
+      // focus (machines): clicking / tapping a part eases the camera toward it
+      const focusTarget = new THREE.Vector3();
+      let focusDist = 0;
+      focusRef.current = (id) => {
+        if (!M.focus) return;
+        const a = anchors[id];
+        if (!a || !a.pos) return;
+        focusTarget.copy(baseTarget).lerp(a.pos, 0.9);
+        focusDist = baseDist * 0.36;
+        focusing = true;
+        setZoomed(true);
+      };
+      resetRef.current = () => {
+        focusTarget.copy(baseTarget);
+        focusDist = baseDist;
+        focusing = true;
+        setZoomed(false);
+      };
+
       // controls: gentle turn on desktop only (phones keep normal scrolling)
       const target = new THREE.Vector3(...M.target);
+      const baseTarget = target.clone();
+      let baseDist = 60;
+      let focusing = false;
       const controls = new OrbitControls(camera, canvas);
       controls.target.copy(target);
       controls.enableZoom = false;
@@ -561,12 +607,12 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
       controls.rotateSpeed = 0.45;
       controls.minAzimuthAngle = M.azimuth - M.turn;
       controls.maxAzimuthAngle = M.azimuth + M.turn;
-      controls.minPolarAngle = Math.PI / 2 - 0.32;
+      controls.minPolarAngle = Math.PI / 2 - Math.max(0.32, (M.polar ?? 0) + 0.15);
       controls.maxPolarAngle = Math.PI / 2 + 0.02;
       controls.enabled = window.matchMedia('(pointer: fine)').matches && !narrowRef.current;
 
       // framing: keep the chosen viewing angle, fit the panel to the stage
-      camera.position.copy(target).add(new THREE.Vector3().setFromSphericalCoords(60, Math.PI / 2 - 0.15, M.azimuth));
+      camera.position.copy(target).add(new THREE.Vector3().setFromSphericalCoords(60, Math.PI / 2 - (M.polar ?? 0.15), M.azimuth));
       const fit = () => {
         const w = wrap.clientWidth, h = wrap.clientHeight;
         if (!w || !h) return;
@@ -574,8 +620,9 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
         camera.aspect = w / h;
         const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
         const visH = narrowRef.current ? 28 : M.visH;
-        const needW = narrowRef.current ? (kind === 'power' ? 23 : 27) : 0;
+        const needW = narrowRef.current ? (M.narrowW || (kind === 'power' ? 23 : 27)) : (M.fitW || 0);
         const dist = Math.max(visH / t, needW / (t * camera.aspect));
+        baseDist = dist;
         const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(dist);
         camera.position.copy(controls.target).add(dir);
         camera.updateProjectionMatrix();
@@ -594,8 +641,21 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
         const hit = ray.intersectObjects(pickables, false)[0];
         if (hit?.object.userData.part) onActiveRef.current(hit.object.userData.part);
       };
+      // hover highlights; a click (not a drag) also zooms to the part
+      let down = null;
+      const onDown = (e) => { down = [e.clientX, e.clientY]; pick(e); };
+      const onUp = (e) => {
+        if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) { down = null; return; }
+        down = null;
+        const r = canvas.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        ray.setFromCamera(ndc, camera);
+        const hit = ray.intersectObjects(pickables, false)[0];
+        if (hit?.object.userData.part) focusRef.current(hit.object.userData.part);
+      };
       canvas.addEventListener('pointermove', pick);
-      canvas.addEventListener('pointerdown', pick);
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointerup', onUp);
 
       // overlay: leader lines + hotspots follow the parts every frame
       const overlay = overlayRef.current;
@@ -608,10 +668,12 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
           if (a.obj) { v.copy(a.off); a.obj.localToWorld(v); } else v.copy(a.pos);
           v.project(camera);
           const px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h;
+          const onStage = v.z < 1 && px > 6 && px < w - 6 && py > 6 && py < h - 6;
           const hot = overlay.querySelector(`[data-hot="${p.id}"]`);
-          if (hot) hot.style.transform = `translate(${px}px, ${py}px)`;
+          if (hot) { hot.style.transform = `translate(${px}px, ${py}px)`; hot.style.visibility = onStage ? 'visible' : 'hidden'; }
           const line = overlay.querySelector(`[data-line="${p.id}"]`);
-          if (line && !narrowRef.current) {
+          if (line) line.style.visibility = onStage ? 'visible' : 'hidden';
+          if (line && onStage && !narrowRef.current) {
             const cy = (p.cy / 660) * h;
             const edge = p.side === 'L' ? w * 0.262 : w * 0.738;
             const bend = p.side === 'L' ? Math.max(edge + 10, Math.min(px - 18, w * 0.33)) : Math.min(edge - 10, Math.max(px + 18, w * 0.67));
@@ -628,6 +690,14 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
       const loop = () => {
         cancelAnimationFrame(raf);
         if (disposed || !visible || document.hidden) return;
+        if (focusing) {
+          const k = still ? 1 : 0.07;
+          const off = camera.position.clone().sub(controls.target);
+          controls.target.lerp(focusTarget, k);
+          const len = off.length() + (focusDist - off.length()) * k;
+          camera.position.copy(controls.target).add(off.normalize().multiplyScalar(len));
+          if (controls.target.distanceTo(focusTarget) < 0.01 && Math.abs(len - focusDist) < 0.01) focusing = false;
+        }
         controls.update();
         if (tick) tick();
         renderer.render(scene, camera);
@@ -646,7 +716,8 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
         io.disconnect(); ro.disconnect();
         document.removeEventListener('visibilitychange', onVis);
         canvas.removeEventListener('pointermove', pick);
-        canvas.removeEventListener('pointerdown', pick);
+        canvas.removeEventListener('pointerdown', onDown);
+        canvas.removeEventListener('pointerup', onUp);
         controls.dispose();
         scene.traverse((o) => { o.geometry?.dispose?.(); [].concat(o.material || []).forEach((m) => { m.map?.dispose?.(); m.dispose?.(); }); });
         pmrem.dispose();
@@ -660,6 +731,9 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, na
   return (
     <div ref={wrapRef} className="p3">
       <canvas ref={canvasRef} className="p3-canvas" />
+      {zoomed && (
+        <button type="button" className="p3-reset" onClick={() => resetRef.current()}>Full view</button>
+      )}
       <div ref={overlayRef} className="p3-overlay" aria-hidden="true">
         {!narrow && (
           <svg className="p3-lines" preserveAspectRatio="none">

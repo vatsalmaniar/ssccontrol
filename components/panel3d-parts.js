@@ -354,6 +354,51 @@ export function makeParts(THREE, { S, X, Y, plateZ }) {
       }
       return { g, top: 0.84 };
     },
+    // Unison SSR on an aluminium heatsink (barrel heater control)
+    ssr(rect) {
+      const { g, W, H } = at(rect);
+      box(g, W, H, 0.2, own('silver'), 0, 0, 0);
+      for (let i = 0; i < 6; i++) box(g, W * 0.1, H * 0.96, 0.7, own('silver'), -W * 0.42 + i * W * 0.168, 0, 0.2);
+      box(g, W * 0.86, H * 0.42, 0.42, own('black'), 0, H * 0.08, 0.9);
+      screw(g, -W * 0.25, H * 0.08, 1.32, 0.06); screw(g, W * 0.25, H * 0.08, 1.32, 0.06);
+      box(g, W * 0.4, H * 0.06, 0.02, mat('ledr', { color: '#ef4444', emissive: '#ef4444', emissiveIntensity: 0.9 }), 0, -H * 0.08, 1.32);
+      return { g, top: 1.34 };
+    },
+    // earth leakage relay: grey DIN module, small LCD, setting knobs, test/reset buttons
+    elr(rect) {
+      const { g, W, H } = at(rect);
+      const d = 0.95;
+      box(g, W, H, d, own('offWhite'), 0, 0, 0);
+      box(g, W * 0.7, H * 0.18, 0.03, mat('elrlcd', { color: '#9fe2b5', emissive: '#3c8f5a', emissiveIntensity: 0.35 }), 0, H * 0.22, d);
+      disc(g, W * 0.12, 0.1, own('slateDark'), -W * 0.2, -H * 0.06, d);
+      disc(g, W * 0.12, 0.1, own('slateDark'), W * 0.2, -H * 0.06, d);
+      box(g, W * 0.2, H * 0.08, 0.08, own('abbRed'), -W * 0.18, -H * 0.3, d);
+      box(g, W * 0.2, H * 0.08, 0.08, own('green'), W * 0.18, -H * 0.3, d);
+      screw(g, -W * 0.25, H * 0.42, d, 0.06); screw(g, W * 0.25, H * 0.42, d, 0.06);
+      return { g, top: d + 0.1 };
+    },
+    // DIN-rail energy meter: light grey body, green LCD, sealed terminal covers
+    dinmeter(rect) {
+      const { g, W, H } = at(rect);
+      const d = 0.9;
+      box(g, W, H, d, own('offWhite'), 0, 0, 0);
+      box(g, W * 0.92, H * 0.2, 0.12, own('tgrey'), 0, H * 0.4, d);
+      box(g, W * 0.92, H * 0.2, 0.12, own('tgrey'), 0, -H * 0.4, d);
+      box(g, W * 0.76, H * 0.24, 0.03, mat('mlcd', { color: '#c8f0d4', emissive: '#3c8f5a', emissiveIntensity: 0.3 }), 0, H * 0.08, d);
+      box(g, W * 0.12, H * 0.06, 0.03, mat('mled', { color: '#ef4444', emissive: '#ef4444', emissiveIntensity: 1 }), -W * 0.3, -H * 0.16, d);
+      return { g, top: d + 0.12 };
+    },
+    // Mitsubishi MR-J5 servo amplifier: slim black body, display window, connectors
+    servoamp(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.6;
+      box(g, W, H, d, own('slateDark'), 0, 0, 0);
+      box(g, W * 0.6, H * 0.08, 0.03, mat('sadisp', { color: '#2a0d0d' }), 0, H * 0.36, d);
+      box(g, W * 0.4, H * 0.04, 0.04, mat('saled', { color: '#ff3b30', emissive: '#ff3b30', emissiveIntensity: 1 }), 0, H * 0.36, d + 0.02);
+      for (let i = 0; i < 3; i++) box(g, W * 0.7, H * 0.08, 0.12, own('black'), 0, H * 0.12 - i * H * 0.14, d);
+      box(g, W * 0.9, H * 0.04, 0.02, own('mitRed'), 0, -H * 0.36, d);
+      return { g, top: d + 0.12 };
+    },
     // Connectwell DIN plug socket
     socket(rect) {
       const { g, W, H } = at(rect);
