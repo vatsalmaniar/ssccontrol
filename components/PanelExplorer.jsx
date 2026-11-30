@@ -119,7 +119,7 @@ const PANELS = {
         links: [{ label: 'Connectwell terminal blocks', href: '/partners/connectwell/terminal-blocks' }, { label: 'Klauke lugs', href: '/partners/klauke' }] },
       { id: 'p-goc', side: 'L', name: 'GOC: data logging to cloud', sub: 'Energy data over MQTT', brand: 'Mitsubishi Electric', hx: 440, hy: 452,
         desc: 'A Mitsubishi GOC (HMI with built-in PLC) on the incomer door logs energy and feeder data and publishes it over MQTT to your cloud dashboard.',
-        links: [{ label: 'Mitsubishi GOC', href: '/partners/mitsubishi/goc' }, { label: 'Industrial software & IIoT', href: '/solutions/industrial-software' }] },
+        links: [{ label: 'Mitsubishi GOC', href: '/partners/mitsubishi/goc' }, { label: 'Guide: make your LT, MCC or PCC panel a smart IoT panel', href: '/insights/convert-lt-panel-to-smart-iot-panel-goc' }, { label: 'Industrial software & IIoT', href: '/solutions/industrial-software' }] },
       { id: 'p-mcb', side: 'L', name: 'MCB & RCCB', sub: 'Auxiliary and lighting circuits', brand: 'ABB · Mitsubishi Electric', hx: 598, hy: 536,
         desc: 'Miniature breakers and residual current protection for auxiliary, lighting and small-power feeders.',
         links: [{ label: 'ABB MCB', href: '/partners/abb/mcb' }, { label: 'Mitsubishi MCB', href: '/partners/mitsubishi/mcb' }, { label: 'Mitsubishi RCCB', href: '/partners/mitsubishi/rccb' }] },
