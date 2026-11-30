@@ -2,13 +2,20 @@ import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import PanelExplorer from '@/components/PanelExplorer';
+import ComponentDirectory, { audienceLd } from '@/components/ComponentDirectory';
+import { PANELS } from '@/components/panels-data';
+import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
+
+const SITE = 'https://www.ssccontrol.com';
+const DESC = 'Everything that goes inside a control panel, MCC / PCC or VFD panel, from one authorised partner: Mitsubishi Electric, ABB, Schmersal, Connectwell, nVent Hoffman, Hicool, Hummel, Klauke, Unison and Secure Meters. Explore each panel component by component.';
 
 export const metadata = {
   title: 'For Panel Builders',
   alternates: { canonical: '/solutions/panel-builders' },
-  description:
-    'Everything that goes inside a control panel or power panel, from one authorised partner: Mitsubishi Electric, ABB, Schmersal, Connectwell, nVent Hoffman, Hicool, Hummel, Klauke and Unison. Explore a panel component by component.',
+  description: DESC,
+  openGraph: { title: 'For Panel Builders | SSC Control', description: DESC, url: '/solutions/panel-builders', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'For Panel Builders | SSC Control', description: DESC },
 };
 
 const TOOLS = [
@@ -32,6 +39,7 @@ const TOOLS = [
 export default function PanelBuildersPage() {
   return (
     <main className="page-solution">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(audienceLd({ site: SITE, path: '/solutions/panel-builders', title: 'For Panel Builders', description: DESC, items: PANELS })) }} />
       <div className="sol-hero">
         <CadBackdrop variant="distribution" align="right" />
         <div className="sol-hero-inner">
@@ -68,8 +76,11 @@ export default function PanelBuildersPage() {
         </div>
       </section>
 
+      {/* EVERY COMPONENT, AS TEXT (crawlable / agent-readable) */}
+      <ComponentDirectory items={PANELS} label="Component Guide" heading="Every component in each panel" />
+
       {/* TOOLS */}
-      <section className="sol-section alt">
+      <section className="sol-section">
         <div className="sol-wrap">
           <div className="sec-label">Free Selection Tools</div>
           <h2 className="sec-title">Spec the panel faster</h2>

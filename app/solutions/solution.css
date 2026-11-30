@@ -169,3 +169,23 @@
 /* Machine Builders: industries list */
 .page-solution .mb-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
 .page-solution .sol-section.alt .mb-tags .sol-badge{background:#fff;}
+
+/* Component directory (server-rendered list behind the 3D explorers) */
+.page-solution .cd-groups{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.page-solution .cd-group{background:#fff;border-radius:22px;padding:4px 28px;}
+.page-solution .cd-summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;}
+.page-solution .cd-summary::-webkit-details-marker{display:none;}
+.page-solution .cd-summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-left:8px;flex-shrink:0;align-self:center;}
+.page-solution .cd-group[open] .cd-summary::after{transform:rotate(-135deg);}
+.page-solution .cd-title{font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-right:auto;}
+.page-solution .cd-count{font-size:14px;color:var(--ink-2);white-space:nowrap;}
+.page-solution .cd-intro{font-size:15px;color:var(--ink-2);margin:-6px 0 18px;max-width:760px;}
+.page-solution .cd-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;padding-bottom:20px;}
+.page-solution .cd-item{padding:16px 0;border-top:1px solid var(--hair);}
+.page-solution .cd-name{font-size:17px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);}
+.page-solution .cd-brand{font-size:13px;font-weight:500;color:var(--action);margin-top:2px;}
+.page-solution .cd-desc{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:6px;}
+.page-solution .cd-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;}
+.page-solution .cd-links a{font-size:14px;font-weight:500;color:var(--link);text-decoration:none;}
+.page-solution .cd-links a:hover{text-decoration:underline;}
+@media(max-width:768px){.page-solution .cd-list{grid-template-columns:1fr;}.page-solution .cd-group{padding:2px 20px;border-radius:18px;}}

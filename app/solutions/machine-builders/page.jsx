@@ -2,13 +2,20 @@ import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import PanelExplorer from '@/components/PanelExplorer';
+import ComponentDirectory, { audienceLd } from '@/components/ComponentDirectory';
+import { MACHINES } from '@/components/machines-data';
+import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
+
+const SITE = 'https://www.ssccontrol.com';
+const DESC = 'Control, motion, safety and switchgear for machine builders (OEMs): injection moulding and extrusion machines, pharma filling, labelling and packaging lines, RMC batching plants and AC EV chargers. Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, Novotechnik, Sensopart, Hicool, Hummel and Secure Meters.';
 
 export const metadata = {
   title: 'For Machine Builders (OEMs)',
   alternates: { canonical: '/solutions/machine-builders' },
-  description:
-    'Automation, safety, switchgear and control components for machine builders, from one authorised partner: Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, Novotechnik, Hicool, Hummel and Secure Meters. Explore a machine component by component.',
+  description: DESC,
+  openGraph: { title: 'For Machine Builders (OEMs) | SSC Control', description: DESC, url: '/solutions/machine-builders', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'For Machine Builders (OEMs) | SSC Control', description: DESC },
 };
 
 const MORE = [
@@ -19,6 +26,7 @@ const MORE = [
 export default function MachineBuildersPage() {
   return (
     <main className="page-solution">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(audienceLd({ site: SITE, path: '/solutions/machine-builders', title: 'For Machine Builders', description: DESC, items: MACHINES })) }} />
       <div className="sol-hero">
         <CadBackdrop variant="automation" align="right" />
         <div className="sol-hero-inner">
@@ -55,8 +63,11 @@ export default function MachineBuildersPage() {
         </div>
       </section>
 
+      {/* EVERY COMPONENT, AS TEXT (crawlable / agent-readable) */}
+      <ComponentDirectory items={MACHINES} label="Component Guide" heading="Every component on each machine" />
+
       {/* MORE INDUSTRIES */}
-      <section className="sol-section alt">
+      <section className="sol-section">
         <div className="sol-wrap">
           <div className="sec-label">And Many More</div>
           <h2 className="sec-title">These are just a few examples</h2>
