@@ -160,3 +160,8 @@
 .page-solution .sol-partner-link{display:inline-block;transition:opacity .2s ease;}
 .page-solution .sol-partner-link:hover{opacity:.8;}
 .page-solution .duo-logo .sol-partner-link img{display:block;}
+
+/* tool tiles on audience pages are whole-tile links */
+.page-solution a.cap-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:background-color .2s ease;}
+.page-solution .sol-section.alt a.cap-card:hover{background:#fafafa;}
+.page-solution a.cap-card .sol-link{margin-top:16px;}

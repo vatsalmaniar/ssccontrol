@@ -1,0 +1,292 @@
+/* Panel explorer (components/PanelExplorer.jsx), Nov 2026 refresh.
+   A 2D front elevation of an open double-door panel with numbered callouts and
+   leader lines. Drawing colours are realistic but quiet (greys, a few product
+   accents); blue is reserved for leader lines, hotspots, highlight and the
+   moving "current". */
+
+.pe{position:relative;}
+
+/* panel switch */
+.pe-switch{display:inline-flex;gap:2px;padding:3px;border-radius:980px;background:rgba(118,118,128,.12);}
+.pe-switch-btn{padding:9px 20px;border:0;border-radius:980px;background:transparent;cursor:pointer;font-family:var(--font-sans);font-size:15px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);transition:background-color .2s ease;}
+.pe-switch-btn:hover{background:rgba(255,255,255,.5);}
+.pe-switch-btn.active{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+.pe-intro{margin:14px 0 8px;font-size:15px;color:var(--ink-2);}
+
+/* stage: drawing + callouts share one coordinate grid (1200 × 660) */
+.pe-stage{position:relative;width:100%;aspect-ratio:1200 / 660;}
+.pe-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+
+/* callouts */
+.pe-call{
+  position:absolute;transform:translateY(-50%);width:26%;
+  display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.94);font-family:var(--font-sans);color:var(--ink);
+  transition:background-color .2s ease;
+}
+.pe-call-L{left:0;text-align:right;align-items:flex-end;border-right:3px solid rgba(10,98,217,.35);}
+.pe-call-R{right:0;text-align:left;align-items:flex-start;border-left:3px solid rgba(10,98,217,.35);}
+.pe-call:hover,.pe-call:focus-visible{background:var(--surface);outline:none;}
+.pe-call.is-active{background:var(--surface);border-color:var(--action);}
+.pe-call-n{font-size:13px;font-weight:600;color:var(--action);font-variant-numeric:tabular-nums;}
+.pe-call-name{font-size:clamp(14px,1.45vw,19px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;}
+.pe-call.is-active .pe-call-name{color:var(--action);}
+.pe-call-sub{font-size:clamp(12px,1.05vw,14px);color:var(--ink-2);line-height:1.35;}
+
+/* leader lines + hotspots */
+.pe-leader{fill:none;stroke:var(--action);stroke-width:1.2;opacity:.45;vector-effect:non-scaling-stroke;transition:opacity .2s ease;}
+.pe-leader.is-active{opacity:1;stroke-width:2;}
+.pe-hot{cursor:pointer;}
+.pe-hot-halo{fill:rgba(10,98,217,.12);stroke:none;opacity:0;}
+.pe-hot-ring{fill:#fff;stroke:var(--action);stroke-width:2;vector-effect:non-scaling-stroke;}
+.pe-hot-dot{fill:var(--action);}
+.pe-hot-n{font-family:var(--font-sans);font-size:10px;font-weight:600;fill:var(--action);pointer-events:none;}
+.pe-hot.is-active .pe-hot-ring{fill:var(--action);}
+.pe-hot.is-active .pe-hot-dot{fill:#fff;}
+.pe-hot.is-active .pe-hot-n{fill:#fff;}
+.pe-hot.is-active .pe-hot-halo{opacity:1;transform-box:fill-box;transform-origin:center;animation:peHalo 1.8s ease-out infinite;}
+@keyframes peHalo{0%{transform:scale(.7);opacity:.9;}100%{transform:scale(1.6);opacity:0;}}
+
+/* ── drawing: rendered look (gradients + shadows defined in <Defs/>) ── */
+.pd-door{fill:url(#pdgDoorL);stroke:#bfc1bb;stroke-width:1;}
+.pd-door-r{fill:url(#pdgDoorR);}
+.pd-door-edge{fill:#b7b9b3;}
+.pd-gasket{fill:none;stroke:#3d434a;stroke-width:2.2;stroke-linejoin:round;opacity:.75;}
+.pd-hinge rect{fill:#9a9d97;}
+.pd-lock{fill:#6b6f69;}
+.pd-frame{fill:url(#pdgCab);stroke:#b8bab4;stroke-width:1.5;}
+.pd-plate{fill:url(#pdgPlate);}
+.pd-recess{fill:rgba(31,41,51,.14);}
+.pd-gland-plate{fill:url(#pdgMid);opacity:.55;}
+.pd-gland path{fill:#a7b1be;stroke:#7d8999;stroke-width:.8;}
+.pd-gland circle{fill:#3b4350;}
+.pd-cable{stroke:#2b2f35;stroke-width:5;stroke-linecap:round;fill:none;}
+.pd-plinth{fill:#1d242c;}
+.pd-duct{filter:url(#pdSoft);}
+.pd-duct rect{fill:url(#pdgDuct);stroke:#d2d7dd;stroke-width:1;}
+.pd-duct path{stroke:#dde1e6;stroke-width:1.4;}
+.pd-rail{fill:url(#pdgSilver);stroke:#b8c0c9;stroke-width:.6;}
+.pd-wires path{stroke:#6f7b89;stroke-width:1.1;fill:none;}
+.pd-wires.blue path{stroke:#3b78d8;}
+.pd-wires.black path{stroke:#2b2f35;}
+.pd-wires.power path{stroke:#2b2f35;stroke-width:2.4;}
+.pd-box{fill:url(#pdgMid);}
+.pd-knob-y{fill:#f2c230;stroke:#c99a12;stroke-width:1;}
+.pd-knob-r{fill:#d92d20;}
+.pd-smps{fill:url(#pdgSilver);stroke:#aeb8c3;stroke-width:1;}
+.pd-fin{stroke:#9aa6b6;stroke-width:1;fill:none;}
+.pd-mcb{fill:url(#pdgLight);stroke:#c3cad3;stroke-width:1;}
+.pd-mcb-sw{fill:#1f2933;}
+.pd-plc-psu,.pd-plc-cpu,.pd-plc-io,.pd-drive,.pd-acb,.pd-mccb,.pd-hmi{fill:url(#pdgDark);}
+.pd-plc-led{fill:#0f172a;}
+.pd-led{fill:#22c55e;}
+.pd-drive-screen,.pd-meter-screen,.pd-hmi-screen{fill:url(#pdgScreen);}
+.pd-relay{fill:url(#pdgBlue);stroke:#b3c4dc;stroke-width:1;}
+.pd-relay-top{fill:#4f84d8;}
+.pd-safety{fill:url(#pdgYellow);stroke:#c99a12;stroke-width:1;}
+.pd-safety-face{fill:#3f4752;}
+.pd-term{fill:url(#pdgTerm);stroke:#a3adb8;stroke-width:.6;}
+.pd-term.earth{fill:#8cc152;}
+.pd-term.blue{fill:#6f9fe3;}
+.pd-hit{fill:transparent;}
+.pd-fan{fill:url(#pdgSilver);stroke:#b3bac3;stroke-width:1;}
+.pd-fan-slat{stroke:#8f9aa8;stroke-width:1.4;fill:none;}
+.pd-acb-face{fill:#1f262f;}
+.pd-acb-handle{fill:#0b0f14;}
+.pd-tag{font-family:var(--font-sans);font-size:9px;font-weight:600;letter-spacing:.06em;fill:#cbd5e1;}
+.pd-busbar path{stroke:#c27a3c;stroke-width:6;stroke-linecap:round;fill:none;}
+.pd-busbar .hi{stroke:#ecb37a;stroke-width:1.6;}
+.pd-mccb-sw{fill:#0f172a;}
+.pd-ats,.pd-soft,.pd-mpcb{fill:url(#pdgLight);stroke:#b9c3cf;stroke-width:1;}
+.pd-ats-face{fill:#1f262f;}
+.pd-pb{fill:#16a34a;}
+.pd-lamp.l0{fill:#dc2626;}.pd-lamp.l1{fill:#f59e0b;}.pd-lamp.l2{fill:#16a34a;}
+.pd-knob-g{fill:#374151;}
+.pd-contactor{fill:url(#pdgLight);stroke:#b4bdc8;stroke-width:1;}
+.pd-olr{fill:url(#pdgMid);}
+.pd-thy{fill:url(#pdgMid);}
+.pd-lug{fill:#c27a3c;}
+
+/* real-panel details (lavender ducts, beige VFDs/filter, perforated uprights, door AC) */
+.pd-duct.lav rect{fill:url(#pdgLav);stroke:#7a7eac;}
+.pd-duct.lav path{stroke:#b9bcde;}
+.pd-perf rect{fill:#b9bdb8;}
+.pd-beige{fill:url(#pdgBeige);stroke:#c4baa6;stroke-width:1;}
+.pd-heatsink{fill:#9aa3ad;}
+.pd-keypad{fill:#1f262f;}
+.pd-key{fill:#5b6672;}
+.pd-incab{stroke:#1b1f24;stroke-width:4;fill:none;stroke-linecap:round;}
+.pd-label-y{fill:#f6e7a8;stroke:#d9b94a;stroke-width:.6;}
+.pd-rbase{fill:#2b3038;}
+.pd-rhead{fill:#d0342c;}
+.pd-io-orange{fill:#e8742a;}
+.pd-io-beige{fill:url(#pdgBeige);stroke:#c4baa6;stroke-width:.6;}
+.pd-wires.purple path{stroke:#8e44ad;}
+.pd-tblk{fill:url(#pdgBeige);stroke:#b9ae98;stroke-width:.5;}
+.pd-tblk.earth{fill:#8cc152;}
+.pd-tblk.blue{fill:#6f9fe3;}
+.pd-twire{stroke-width:1.1;fill:none;}
+.pd-ac{fill:url(#pdgSilver);stroke:#b1b8c0;stroke-width:1.2;}
+.pd-ac-fan{fill:#e9ecef;stroke:#9aa3ad;stroke-width:1;}
+.pd-ac-ring{fill:none;stroke:#8d97a3;stroke-width:.8;}
+.pd-ac-vent{fill:#3d444c;}
+/* MCC lineup parts */
+.pd-mod{fill:url(#pdgCab);stroke:#bfc1bb;stroke-width:1;}
+.pd-joint{fill:#a9aca6;}
+.pd-louvre rect{fill:#e3e4df;stroke:#c2c4be;stroke-width:.8;}
+.pd-louvre path{stroke:#6c7178;stroke-width:1.6;}
+.pd-screw circle{fill:#c8a54a;}
+.pd-lamp-s{stroke:#5b5f64;stroke-width:.6;}
+.pd-lamp-s.l-r{fill:#8a3a36;}.pd-lamp-s.l-a{fill:#8a6b2e;}.pd-lamp-s.l-g{fill:#2f6b3f;}.pd-lamp-s.l-b{fill:#2d4f8a;}
+.pd-lamp-s.l-r.on{fill:#ef4444;}.pd-lamp-s.l-a.on{fill:#f59e0b;}.pd-lamp-s.l-g.on{fill:#22c55e;}.pd-lamp-s.l-b.on{fill:#3b82f6;}
+.pd-label{fill:#5f86c4;}
+.pd-meter-s{fill:#1f262f;}
+.pd-meter-s.big{fill:#14202e;}
+.pd-lcd{font-family:var(--font-sans);font-size:9px;font-weight:600;fill:#7ee2a8;}
+.pd-door-txt{font-family:var(--font-sans);font-size:7px;font-weight:600;letter-spacing:.06em;fill:#8b9097;}
+.pd-sel{fill:#23282e;}
+.pd-sel-bar{fill:#e5e7eb;}
+.pd-pb-k{fill:#23282e;}
+.pd-pb-r{fill:#d0342c;}
+.pd-handle-s{fill:#4a4f55;}
+.pd-window{fill:#c9ced4;stroke:#9aa1a9;stroke-width:1;}
+.pd-warn{fill:#f2c230;stroke:#2b2f35;stroke-width:1;}
+
+/* every component casts a soft shadow onto the plate */
+.pd-part{filter:url(#pdShadow);}
+/* highlighted component: blue outline + soft glow */
+.pd-part.is-hl{filter:url(#pdShadow) drop-shadow(0 0 6px rgba(10,98,217,.6));}
+.pd-part.is-hl rect,.pd-part.is-hl path:not(.pd-fin):not(.pd-fan-slat),.pd-part.is-hl circle{stroke:var(--action);stroke-width:1.6;}
+
+/* live current: blue pulses along power / signal paths */
+.pd-flow{fill:none;stroke:var(--action);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.06 .94;stroke-dashoffset:1;opacity:0;}
+@media(prefers-reduced-motion:no-preference){
+  .pd-flow{animation:pdFlow 3.6s linear infinite;animation-delay:calc(var(--d,0) * 1.1s);}
+  .pd-led{animation:pdLed 2.2s steps(1) infinite;animation-delay:calc(var(--i,0) * 320ms);}
+}
+@keyframes pdFlow{0%{stroke-dashoffset:1;opacity:0;}8%{opacity:.95;}88%{opacity:.95;}100%{stroke-dashoffset:-.06;opacity:0;}}
+@keyframes pdLed{0%{fill:#22c55e;}50%{fill:#14532d;}}
+@media(prefers-reduced-motion:reduce){.pe-hot.is-active .pe-hot-halo{animation:none;}}
+
+/* detail card */
+.pe-card{margin-top:24px;background:var(--surface);border-radius:22px;padding:28px 30px 30px;}
+.pe-card-head{display:flex;align-items:center;gap:16px;}
+.pe-card-n{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--action);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;}
+.pe-card-name{font-size:24px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);}
+.pe-card-brand{font-size:14px;color:var(--ink-2);margin-top:2px;}
+.pe-card-desc{margin-top:14px;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:760px;}
+.pe-card-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;}
+.pe-card-tool{color:var(--ink);}
+
+/* phones: drawing only + numbered list */
+.pe-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.pe-list-item{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:14px;background:var(--surface);cursor:pointer;text-align:left;font-family:var(--font-sans);}
+.pe-list-item.is-active{background:#e6effc;}
+.pe-list-name{font-size:14px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);line-height:1.25;}
+.pe-list-item.is-active .pe-list-name{color:var(--action);}
+@media(max-width:899px){
+  .pe-stage{aspect-ratio:556 / 600;max-width:520px;margin:0 auto;}
+  .pe-card{padding:22px 20px 24px;border-radius:18px;}
+  .pe-card-name{font-size:20px;}
+  .pe-card-desc{font-size:15px;}
+}
+@media(max-width:420px){.pe-list{grid-template-columns:1fr;}}
+
+/* ── drawn components, coloured like the real products ── */
+.c-base{fill:#3a4048;}
+.c-black{fill:url(#pdgDark);}
+.c-black-hi{fill:#3d4651;}
+.c-red{fill:#d52b2b;}
+.c-red-top{fill:#a91f1f;}
+.c-lcd{fill:#7fb2e5;}
+.c-led-g{fill:#34d058;}
+.c-led-r{fill:#ff4d4d;}
+.c-port{fill:#1b2026;}
+.c-ledwin{fill:#20262d;}
+.c-tcover{fill:#d9dde2;stroke:#b8bec6;stroke-width:.5;}
+.c-screw{fill:#8b939d;}
+.c-fin{fill:#20262d;}
+.c-finline{stroke:#3d4651;stroke-width:1;}
+.c-panel{fill:#16191d;stroke:#3d4651;stroke-width:.8;}
+.c-7seg-bg{fill:#2a0d0d;}
+.c-7seg{font-family:var(--font-sans);font-size:8.5px;font-weight:600;letter-spacing:.06em;fill:#ff3b30;}
+.c-dial{fill:#2f363e;stroke:#59626d;stroke-width:1;}
+.c-dial-in{fill:#4a525c;}
+.c-key{fill:#4a525c;}
+.c-key-r{fill:#d52b2b;}
+.c-label{fill:#c9ced4;}
+.c-vent{stroke:#14171b;stroke-width:1.4;}
+.c-silver{fill:url(#pdgSilver);stroke:#aab3bd;stroke-width:.8;}
+.c-green{fill:#2e9e4f;}
+.c-plate{fill:#e9ecef;stroke:#c7cdd4;stroke-width:.5;}
+.c-perf{fill:#7d8792;}
+.c-orange{fill:#f08a24;}
+.c-white{fill:url(#pdgLight);stroke:#c3cad3;stroke-width:.8;}
+.c-toggle{fill:#1f2933;}
+.c-win-g{fill:#22a35a;}
+.c-lgrey{fill:#cfd4da;stroke:#b3bac3;stroke-width:.6;}
+.c-relaycube{fill:#1f2429;}
+.c-yellow{fill:url(#pdgYellow);}
+.c-ylabel{fill:#2b2f35;}
+.c-tgrey{fill:#b9c0c8;stroke:#9aa3ad;stroke-width:.5;}
+.c-earth{fill:#8cc152;stroke:#6c9b3c;stroke-width:.5;}
+.c-hole{fill:#3b4148;}
+.c-marker{fill:#f4f5f6;}
+
+
+/* ── 3D view (components/Panel3D.jsx) ── */
+.pe-atlas{position:absolute;left:-10000px;top:0;pointer-events:none;}
+.p3{position:absolute;inset:0;opacity:0;transition:opacity .4s ease-out;}
+.pe-stage.is-3d .p3{opacity:1;}
+.pe-stage.is-3d .pe-svg{visibility:hidden;}
+.p3-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;}
+.p3-canvas:active{cursor:grabbing;}
+.p3-overlay{position:absolute;inset:0;pointer-events:none;}
+.p3-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.p3-hot{
+  position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;
+  display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;
+  border-radius:50%;border:2px solid var(--action);background:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+}
+.p3-hot-dot{width:7px;height:7px;border-radius:50%;background:var(--action);}
+.p3-hot-n{font-family:var(--font-sans);font-size:11px;font-weight:600;color:var(--action);line-height:1;}
+.p3-hot.is-active{background:var(--action);}
+.p3-hot.is-active .p3-hot-dot{background:#fff;}
+.p3-hot.is-active .p3-hot-n{color:#fff;}
+@media(prefers-reduced-motion:no-preference){
+  .p3-hot.is-active{animation:p3Halo 1.8s ease-out infinite;}
+}
+@keyframes p3Halo{0%{box-shadow:0 0 0 0 rgba(10,98,217,.45);}100%{box-shadow:0 0 0 12px rgba(10,98,217,0);}}
+
+/* door switch, door meter, sockets, glass relays */
+.pd-sw-body{fill:url(#pdgYellow);stroke:#c99a12;stroke-width:.8;}
+.pd-sw-head{fill:#2b2f35;}
+.pd-sw-lever{stroke:#2b2f35;stroke-width:1.8;stroke-linecap:round;fill:none;}
+.pd-sw-roller{fill:#5b6470;}
+.pd-meter-bezel{fill:#2b3038;}
+.pd-meter-lcd{fill:#9fe2b5;}
+.c-sock-face{fill:#e9ecef;stroke:#b8bec6;stroke-width:.6;}
+.c-glass{fill:rgba(205,225,245,.55);stroke:#9db6d3;stroke-width:.6;}
+.c-coil{fill:#c47a3c;}
+.c-mccb-face{fill:#1b2026;stroke:#4a525c;stroke-width:.6;}
+.c-mccb-tog{fill:#e5e7eb;}
+.c-mccb-term{fill:#8b939d;}
+.c-abb{fill:url(#pdgLight);stroke:#b9c0c9;stroke-width:.7;}
+.c-abb-face{fill:#3a4048;}
+.c-olr{fill:url(#pdgMid);stroke:#8e99a6;stroke-width:.6;}
+.c-olr-dial{fill:#e5e7eb;stroke:#5b6470;stroke-width:.6;}
+/* compact callouts when a side has more than six */
+.pe-stage.is-dense .pe-call{padding:7px 14px;}
+.pe-stage.is-dense .pe-call-name{font-size:clamp(13px,1.25vw,16px);}
+.pe-stage.is-dense .pe-call-sub{font-size:clamp(11px,.95vw,13px);}
+/* brand logos in the detail card */
+.pe-card-logos{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.pe-logo{display:block;height:30px;width:auto;max-width:130px;object-fit:contain;padding:6px 10px;background:#fff;border-radius:10px;}
+@media(max-width:899px){.pe-logo{height:26px;max-width:110px;}}
+/* four panel tabs: scroll sideways on narrow screens */
+.pe-switch{max-width:100%;overflow-x:auto;scrollbar-width:none;}
+.pe-switch::-webkit-scrollbar{display:none;}
+.pe-switch-btn{flex-shrink:0;white-space:nowrap;}
+@media(max-width:600px){.pe-switch-btn{padding:8px 14px;font-size:14px;}}
+.pd-key-s{fill:#4a525c;}

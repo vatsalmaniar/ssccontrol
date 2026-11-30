@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS } from '@/lib/routes';
+import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS, AUDIENCE_LINKS } from '@/lib/routes';
 import { COMPANY } from '@/data/site';
 
 function isActive(pathname, href) {
@@ -39,6 +39,15 @@ function MegaPanel({ which, onNavigate }) {
                 </Link>
               )
             )}
+          </div>
+          <div className="mega-head mega-head-2">Who We Serve</div>
+          <div className="mega-grid mega-grid-2">
+            {AUDIENCE_LINKS.map((a) => (
+              <Link key={a.label} href={a.href} className="mega-item" onClick={onNavigate}>
+                <span className="mega-item-label">{a.label}</span>
+                <span className="mega-item-desc">{a.desc}</span>
+              </Link>
+            ))}
           </div>
         </div>
         <Link href={ROUTES.contact} className="mega-feature" onClick={onNavigate}>
@@ -120,7 +129,7 @@ function MegaPanel({ which, onNavigate }) {
 
 // Mobile menu sub-items (same lists as the desktop mega menus).
 const MOBILE_SUBS = {
-  solutions: SOLUTION_LINKS,
+  solutions: [...SOLUTION_LINKS, ...AUDIENCE_LINKS],
   partners: [{ label: 'All partners', href: ROUTES.partners }, ...BRAND_LINKS],
   tools: TOOL_LINKS,
   about: ABOUT_LINKS,
