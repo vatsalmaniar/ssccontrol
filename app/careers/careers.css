@@ -11,7 +11,7 @@
 .page-careers .careers-hero .hero-tag::before{display:none;}
 .page-careers .careers-hero h1{font-family:var(--font-sans);font-size:clamp(40px,5.4vw,64px);font-weight:600;color:var(--ink);line-height:1.05;letter-spacing:-0.04em;margin-bottom:18px;max-width:16ch;}
 .page-careers .careers-hero h1 em,
-.page-careers .chs-num em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-careers .chs-num em{font-style:normal;color:var(--action);}
 .page-careers .careers-hero-sub{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);line-height:1.45;letter-spacing:-0.01em;max-width:600px;}
 .page-careers .careers-hero-stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px;}
 .page-careers .chs-num{font-size:clamp(36px,3.6vw,48px);font-weight:600;letter-spacing:-0.045em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
@@ -41,7 +41,7 @@
 .page-careers .life-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;top:calc(var(--nav-h) + 24px);}
 .page-careers .life-stat{background:#fff;border:0;border-radius:22px;padding:28px 22px 24px;}
 .page-careers .ls-num{font-size:clamp(36px,3.4vw,44px);font-weight:600;letter-spacing:-0.045em;color:var(--ink);line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums;}
-.page-careers .ls-num span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-careers .ls-num span{color:var(--action);}
 .page-careers .ls-lbl{font-size:13px;font-weight:500;color:var(--ink-2);}
 
 /* CURRENT OPENINGS — one flat centred tile */

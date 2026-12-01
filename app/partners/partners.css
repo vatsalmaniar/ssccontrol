@@ -15,7 +15,7 @@
 .page-partners .hero p{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);line-height:1.45;letter-spacing:-0.01em;max-width:600px;margin-bottom:40px;}
 .page-partners .hero-stats{display:flex;gap:48px;flex-wrap:wrap;}
 .page-partners .stat-num{font-size:40px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums;}
-.page-partners .stat-num em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-partners .stat-num em{font-style:normal;color:var(--action);}
 .page-partners .stat-label{font-size:14px;color:var(--ink-2);margin-top:8px;}
 
 /* FILTER BAR (sticky, chips) */

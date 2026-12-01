@@ -33,7 +33,7 @@
 .page-brand .hstats{display:flex;gap:28px;margin-top:10px;padding-top:20px;border-top:1px solid var(--hair);}
 .page-brand .hstat{text-align:center;}
 .page-brand .hstat-num{font-size:24px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1.1;}
-.page-brand .hstat-num em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-brand .hstat-num em{font-style:normal;color:var(--action);}
 .page-brand .hstat-label{font-size:13px;color:var(--ink-2);text-transform:none;letter-spacing:0;margin-top:4px;}
 
 /* SECTIONS */

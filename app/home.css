@@ -52,10 +52,10 @@
   font-size:clamp(40px,6.4vw,80px);font-weight:600;letter-spacing:-0.04em;line-height:1.04;color:var(--ink);
   margin:0 auto 14px;max-width:16ch;text-wrap:balance;
 }
-.page-home .hero h1 span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-home .hero h1 span{color:var(--action);}
 /* Stats: the gradient goes on the element that actually holds the digits — iOS Safari
    does not paint a parent's clipped background into an inline-grid child. */
-.page-home .stat-num em > span > span{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.page-home .stat-num em > span > span{color:var(--action);}
 .page-home .hero-sub{font-size:clamp(21px,2.4vw,28px);font-weight:500;letter-spacing:-0.02em;color:var(--ink);margin-bottom:16px;}
 .page-home .hero p{font-size:clamp(17px,1.5vw,19px);line-height:1.5;letter-spacing:-0.01em;color:var(--ink-2);max-width:640px;margin:0 auto 32px;}
 .page-home .hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
@@ -121,7 +121,7 @@
 .page-home .reel-dim{display:flex;align-items:center;gap:22px;margin-bottom:72px;}
 .page-home .reel-dim-year{
   font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums;
-  background:linear-gradient(180deg,#fff 0%,#8e9bb0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  color:#f5f5f7;
 }
 .page-home .reel-dim-line{position:relative;flex:1;height:1px;background:rgba(255,255,255,.35);}
 .page-home .reel-dim-line::before,.page-home .reel-dim-line::after{content:'';position:absolute;top:-9px;width:1px;height:19px;background:rgba(255,255,255,.55);}
@@ -184,7 +184,7 @@
 .page-home .testi-mark{font-size:56px;font-weight:600;line-height:.7;color:var(--action);margin-bottom:14px;height:28px;}
 .page-home .testi-quote{font-size:17px;line-height:1.55;letter-spacing:-0.01em;color:var(--ink);margin:0 0 28px;flex:1;}
 .page-home .testi-foot{display:flex;align-items:center;gap:12px;}
-.page-home .testi-avatar{width:44px;height:44px;border-radius:50%;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;flex-shrink:0;overflow:hidden;}
+.page-home .testi-avatar{width:44px;height:44px;border-radius:50%;background:var(--action);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;flex-shrink:0;overflow:hidden;}
 .page-home .testi-avatar img{width:100%;height:100%;object-fit:cover;}
 .page-home .testi-author{font-size:15px;font-weight:600;color:var(--ink);}
 .page-home .testi-role{font-size:13px;color:var(--ink-2);margin-top:2px;}

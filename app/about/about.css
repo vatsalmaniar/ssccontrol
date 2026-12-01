@@ -26,8 +26,8 @@
 .page-about .ab-hero h1{font-size:clamp(42px,6.4vw,80px);font-weight:600;letter-spacing:-0.045em;line-height:1.04;color:var(--ink);margin:0 auto 20px;text-wrap:balance;}
 .page-about .ab-hero h1 em,
 .page-about .ab-figure-num em > span > span{
-  font-style:normal;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  font-style:normal;color:var(--action);
+  
 }
 .page-about .ab-lede{font-size:clamp(17px,1.7vw,21px);line-height:1.5;letter-spacing:-0.01em;color:var(--ink-2);max-width:680px;margin:0 auto;}
 
@@ -158,7 +158,7 @@
 .page-about .archive-badge{
   width:fit-content;margin-bottom:auto;
   font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums;
-  background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  color:var(--action);
   padding:0;border-radius:0;
 }
 .page-about .archive-news-text h3{margin-top:32px;font-size:24px;font-weight:600;letter-spacing:-0.025em;line-height:1.2;color:var(--ink);}
