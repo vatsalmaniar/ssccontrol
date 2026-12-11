@@ -16,6 +16,7 @@ const STATIC_ROUTES = [
   '/about/leadership',
   '/careers',
   '/contact',
+  '/enquiry',
   '/downloads',
   '/insights',
   '/partners',

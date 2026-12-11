@@ -209,7 +209,7 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link href={ROUTES.contact} className="nav-cta" onMouseEnter={() => setMega(null)}>
+          <Link href={ROUTES.enquiry} className="nav-cta" onMouseEnter={() => setMega(null)}>
             Get in Touch
           </Link>
 
@@ -277,7 +277,7 @@ export default function Navbar() {
             </Link>
           )
         )}
-        <Link href={ROUTES.contact} className="nav-cta" onClick={() => setOpen(false)}>
+        <Link href={ROUTES.enquiry} className="nav-cta" onClick={() => setOpen(false)}>
           Get in Touch
         </Link>
       </div>

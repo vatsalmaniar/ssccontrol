@@ -259,7 +259,7 @@ export default function PartnersPage() {
           <h2>Need a specific product or brand?</h2>
           <p>Get in touch for pricing, availability, and technical guidance from our team.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Contact Sales Team</Link>
+            <Link href="/enquiry" className="btn-white">Contact Sales Team</Link>
             <a href="mailto:sales@ssccontrol.com" className="btn-ow">Email Us</a>
           </div>
         </div>

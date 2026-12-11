@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import './product.css';
-import { ROUTES, quotePath } from '@/lib/routes';
+import { ROUTES, enquiryPath } from '@/lib/routes';
 import CadBackdrop from '@/components/CadBackdrop';
-import EnquireButton from '@/components/EnquireButton';
 
 const CHECK = (
   <svg className="pd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -31,7 +30,7 @@ export default function ProductDetail({ product, brand }) {
             <div className="pd-tagline">{product.tagline}</div>
             <p className="pd-intro">{product.intro}</p>
             <div className="pd-hero-actions">
-              <EnquireButton subject={`${brand.name} ${product.category}`} className="pd-btn-primary">Enquire Now</EnquireButton>
+              <Link href={enquiryPath(brand.slug, `${brand.name} ${product.category}`)} className="pd-btn-primary">Enquire Now</Link>
               <Link href={ROUTES.brand(brand.slug)} className="pd-btn-ghost">All {brand.name} Products</Link>
             </div>
           </div>
@@ -97,8 +96,8 @@ export default function ProductDetail({ product, brand }) {
           <h2>{product.ctaTitle}</h2>
           <p>{product.ctaText}</p>
           <div className="pd-cta-btns">
-            <EnquireButton subject={`${brand.name} ${product.category}`} className="pd-btn-white">Enquire Now</EnquireButton>
-            <Link href={quotePath(`${brand.name} ${product.category}`)} className="pd-btn-ow">Request a Quote</Link>
+            <Link href={enquiryPath(brand.slug, `${brand.name} ${product.category}`)} className="pd-btn-white">Enquire Now</Link>
+            <Link href={ROUTES.contact} className="pd-btn-ow">Contact Us</Link>
           </div>
         </div>
       </div>

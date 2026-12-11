@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import './brand.css';
 import CadBackdrop from '@/components/CadBackdrop';
-import { ROUTES } from '@/lib/routes';
-import { useEnquiry } from '@/components/EnquiryModal';
+import { ROUTES, enquiryPath } from '@/lib/routes';
 import { AWARDS } from '@/data/awards';
 import { AwardGrid } from '@/components/Awards';
 import { buildBrandFaq } from '@/lib/brandFaq';
@@ -26,7 +25,6 @@ const MAIL_ICON = (
 );
 
 export default function BrandPage({ brand }) {
-  const { open } = useEnquiry();
   const accent = brand.accent;
   const faqs = buildBrandFaq(brand);
 
@@ -137,10 +135,10 @@ export default function BrandPage({ brand }) {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </Link>
                   ) : (
-                    <button className="cat-btn" onClick={() => open(c.name)}>
+                    <Link href={enquiryPath(brand.slug, `${brand.name} ${c.name}`)} className="cat-btn">
                       {MAIL_ICON}
                       Enquire Now
-                    </button>
+                    </Link>
                   )}
                 </div>
               </div>
@@ -234,9 +232,9 @@ export default function BrandPage({ brand }) {
           <h2>{brand.ctaTitle}</h2>
           <p>{brand.ctaText}</p>
           <div className="cta-btns">
-            <button className="btn-w" onClick={() => open(`${brand.name}, General Enquiry`)}>
+            <Link href={enquiryPath(brand.slug)} className="btn-w">
               Contact Sales Team
-            </button>
+            </Link>
           </div>
         </div>
       </div>
