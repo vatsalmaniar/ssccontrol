@@ -30,7 +30,8 @@ const STEPS = {
   type: { customer_type: 30 },
   need: { brand: 40, need: 200 },
   contact: { mobile: 20, email: 254 },
-  who: { name: 120, company: 160 },
+  // the lead step carries every answer (so a capped draft never loses a real lead)
+  who: { customer_type: 30, brand: 40, need: 200, mobile: 20, email: 254, name: 120, company: 160 },
 };
 const INVISIBLE_RE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f​-\u200F-\u202E⁠-\u2069﻿]/g;
 const TOKEN_RE = /^[A-Za-z0-9_-]{32,128}$/;
@@ -76,6 +77,8 @@ async function verifyTurnstile(token, ip, host) {
     const data = await res.json();
     if (!data.success) return false;
     const issued = String(data.hostname || '').toLowerCase();
+    // production: only a check issued on ssccontrol.com counts; a preview may use its own host
+    if (process.env.VERCEL_ENV === 'production') return SITE_HOSTS.includes(issued);
     return issued === host || SITE_HOSTS.includes(issued);
   } catch {
     return false;
@@ -124,6 +127,9 @@ export async function POST(req) {
   if (step === 'who' && (!data.name || !data.company)) {
     return reply({ ok: false, error: 'Please add your name and company.' }, 422);
   }
+  if (step === 'who' && (!data.mobile || !data.email || !data.customer_type || !(data.brand || data.need))) {
+    return reply({ ok: false, error: 'Something is missing — please go back and check your answers.' }, 422);
+  }
   // the step that creates a CRM lead must pass Turnstile
   if (step === 'who' && !(await verifyTurnstile(d.captchaToken, ip, new URL(req.url).host.toLowerCase()))) {
     return reply({ ok: false, error: 'Verification failed. Please try again.' }, 403);
@@ -151,17 +157,16 @@ export async function POST(req) {
   // Backup email to sales@ when the enquiry is complete (owner: keep for now). Best effort —
   // the lead is already in the CRM; a mail failure must not fail the step.
   if (step === 'who' && ok && process.env.RESEND_API_KEY) {
-    const a = d.summary && typeof d.summary === 'object' && !Array.isArray(d.summary) ? d.summary : {};
-    const s = (v, n) => (typeof v === 'string' ? v.replace(INVISIBLE_RE, '').trim().slice(0, n) : '');
-    const replyTo = s(a.email, 254);
+    // only the answers this route checked AND the ERP accepted
+    const replyTo = data.email || '';
     const rows = [
       ['Name', data.name || ''],
       ['Company', data.company || ''],
-      ['Mobile', s(a.mobile, 20)],
+      ['Mobile', data.mobile || ''],
       ['Email', replyTo],
-      ['Type', typeof a.customer_type === 'string' ? a.customer_type.slice(0, 30) : ''],
-      ['Brand', typeof a.brand === 'string' ? a.brand.slice(0, 40) : ''],
-      ['Need', typeof a.need === 'string' ? a.need.slice(0, 200) : ''],
+      ['Type', data.customer_type === 'OEM' ? 'Machine builder' : data.customer_type || ''],
+      ['Brand', data.brand || ''],
+      ['Need', data.need || ''],
     ].filter(([, v]) => v);
     const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nAlso created as a lead in the SSC ERP CRM.';
     const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#1a2a4a"><h2 style="color:#00489c;margin:0 0 12px">Website enquiry</h2><table style="border-collapse:collapse">${rows

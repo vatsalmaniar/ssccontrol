@@ -149,8 +149,11 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
       ? window.turnstile.getResponse(tsRef.current) : undefined;
     setBusy(true);
     // the LEAD is created here (complete enquiries only) — wait for the ERP to confirm
-    const r = await save('who', { name: name.trim(), company: company.trim() },
-      { captchaToken, summary: { customer_type: type, brand, need, mobile: mobile.trim(), email: email.trim() } });
+    // every answer again — the lead never depends on an earlier draft having been stored
+    const r = await save('who', {
+      customer_type: type, brand, need: need.trim(), mobile: mobile.trim(), email: email.trim(),
+      name: name.trim(), company: company.trim(),
+    }, { captchaToken });
     setBusy(false);
     if (!r.ok) {
       setWhoErr(r.error || 'Something went wrong — please try again, or email sales@ssccontrol.com.');
