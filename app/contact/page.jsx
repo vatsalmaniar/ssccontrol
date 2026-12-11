@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import './contact.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import { CONTACT, turnstileEnabled } from '@/lib/contactConfig';
+import EnquiryWizard from '@/components/EnquiryWizard';
 
 const LOCATIONS = {
   ho: {
@@ -467,7 +468,7 @@ export default function ContactPage() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}>
+              <>
                 {/* Inquiry type selector */}
                 <div className="inq-toggle" role="tablist" aria-label="Inquiry type">
                   <button
@@ -488,6 +489,14 @@ export default function ContactPage() {
                   </button>
                 </div>
 
+                {/* Product Inquiry = the step-by-step enquiry that goes straight into the CRM
+                    (11 Dec 2026). General Inquiry keeps the original form + email below. */}
+                {isProduct ? (
+                  <div className="ew-host">
+                    <EnquiryWizard turnstileSiteKey={CONTACT.TURNSTILE_SITE_KEY} />
+                  </div>
+                ) : (
+                <form onSubmit={handleSubmit}>
                 <div className="form-row">
                   <div className="form-field">
                     <label htmlFor="fname">
@@ -588,6 +597,8 @@ export default function ContactPage() {
                   By submitting you agree to be contacted by SSC Control. We never spam.
                 </div>
               </form>
+                )}
+              </>
             )}
           </div>
 

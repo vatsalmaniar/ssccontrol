@@ -1,0 +1,96 @@
+/* Step-by-step enquiry (EnquiryWizard.jsx) — the site's own tokens (globals.css):
+   --action blue, --ink text, --fill grey, Geist, rounded 22px like .enq-modal. */
+.ew{width:100%;max-width:520px;margin:0 auto;font-family:var(--font-sans);color:var(--ink);}
+.ew-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.ew-back,.ew-back-space{width:34px;height:34px;}
+.ew-back{border:none;border-radius:50%;background:var(--fill);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:background-color .2s ease,transform .1s ease;}
+.ew-back:hover{background:var(--fill-hover);}
+.ew-back:active{transform:scale(.94);}
+/* green progress bar: a third per answer, full when done */
+.ew-top{gap:14px;}
+.ew-bar{flex:1;height:6px;border-radius:999px;background:var(--surface);overflow:hidden;}
+.ew-bar-fill{display:block;height:100%;border-radius:999px;background:#34c759;transition:width .5s var(--ease-out);}
+
+.ew-step{display:flex;flex-direction:column;gap:14px;animation:ewIn .32s var(--ease-out) both;}
+@keyframes ewIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
+.ew-q{font-size:28px;font-weight:600;letter-spacing:-0.025em;line-height:1.2;margin:0 0 4px;color:var(--ink);text-align:center;}
+.ew-hint{font-size:15px;color:var(--ink-2);margin:-6px 0 4px;text-align:center;line-height:1.5;}
+
+/* step 1: four big picture cards */
+.ew-types{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+.ew-type{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 12px 20px;border:none;border-radius:20px;background:var(--surface);cursor:pointer;font-family:var(--font-sans);transition:background-color .2s ease,transform .12s ease,box-shadow .2s ease;}
+.ew-type:hover{background:var(--surface-hover);}
+.ew-type:active{transform:scale(.97);}
+.ew-type.on{background:#fff;box-shadow:0 0 0 2px var(--action);}
+.ew-type-ic{width:56px;height:56px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--action);}
+.ew-type-ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.ew-type-l{font-size:16px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);}
+
+/* step 2: brand logos */
+.ew-brands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.ew-brand{height:64px;border:none;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:10px;cursor:pointer;transition:background-color .2s ease,transform .12s ease,box-shadow .2s ease;}
+.ew-brand:hover{background:var(--surface-hover);}
+.ew-brand:active{transform:scale(.96);}
+.ew-brand.on{background:#fff;box-shadow:0 0 0 2px var(--action);}
+.ew-brand img{max-width:100%;max-height:30px;object-fit:contain;}
+.ew-brand-other{font-size:14px;font-weight:500;color:var(--ink-2);}
+.ew-brand-wide{grid-column:span 2;}   /* "Other" fills the row: 6 brands + Other = 4 + 4 */
+
+.ew-input{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:14px;padding:15px 16px;font-size:16px;font-family:var(--font-sans);color:var(--ink);background:rgba(118,118,128,.1);transition:background-color .2s ease,box-shadow .2s ease;}
+.ew-input::placeholder{color:var(--ink-3);}
+.ew-input:focus{outline:none;background:#fff;box-shadow:0 0 0 1px var(--link),0 0 0 4px rgba(10,98,217,.18);}
+
+/* step 3: the one number */
+.ew-phone{display:flex;align-items:center;border-radius:16px;background:rgba(118,118,128,.1);transition:background-color .2s ease,box-shadow .2s ease;}
+.ew-phone:focus-within{background:#fff;box-shadow:0 0 0 1px var(--link),0 0 0 4px rgba(10,98,217,.18);}
+.ew-phone.err{box-shadow:0 0 0 1px #d70015;}
+.ew-cc{padding:0 4px 0 18px;font-size:20px;color:var(--ink-2);}
+.ew-phone input{flex:1;min-width:0;border:none;background:transparent;padding:18px 16px 18px 8px;font-size:22px;letter-spacing:.02em;font-family:var(--font-sans);color:var(--ink);}
+.ew-phone input:focus{outline:none;}
+.ew-err{margin:-4px 0 0;font-size:14px;color:#d70015;text-align:center;}
+/* one contact box: the icon shows what we understood (phone / email), a tick when valid */
+.ew-kind{display:flex;align-items:center;justify-content:center;width:44px;padding-left:12px;color:var(--ink-3);transition:color .2s ease;}
+.ew-kind svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ew-phone.ok .ew-kind{color:var(--action);}
+.ew-phone input{font-size:19px;letter-spacing:0;}
+.ew-ok{padding-right:16px;color:#1d8f3a;font-size:18px;font-weight:600;}
+.ew-hint-sm{font-size:13px;margin:-4px 0 0;}
+
+.ew-cta{border:none;border-radius:980px;background:var(--action);color:#fff;padding:16px;font-size:17px;font-weight:500;font-family:var(--font-sans);cursor:pointer;margin-top:4px;transition:background-color .2s ease,transform .1s ease,opacity .2s ease;}
+.ew-cta:hover{background:var(--action-hover);}
+.ew-cta:active{transform:scale(.98);}
+.ew-cta:disabled{opacity:.35;cursor:default;}
+
+/* done */
+.ew-done{align-items:stretch;}
+.ew-tick{width:72px;height:72px;border-radius:50%;background:rgba(52,199,89,.14);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;}
+.ew-tick svg{width:40px;height:40px;fill:none;stroke:#1d8f3a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;animation:ewTick .5s .15s var(--ease-out) both;}
+@keyframes ewTick{from{stroke-dashoffset:40;}to{stroke-dashoffset:0;}}
+.ew-extra{margin-top:14px;padding:18px;border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:10px;}
+.ew-extra-t{margin:0;font-size:14px;color:var(--ink);font-weight:500;}
+.ew-extra-t span{color:var(--ink-3);font-weight:400;margin-left:6px;}
+.ew-extra-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ew-extra .ew-input{background:#fff;}
+.ew-quiet{align-self:flex-end;border:none;border-radius:980px;background:var(--fill);color:var(--ink);padding:10px 22px;font-size:15px;font-weight:500;font-family:var(--font-sans);cursor:pointer;}
+.ew-quiet:hover{background:var(--fill-hover);}
+.ew-quiet:disabled{opacity:.4;cursor:default;}
+
+.ew-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.ew-ts{display:flex;justify-content:center;}   /* real Turnstile: shows only when Cloudflare asks */
+
+/* PREVIEW ONLY: a look-alike of the Cloudflare Turnstile box (300×65), to show its place */
+.ew-cf-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.ew-cf{width:300px;height:65px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid #e0e0e0;border-radius:4px;background:#fafafa;font-family:Arial,sans-serif;}
+.ew-cf-box{width:24px;height:24px;border:2px solid #c5c5c5;border-radius:4px;background:#fff;flex:none;}
+.ew-cf-t{flex:1;font-size:14px;color:#232323;}
+.ew-cf-brand{display:flex;flex-direction:column;align-items:flex-end;font-size:10px;font-weight:700;letter-spacing:.04em;color:#f38020;}
+.ew-cf-brand small{font-size:8px;font-weight:400;letter-spacing:0;color:#888;}
+.ew-cf-note{margin:0;font-size:12px;color:var(--ink-3);text-align:center;}
+
+@media(max-width:560px){
+  .ew-q{font-size:24px;}
+  .ew-brands{grid-template-columns:repeat(4,1fr);gap:8px;}
+  .ew-brand{height:56px;padding:8px;}
+  .ew-extra-row{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){.ew-step,.ew-tick svg{animation:none;}}
