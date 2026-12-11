@@ -35,6 +35,12 @@
 .ew-brand img{max-width:100%;max-height:30px;object-fit:contain;}
 .ew-brand-other{font-size:14px;font-weight:500;color:var(--ink-2);}
 .ew-brand-wide{grid-column:span 2;}   /* "Other" fills the row: 6 brands + Other = 4 + 4 */
+/* came from a brand page: the brand is already chosen — show it, offer "Change" */
+.ew-picked{display:flex;align-items:center;justify-content:center;gap:14px;}
+.ew-picked .ew-brand{width:160px;cursor:default;}
+.ew-picked .ew-brand:active{transform:none;}
+.ew-change{border:none;background:none;color:var(--action);font-size:14px;font-weight:500;cursor:pointer;padding:6px 4px;}
+.ew-change:hover{text-decoration:underline;}
 
 .ew-input{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:14px;padding:15px 16px;font-size:16px;font-family:var(--font-sans);color:var(--ink);background:rgba(118,118,128,.1);transition:background-color .2s ease,box-shadow .2s ease;}
 .ew-input::placeholder{color:var(--ink-3);}

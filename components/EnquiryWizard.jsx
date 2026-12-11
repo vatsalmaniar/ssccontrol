@@ -78,11 +78,21 @@ async function saveStep(token, step, data, extra = {}) {
   }
 }
 
-export default function EnquiryWizard({ presetBrand = '', onSave = null, captchaPreview = false, turnstileSiteKey = '' }) {
+// A product name handed in by a product page link (?product=ABB MCCB) only PRE-FILLS the
+// visible "what are you working on" box — the visitor sees and can change it, and it is saved
+// through the same checked field (route + ERP cap and clean it). Link text is untrusted: keep
+// letters, digits and simple punctuation, one line, 80 characters.
+const cleanPreset = (v) => (typeof v === 'string' ? v : '')
+  .replace(/[^\p{L}\p{N} .,\-/+&()#]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+export default function EnquiryWizard({ presetBrand = '', presetNeed = '', onSave = null, captchaPreview = false, turnstileSiteKey = '' }) {
   const [step, setStep] = useState(0);              // 0 type · 1 need · 2 contact · 3 who · 4 done
   const [type, setType] = useState('');
-  const [brand, setBrand] = useState(presetBrand);
-  const [need, setNeed] = useState('');
+  // from a brand / product page the brand is already known: no picking needed (owner, 11 Dec)
+  const knownBrand = BRANDS.some((b) => b.key === presetBrand && b.logo) ? presetBrand : '';
+  const [brand, setBrand] = useState(knownBrand);
+  const [pickBrands, setPickBrands] = useState(!knownBrand);
+  const [need, setNeed] = useState(() => cleanPreset(presetNeed));
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
   const [contactErr, setContactErr] = useState('');
@@ -195,14 +205,26 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
       {step === 1 && (
         <div className="ew-step" key="s1">
           <h3 className="ew-q">What are you working on?</h3>
-          <p className="ew-hint">Pick a brand, or just describe your application.</p>
-          <div className="ew-brands">
-            {BRANDS.map((b) => (
-              <button key={b.key} type="button" className={'ew-brand' + (b.logo ? '' : ' ew-brand-wide') + (brand === b.key ? ' on' : '')} onClick={() => pickBrand(b.key)} aria-pressed={brand === b.key}>
-                {b.logo ? <img src={b.logo} alt={b.key} /> : <span className="ew-brand-other">Other</span>}
-              </button>
-            ))}
-          </div>
+          {pickBrands ? (
+            <>
+              <p className="ew-hint">Pick a brand, or just describe your application.</p>
+              <div className="ew-brands">
+                {BRANDS.map((b) => (
+                  <button key={b.key} type="button" className={'ew-brand' + (b.logo ? '' : ' ew-brand-wide') + (brand === b.key ? ' on' : '')} onClick={() => pickBrand(b.key)} aria-pressed={brand === b.key}>
+                    {b.logo ? <img src={b.logo} alt={b.key} /> : <span className="ew-brand-other">Other</span>}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="ew-hint">Tell us a little about your application.</p>
+              <div className="ew-picked">
+                <span className="ew-brand on"><img src={BRANDS.find((b) => b.key === brand)?.logo} alt={brand} /></span>
+                <button type="button" className="ew-change" onClick={() => setPickBrands(true)}>Change</button>
+              </div>
+            </>
+          )}
           <input className="ew-input" value={need} onChange={(e) => setNeed(e.target.value)} maxLength={200}
             placeholder="e.g. Conveyor drive, 7.5 kW motor" aria-label="Your application or requirement" />
           <button type="button" className="ew-cta" disabled={!brand && !need.trim()} onClick={needDone}>Continue</button>

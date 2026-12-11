@@ -28,9 +28,12 @@ const WA = (COMPANY.phoneHref || '').replace(/[^0-9]/g, '');
 
 export default function EnquiryClient() {
   const [preset, setPreset] = useState(null);
+  const [product, setProduct] = useState('');
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    // the product name only pre-fills the visible box (the wizard cleans and caps it)
+    setProduct(q.get('product') || '');
     setPreset(presetFrom(q.get('brand'), q.get('product')));
   }, []);
 
@@ -44,7 +47,7 @@ export default function EnquiryClient() {
 
       <div className="enq-page-card">
         {preset !== null && (
-          <EnquiryWizard presetBrand={preset} turnstileSiteKey={CONTACT.TURNSTILE_SITE_KEY} />
+          <EnquiryWizard presetBrand={preset} presetNeed={product} turnstileSiteKey={CONTACT.TURNSTILE_SITE_KEY} />
         )}
       </div>
 
