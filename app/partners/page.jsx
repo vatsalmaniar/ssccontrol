@@ -163,26 +163,6 @@ const CARDS = [
       logo: (<img src="/logos/klauke.png" alt="Klauke" className="pimg" style={{maxHeight: "44px", maxWidth: "150px", width: "auto", height: "auto"}} />),
       link: (<Link href="/partners/klauke" className="plink">Know More →</Link>),
     },
-    {
-      brand: 'accent',
-      bc: '#FF6B00',
-      cat: 'Sensors',
-      pcat: `Proximity Sensors`,
-      pname: `Accent`,
-      pdesc: `Inductive, capacitive, and magnetic proximity sensors for object detection and position sensing.`,
-      logo: (<img src="/logos/accent-card.svg" alt="Accent" className="pimg" style={{maxHeight: "44px", maxWidth: "150px", width: "auto", height: "auto"}} />),
-      link: (<a href="#" className="plink">Know More →</a>),
-    },
-    {
-      brand: 'sai-system',
-      bc: '#005098',
-      cat: 'Automation',
-      pcat: `Enclosures & Support Arms`,
-      pname: `Sai System`,
-      pdesc: `Aluminium die-cast swing arm systems and HMI enclosure boxes for mounting operator panels, HMIs and control stations on machines.`,
-      logo: (<img src="/logos/sai-system.png" alt="Sai System" className="pimg" style={{maxHeight: "40px", maxWidth: "150px", width: "auto", height: "auto"}} />),
-      link: (<a href="#" className="plink">Know More →</a>),
-    },
 ];
 
 export default function PartnersPage() {
