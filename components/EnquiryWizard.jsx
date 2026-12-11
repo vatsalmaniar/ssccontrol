@@ -3,10 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import './enquiry-wizard.css';
 
-// Step-by-step enquiry — four quick steps. Every answer is handed to onSave() the moment
-// it is given, so a visitor who leaves halfway is not lost: the lead exists from step 3
-// (the contact), and step 4 (name + company) completes it.
-// PREVIEW (11 Dec 2026): onSave only logs — nothing is sent anywhere yet.
+// Step-by-step enquiry — four quick steps. Each answer is saved as a DRAFT as it is given.
+// The CRM lead is created only when the enquiry is COMPLETE (step 4): type, brand or need,
+// mobile AND email, name AND company (owner rule, 11 Dec 2026 — the ERP enforces it too).
 
 const TYPES = [
   // Panel builder: an electrical panel — cabinet, two DIN rails of breakers, door handle, feet
@@ -38,17 +37,12 @@ const BRANDS = [
   { key: 'Other', logo: null },
 ];
 
-// ONE contact box: a mobile number OR an email — we work out which, and check it.
+// Mobile AND email — both required, both checked.
 const MOBILE_RE = /^(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}$/;
 const EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>".]+(?:\.[^\s@,;<>".]+)+$/;
 const FREE_MAIL = ['gmail', 'yahoo', 'outlook', 'hotmail', 'rediffmail', 'rediff', 'icloud', 'live', 'aol', 'protonmail', 'zoho', 'ymail', 'msn'];
-const kindOf = (v) => {
-  const t = v.trim();
-  if (!t) return '';
-  if (t.includes('@')) return EMAIL_RE.test(t) ? 'email' : 'email-bad';
-  if (/^[\d\s+()-]+$/.test(t)) return MOBILE_RE.test(t) ? 'mobile' : 'mobile-bad';
-  return 'bad';
-};
+const mobileOk = (v) => MOBILE_RE.test(v.trim());
+const emailOk = (v) => EMAIL_RE.test(v.trim());
 // A business email suggests the company: rajesh@patelindustries.com → "Patelindustries".
 const companyFromEmail = (e) => {
   const host = (e.split('@')[1] || '').toLowerCase();
@@ -64,7 +58,7 @@ const STEPS = 4;   // type · need · contact · who — then done
 
 // LIVE saving (11 Dec 2026): each step POSTs to this site's /api/enquiry (which talks to the
 // ERP server-to-server). A random draft key ties the steps together; it lives only in this
-// page's memory. Steps 1–2 save in the background; the contact step waits for "ok".
+// page's memory. Steps 1–2 save in the background; steps 3 and 4 wait for "ok".
 const newToken = () => {
   const b = new Uint8Array(32);
   crypto.getRandomValues(b);
@@ -89,7 +83,8 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
   const [type, setType] = useState('');
   const [brand, setBrand] = useState(presetBrand);
   const [need, setNeed] = useState('');
-  const [contact, setContact] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
   const [contactErr, setContactErr] = useState('');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -105,9 +100,9 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
     return saveStep(token, stepName, data, { company_website: hpRef.current?.value || '', ...extra });
   };
 
-  // Cloudflare Turnstile on the contact step (only when a site key is configured)
+  // Cloudflare Turnstile on the last step — the one that creates the lead (only when a site key is configured)
   useEffect(() => {
-    if (!live || !turnstileSiteKey || step !== 2) return;
+    if (!live || !turnstileSiteKey || step !== 3) return;
     const SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     if (!document.querySelector(`script[src="${SRC}"]`)) {
       const s = document.createElement('script');
@@ -125,39 +120,44 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
     return () => clearInterval(t);
   }, [live, turnstileSiteKey, step]);
 
-  const kind = kindOf(contact);
+  const mOk = mobileOk(mobile), eOk = emailOk(email);
   const pickType = (t) => { setType(t); save('type', { customer_type: t }); setStep(1); };
   const pickBrand = (b) => setBrand(b === brand ? '' : b);
   const needDone = () => { save('need', { brand, need }); setStep(2); };
   const sendContact = async (e) => {
     e.preventDefault();
     if (busy) return;
-    if (kind !== 'mobile' && kind !== 'email') {
-      setContactErr(kind === 'email-bad' ? 'That email doesn’t look complete — check it?'
-        : kind === 'mobile-bad' ? 'Enter a 10-digit mobile number'
-        : 'Enter a 10-digit mobile number or an email address');
+    if (!mOk || !eOk) {
+      setContactErr(!mobile.trim() && !email.trim() ? 'Enter your mobile number and email'
+        : !mOk ? 'Enter a 10-digit mobile number' : 'That email doesn’t look complete — check it?');
       return;
     }
     setContactErr('');
-    const v = contact.trim();
+    setBusy(true);
+    const r = await save('contact', { mobile: mobile.trim(), email: email.trim() });
+    setBusy(false);
+    if (!r.ok) { setContactErr(r.error || 'Something went wrong — please try again, or email sales@ssccontrol.com.'); return; }
+    if (!company) setCompany(companyFromEmail(email.trim()));
+    setStep(3);
+  };
+  const sendWho = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!name.trim() || !company.trim()) { setWhoErr('Add your name and company so our engineer knows who to ask for'); return; }
+    setWhoErr('');
     const captchaToken = live && turnstileSiteKey && window.turnstile && tsRef.current
       ? window.turnstile.getResponse(tsRef.current) : undefined;
     setBusy(true);
-    // the LEAD is created here — wait for the ERP to confirm before moving on
-    const r = await save('contact', { [kind]: v }, { captchaToken, summary: { customer_type: type, brand, need } });
+    // the LEAD is created here (complete enquiries only) — wait for the ERP to confirm
+    const r = await save('who', { name: name.trim(), company: company.trim() },
+      { captchaToken, summary: { customer_type: type, brand, need, mobile: mobile.trim(), email: email.trim() } });
     setBusy(false);
     if (!r.ok) {
-      setContactErr(r.error || 'Something went wrong — please try again, or email sales@ssccontrol.com.');
+      setWhoErr(r.error || 'Something went wrong — please try again, or email sales@ssccontrol.com.');
       if (window.turnstile && tsRef.current) window.turnstile.reset(tsRef.current);
       return;
     }
-    if (kind === 'email' && !company) setCompany(companyFromEmail(v));
-    setStep(3);
-  };
-  const sendWho = (e) => {
-    e.preventDefault();
-    if (!name.trim() || !company.trim()) { setWhoErr('Add your name and company so our engineer knows who to ask for'); return; }
-    setWhoErr(''); save('who', { name: name.trim(), company: company.trim() }); setStep(4);
+    setStep(4);
   };
 
   const brandWord = brand && brand !== 'Other' ? brand : '';
@@ -210,33 +210,25 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
         <form className="ew-step" key="s2" onSubmit={sendContact} noValidate>
           <h3 className="ew-q">Where can our automation engineer reach you?</h3>
           <p className="ew-hint">We’ll help you select the right {brandWord ? brandWord + ' ' : ''}product for your application.</p>
-          {/* one box: mobile OR email — the icon shows which we understood */}
-          <div className={'ew-phone' + (contactErr ? ' err' : '') + (kind === 'mobile' || kind === 'email' ? ' ok' : '')}>
-            <span className={'ew-kind' + (kind.startsWith('email') ? ' mail' : '')}>
-              {kind.startsWith('email') ? <MailIcon /> : <PhoneIcon />}
-            </span>
-            <input type="text" inputMode={kind.startsWith('email') ? 'email' : 'text'} autoComplete="on" value={contact}
-              onChange={(e) => { setContact(e.target.value); if (contactErr) setContactErr(''); }}
-              maxLength={254} placeholder="Mobile number or email" aria-label="Mobile number or email" autoFocus />
-            {(kind === 'mobile' || kind === 'email') && <span className="ew-ok" aria-hidden="true">✓</span>}
+          {/* mobile AND email — both required; a tick shows each is valid */}
+          <div className={'ew-phone' + (contactErr && !mOk ? ' err' : '') + (mOk ? ' ok' : '')}>
+            <span className="ew-kind"><PhoneIcon /></span>
+            <input type="tel" inputMode="tel" autoComplete="tel" value={mobile}
+              onChange={(e) => { setMobile(e.target.value); if (contactErr) setContactErr(''); }}
+              maxLength={20} placeholder="Mobile number" aria-label="Mobile number" autoFocus />
+            {mOk && <span className="ew-ok" aria-hidden="true">✓</span>}
+          </div>
+          <div className={'ew-phone' + (contactErr && !eOk ? ' err' : '') + (eOk ? ' ok' : '')}>
+            <span className="ew-kind mail"><MailIcon /></span>
+            <input type="email" inputMode="email" autoComplete="email" value={email}
+              onChange={(e) => { setEmail(e.target.value); if (contactErr) setContactErr(''); }}
+              maxLength={254} placeholder="Email" aria-label="Email" />
+            {eOk && <span className="ew-ok" aria-hidden="true">✓</span>}
           </div>
           {contactErr
             ? <p className="ew-err">{contactErr}</p>
-            : <p className="ew-hint ew-hint-sm">{kind === 'mobile' ? 'We’ll WhatsApp or call you.' : kind === 'email' ? 'We’ll email you.' : 'A WhatsApp number is quickest.'}</p>}
-          {/* Cloudflare Turnstile sits here — usually invisible; it shows a small box only
-              when Cloudflare is unsure. In the preview, a look-alike shows WHERE it would appear. */}
-          {live && turnstileSiteKey && <div ref={tsRef} className="ew-ts" />}
-          {captchaPreview && (
-            <div className="ew-cf-wrap">
-              <div className="ew-cf" aria-label="Preview of the Cloudflare check">
-                <span className="ew-cf-box" />
-                <span className="ew-cf-t">Verify you are human</span>
-                <span className="ew-cf-brand">CLOUDFLARE<small>Privacy · Terms</small></span>
-              </div>
-              <p className="ew-cf-note">Preview: the Cloudflare check appears here only when it’s unsure — most visitors never see it.</p>
-            </div>
-          )}
-          <button type="submit" className="ew-cta" disabled={busy}>{busy ? 'Sending…' : 'Talk to an engineer'}</button>
+            : <p className="ew-hint ew-hint-sm">We’ll WhatsApp, call or email you.</p>}
+          <button type="submit" className="ew-cta" disabled={busy}>{busy ? 'Saving…' : 'Continue'}</button>
         </form>
       )}
 
@@ -249,7 +241,20 @@ export default function EnquiryWizard({ presetBrand = '', onSave = null, captcha
           <input className="ew-input" value={company} onChange={(e) => { setCompany(e.target.value); if (whoErr) setWhoErr(''); }} maxLength={160}
             placeholder="Company" aria-label="Company" autoComplete="organization" />
           {whoErr && <p className="ew-err">{whoErr}</p>}
-          <button type="submit" className="ew-cta">Done</button>
+          {/* Cloudflare Turnstile sits here, on the step that creates the lead — usually invisible;
+              it shows a small box only when Cloudflare is unsure. */}
+          {live && turnstileSiteKey && <div ref={tsRef} className="ew-ts" />}
+          {captchaPreview && (
+            <div className="ew-cf-wrap">
+              <div className="ew-cf" aria-label="Preview of the Cloudflare check">
+                <span className="ew-cf-box" />
+                <span className="ew-cf-t">Verify you are human</span>
+                <span className="ew-cf-brand">CLOUDFLARE<small>Privacy · Terms</small></span>
+              </div>
+              <p className="ew-cf-note">Preview: the Cloudflare check appears here only when it’s unsure — most visitors never see it.</p>
+            </div>
+          )}
+          <button type="submit" className="ew-cta" disabled={busy}>{busy ? 'Sending…' : 'Talk to an engineer'}</button>
         </form>
       )}
 

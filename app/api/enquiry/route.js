@@ -6,11 +6,12 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 // ───────────────────────────────────────────────────────────────────────────
-// Step-by-step product enquiry (11 Dec 2026). Each answer is saved as it is given:
-//   type → need → contact (the CRM LEAD is created) → who (name + company).
-// Same protections as /api/contact: same-site JSON only, field whitelist + length
-// limits, invisible characters stripped, honeypot, per-IP limit — plus Cloudflare
-// Turnstile on the CONTACT step (the one that creates a lead).
+// Step-by-step product enquiry (11 Dec 2026). Each answer is saved as a draft:
+//   type → need → contact (mobile AND email) → who (name + company).
+// The CRM LEAD is created only at the last step, and only for a COMPLETE enquiry
+// (owner rule; the ERP enforces it). Same protections as /api/contact: same-site JSON
+// only, field whitelist + length limits, invisible characters stripped, honeypot,
+// per-IP limit — plus Cloudflare Turnstile on the WHO step (the one that creates a lead).
 // This route then calls the ERP (Supabase function `web-enquiry`) SERVER-TO-SERVER
 // with a shared secret. The browser never sees the ERP's address or the secret.
 //
@@ -19,7 +20,7 @@ export const dynamic = 'force-dynamic';
 //   ERP_ENQUIRY_SECRET  the shared secret (same value as WEB_ENQUIRY_SECRET in Supabase)
 //   TURNSTILE_SECRET_KEY + NEXT_PUBLIC_TURNSTILE_SITE_KEY   (Cloudflare)
 //   RESEND_API_KEY      backup email to sales@ (as /api/contact)
-// Without Turnstile keys the CONTACT step is refused (no CRM lead without the check),
+// Without Turnstile keys the WHO step is refused (no CRM lead without the check),
 // except on a preview deployment with ENQUIRY_ALLOW_NO_CAPTCHA=1 for testing.
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -116,8 +117,15 @@ export async function POST(req) {
   const ip = clientIp(req);
   if (ip && overLimit(ip)) return reply({ ok: false, error: 'Too many attempts. Please try again later or email us directly.' }, 429);
 
+  // both contact details, every time (the ERP checks again)
+  if (step === 'contact' && (!data.mobile || !data.email)) {
+    return reply({ ok: false, error: 'Please enter both your mobile number and email.' }, 422);
+  }
+  if (step === 'who' && (!data.name || !data.company)) {
+    return reply({ ok: false, error: 'Please add your name and company.' }, 422);
+  }
   // the step that creates a CRM lead must pass Turnstile
-  if (step === 'contact' && !(await verifyTurnstile(d.captchaToken, ip, new URL(req.url).host.toLowerCase()))) {
+  if (step === 'who' && !(await verifyTurnstile(d.captchaToken, ip, new URL(req.url).host.toLowerCase()))) {
     return reply({ ok: false, error: 'Verification failed. Please try again.' }, 403);
   }
 
@@ -140,12 +148,17 @@ export async function POST(req) {
     ok = false;
   }
 
-  // Backup email to sales@ when the contact arrives (owner: keep for now). Best effort —
-  // the visitor's answer is already in the CRM; a mail failure must not fail the step.
-  if (step === 'contact' && ok && process.env.RESEND_API_KEY) {
-    const a = src && typeof src === 'object' ? d.summary || {} : {};
+  // Backup email to sales@ when the enquiry is complete (owner: keep for now). Best effort —
+  // the lead is already in the CRM; a mail failure must not fail the step.
+  if (step === 'who' && ok && process.env.RESEND_API_KEY) {
+    const a = d.summary && typeof d.summary === 'object' && !Array.isArray(d.summary) ? d.summary : {};
+    const s = (v, n) => (typeof v === 'string' ? v.replace(INVISIBLE_RE, '').trim().slice(0, n) : '');
+    const replyTo = s(a.email, 254);
     const rows = [
-      ['Contact', data.mobile || data.email || ''],
+      ['Name', data.name || ''],
+      ['Company', data.company || ''],
+      ['Mobile', s(a.mobile, 20)],
+      ['Email', replyTo],
       ['Type', typeof a.customer_type === 'string' ? a.customer_type.slice(0, 30) : ''],
       ['Brand', typeof a.brand === 'string' ? a.brand.slice(0, 40) : ''],
       ['Need', typeof a.need === 'string' ? a.need.slice(0, 200) : ''],
@@ -157,12 +170,13 @@ export async function POST(req) {
     try {
       await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: FROM, to: [TO], subject: 'Website enquiry', text, html,
-        ...(data.email ? { replyTo: data.email } : {}),
+        ...(/^[^\s@,;<>"]+@[^\s@,;<>".]+(?:\.[^\s@,;<>".]+)+$/.test(replyTo) ? { replyTo } : {}),
       });
     } catch {}
   }
 
   if (ok) return reply({ ok: true });
   if (busy) return reply({ ok: false, error: 'We’re receiving a lot of enquiries — please try again in a few minutes or email us directly.' }, 429);
-  return reply({ ok: false, error: step === 'contact' ? 'Please check the number or email and try again.' : '' }, 422);
+  return reply({ ok: false, error: step === 'contact' ? 'Please check the mobile number and email and try again.'
+    : step === 'who' ? 'Something went wrong — please try again, or email sales@ssccontrol.com.' : '' }, 422);
 }
