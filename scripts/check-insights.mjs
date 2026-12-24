@@ -42,6 +42,7 @@ function knownRoutes() {
 }
 
 const norm = (href) => href.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+const n_words = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 const words = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
 function check(file, routes) {
@@ -69,6 +70,22 @@ function check(file, routes) {
   if (tags.length < 3 || tags.length > 8) warn(`${tags.length} tags; use 3 to 8`);
   if (fm.cover && !fs.existsSync(path.join(ROOT, 'public', fm.cover))) err(`cover image not found: public${fm.cover}`);
   if (fm.cover && !fm.coverAlt) err('cover has no coverAlt');
+
+  // Images: every guide needs a visual, and every image needs real alt text
+  const bodyImgs = [...content.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+  if (guide && !fm.cover) err('no cover: guides need a diagram or photo (see docs/INSIGHTS_SOP.md, Images)');
+  if (fm.cover && String(fm.coverAlt || '').split(/\s+/).length < 8) warn('coverAlt is short; describe what the image shows, with the key numbers');
+  if (fm.coverCaption && fm.coverCaption.length > 160) warn('coverCaption is long; keep the visible caption to one sentence');
+  for (const tag of bodyImgs) {
+    const src = (tag.match(/src="([^"]+)"/) || [])[1];
+    const alt = (tag.match(/alt="([^"]*)"/) || [])[1];
+    if (!src || !src.startsWith('/')) err(`body image must use a site path: ${src}`);
+    else if (!fs.existsSync(path.join(ROOT, 'public', src))) err(`body image not found: public${src}`);
+    if (!alt || alt.split(/\s+/).length < 5) err(`body image needs descriptive alt text: ${src}`);
+    if (!/width="\d+"/.test(tag) || !/height="\d+"/.test(tag)) warn(`set width and height on ${src} (stops the page jumping as it loads)`);
+  }
+  if (/!\[[^\]]*\]\(/.test(content)) warn('markdown image syntax has no caption or size; use a <figure> block (see template)');
+  if (guide && n_words(content) > 1200 && bodyImgs.length === 0) warn('long guide with only a cover; add a diagram in the body');
 
   // Trust (E-E-A-T)
   if (!fm.author || GENERIC_AUTHORS.test(String(fm.author).trim())) {

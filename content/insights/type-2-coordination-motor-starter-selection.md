@@ -22,6 +22,9 @@ faq:
   - q: 'What should the overload be set to in a star-delta starter?'
     a: 'When the relay is in the delta (phase) circuit, set it to 0.58 × motor full-load current. For a 22 kW motor with a 41 A full-load current, that is about 24 A.'
 excerpt: 'What Type-1 and Type-2 coordination mean under IEC 60947-4-1, and a step-by-step method to pick a matched MCCB, contactor and overload relay for any motor.'
+cover: /insights/type-2-coordination-motor-starter-selection/type-2-feeder.svg
+coverAlt: 'Two Type-2 coordinated combinations for a 7.5 kW, 415 V motor with 15.5 A full-load current on a 50 kA bus. Route A: ABB MS132-16 manual motor starter (10 to 16 A) with A30 contactor. Route B: XT2S160 MA 20 MCCB, A30 contactor and TA25DU19 overload relay (13 to 19 A).'
+coverCaption: 'Two Type-2 coordinated combinations for a 7.5 kW motor, from the ABB table: the MMS route and the MCCB plus overload relay route.'
 tags:
   - Type-2 Coordination
   - Motor Starter
@@ -122,6 +125,11 @@ On both routes you set the overload to the motor's FLC, here 15.5 A. If the name
 In a star-delta starter the overload relay is normally wired in the delta (motor phase) circuit, not the line. Phase current in delta is line current divided by √3, so:
 
 **Overload setting = 0.58 × motor FLC**
+
+<figure>
+  <img src="/insights/type-2-coordination-motor-starter-selection/star-delta-overload.svg" alt="Star-delta starter: MCCB, line contactor KM1, overload relay, motor windings, delta contactor KM2 and star contactor KM3. The overload relay carries phase current, so it is set to 0.58 times motor full-load current: about 24 A for a 22 kW motor with 41 A full-load current. KM1 and KM2 carry about 58% of line current; KM3 about 33%, only while starting." width="800" height="450" loading="lazy" />
+  <figcaption>The overload relay sits in the delta circuit and carries phase current, so it is set to 0.58 × FLC.</figcaption>
+</figure>
 
 For a 22 kW motor with an FLC of 41 A, set the overload to about 24 A, not 41 A. Setting it to the full line current is one of the most common commissioning mistakes, and it leaves the motor effectively unprotected against overload.
 

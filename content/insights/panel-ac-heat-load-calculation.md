@@ -21,6 +21,9 @@ faq:
   - q: 'Should I oversize a panel AC to be safe?'
     a: 'Round up to the next standard size, but don''t oversize wildly. A unit far too large cycles on and off rapidly, which shortens its life and can cause condensation inside the panel.'
 excerpt: 'A step-by-step method to calculate control panel heat load from surface area, material, temperatures and internal losses, with a worked example.'
+cover: /insights/panel-ac-heat-load-calculation/panel-heat-balance.svg
+coverAlt: 'Worked example: an 800 by 2,000 by 600 mm painted steel VFD panel at 45 degrees C outside and 35 degrees C inside. Internal load Qi is 1,200 W (about 900 W from a 30 kW VFD plus 300 W of PLC, power supply and switchgear). Wall gain Qs = 5.5 x 6.56 m2 x 10 = 361 W. Total (361 + 1,200) x 1.20 = 1,873 W, so choose a 2.5 kW panel air conditioner.'
+coverCaption: 'The worked example as a heat balance: 361 W through the walls plus 1,200 W inside, with a 20% margin, needs a 2.5 kW panel AC.'
 tags:
   - Panel AC
   - Heat Load Calculation

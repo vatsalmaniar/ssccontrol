@@ -82,6 +82,8 @@
 .ins-featured:hover{background:var(--surface-hover);}
 .ins-featured-media{min-height:320px;background:var(--surface);}
 .ins-featured-media img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Diagrams are shown whole (cropping cuts off labels); their own background fills the space. */
+.ins-featured-media img[src$=".svg"],.ins-card-media img[src$=".svg"]{object-fit:contain;background:#f5f5f7;}
 .ins-featured-body{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;}
 .ins-featured-body h2{font-family:var(--font-sans);font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.03em;line-height:1.15;color:var(--ink);margin-bottom:14px;}
 .ins-featured:hover .ins-featured-body h2{color:var(--link);}
@@ -107,6 +109,19 @@
 .ins-summary li{margin-bottom:8px;}
 .ins-summary li:last-child{margin-bottom:0;}
 
+/* Products in this guide: picture cards linking to the product range */
+.ins-products{margin:56px 0 0;}
+.ins-products h2{font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-0.03em;line-height:1.2;color:var(--ink);margin:0 0 20px;}
+.ins-prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
+.ins-prod{display:flex;flex-direction:column;background:var(--surface);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);}
+.ins-prod:hover{background:var(--surface-hover);}
+.ins-prod-img{aspect-ratio:4 / 3;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;}
+.ins-prod-img img{max-width:100%;max-height:100%;object-fit:contain;}
+.ins-prod-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;}
+.ins-prod-brand{font-size:13px;color:var(--ink-2);}
+.ins-prod-name{font-size:16px;font-weight:600;line-height:1.3;}
+.ins-prod-more{font-size:14px;color:var(--link);margin-top:4px;}
+
 /* FAQ at the foot of the post (mirrors FAQPage JSON-LD) */
 .ins-faq{margin:56px 0 0;}
 .ins-faq h2{font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-0.03em;line-height:1.2;color:var(--ink);margin:0 0 20px;}
@@ -115,7 +130,7 @@
 .ins-faq-item p{font-size:17px;line-height:1.55;color:var(--ink-2);margin:0;}
 
 .ins-cover{margin:0 0 40px;}
-.ins-cover img{width:100%;border-radius:22px;display:block;}
+.ins-cover img{width:100%;height:auto;border-radius:22px;display:block;}
 .ins-cover figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center;line-height:1.45;}
 
 .ins-body{font-size:19px;line-height:1.6;letter-spacing:-0.01em;color:var(--ink);}
@@ -134,7 +149,7 @@
 .ins-body td{color:var(--ink-2);}
 .ins-body blockquote{margin:0 0 24px;padding:16px 20px;background:var(--surface);border-radius:14px;font-size:17px;color:var(--ink-2);}
 .ins-body blockquote p:last-child{margin-bottom:0;}
-.ins-body figure img,.ins-body img{width:100%;border-radius:22px;display:block;}
+.ins-body figure img,.ins-body img{width:100%;height:auto;border-radius:22px;display:block;}
 .ins-body figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center;}
 .ins-body blockquote{
   border-left:3px solid var(--action);

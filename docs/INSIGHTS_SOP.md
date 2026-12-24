@@ -26,8 +26,12 @@ the questions engineers ask *before* and *after* buying.
 2. Can it link to at least one of our product pages, and ideally a tool?
 3. Can our engineers say something specific: a worked example, a real number, a common mistake?
 
-**Cadence:** 2 posts a month. Steady beats a burst. A batch of 12 at once reads as a content dump
-and can't be properly reviewed.
+**Cadence: 1 post a day during the build-up** (late Dec 2026 to late Jan 2027, about 30 posts),
+**then 2 a week.** Rules that keep daily publishing safe:
+- Only publish from a buffer of **at least 5 reviewed drafts**. If the buffer runs out, skip the day;
+  never publish an unchecked post to keep a streak.
+- One post, one question. Check `/insights` before writing so two posts never answer the same thing.
+- Same bar every day: the checker passes, an engineer has read it, the worked example adds up.
 
 ## 2. Write it: structure that search engines and AI can lift
 
@@ -50,7 +54,7 @@ copied out on its own and still be right.
 9. **FAQ (`faq`)**: at least 3 questions people actually ask, answered in under 80 words each.
    Rendered on the page and as FAQ structured data. Don't repeat the takeaways word for word.
 10. **End with an action**: the tool, the product page, and `/contact` (for a quote, use
-    `/contact/?type=product&product=ABB+MCCB`, which opens the enquiry form pre-filled).
+    `/enquiry/?brand=abb&product=ABB+MCCB`, which opens the enquiry form with the brand and product filled in).
 
 Length: guides usually run 800 to 2,000 words. Complete beats long.
 
@@ -84,7 +88,55 @@ Length: guides usually run 800 to 2,000 words. Complete beats long.
 - Internal links are site paths (`/tools/vfd`), never full URLs. The checker rejects broken ones.
 - Link out to standards bodies or manufacturer manuals only when it genuinely helps the reader.
 
-## 6. House rules
+## 6. Images: every guide gets a diagram
+
+A wall of text loses readers, and images bring their own traffic: Google Images, bigger cards in
+Discover and on LinkedIn, and AI answers that show a picture. But only the right kind helps.
+
+**Use (best first):**
+1. **An original diagram of the post's own worked example**: a single-line diagram, a chart of
+   the ratings, a heat-balance sketch. It's unique to us, it gets linked and cited, and it
+   explains faster than text. Every guide needs one as its `cover`.
+2. **Real photos**: our stock, our team, a panel we built, an award. Real beats polished.
+3. **Product images** appear automatically: any product page in `related` or linked in the body
+   shows as a picture card under "Products in this guide". No work needed.
+
+**Never use:** stock photos of people pointing at screens, AI-generated "engineering" pictures
+(they get details wrong and readers notice), or screenshots of manufacturer catalogues.
+
+**How to make a diagram:**
+- 800 × 450 (16:9), SVG preferred, otherwise PNG. Light grey background, navy lines, the
+  site's existing diagrams in `public/insights/*/` are the style to copy. Text no smaller than
+  14 px at that size, so it stays readable on a phone. Put `ssccontrol.com` small in a corner.
+- The numbers in the diagram must be the numbers in the post (and the tool).
+- Save it as `public/insights/<post-slug>/<what-it-shows>.svg`, e.g. `vfd-duty-ratings.svg`.
+  The file name is read by search engines, so describe the content.
+- Like a draft post, **don't commit the image until the post is published**: anything in
+  `public/` is live on the website.
+
+**Alt text and captions do the SEO and AI work.** Search engines and AI assistants can't read
+the picture; they read these:
+- `coverAlt` / `alt`: describe what the image shows, **with the key numbers**, in one or two
+  sentences. ("The same FR-A840-00470 drive is rated 22 kW at light duty but 18.5 kW at normal
+  duty...") Not "diagram" or "image of VFD".
+- `coverCaption` / `<figcaption>`: one short sentence a reader sees: the point of the picture.
+
+**In the body**, add a second diagram where it helps a long section, with a figure block:
+
+```html
+<figure>
+  <img src="/insights/<slug>/<name>.svg" alt="<full description with numbers>" width="800" height="450" loading="lazy" />
+  <figcaption>One-sentence point of the picture.</figcaption>
+</figure>
+```
+
+Leave a blank line before and after the block. Don't use markdown `![]()` images: they have no
+caption or size.
+
+**Share image:** every post automatically gets a branded card with its title and byline for
+LinkedIn, WhatsApp and X. Nothing to do.
+
+## 7. House rules
 
 - Avoid "clients" and "customers": say "businesses", "plants", "the industries we serve", "OEMs
   and panel builders".
@@ -94,7 +146,7 @@ Length: guides usually run 800 to 2,000 words. Complete beats long.
   temperatures, IS/IEC standards.
 - Be plain and practical. No hype ("cutting-edge", "world-class", "revolutionary").
 
-## 7. Frontmatter reference
+## 8. Frontmatter reference
 
 | Field | Required | Notes |
 |---|---|---|
@@ -110,14 +162,16 @@ Length: guides usually run 800 to 2,000 words. Complete beats long.
 | `summary` | guides | 3 to 5 key takeaways. |
 | `faq` | guides | 3 or more `q` / `a` pairs. |
 | `tags` | yes | 3 to 8. |
-| `cover` / `coverAlt` | no | Image in `public/insights/<slug>/`. Alt text describes the image. |
+| `cover` | guides | Lead diagram or photo, `public/insights/<slug>/...`. Shown on the post and its card. |
+| `coverAlt` | with cover | What the image shows, with the key numbers. |
+| `coverCaption` | no | One visible sentence under the image (falls back to `coverAlt`). |
 | `related` | yes | `label` + `href` site paths. |
 | `featured` | no | Pins the post at the top of `/insights`. |
 
 The **file name is the URL**: `vfd-sizing-guide.md` → `/insights/vfd-sizing-guide/`. Use 3 to 7
 lowercase keyword words. **Never rename a published post**: that breaks its URL and its rankings.
 
-## 8. Publish checklist
+## 9. Publish checklist
 
 1. Write the file with `draft: true`. **Don't commit it yet:** the GitHub repo is public, so a
    committed draft can be read there before it is reviewed. Drafts stay on your machine until step 7.
@@ -133,7 +187,7 @@ lowercase keyword words. **Never rename a published post**: that breaks its URL 
 8. After it's live: request indexing for the URL in Google Search Console, and share it on
    LinkedIn.
 
-## 9. What the site does automatically (don't do by hand)
+## 10. What the site does automatically (don't do by hand)
 
 - Article structured data (`TechArticle` for guides, `NewsArticle` for news), linked to the
   company entity, with author, reviewer and dates.
@@ -142,7 +196,7 @@ lowercase keyword words. **Never rename a published post**: that breaks its URL 
 - The post's title, takeaways and FAQ in `/llms-full.txt` and its link in `/llms.txt`, for AI
   assistants.
 
-## 10. Keep posts alive
+## 11. Keep posts alive
 
 - Every 6 months, re-read guides that touch prices, models or standards. Update and set `updated`.
 - When a product range changes (a new series, a discontinued model), update the guides that

@@ -21,6 +21,9 @@ faq:
   - q: 'Do I need a braking resistor?'
     a: 'If the load decelerates quickly or overhauls the motor, such as a lowering hoist or a large flywheel, the drive can trip on overvoltage without a braking resistor or regenerative unit.'
 excerpt: 'How to size a variable frequency drive using motor current, duty rating and derating rather than motor kW alone, with Mitsubishi FR-A840 examples.'
+cover: /insights/vfd-sizing-guide/vfd-duty-ratings.svg
+coverAlt: 'The same FR-A840-00470 drive is rated 22 kW and 47 A at super light duty, 22 kW and 43 A at light duty, but only 18.5 kW and 38 A at normal duty. A 22 kW conveyor needing normal duty therefore needs the FR-A840-00620, rated 22 kW and 44 A at normal duty.'
+coverCaption: 'The same drive is rated lower at normal duty, so a 22 kW conveyor needs the next frame up.'
 tags:
   - VFD
   - Inverter

@@ -9,6 +9,9 @@ author: '<Full name>'
 authorRole: '<Job title, e.g. Application Engineer, Drives>'
 reviewedBy: '<Full name of reviewing engineer>'
 excerpt: '<120 to 160 characters: what the reader will be able to do after reading.>'
+cover: /insights/<slug>/<what-it-shows>.svg # 800 x 450 diagram of the worked example
+coverAlt: '<What the image shows, with the key numbers, in 1 to 2 sentences.>'
+coverCaption: '<One short sentence: the point of the picture.>'
 summary:
   - '<Takeaway 1: the direct answer, one sentence, under 35 words.>'
   - '<Takeaway 2: the key rule or formula.>'
@@ -55,6 +58,11 @@ related:
 
 <Values that match our tool exactly. Show the arithmetic.>
 
+<figure>
+  <img src="/insights/<slug>/<name>.svg" alt="<full description with the numbers>" width="800" height="450" loading="lazy" />
+  <figcaption><One-sentence point of the picture.></figcaption>
+</figure>
+
 ## Common mistakes
 
 - **<Mistake>.** <Why it's wrong and what to do instead.>
@@ -62,4 +70,4 @@ related:
 ## Use the <tool name>
 
 <One line on the tool, linked: [VFD Selection Tool](/tools/vfd).> For anything outside it,
-[send us the details](/contact/?type=product&product=<Product+name>) and our team will help.
+[send us the details](/enquiry/?brand=<brand-slug>&product=<Product+name>) and our team will help.

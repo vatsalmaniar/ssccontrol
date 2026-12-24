@@ -5,6 +5,9 @@ date: 2026-11-30
 category: Technical Guides
 author: SSC Control Technical Team
 excerpt: 'How panel builders can turn a standard LT, MCC or PCC panel into a cloud-connected smart panel using a Mitsubishi GOC43, Modbus and MQTT, without a separate IoT gateway.'
+cover: /insights/convert-lt-panel-to-smart-iot-panel-goc/goc43-smart-panel.svg
+coverAlt: 'Energy meters over Modbus RTU on RS-485, breaker status and trip contacts, and motor running and overload contacts feed a Mitsubishi GOC43 (HMI, PLC and soft gateway). A GC-MODEM-40 4G LTE module publishes the data over MQTT 3.1.1 with TLS 1.2 on port 8883 to an MQTT broker, which feeds a cloud dashboard.'
+coverCaption: 'The data path of a GOC43 smart panel: meters and contacts in, MQTT to the cloud over 4G.'
 summary:
   - 'A smart panel collects energy, breaker status, trips and run hours inside the panel and sends them to a cloud dashboard, so the plant can monitor it remotely.'
   - 'A Mitsubishi GOC43 combines HMI, PLC logic and a soft gateway in one door-mounted unit, replacing the separate PLC, HMI and IoT gateway of a traditional build.'

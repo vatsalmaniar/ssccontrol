@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import '../insights.css';
 import { getPost, getPostSlugs, getRelatedPosts, formatDate } from '@/lib/insights';
 import JsonLd from '@/components/JsonLd';
+import { PRODUCT_PAGES } from '@/data/products';
+import { getBrand } from '@/data/brands';
 import { COMPANY } from '@/data/site';
 import { ORG_ID, WEBSITE_ID, orgRef, graph, breadcrumbNode } from '@/lib/schema';
 
@@ -11,6 +13,35 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 const SITE_URL = 'https://www.ssccontrol.com';
+
+// Product pages a post links to (frontmatter `related` first, then body links),
+// shown as picture cards so readers can go straight to the range.
+const PRODUCT_LINK = /^\/partners\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
+function productsInPost(post) {
+  const hrefs = [
+    ...post.related.map((r) => r.href),
+    ...[...post.markdown.matchAll(/\]\((\/partners\/[^)\s#?]+)\)/g)].map((m) => m[1]),
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const href of hrefs) {
+    const m = PRODUCT_LINK.exec(href);
+    if (!m) continue;
+    const key = `${m[1]}/${m[2]}`;
+    const page = PRODUCT_PAGES[key];
+    const brand = getBrand(m[1]);
+    if (!page || !brand || !page.heroImage || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      href: `/partners/${key}`,
+      brand: brand.name,
+      category: page.category,
+      name: `${brand.name} ${page.category}`,
+      image: page.heroImage,
+    });
+  }
+  return out.slice(0, 4);
+}
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -22,7 +53,6 @@ export async function generateMetadata({ params }) {
   if (!post) return {};
 
   const url = `/insights/${slug}`;
-  const image = post.cover ? `${SITE_URL}${post.cover}` : undefined;
 
   return {
     title: post.metaTitle,
@@ -37,13 +67,11 @@ export async function generateMetadata({ params }) {
       publishedTime: post.date,
       authors: [post.author],
       tags: post.tags,
-      ...(image ? { images: [{ url: image, alt: post.coverAlt }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: post.metaTitle,
       description: post.excerpt,
-      ...(image ? { images: [image] } : {}),
     },
   };
 }
@@ -56,6 +84,7 @@ export default async function InsightPost({ params }) {
   const related = getRelatedPosts(slug, post.category);
 
   const url = `${SITE_URL}/insights/${slug}/`;
+  const products = productsInPost(post);
   // Guides are technical articles; announcements are news.
   const articleType =
     post.category === 'Technical Guides' ? 'TechArticle' : post.category === 'News & Awards' ? 'NewsArticle' : 'Article';
@@ -78,7 +107,10 @@ export default async function InsightPost({ params }) {
       description: post.excerpt,
       datePublished: post.date,
       dateModified: post.updated || post.date,
-      ...(post.cover ? { image: [`${SITE_URL}${post.cover}`] } : {}),
+      image: [...(post.cover ? [`${SITE_URL}${post.cover}`] : []), `${url}opengraph-image`],
+      ...(products.length
+        ? { mentions: products.map((p) => ({ '@type': 'Product', name: p.name, url: `${SITE_URL}${p.href}/` })) }
+        : {}),
       author,
       ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy, worksFor: orgRef } } : {}),
       publisher: {
@@ -167,8 +199,8 @@ export default async function InsightPost({ params }) {
 
         {post.cover && (
           <figure className="ins-cover">
-            <img src={post.cover} alt={post.coverAlt} />
-            <figcaption>{post.coverAlt}</figcaption>
+            <img src={post.cover} alt={post.coverAlt} width={800} height={450} />
+            <figcaption>{post.coverCaption}</figcaption>
           </figure>
         )}
 
@@ -183,6 +215,26 @@ export default async function InsightPost({ params }) {
                 <p>{f.a}</p>
               </div>
             ))}
+          </section>
+        )}
+
+        {products.length > 0 && (
+          <section className="ins-products" aria-labelledby="products-heading">
+            <h2 id="products-heading">Products in this guide</h2>
+            <div className="ins-prod-grid">
+              {products.map((p) => (
+                <Link key={p.href} href={p.href} className="ins-prod">
+                  <div className="ins-prod-img">
+                    <img src={p.image} alt={p.name} loading="lazy" />
+                  </div>
+                  <div className="ins-prod-body">
+                    <span className="ins-prod-brand">{p.brand}</span>
+                    <span className="ins-prod-name">{p.category}</span>
+                    <span className="ins-prod-more">View the range &rarr;</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </section>
         )}
 
