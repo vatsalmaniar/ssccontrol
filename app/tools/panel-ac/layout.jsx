@@ -1,13 +1,14 @@
+import { withOg } from '@/lib/og';
 import JsonLd from '@/components/JsonLd';
 import { TOOLS } from '@/lib/llms';
 import { graph, breadcrumbNode, toolNode, abs } from '@/lib/schema';
 import { TOOL_INFO } from '@/data/tool-info';
 
-export const metadata = {
+export const metadata = withOg({
   alternates: { canonical: '/tools/panel-ac' },
   title: 'Panel AC Selection Tool',
   description: 'Free tool: calculate the heat load of your electrical enclosure and get the right panel air-conditioner rating.',
-};
+});
 const tool = TOOLS[1];
 const ld = graph(
   breadcrumbNode([

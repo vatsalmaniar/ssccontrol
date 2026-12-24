@@ -1,14 +1,15 @@
+import { withOg } from '@/lib/og';
 import './enquiry.css';
 import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
 import EnquiryClient from './EnquiryClient';
 
-export const metadata = {
+export const metadata = withOg({
   alternates: { canonical: '/enquiry' },
   title: 'Product Enquiry',
   description:
     'Send a product enquiry in four quick steps: Mitsubishi Electric, ABB, Schmersal, nVent Hoffman, Hicool and more. Our team replies within 2 business hours.',
-};
+});
 
 const ld = graph(
   breadcrumbNode([

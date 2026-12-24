@@ -176,12 +176,12 @@ const mitsubishi = {
   protocolsSub: 'Open, high-speed industrial network protocols connecting controllers, drives and field devices across every level of the factory.',
   protocols: [
     {
-      logo: 'https://www.mitsubishielectric.com/fa/products/cnt/ssc/common/img_logo/logo_cclink_ie_tsn.svg',
+      logo: '/products/mitsubishi/logo-cclink-ie-tsn.webp',
       name: 'CC-Link IE TSN',
       desc: 'Ethernet-based open integrated network enabling seamless communication between the IT system and the shop floor.',
     },
     {
-      logo: 'https://www.mitsubishielectric.com/fa/products/cnt/ssc/common/img_logo/logo_cclink_ie_field.svg',
+      logo: '/products/mitsubishi/logo-cclink-ie-field.webp',
       name: 'CC-Link IE Field Network',
       desc: 'High-speed I/O control, distributed control, synchronous motion and safety control, all on one Ethernet-based open field network using flexible twisted-pair cable.',
     },
@@ -191,7 +191,7 @@ const mitsubishi = {
       desc: 'Easier network integration with a software-based cyclic communications stack, no dedicated ASIC required, using SLMP for seamless connectivity across all levels of manufacturing.',
     },
     {
-      logo: 'https://www.mitsubishielectric.com/fa/products/cnt/ssc/common/img_logo/logo_sscnet3h.svg',
+      logo: '/products/mitsubishi/logo-sscnet3h.webp',
       name: 'SSCNET III/H',
       desc: 'High-speed, high-performance and high-reliability servo system controller network using optical fiber cable, extendable over long distances.',
     },

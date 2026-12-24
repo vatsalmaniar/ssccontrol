@@ -1,15 +1,16 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import AboutNav from '@/components/AboutNav';
 import Timeline from '@/components/Timeline';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Our Heritage, 60 Years Since 1966',
   alternates: { canonical: '/about/heritage' },
   description:
     'The SSC Control story, from a 1966 founding in Ludhiana to a future-ready engineering company. Six decades of milestones and the Maniar family legacy.',
-};
+});
 
 export default function HeritagePage() {
   return (

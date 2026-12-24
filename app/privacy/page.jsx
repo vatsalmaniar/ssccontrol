@@ -1,11 +1,12 @@
+import { withOg } from '@/lib/og';
 import './privacy.css';
 import CadBackdrop from '@/components/CadBackdrop';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Privacy Policy',
   alternates: { canonical: '/privacy' },
   description: 'How SSC Control Pvt Ltd collects, uses, and protects your information.',
-};
+});
 
 export default function PrivacyPage() {
   return (

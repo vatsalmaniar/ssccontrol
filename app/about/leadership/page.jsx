@@ -1,14 +1,15 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import AboutNav from '@/components/AboutNav';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Leadership Team',
   alternates: { canonical: '/about/leadership' },
   description:
     'Meet the leadership team driving SSC Control forward, three generations of the Maniar family building India\'s trusted engineering partner.',
-};
+});
 
 export default function LeadershipPage() {
   return (

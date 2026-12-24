@@ -11,7 +11,7 @@ export const COMPANY = {
   blurb:
     'Leading industrial automation, safety solutions, and electrical distribution for over 60 years. Your link to excellence.',
   social: {
-    instagram: 'http://instagram.com/ssc.control',
+    instagram: 'https://www.instagram.com/ssc.control',
     linkedin: 'https://www.linkedin.com/company/ssc-control/',
   },
 };

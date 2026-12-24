@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -5,12 +6,12 @@ import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Robotics Solutions',
   alternates: { canonical: '/solutions/robotics' },
   description:
     'Mitsubishi MELFA robots and Sensopart vision: application study, robot selection, cell design, programming and commissioning, by SSC Control.',
-};
+});
 
 const CHK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

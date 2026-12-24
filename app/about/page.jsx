@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './about.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -6,12 +7,12 @@ import CountUp from '@/components/CountUp';
 import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'About Us, Company Overview',
   alternates: { canonical: '/about' },
   description:
     "SSC Control Pvt Ltd, 60 years of engineering excellence. India's trusted partner in electrical, automation and engineering solutions.",
-};
+});
 
 const STATS = [
   { n: 60, suffix: '+', label: 'Years of Trust' },

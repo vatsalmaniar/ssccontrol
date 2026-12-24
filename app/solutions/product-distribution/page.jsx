@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -6,12 +7,12 @@ import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 import { brands } from '@/data/brands';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Product Distribution Solutions',
   alternates: { canonical: '/solutions/product-distribution' },
   description:
     'Genuine Mitsubishi and ABB switchgear, Schmersal, nVent Hoffman, Connectwell, Hicool and more for OEMs and panel builders, with selection support.',
-};
+});
 
 const CHECK = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

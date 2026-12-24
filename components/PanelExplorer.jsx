@@ -680,8 +680,16 @@ export default function PanelExplorer({ set = 'panels' }) {
     const el = stageRef.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '300px' });
-    io.observe(el);
-    return () => io.disconnect();
+    // Building the 3D model keeps a phone busy, so there it waits for the first touch or scroll
+    // (or 6 seconds). The page answers taps straight away.
+    if (!window.matchMedia('(max-width: 899px)').matches) { io.observe(el); return () => io.disconnect(); }
+    const evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    let timer = 0;
+    const off = () => { clearTimeout(timer); evs.forEach((n) => window.removeEventListener(n, start)); };
+    function start() { off(); io.observe(el); }
+    evs.forEach((n) => window.addEventListener(n, start, { passive: true }));
+    timer = setTimeout(start, 6000);
+    return () => { off(); io.disconnect(); };
   }, []);
 
   useEffect(() => {

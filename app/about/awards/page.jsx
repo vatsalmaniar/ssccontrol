@@ -1,15 +1,16 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../about.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import AboutNav from '@/components/AboutNav';
 import AwardsShowcase from '@/components/AwardsShowcase';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Awards & Recognitions',
   alternates: { canonical: '/about/awards' },
   description:
     'Awards SSC Control has won from Mitsubishi Electric, Schmersal, nVent Hoffman, Hicool and other principals for sales performance and partnership.',
-};
+});
 
 export default function AwardsPage() {
   return (

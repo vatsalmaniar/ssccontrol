@@ -1,8 +1,6 @@
 // Detailed product pages, keyed by `${brandSlug}/${productSlug}`.
 // Rendered at /partners/<brand>/<product> by components/ProductDetail.jsx.
 
-const PLC_IMG = 'https://www.mitsubishielectric.com/fa/products/cnt/plc/img';
-
 export const PRODUCT_PAGES = {
   'mitsubishi/plc': {
     brandSlug: 'mitsubishi',
@@ -14,7 +12,7 @@ export const PRODUCT_PAGES = {
     tagline: 'The MELSEC Series takes control to the next level.',
     intro:
       "Mitsubishi Electric's MELSEC Series offers one of the industry's widest lineups of programmable logic controllers and network systems, engineered for every scale of automation, from compact standalone machines to large, plant-wide control systems. As an authorised channel partner, SSC Control supplies the complete MELSEC PLC range with genuine products, full manufacturer warranty, competitive pricing and expert pre-sales and after-sales technical support.",
-    heroImage: `${PLC_IMG}/thumbnail-iqr.jpg`,
+    heroImage: '/products/mitsubishi/plc-melsec-iq-r-series.webp',
     seriesLabel: 'MELSEC Lineup',
     seriesTitle: 'A PLC for Every Scale of Automation',
     series: [
@@ -23,42 +21,42 @@ export const PRODUCT_PAGES = {
         tag: 'Flagship / Large-Scale',
         desc: 'The next-generation flagship platform, bringing sequence, motion, safety, process and information control together on a single high-performance base for large and complex systems.',
         features: ['High-speed multi-CPU base', 'Built-in security & CC-Link IE TSN', 'Motion, safety & process integrated'],
-        image: `${PLC_IMG}/thumbnail-iqr.jpg`,
+        image: '/products/mitsubishi/plc-melsec-iq-r-series.webp',
       },
       {
         name: 'MELSEC iQ-F Series',
         tag: 'Compact / Next-Gen',
         desc: 'A next-generation compact controller (FX5) packed with built-in functions, positioning, analog, high-speed counters, Ethernet and security, in a small, scalable footprint.',
         features: ['Built-in positioning & analog I/O', 'Integrated Ethernet & security', 'Compact and scalable'],
-        image: `${PLC_IMG}/thumbnail-iqf.jpg`,
+        image: '/products/mitsubishi/plc-melsec-iq-f-series.webp',
       },
       {
         name: 'MELSEC-Q Series',
         tag: 'High-Speed Modular',
         desc: 'A high-speed, high-accuracy modular PLC with all-round data processing, proven across demanding mid-to-large applications with an extensive module lineup.',
         features: ['High-speed processing', 'Multi-CPU configuration', 'Rich module ecosystem'],
-        image: `${PLC_IMG}/thumbnail-q.jpg`,
+        image: '/products/mitsubishi/plc-melsec-q-series.webp',
       },
       {
         name: 'MELSEC-L Series',
         tag: 'Standard / Rackless',
         desc: 'A useful, handy rackless standard model that realises diverse control in a flexible, space-saving build, with a built-in display and CC-Link.',
         features: ['Rackless, space-saving', 'Built-in display & CC-Link', 'Flexible I/O expansion'],
-        image: `${PLC_IMG}/thumbnail-l.jpg`,
+        image: '/products/mitsubishi/plc-melsec-l-series.webp',
       },
       {
         name: 'MELSEC-F (FX) Series',
         tag: 'Micro / Cost-Effective',
         desc: 'A cost-effective compact micro-PLC for machine and standalone control, proven, reliable and quick to deploy across a wide range of I/O.',
         features: ['Compact micro-PLC', 'Wide I/O range', 'Cost-effective & reliable'],
-        image: `${PLC_IMG}/thumbnail-f.jpg`,
+        image: '/products/mitsubishi/plc-melsec-f-fx-series.webp',
       },
       {
         name: 'MELSEC-QS / WS Series',
         tag: 'Safety PLC',
         desc: 'Dedicated safety controllers that ensure shop-floor safety with certified functional safety up to SIL3 / PLe and CC-Link IE Safety connectivity.',
         features: ['Certified functional safety', 'SIL3 / PLe', 'CC-Link IE Safety'],
-        image: `${PLC_IMG}/thumbnail-qsws.jpg`,
+        image: '/products/mitsubishi/plc-melsec-qs-ws-series.webp',
       },
     ],
     highlights: [
@@ -80,7 +78,7 @@ export const PRODUCT_PAGES = {
     tagline: 'The art of design and manufacturing, brought to your operators.',
     intro:
       "Mitsubishi Electric's GOT (Graphic Operation Terminal) series delivers a comprehensive HMI lineup for every production-floor requirement, from simple, cost-effective panels to high-performance multi-touch terminals with seamless connectivity to PLCs, drives, motion and IT systems. SSC Control supplies the full GOT range with genuine products, full manufacturer warranty, competitive pricing and expert technical support.",
-    heroImage: 'https://www.mitsubishielectric.com/fa/products/hmi/got/img/products_thumbnail_got_got2000.jpg',
+    heroImage: '/products/mitsubishi/hmi-got2000-series.webp',
     seriesLabel: 'GOT Lineup',
     seriesTitle: 'A GOT for Every Application',
     series: [
@@ -89,21 +87,21 @@ export const PRODUCT_PAGES = {
         tag: 'Flagship HMI',
         desc: 'The flagship GOT family, high-performance graphic operation terminals (GT27, GT25, GT23 and GT21 models) with vivid multi-touch displays, fast response and broad connectivity to PLCs, drives and networks.',
         features: ['GT27 / GT25 / GT23 / GT21 models', 'Multi-touch, high-resolution displays', 'Direct PLC, drive & network connectivity'],
-        image: 'https://www.mitsubishielectric.com/fa/products/hmi/got/img/products_thumbnail_got_got2000.jpg',
+        image: '/products/mitsubishi/hmi-got2000-series.webp',
       },
       {
         name: 'GOT3000 Series',
         tag: 'Established',
         desc: 'The established GOT3000 generation, connecting people, systems and IT infrastructure with refined, proven technology across a wide range of screen sizes.',
         features: ['Wide range of screen sizes', 'Proven, reliable platform', 'Broad device compatibility'],
-        image: 'https://www.mitsubishielectric.com/fa/products/hmi/got/img/products_thumbnail_got_got3000.jpg',
+        image: '/products/mitsubishi/hmi-got3000-series.webp',
       },
       {
         name: 'GOT SIMPLE (GS) Series',
         tag: 'Entry / Simple',
         desc: 'Simple, dependable HMIs that are easy to use yet powerful, ideal for compact machines and cost-sensitive applications without compromising on reliability.',
         features: ['Simple operation, easy setup', 'Powerful performance', 'High reliability, compact body'],
-        image: 'https://www.mitsubishielectric.com/fa/products/hmi/got/img/products_thumbnail_got_gotsimple.jpg',
+        image: '/products/mitsubishi/hmi-got-simple-gs-series.webp',
       },
     ],
     highlights: [
@@ -148,7 +146,7 @@ export const PRODUCT_PAGES = {
           "Broad motor range",
           "SSCNET III/H"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/servo/items/assets/img/04lp3j4_s001.jpg"
+        "image": "/products/mitsubishi/servo-mr-j4-series.webp"
       },
       {
         "name": "MR-JET Series",
@@ -159,7 +157,7 @@ export const PRODUCT_PAGES = {
           "Quick setup",
           "Cost-effective"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/servo/items/assets/img/mr_jet_lineup_1.png"
+        "image": "/products/mitsubishi/servo-mr-jet-series.webp"
       },
       {
         "name": "MR-JE Series",
@@ -170,7 +168,7 @@ export const PRODUCT_PAGES = {
           "Dependable performance",
           "General-purpose"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/servo/items/assets/img/04lp3je_s001.jpg"
+        "image": "/products/mitsubishi/servo-mr-je-series.webp"
       }
     ],
     "highlights": [
@@ -227,7 +225,7 @@ export const PRODUCT_PAGES = {
           "Built-in PID",
           "Fan / pump focused"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_f/img/img_mv-1.png"
+        "image": "/products/mitsubishi/inverter-fr-f800-series.webp"
       },
       {
         "name": "FR-E800 Series",
@@ -238,7 +236,7 @@ export const PRODUCT_PAGES = {
           "Predictive maintenance",
           "Compact, high-function"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_e/img/img_mv-1.png"
+        "image": "/products/mitsubishi/inverter-fr-e800-series.webp"
       },
       {
         "name": "FR-D800 Series",
@@ -249,7 +247,7 @@ export const PRODUCT_PAGES = {
           "Compact standard",
           "Wide capacity range"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_d/img/img_mv-1.png"
+        "image": "/products/mitsubishi/inverter-fr-d800-series.webp"
       },
       {
         "name": "FR-CS80 Series",
@@ -260,7 +258,7 @@ export const PRODUCT_PAGES = {
           "Essential control",
           "Most cost-effective"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_cs/img/img_mv-1.png"
+        "image": "/products/mitsubishi/inverter-fr-cs80-series.webp"
       }
     ],
     "highlights": [
@@ -317,7 +315,7 @@ export const PRODUCT_PAGES = {
           "Fast cycle times",
           "Compact footprint"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/rbt/robot/items/horizontal/img/lp3_rhfr.png"
+        "image": "/products/mitsubishi/robots-rh-series.webp"
       },
       {
         "name": "MELFA ASSISTA",
@@ -328,7 +326,7 @@ export const PRODUCT_PAGES = {
           "Code-free setup",
           "Flexible redeployment"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/rbt/assista/assets/img/assista-collaborative-robot-thumbnail.ashx"
+        "image": "/products/mitsubishi/robots-melfa-assista.webp"
       },
       {
         "name": "CR800 Controller",
@@ -339,7 +337,7 @@ export const PRODUCT_PAGES = {
           "iQ Platform integration",
           "Advanced safety"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/specimg/prodimg/ROBOT/MDA501100006/s_cr800d.jpg"
+        "image": "/products/mitsubishi/robots-cr800-controller.webp"
       }
     ],
     "highlights": [
@@ -385,7 +383,7 @@ export const PRODUCT_PAGES = {
           "Advanced synchronised motion",
           "High axis count"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/cnt/ssc/pmerit/assets/iq-r-motion-module.ashx?h=372&w=660&la=en&hash=AB4BD121795F9790B24CD3BD7E41BD84"
+        "image": "/products/mitsubishi/motion-melsec-iq-r-motion.webp"
       },
       {
         "name": "Simple Motion",
@@ -396,7 +394,7 @@ export const PRODUCT_PAGES = {
           "Synchronous & cam control",
           "PLC-integrated"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/cnt/ssc/pmerit/assets/iq-r-simple-motion.ashx?h=372&w=660&la=en&hash=BD4CC1092D14150D9693653C0FA4D2F3"
+        "image": "/products/mitsubishi/motion-simple-motion.webp"
       },
       {
         "name": "Standalone Motion",
@@ -440,7 +438,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Modular I/O",
     "tagline": "Flexible, high-density I/O for any control architecture.",
     "intro": "Mitsubishi Electric's MELSEC modular I/O extends iQ-R and iQ-F PLCs with a comprehensive range of digital, analog, temperature, counter and network modules. SSC Control supplies the full I/O lineup with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/io/img/pho_io01.jpg",
+    "heroImage": "/products/mitsubishi/modular-io-digital-i-o.webp",
     "seriesLabel": "MELSEC I/O Lineup",
     "seriesTitle": "Modules for Every Signal",
     "series": [
@@ -453,7 +451,7 @@ export const PRODUCT_PAGES = {
           "High-density options",
           "iQ-R & iQ-F"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/io/img/pho_io01.jpg"
+        "image": "/products/mitsubishi/modular-io-digital-i-o.webp"
       },
       {
         "name": "Analog I/O",
@@ -464,7 +462,7 @@ export const PRODUCT_PAGES = {
           "High resolution",
           "Fast conversion"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/analog/img/pho_analog01.jpg"
+        "image": "/products/mitsubishi/modular-io-analog-i-o.webp"
       },
       {
         "name": "Temperature Control",
@@ -475,7 +473,7 @@ export const PRODUCT_PAGES = {
           "Built-in PID",
           "Multi-channel"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/temp/img/pho_temp01.jpg"
+        "image": "/products/mitsubishi/modular-io-temperature-control.webp"
       },
       {
         "name": "Network Modules",
@@ -486,7 +484,7 @@ export const PRODUCT_PAGES = {
           "Ethernet & serial",
           "Open connectivity"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/network/img/pho_tsn01.jpg"
+        "image": "/products/mitsubishi/modular-io-network-modules.webp"
       }
     ],
     "highlights": [
@@ -543,7 +541,7 @@ export const PRODUCT_PAGES = {
           "Hardware function keys",
           "HMI + PLC in one"
         ],
-        "image": "https://in.mitsubishielectric.com/en/feature/partneringindia/images/stories/goc-content4.jpg"
+        "image": "/products/mitsubishi/goc-goc43.webp"
       }
     ],
     "highlights": [
@@ -931,7 +929,7 @@ export const PRODUCT_PAGES = {
           "Essential measurement",
           "DIN-rail mount"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/pmng/ems/items/ecomonitor/img/ecomonitor02.jpg"
+        "image": "/products/mitsubishi/energy-meters-ecomonitorlight.webp"
       }
     ],
     "highlights": [
@@ -964,7 +962,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Axial Fans",
     "tagline": "Tight-space cooling for panels, electronics and instrumentation.",
     "intro": "Hicool's compact AC axial fans deliver reliable airflow in the smallest enclosures across the 8A, 9A, 12A, 17A and 22A frames, with plastic or metal blades and ball or sleeve bearings, certified to UL, CE, RoHS, CSA and IEC. As Hicool's No.1 channel partner since 2005, SSC Control supplies the full range with genuine products, ready stock and airflow sizing support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-compact-fans-ac.png",
+    "heroImage": "/products/hicool/compact-fans-17a-series.webp",
     "seriesLabel": "Compact Lineup",
     "seriesTitle": "Compact Fans by Series",
     "series": [
@@ -981,7 +979,7 @@ export const PRODUCT_PAGES = {
           "Noise: 29-34 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-compact-fans-12a-ac.png"
+        "image": "/products/hicool/compact-fans-8a-series.webp"
       },
       {
         "name": "9A Series",
@@ -996,7 +994,7 @@ export const PRODUCT_PAGES = {
           "Noise: 36-38 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-compact-fans-12a-ac.png"
+        "image": "/products/hicool/compact-fans-8a-series.webp"
       },
       {
         "name": "12A Series",
@@ -1011,7 +1009,7 @@ export const PRODUCT_PAGES = {
           "Noise: 43-46 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-compact-fans-12a-ac.png"
+        "image": "/products/hicool/compact-fans-8a-series.webp"
       },
       {
         "name": "17A Series",
@@ -1026,7 +1024,7 @@ export const PRODUCT_PAGES = {
           "Noise: 52-55 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-ac.png"
+        "image": "/products/hicool/compact-fans-17a-series.webp"
       },
       {
         "name": "22A Series",
@@ -1041,7 +1039,7 @@ export const PRODUCT_PAGES = {
           "Noise: 56 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-22a-series.png"
+        "image": "/products/hicool/compact-fans-22a-series.webp"
       }
     ],
     "highlights": [
@@ -1074,7 +1072,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Compact Fans",
     "tagline": "Rugged all-metal fans for heat and harsh environments.",
     "intro": "Hicool's all-metal compact AC axial fans use a full metal body and metal blades for high-temperature, corrosion-resistant cooling across the 17A, 225A and 280A frames, with ball bearings and 115 / 230 / 415V AC options. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full all-metal range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-compact-fans-all-metal.png",
+    "heroImage": "/products/hicool/all-metal-fans-17a-series.webp",
     "seriesLabel": "All Metal Lineup",
     "seriesTitle": "All Metal Fans by Series",
     "series": [
@@ -1091,7 +1089,7 @@ export const PRODUCT_PAGES = {
           "Noise: 49-53 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-all-metal.png"
+        "image": "/products/hicool/all-metal-fans-17a-series.webp"
       },
       {
         "name": "225A Series",
@@ -1106,7 +1104,7 @@ export const PRODUCT_PAGES = {
           "Noise: 59-61 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-all-metal.png"
+        "image": "/products/hicool/all-metal-fans-17a-series.webp"
       },
       {
         "name": "280A Series",
@@ -1121,7 +1119,7 @@ export const PRODUCT_PAGES = {
           "Noise: 68-70 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-all-metal.png"
+        "image": "/products/hicool/all-metal-fans-17a-series.webp"
       }
     ],
     "highlights": [
@@ -1154,7 +1152,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Compact Fans",
     "tagline": "Quiet, efficient brushless cooling on 12V, 24V and 48V DC.",
     "intro": "Hicool's DC brushless compact axial fans deliver efficient, long-life cooling on 12V, 24V and 48V DC across 60mm to 172mm frames, ideal for battery, telecom, electronics and instrumentation cooling. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full DC fan range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png",
+    "heroImage": "/products/hicool/dc-compact-fans-6p-series.webp",
     "seriesLabel": "DC Lineup",
     "seriesTitle": "DC Brushless Fans by Size",
     "series": [
@@ -1170,7 +1168,7 @@ export const PRODUCT_PAGES = {
           "Noise: 30 dBA",
           "Sleeve bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png"
+        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
       },
       {
         "name": "8P Series",
@@ -1184,7 +1182,7 @@ export const PRODUCT_PAGES = {
           "Noise: 34 dBA",
           "Ball bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png"
+        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
       },
       {
         "name": "9P Series",
@@ -1198,7 +1196,7 @@ export const PRODUCT_PAGES = {
           "Noise: 40 dBA",
           "Ball bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png"
+        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
       },
       {
         "name": "12P Series",
@@ -1212,7 +1210,7 @@ export const PRODUCT_PAGES = {
           "Noise: 48-70 dBA",
           "Ball bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png"
+        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
       },
       {
         "name": "17A Series",
@@ -1226,7 +1224,7 @@ export const PRODUCT_PAGES = {
           "Noise: 58 dBA",
           "Ball bearing"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-compact-fans-dc.png"
+        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
       }
     ],
     "highlights": [
@@ -1259,7 +1257,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Fans (Metal Blade)",
     "tagline": "High-volume industrial air movement, 200mm to 800mm.",
     "intro": "Hicool's metal-blade AC axial fans move large volumes of air across 200mm to 800mm frames for industrial ventilation, panel and equipment cooling, on 230V single-phase and 415V three-phase supplies. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full axial range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png",
+    "heroImage": "/products/hicool/axial-fans-200-mm.webp",
     "seriesLabel": "Axial Lineup",
     "seriesTitle": "AC Axial Fans by Frame Size",
     "series": [
@@ -1275,7 +1273,7 @@ export const PRODUCT_PAGES = {
           "Power: 35-80 W",
           "Noise: 46-55 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "250 mm",
@@ -1289,7 +1287,7 @@ export const PRODUCT_PAGES = {
           "Power: 60-115 W",
           "Noise: 53-65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "300 mm",
@@ -1303,7 +1301,7 @@ export const PRODUCT_PAGES = {
           "Power: 75-145 W",
           "Noise: 54-65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "350 mm",
@@ -1317,7 +1315,7 @@ export const PRODUCT_PAGES = {
           "Power: 140 W",
           "Noise: 58 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "400 mm",
@@ -1331,7 +1329,7 @@ export const PRODUCT_PAGES = {
           "Power: 180 W",
           "Noise: 65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "450 mm",
@@ -1345,7 +1343,7 @@ export const PRODUCT_PAGES = {
           "Power: 250 W",
           "Noise: 66 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "500 mm",
@@ -1359,7 +1357,7 @@ export const PRODUCT_PAGES = {
           "Power: 350-380 W",
           "Noise: 71 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "550 mm",
@@ -1373,7 +1371,7 @@ export const PRODUCT_PAGES = {
           "Power: 470-550 W",
           "Noise: 72 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "600 mm",
@@ -1387,7 +1385,7 @@ export const PRODUCT_PAGES = {
           "Power: 520-765 W",
           "Noise: 70-74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "630 mm",
@@ -1401,7 +1399,7 @@ export const PRODUCT_PAGES = {
           "Power: 550-815 W",
           "Noise: 71-75 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "710 mm",
@@ -1415,7 +1413,7 @@ export const PRODUCT_PAGES = {
           "Power: 650-900 W",
           "Noise: 72-73 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       },
       {
         "name": "800 mm",
@@ -1429,7 +1427,7 @@ export const PRODUCT_PAGES = {
           "Power: 930-1200 W",
           "Noise: 74-75 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axial-fans-metal-blades.png"
+        "image": "/products/hicool/axial-fans-200-mm.webp"
       }
     ],
     "highlights": [
@@ -1462,7 +1460,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Blowers",
     "tagline": "High static pressure for ducted and pressurised cooling.",
     "intro": "Hicool's single- and dual-inlet centrifugal blowers with external rotor motors deliver high static pressure for UPS, control panel, railway and ducted cooling. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full blower range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png",
+    "heroImage": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp",
     "seriesLabel": "Blower Lineup",
     "seriesTitle": "Centrifugal Blowers by Model",
     "series": [
@@ -1477,7 +1475,7 @@ export const PRODUCT_PAGES = {
           "Power: 81 W",
           "Noise: 73 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-140S",
@@ -1490,7 +1488,7 @@ export const PRODUCT_PAGES = {
           "Power: 220 W",
           "Noise: 73 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-150S",
@@ -1503,7 +1501,7 @@ export const PRODUCT_PAGES = {
           "Power: 220 W",
           "Noise: 60 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-160S",
@@ -1516,7 +1514,7 @@ export const PRODUCT_PAGES = {
           "Power: 280 W",
           "Noise: 73 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-180S",
@@ -1529,7 +1527,7 @@ export const PRODUCT_PAGES = {
           "Power: 420 W",
           "Noise: 74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4E-180S",
@@ -1542,7 +1540,7 @@ export const PRODUCT_PAGES = {
           "Power: 230 W",
           "Noise: 66 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4E-200S",
@@ -1555,7 +1553,7 @@ export const PRODUCT_PAGES = {
           "Power: 360 W",
           "Noise: 70 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4E-225S",
@@ -1568,7 +1566,7 @@ export const PRODUCT_PAGES = {
           "Power: 520 W",
           "Noise: 74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4D-225S",
@@ -1581,7 +1579,7 @@ export const PRODUCT_PAGES = {
           "Power: 460 W",
           "Noise: 74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-133D",
@@ -1594,7 +1592,7 @@ export const PRODUCT_PAGES = {
           "Power: 170 W",
           "Noise: 60 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-146D",
@@ -1607,7 +1605,7 @@ export const PRODUCT_PAGES = {
           "Power: 420 W",
           "Noise: 61 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4E-160D",
@@ -1620,7 +1618,7 @@ export const PRODUCT_PAGES = {
           "Power: 200 W",
           "Noise: 64 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4D-180D",
@@ -1633,7 +1631,7 @@ export const PRODUCT_PAGES = {
           "Power: 350 W",
           "Noise: 63 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4D-200D",
@@ -1646,7 +1644,7 @@ export const PRODUCT_PAGES = {
           "Power: 480 W",
           "Noise: 64 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB4D-225D",
@@ -1659,7 +1657,7 @@ export const PRODUCT_PAGES = {
           "Power: 690 W",
           "Noise: 65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-centrifugal-blowers.png"
+        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       }
     ],
     "highlights": [
@@ -1692,7 +1690,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Curved Fans",
     "tagline": "High efficiency, non-overloading radial airflow.",
     "intro": "Hicool's backward-curved centrifugal radial fans deliver high hydraulic efficiency and non-overloading characteristics for enclosures, filtration and high-pressure cooling. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png",
+    "heroImage": "/products/hicool/backward-curved-fans-bcf-133.webp",
     "seriesLabel": "Backward Curved Lineup",
     "seriesTitle": "Backward Curved Fans by Model",
     "series": [
@@ -1707,7 +1705,7 @@ export const PRODUCT_PAGES = {
           "Power: 26 W",
           "Noise: 60/62 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-180",
@@ -1720,7 +1718,7 @@ export const PRODUCT_PAGES = {
           "Power: 61/66 W",
           "Noise: 59/62 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-190",
@@ -1733,7 +1731,7 @@ export const PRODUCT_PAGES = {
           "Power: 80/90 W",
           "Noise: 62/65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-220",
@@ -1746,7 +1744,7 @@ export const PRODUCT_PAGES = {
           "Power: 95/120 W",
           "Noise: 65/68 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-225BB",
@@ -1759,7 +1757,7 @@ export const PRODUCT_PAGES = {
           "Power: 147/195 W",
           "Noise: 68/72 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-250",
@@ -1772,7 +1770,7 @@ export const PRODUCT_PAGES = {
           "Power: 190/250 W",
           "Noise: 74/76 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-355",
@@ -1785,7 +1783,7 @@ export const PRODUCT_PAGES = {
           "Power: 245 W",
           "Noise: 74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       },
       {
         "name": "BCF-400",
@@ -1798,7 +1796,7 @@ export const PRODUCT_PAGES = {
           "Power: 370 W",
           "Noise: 77 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-backward-curved-fans.png"
+        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
       }
     ],
     "highlights": [
@@ -1831,7 +1829,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "EC Axial Fans",
     "tagline": "Up to 50% energy saving with EC technology and speed control.",
     "intro": "Hicool's AxiEC EC axial fans combine electronically commutated motors with 0-10V and Modbus speed control for up to 50% energy saving across 250mm to 910mm frames. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full EC axial range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-axiec-fans.png",
+    "heroImage": "/products/hicool/ec-axial-fans-250-mm-frame.webp",
     "seriesLabel": "AxiEC Lineup",
     "seriesTitle": "EC Axial Fans by Frame Size",
     "series": [
@@ -1847,7 +1845,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 70-79 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "300 mm frame",
@@ -1861,7 +1859,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 64-70 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "330 mm frame",
@@ -1875,7 +1873,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 68 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "350 mm frame",
@@ -1889,7 +1887,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 63-67 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "400 mm frame",
@@ -1903,7 +1901,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 68-73 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "450 mm frame",
@@ -1917,7 +1915,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 65-71 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "500 mm frame",
@@ -1931,7 +1929,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 70-74 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "550 mm frame",
@@ -1945,7 +1943,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 67-75 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "630 mm frame",
@@ -1959,7 +1957,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 62-85 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "710 mm frame",
@@ -1973,7 +1971,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 73-85 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "800 mm frame",
@@ -1987,7 +1985,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 82 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       },
       {
         "name": "910 mm frame",
@@ -2001,7 +1999,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10V / RS485 (Modbus)",
           "Noise: 79-84 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-axiec-fans.png"
+        "image": "/products/hicool/ec-axial-fans-250-mm-frame.webp"
       }
     ],
     "highlights": [
@@ -2034,7 +2032,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Compact Fans & Blowers",
     "tagline": "Energy-efficient BLDC compact fans and blowers with speed control.",
     "intro": "Hicool's BLDC compact fans and blowers deliver energy-efficient cooling with 0-10VDC linear speed control for electronics, telecom and equipment cooling. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full BLDC range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-bldc-fans-and-blowers.png",
+    "heroImage": "/products/hicool/ec-compact-fans-g3hd300.webp",
     "seriesLabel": "BLDC Lineup",
     "seriesTitle": "BLDC Fans & Blowers",
     "series": [
@@ -2050,7 +2048,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10VDC speed",
           "Noise: 72 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-bldc-fans-and-blowers.png"
+        "image": "/products/hicool/ec-compact-fans-g3hd300.webp"
       },
       {
         "name": "G3HD385",
@@ -2064,7 +2062,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10VDC speed",
           "Noise: 78 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-bldc-fans-and-blowers.png"
+        "image": "/products/hicool/ec-compact-fans-g3hd300.webp"
       },
       {
         "name": "E3HD097",
@@ -2078,7 +2076,7 @@ export const PRODUCT_PAGES = {
           "Control: 0-10VDC speed",
           "Noise: 65 dBA"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-bldc-fans-and-blowers.png"
+        "image": "/products/hicool/ec-compact-fans-g3hd300.webp"
       }
     ],
     "highlights": [
@@ -2111,7 +2109,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Motors",
     "tagline": "Shaded-pole external rotor motors for fans and impellers.",
     "intro": "Hicool's Q-type shaded-pole external rotor motors drive axial fans and impellers from 5W to 34W output on 230V AC, in a compact 83A frame. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full Q motor range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png",
+    "heroImage": "/products/hicool/q-motors-5-watt.webp",
     "seriesLabel": "Q Motor Lineup",
     "seriesTitle": "Q Motors by Output",
     "series": [
@@ -2126,7 +2124,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "7 Watt",
@@ -2139,7 +2137,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "10 Watt",
@@ -2152,7 +2150,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "16 Watt",
@@ -2165,7 +2163,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "18 Watt",
@@ -2178,7 +2176,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "25 Watt",
@@ -2191,7 +2189,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       },
       {
         "name": "34 Watt",
@@ -2204,7 +2202,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "https://www.hicoolfans.com/images/pic-shaded-pole-motors-q-type.png"
+        "image": "/products/hicool/q-motors-5-watt.webp"
       }
     ],
     "highlights": [
@@ -2237,7 +2235,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Rotor Motors",
     "tagline": "Variable-speed external rotor motors for maximum efficiency.",
     "intro": "Hicool's external rotor EC Q motors (K92, K102 and J92/D92 series) drive fans and blowers with variable speed and high efficiency across a wide power range. SSC Control, Hicool's No.1 channel partner since 2005, supplies the full EC motor range with genuine products and support.",
-    "heroImage": "https://www.hicoolfans.com/images/pic-externalrotor-motors.png",
+    "heroImage": "/products/hicool/ec-q-motors-ec-q-motors.webp",
     "seriesLabel": "EC Motor Lineup",
     "seriesTitle": "EC External Rotor Motors",
     "series": [
@@ -2251,7 +2249,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1400-2500 RPM",
           "Weight: 1.0 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/external-rotor-motors1.jpg"
+        "image": "/products/hicool/ec-q-motors-k92-e-15.webp"
       },
       {
         "name": "K92-E-25",
@@ -2263,7 +2261,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1380-2850 RPM",
           "Weight: 1.5 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/external-rotor-motors1.jpg"
+        "image": "/products/hicool/ec-q-motors-k92-e-15.webp"
       },
       {
         "name": "K92-E-35",
@@ -2275,7 +2273,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1350-2500 RPM",
           "Weight: 2.0 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/external-rotor-motors1.jpg"
+        "image": "/products/hicool/ec-q-motors-k92-e-15.webp"
       },
       {
         "name": "K92-E-42",
@@ -2287,7 +2285,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1350-2600 RPM",
           "Weight: 2.2 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/external-rotor-motors1.jpg"
+        "image": "/products/hicool/ec-q-motors-k92-e-15.webp"
       },
       {
         "name": "K102-E-34",
@@ -2299,7 +2297,7 @@ export const PRODUCT_PAGES = {
           "Speed: 920-1600 RPM",
           "Weight: 2.5 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-k102-external-rotor-motors.png"
+        "image": "/products/hicool/ec-q-motors-k102-e-34.webp"
       },
       {
         "name": "K102-E-47",
@@ -2311,7 +2309,7 @@ export const PRODUCT_PAGES = {
           "Speed: 920-1600 RPM",
           "Weight: 3.5 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-k102-external-rotor-motors.png"
+        "image": "/products/hicool/ec-q-motors-k102-e-34.webp"
       },
       {
         "name": "K102-E-60",
@@ -2323,7 +2321,7 @@ export const PRODUCT_PAGES = {
           "Speed: 920-1600 RPM",
           "Weight: 4.5 kg"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-k102-external-rotor-motors.png"
+        "image": "/products/hicool/ec-q-motors-k102-e-34.webp"
       },
       {
         "name": "J92 / D92",
@@ -2335,7 +2333,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300-2600 RPM",
           "Noise: 48-58 dBA"
         ],
-        "image": "https://www.hicoolfans.com/products/images/pic-j-d92-external-rotor-motors.png"
+        "image": "/products/hicool/ec-q-motors-j92-d92.webp"
       }
     ],
     "highlights": [
@@ -2368,7 +2366,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Wall Mount Enclosures",
     "tagline": "Single and double door steel enclosures up to IP66.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-MAS1006040R5.jpg",
+    "heroImage": "/products/nvent/ms-wall-mount-mas-single-door.webp",
     "seriesLabel": "Wall Mount Lineup",
     "seriesTitle": "Mild Steel Wall Mount Series",
     "series": [
@@ -2383,7 +2381,7 @@ export const PRODUCT_PAGES = {
           "Door: single, concealed hinges, 130 degree opening",
           "Sizes: 300x250x155 up to 1000x600x400 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MAS1006040R5.jpg"
+        "image": "/products/nvent/ms-wall-mount-mas-single-door.webp"
       },
       {
         "name": "MAD Double Door",
@@ -2396,7 +2394,7 @@ export const PRODUCT_PAGES = {
           "Door: double",
           "Sizes: 800x1000x210 up to 1200x1200x400 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MAD1201240R5.jpg"
+        "image": "/products/nvent/ms-wall-mount-mad-double-door.webp"
       }
     ],
     "highlights": [
@@ -2429,7 +2427,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Floor Standing Enclosures",
     "tagline": "Modular combinable floor-standing steel enclosures.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-MCS20086R5.jpg",
+    "heroImage": "/products/nvent/ms-floor-standing-mcs-single-door.webp",
     "seriesLabel": "Floor Standing Lineup",
     "seriesTitle": "Mild Steel Floor Standing Series",
     "series": [
@@ -2444,7 +2442,7 @@ export const PRODUCT_PAGES = {
           "Type: single door, combinable and bayable",
           "Sizes: 1800 to 2200 mm H, 600 to 1000 mm W, 400 to 800 mm D"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCS20086R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
       {
         "name": "MCD Double Door",
@@ -2457,7 +2455,7 @@ export const PRODUCT_PAGES = {
           "Type: double door, combinable and bayable",
           "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCD18105R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       },
       {
         "name": "NCS Single Door",
@@ -2470,7 +2468,7 @@ export const PRODUCT_PAGES = {
           "Type: single door, modular and combinable",
           "Sizes: 1800 to 2000 mm H, 400 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCS20086R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
       {
         "name": "NCD Double Door",
@@ -2483,7 +2481,7 @@ export const PRODUCT_PAGES = {
           "Type: double door, modular and combinable",
           "Sizes: 1800 to 2000 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCD18105R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       },
       {
         "name": "NCS HT Single Door",
@@ -2496,7 +2494,7 @@ export const PRODUCT_PAGES = {
           "Type: single door, four hinges, modular and combinable",
           "Sizes: 1800 to 2000 mm H, 400 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCS20086R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
       {
         "name": "NCD HT Double Door",
@@ -2509,7 +2507,7 @@ export const PRODUCT_PAGES = {
           "Type: double door, three hinges, modular and combinable",
           "Sizes: 1800 to 2000 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MCD18105R5.jpg"
+        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       }
     ],
     "highlights": [
@@ -2542,7 +2540,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Wall Mount Enclosures",
     "tagline": "304 and 316L stainless wall enclosures for harsh environments.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-ASR0404021.jpg",
+    "heroImage": "/products/nvent/ss-wall-mount-stainless-steel-wall-mount.webp",
     "seriesLabel": "Wall Mount Lineup",
     "seriesTitle": "Stainless Steel Wall Mount Series",
     "series": [
@@ -2557,7 +2555,7 @@ export const PRODUCT_PAGES = {
           "Mount: wall",
           "Sizes: 300x300 up to 1200x1000 mm, depth 150 to 300 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-ASR0606030.jpg"
+        "image": "/products/nvent/ss-wall-mount-asr-single-door.webp"
       },
       {
         "name": "ADR Double Door",
@@ -2570,7 +2568,7 @@ export const PRODUCT_PAGES = {
           "Mount: wall",
           "Sizes: 1000x800 up to 1200x1200 mm, depth 300 to 400 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-ADR1001030.jpg"
+        "image": "/products/nvent/ss-wall-mount-adr-double-door.webp"
       }
     ],
     "highlights": [
@@ -2603,7 +2601,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Floor Standing Enclosures",
     "tagline": "Compact and modular stainless floor-standing enclosures.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-A62H4812SSLP3PT.jpg",
+    "heroImage": "/products/nvent/ss-floor-standing-mcss-single-door.webp",
     "seriesLabel": "Floor Standing Lineup",
     "seriesTitle": "Stainless Steel Floor Standing Series",
     "series": [
@@ -2618,7 +2616,7 @@ export const PRODUCT_PAGES = {
           "Mount: floor, compact one-piece",
           "Sizes: 1400x600 up to 2000x800 mm, depth 300 to 500 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-EKSS18084.jpg"
+        "image": "/products/nvent/ss-floor-standing-ekss-single-door.webp"
       },
       {
         "name": "EKDS Double Door",
@@ -2631,7 +2629,7 @@ export const PRODUCT_PAGES = {
           "Mount: floor, compact one-piece",
           "Sizes: 1400x1000 up to 2000x1200 mm, depth 400 to 500 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-EKDS16124.jpg"
+        "image": "/products/nvent/ss-floor-standing-ekds-double-door.webp"
       },
       {
         "name": "MCSS Single Door",
@@ -2644,7 +2642,7 @@ export const PRODUCT_PAGES = {
           "Mount: floor, combinable",
           "Sizes: 1800x600 up to 2200x800 mm, depth 400 to 800 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-A62H4812SSLP3PT.jpg"
+        "image": "/products/nvent/ss-floor-standing-mcss-single-door.webp"
       },
       {
         "name": "MCDS Double Door",
@@ -2657,7 +2655,7 @@ export const PRODUCT_PAGES = {
           "Mount: floor, combinable",
           "Sizes: 1800x1000 up to 2200x1200 mm, depth 400 to 800 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-A62H4812SSLP3PT.jpg"
+        "image": "/products/nvent/ss-floor-standing-mcss-single-door.webp"
       }
     ],
     "highlights": [
@@ -2690,7 +2688,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Junction Boxes",
     "tagline": "Steel and stainless terminal boxes up to IP66.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-Q402013PCICC.jpg",
+    "heroImage": "/products/nvent/junction-boxes-junction-boxes.webp",
     "seriesLabel": "Junction Box Lineup",
     "seriesTitle": "Terminal Box Series",
     "series": [
@@ -2704,7 +2702,7 @@ export const PRODUCT_PAGES = {
           "Mounting: wall, plain sides for glands and knockouts",
           "Sizes: 150x150x80 up to 400x400x120 mm and above"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-STB204012.jpg"
+        "image": "/products/nvent/junction-boxes-stb-steel-terminal-box.webp"
       },
       {
         "name": "SSTB Stainless Terminal Box",
@@ -2716,7 +2714,7 @@ export const PRODUCT_PAGES = {
           "Mounting: wall, brushed finish, M8 earth studs",
           "Sizes: 150x150x80 up to 400x400x120 mm and above"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-SSTB202008.jpg"
+        "image": "/products/nvent/junction-boxes-sstb-stainless-terminal-box.webp"
       }
     ],
     "highlights": [
@@ -2749,7 +2747,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Desks & Consoles",
     "tagline": "One-piece and combinable operator consoles for HMI.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-PGLD12135DC.jpg",
+    "heroImage": "/products/nvent/desk-panels-desk-panels-control-consoles.webp",
     "seriesLabel": "Console Lineup",
     "seriesTitle": "Desk & Console Series",
     "series": [
@@ -2764,7 +2762,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP66 single door, IP55 double door",
           "Sizes: 985 mm high, 400 mm deep, widths 800 to 1600 mm"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MPG12R5.jpg"
+        "image": "/products/nvent/desk-panels-mpg.webp"
       },
       {
         "name": "MPC",
@@ -2777,7 +2775,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP66 single door, IP55 double door, IK10",
           "Sections: top, desk and base with integrated plinth"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-MPC081R5.jpg"
+        "image": "/products/nvent/desk-panels-mpc.webp"
       }
     ],
     "highlights": [
@@ -2810,7 +2808,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Hazardous Area Enclosures",
     "tagline": "ATEX and IECEx enclosures for Zone 1, 2, 21 and 22.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-ATEX262616SS61.jpg",
+    "heroImage": "/products/nvent/hazardous-area-zonex-atex-stainless.webp",
     "seriesLabel": "ZonEx Lineup",
     "seriesTitle": "Hazardous Area Series",
     "series": [
@@ -2825,7 +2823,7 @@ export const PRODUCT_PAGES = {
           "Protection: Ex e increased safety",
           "Rating: IP66 / Type 4X"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-EXE20208SS61.jpg"
+        "image": "/products/nvent/hazardous-area-zonex-exe-stainless.webp"
       },
       {
         "name": "ZonEx ATEX Stainless",
@@ -2838,7 +2836,7 @@ export const PRODUCT_PAGES = {
           "Protection: Ex e increased safety",
           "Rating: IP66 / Type 4, 4X, 12"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-ATEX262616SS61.jpg"
+        "image": "/products/nvent/hazardous-area-zonex-atex-stainless.webp"
       },
       {
         "name": "ZonEx GRP Non-Metallic",
@@ -2851,7 +2849,7 @@ export const PRODUCT_PAGES = {
           "Protection: Ex e increased safety",
           "Rating: IP66"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-EXE12212090.jpg"
+        "image": "/products/nvent/hazardous-area-zonex-grp-non-metallic.webp"
       },
       {
         "name": "ZonEx SA Aluminium",
@@ -2864,7 +2862,7 @@ export const PRODUCT_PAGES = {
           "Protection: Ex e increased safety",
           "Rating: IP66"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-SA202012.jpg"
+        "image": "/products/nvent/hazardous-area-zonex-sa-aluminium.webp"
       }
     ],
     "highlights": [
@@ -2897,7 +2895,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Computer Enclosures",
     "tagline": "Mild steel enclosures for industrial PCs and HMI.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://rspsupply.com/images/product/medium/Hoffman-PPC1666.jpg",
+    "heroImage": "/products/nvent/industrial-pc-mcm-computer-workstation.webp",
     "seriesLabel": "Computer Enclosure Lineup",
     "seriesTitle": "Industrial PC Series",
     "series": [
@@ -2912,7 +2910,7 @@ export const PRODUCT_PAGES = {
           "Features: PC, keyboard and monitor provisions, glazed top door for 14 to 21 inch monitors",
           "Mount: floor-standing single bay"
         ],
-        "image": "https://rspsupply.com/images/product/medium/Hoffman-PPC1666.jpg"
+        "image": "/products/nvent/industrial-pc-mcm-computer-workstation.webp"
       }
     ],
     "highlights": [
@@ -2945,28 +2943,28 @@ export const PRODUCT_PAGES = {
     "titleEm": "Accessories & Hardware",
     "tagline": "Climate, lighting, locks, hinges and panel hardware.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/e997af57-bc4e-42bb-852d-4d6eb6f880c0/d724d76c-6d93-45e6-b2f1-d17fb0b821b3.png.webp?itok=fugJcTsS",
+    "heroImage": "/products/nvent/panel-accessories-enclosure-handles.webp",
     "seriesLabel": "Accessory Range",
     "seriesTitle": "Panel Accessories & Hardware",
     "series": [
-      {"name": "Enclosure Handles", "tag": "Door handles", "desc": "Door handles and locking swing handles for enclosure doors, including padlockable and comfort grip designs.", "features": ["Swing and lever handles", "Locking and padlockable options", "Comfort grip designs"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/e997af57-bc4e-42bb-852d-4d6eb6f880c0/d724d76c-6d93-45e6-b2f1-d17fb0b821b3.png.webp?itok=fugJcTsS"},
-      {"name": "Enclosure Lighting", "tag": "LED lights", "desc": "LED enclosure lights that illuminate panels, with switch and motion sensor options and tool free mounting.", "features": ["LED interior lights", "Switch or motion sensor", "Tool free mounting"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/22b391f2-13d0-498a-9820-b8371989a30b/a648cb17-da08-45ba-9393-eba89d6a5aec.png.webp?itok=M5OUkpRA"},
-      {"name": "Enclosure Climate Control Accessories", "tag": "Thermal management", "desc": "Climate control accessories including filter fans, heaters, thermostats and heat exchangers for enclosure cooling and heating.", "features": ["Filter fans and heaters", "Thermostats and hygrostats", "Heat exchangers and filters"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/47e8bf2a-0d58-427a-a66f-971029ccca2d/fd104b95-cb0b-425f-b6c5-bca20213491d.png.webp?itok=LozHBAkX"},
-      {"name": "Filter Fans", "tag": "Forced ventilation", "desc": "Filter fans and exhaust filters that push filtered air through the enclosure to remove internal heat.", "features": ["Forced air ventilation", "Exhaust filters and filter mats", "IP54 and IP55 options"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/6b07d97a-ca69-4978-b634-c86f5fffd4ac/82339ce7-2d7f-44f3-a0de-0ffe4f435781.png.webp?itok=qlhnqMzu"},
+      {"name": "Enclosure Handles", "tag": "Door handles", "desc": "Door handles and locking swing handles for enclosure doors, including padlockable and comfort grip designs.", "features": ["Swing and lever handles", "Locking and padlockable options", "Comfort grip designs"], "image": "/products/nvent/panel-accessories-enclosure-handles.webp"},
+      {"name": "Enclosure Lighting", "tag": "LED lights", "desc": "LED enclosure lights that illuminate panels, with switch and motion sensor options and tool free mounting.", "features": ["LED interior lights", "Switch or motion sensor", "Tool free mounting"], "image": "/products/nvent/panel-accessories-enclosure-lighting.webp"},
+      {"name": "Enclosure Climate Control Accessories", "tag": "Thermal management", "desc": "Climate control accessories including filter fans, heaters, thermostats and heat exchangers for enclosure cooling and heating.", "features": ["Filter fans and heaters", "Thermostats and hygrostats", "Heat exchangers and filters"], "image": "/products/nvent/panel-accessories-enclosure-climate-control-accessories.webp"},
+      {"name": "Filter Fans", "tag": "Forced ventilation", "desc": "Filter fans and exhaust filters that push filtered air through the enclosure to remove internal heat.", "features": ["Forced air ventilation", "Exhaust filters and filter mats", "IP54 and IP55 options"], "image": "/products/nvent/panel-accessories-filter-fans.webp"},
       {"name": "Thermostats & Hygrostats", "tag": "Climate control", "desc": "Thermostats and hygrostats such as the ETF300 that switch heaters and fans to manage enclosure temperature and humidity.", "features": ["Electronic thermostat and hygrostat", "Switches fans, heaters or alarms", "DIN rail mounting"], "image": ""},
-      {"name": "Enclosure Mounting", "tag": "Mounting kits", "desc": "Mounting accessories for wall, pole and floor installation of enclosures, including brackets, feet and stands.", "features": ["Wall and pole mounting", "Brackets and feet", "Floor stands"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/4a2709aa-e6a7-4d6d-9796-b994ef7b2c8b/536eace5-246d-47b9-a82b-de4e671d4f14.png.webp?itok=Ky7AMb5W"},
-      {"name": "Enclosure Plates", "tag": "Mounting plates", "desc": "Mounting and gland plates for component mounting and cable entry, in steel and stainless steel.", "features": ["Mounting and gland plates", "Pre punched options", "Steel and stainless"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/fa6b2583-1025-4ac8-bb37-a5482c22a7b0/c27f832d-ca07-42b4-9c95-20588a19df26.png.webp?itok=zFZGJuNA"},
-      {"name": "Cover Plates", "tag": "Sealing plates", "desc": "Blank and gland cover plates that seal unused openings and finish the enclosure.", "features": ["Blank and gland covers", "Seal unused openings", "Steel and stainless options"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/6df9ed1f-89ad-461b-aa70-a193473b372d/2584956f-81d7-45b0-93d4-b27d00248a08.png.webp?itok=Vhmy5GkJ"},
-      {"name": "Enclosure Electrical Hardware", "tag": "Earthing & fixings", "desc": "Electrical hardware for earthing, bonding and internal wiring fixings inside the enclosure.", "features": ["Earthing and bonding parts", "Electrical fixings", "Internal wiring hardware"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/88c69e2a-82bf-4c3b-976b-59ebc6364195/cbaa806b-7e23-4734-9957-c06f03a86308.png.webp?itok=1WEYFatz"},
-      {"name": "Enclosure Fixing Hardware", "tag": "Fasteners", "desc": "Fixing hardware including screws, nuts, fasteners and assembly components for enclosures.", "features": ["Screws, nuts and fasteners", "Mounting hardware", "Assembly components"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/95ccef9c-ad55-425a-afc5-9491541d3613/99feec22-2258-44d8-9e1a-93063596cdea.png.webp?itok=bvLBGLuJ"},
-      {"name": "Grid Straps", "tag": "Component fixing", "desc": "Grid straps for fixing cables and components and for flexible internal routing.", "features": ["Component grid straps", "Cable and part fixing", "Flexible routing"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/ba00735e-e277-4eea-8cec-7631de2a2f5c/31366cd1-6a53-4ada-aa72-58c3dadedc49.png.webp?itok=lQ5q6-tr"},
-      {"name": "Inserts", "tag": "Inserts", "desc": "Threaded, snap and cable inserts with sealing options for enclosure walls and plates.", "features": ["Threaded and snap inserts", "Cable and gland inserts", "Sealing options"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/76441a04-4e82-4fb3-b3e9-b89a3f106e74/141752b3-1713-444b-b15e-633d0ee2c8fd.png.webp?itok=4bkzUw2M"},
-      {"name": "Enclosure Accessories", "tag": "General parts", "desc": "General enclosure accessories and internal fittings across a wide range of options.", "features": ["General enclosure parts", "Internal fittings", "Wide range of options"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/2d5129ef-08ff-4612-9df0-52450ff84f31/b18c050d-2fbd-4666-859c-46a691a18a80.png.webp?itok=zxEOPVlR"},
-      {"name": "Enclosure Drawers", "tag": "Storage", "desc": "Pull out drawers for documents and tools that mount inside the enclosure.", "features": ["Pull out storage drawers", "For documents and tools", "Mounts inside enclosures"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/4fea90f0-b511-48af-b716-dade10dde879/5f2fff46-866e-414f-a4ae-2dd40c3198d9.png.webp?itok=NnwXYBTY"},
-      {"name": "Enclosure Lifting Devices", "tag": "Lifting", "desc": "Eyebolts and lifting brackets for safe handling and installation of enclosures.", "features": ["Eyebolts and lifting brackets", "Safe enclosure handling", "High load rated"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/5b171790-6837-457d-a683-3abc31ebe91b/e91e4164-2d3d-4c3b-b7d4-369ee574a486.png.webp?itok=UqJPaTp-"},
-      {"name": "Caster Kits", "tag": "Mobility", "desc": "Caster kits that add swivel and fixed wheels for moving enclosures, with load rated wheels.", "features": ["Swivel and fixed casters", "Mobility for enclosures", "Load rated wheels"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/ee960387-d698-44bf-bf08-54bcf7da996f/05a84684-a6ff-4c94-9ee3-b3edd886a4ce.png.webp?itok=wzE5Zij2"},
-      {"name": "Plinth Bases", "tag": "Plinth bases", "desc": "Plinth bases that raise floor standing enclosures and provide cable entry access at the base.", "features": ["Enclosure plinth bases", "Raise floor standing units", "Cable entry access"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/359adb32-ebd4-496b-8e03-4573d05a949a/d3cba266-3374-489b-9c50-c5414549a197.png.webp?itok=CZHUvcpD"},
-      {"name": "Enclosure Paint", "tag": "Touch up paint", "desc": "Touch up paint in RAL matched finishes for corrosion protection and repair of enclosures.", "features": ["Touch up paint", "RAL matched finishes", "Corrosion protection"], "image": "https://www.nvent.com/sites/default/files/styles/convert_only/public/acquia_dam_thumbnails/32efdc18-7154-4085-b27c-94fc91be5fa7/7410fd05-2fc0-4df2-9cb3-00efac70cb09.png.webp?itok=RHEoRS-X"}
+      {"name": "Enclosure Mounting", "tag": "Mounting kits", "desc": "Mounting accessories for wall, pole and floor installation of enclosures, including brackets, feet and stands.", "features": ["Wall and pole mounting", "Brackets and feet", "Floor stands"], "image": "/products/nvent/panel-accessories-enclosure-mounting.webp"},
+      {"name": "Enclosure Plates", "tag": "Mounting plates", "desc": "Mounting and gland plates for component mounting and cable entry, in steel and stainless steel.", "features": ["Mounting and gland plates", "Pre punched options", "Steel and stainless"], "image": "/products/nvent/panel-accessories-enclosure-plates.webp"},
+      {"name": "Cover Plates", "tag": "Sealing plates", "desc": "Blank and gland cover plates that seal unused openings and finish the enclosure.", "features": ["Blank and gland covers", "Seal unused openings", "Steel and stainless options"], "image": "/products/nvent/panel-accessories-cover-plates.webp"},
+      {"name": "Enclosure Electrical Hardware", "tag": "Earthing & fixings", "desc": "Electrical hardware for earthing, bonding and internal wiring fixings inside the enclosure.", "features": ["Earthing and bonding parts", "Electrical fixings", "Internal wiring hardware"], "image": "/products/nvent/panel-accessories-enclosure-electrical-hardware.webp"},
+      {"name": "Enclosure Fixing Hardware", "tag": "Fasteners", "desc": "Fixing hardware including screws, nuts, fasteners and assembly components for enclosures.", "features": ["Screws, nuts and fasteners", "Mounting hardware", "Assembly components"], "image": "/products/nvent/panel-accessories-enclosure-fixing-hardware.webp"},
+      {"name": "Grid Straps", "tag": "Component fixing", "desc": "Grid straps for fixing cables and components and for flexible internal routing.", "features": ["Component grid straps", "Cable and part fixing", "Flexible routing"], "image": "/products/nvent/panel-accessories-grid-straps.webp"},
+      {"name": "Inserts", "tag": "Inserts", "desc": "Threaded, snap and cable inserts with sealing options for enclosure walls and plates.", "features": ["Threaded and snap inserts", "Cable and gland inserts", "Sealing options"], "image": "/products/nvent/panel-accessories-inserts.webp"},
+      {"name": "Enclosure Accessories", "tag": "General parts", "desc": "General enclosure accessories and internal fittings across a wide range of options.", "features": ["General enclosure parts", "Internal fittings", "Wide range of options"], "image": "/products/nvent/panel-accessories-enclosure-accessories.webp"},
+      {"name": "Enclosure Drawers", "tag": "Storage", "desc": "Pull out drawers for documents and tools that mount inside the enclosure.", "features": ["Pull out storage drawers", "For documents and tools", "Mounts inside enclosures"], "image": "/products/nvent/panel-accessories-enclosure-drawers.webp"},
+      {"name": "Enclosure Lifting Devices", "tag": "Lifting", "desc": "Eyebolts and lifting brackets for safe handling and installation of enclosures.", "features": ["Eyebolts and lifting brackets", "Safe enclosure handling", "High load rated"], "image": "/products/nvent/panel-accessories-enclosure-lifting-devices.webp"},
+      {"name": "Caster Kits", "tag": "Mobility", "desc": "Caster kits that add swivel and fixed wheels for moving enclosures, with load rated wheels.", "features": ["Swivel and fixed casters", "Mobility for enclosures", "Load rated wheels"], "image": "/products/nvent/panel-accessories-caster-kits.webp"},
+      {"name": "Plinth Bases", "tag": "Plinth bases", "desc": "Plinth bases that raise floor standing enclosures and provide cable entry access at the base.", "features": ["Enclosure plinth bases", "Raise floor standing units", "Cable entry access"], "image": "/products/nvent/panel-accessories-plinth-bases.webp"},
+      {"name": "Enclosure Paint", "tag": "Touch up paint", "desc": "Touch up paint in RAL matched finishes for corrosion protection and repair of enclosures.", "features": ["Touch up paint", "RAL matched finishes", "Corrosion protection"], "image": "/products/nvent/panel-accessories-enclosure-paint.webp"}
     ],
     "highlights": [
       {
@@ -3400,7 +3398,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Blocks",
     "tagline": "Feed through, multi level, ground, fuse, disconnect and high current blocks.",
     "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CTS_25_UN_1e9543aad2.png",
+    "heroImage": "/products/connectwell/terminal-blocks-feed-through.webp",
     "seriesLabel": "Terminal Block Range",
     "seriesTitle": "Terminal Block Types",
     "series": [
@@ -3413,7 +3411,7 @@ export const PRODUCT_PAGES = {
           "Screw / Spring / Push-in",
           "DIN Rail"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CTS_25_UN_1e9543aad2.png"
+        "image": "/products/connectwell/terminal-blocks-feed-through.webp"
       },
       {
         "name": "Multi-connection",
@@ -3424,7 +3422,7 @@ export const PRODUCT_PAGES = {
           "One Potential",
           "Screw / Push-in"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CMC_2_2_6459cd4f7c.png"
+        "image": "/products/connectwell/terminal-blocks-multi-connection.webp"
       },
       {
         "name": "Multi-level",
@@ -3435,7 +3433,7 @@ export const PRODUCT_PAGES = {
           "High Density",
           "Up to 1000V"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CYDL_2_5_3381ff2904.png"
+        "image": "/products/connectwell/terminal-blocks-multi-level.webp"
       },
       {
         "name": "Ground",
@@ -3446,7 +3444,7 @@ export const PRODUCT_PAGES = {
           "Rail Contact",
           "Yellow Green"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CGT_4_U_c7e9589184.png"
+        "image": "/products/connectwell/terminal-blocks-ground.webp"
       },
       {
         "name": "Fuse",
@@ -3457,7 +3455,7 @@ export const PRODUCT_PAGES = {
           "5x20 / 5x25 mm",
           "Blown Fuse LED"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/cf4u_2cbeff2a13.png"
+        "image": "/products/connectwell/terminal-blocks-fuse.webp"
       },
       {
         "name": "Disconnect & Test",
@@ -3468,7 +3466,7 @@ export const PRODUCT_PAGES = {
           "Test Sockets",
           "Isolation"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CBDT_4_UNSBU_bb25c1fdf0.png"
+        "image": "/products/connectwell/terminal-blocks-disconnect-test.webp"
       },
       {
         "name": "Distribution",
@@ -3479,7 +3477,7 @@ export const PRODUCT_PAGES = {
           "1 In, Many Out",
           "Modular / Push-in"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CDB_6_2_8e9b66eb9a.png"
+        "image": "/products/connectwell/terminal-blocks-distribution.webp"
       },
       {
         "name": "Sensor & Actuator",
@@ -3490,7 +3488,7 @@ export const PRODUCT_PAGES = {
           "2 / 3 / 4 Wire",
           "Push-in"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CPPT_2_5_4_95ce43a466.png"
+        "image": "/products/connectwell/terminal-blocks-sensor-actuator.webp"
       },
       {
         "name": "Marshalling",
@@ -3501,7 +3499,7 @@ export const PRODUCT_PAGES = {
           "Multi Level",
           "High Density"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/cp8l32_dadb6d1649.png"
+        "image": "/products/connectwell/terminal-blocks-marshalling.webp"
       },
       {
         "name": "High Current",
@@ -3512,7 +3510,7 @@ export const PRODUCT_PAGES = {
           "Up to 185 sq mm",
           "Lug Connection"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CBB_120_da2f777d9f.png"
+        "image": "/products/connectwell/terminal-blocks-high-current.webp"
       },
       {
         "name": "Miniature",
@@ -3523,7 +3521,7 @@ export const PRODUCT_PAGES = {
           "DIN 15 Rail",
           "Junction Box"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CMT_4_c46b8db575.png"
+        "image": "/products/connectwell/terminal-blocks-miniature.webp"
       },
       {
         "name": "Panel Mount",
@@ -3534,7 +3532,7 @@ export const PRODUCT_PAGES = {
           "Screw / Spring",
           "Stackable"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CMB_4_58b72a97f1.png"
+        "image": "/products/connectwell/terminal-blocks-panel-mount.webp"
       },
       {
         "name": "Thermocouple",
@@ -3545,7 +3543,7 @@ export const PRODUCT_PAGES = {
           "Matched Alloy",
           "J / K / T Type"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CTT_2_5_U_fafd4c1d8b.png"
+        "image": "/products/connectwell/terminal-blocks-thermocouple.webp"
       },
       {
         "name": "Electronic / Component Carriers",
@@ -3556,7 +3554,7 @@ export const PRODUCT_PAGES = {
           "Supply Indication",
           "Double Level"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CYDL_4_E_D2_0a35b63169.png"
+        "image": "/products/connectwell/terminal-blocks-electronic-component-carriers.webp"
       }
     ],
     "highlights": [
@@ -3589,7 +3587,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Solutions",
     "tagline": "Modular and slim relays, relay interface boards and connector modules.",
     "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CIMRE_2_SS_8_0fd0bcf805.png",
+    "heroImage": "/products/connectwell/interfacing-solutions-relay-interface-boards.webp",
     "seriesLabel": "Interfacing Range",
     "seriesTitle": "Interfacing Solutions",
     "series": [
@@ -3602,7 +3600,7 @@ export const PRODUCT_PAGES = {
           "1 to 16 Channel",
           "DIN Rail"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/IMRE_1_F_1_ce550c7c2a.png"
+        "image": "/products/connectwell/interfacing-solutions-modular-relays.webp"
       },
       {
         "name": "Slim Relays",
@@ -3613,9 +3611,9 @@ export const PRODUCT_PAGES = {
           "1CO / 2CO",
           "Push-in / Screw"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/slimrelay1_6e1f39d5ed.png"
+        "image": "/products/connectwell/interfacing-solutions-slim-relays.webp"
       },
-      {"name": "Glass Relays", "tag": "CRLA / CRMA", "desc": "Glass encapsulated PCB relays with transparent housing for visual coil status, in single and double pole versions.", "features": ["Glass encapsulated, transparent body", "Type: SPDT / DPDT", "Mount: PCB or socket", "Coil: 6 to 230V"], "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CRLA_2_S230_A_51d340b2fa.png"},
+      {"name": "Glass Relays", "tag": "CRLA / CRMA", "desc": "Glass encapsulated PCB relays with transparent housing for visual coil status, in single and double pole versions.", "features": ["Glass encapsulated, transparent body", "Type: SPDT / DPDT", "Mount: PCB or socket", "Coil: 6 to 230V"], "image": "/products/connectwell/interfacing-solutions-glass-relays.webp"},
       {
         "name": "Relay Interface Boards",
         "tag": "CIMRE / IMRE / IMERF",
@@ -3625,7 +3623,7 @@ export const PRODUCT_PAGES = {
           "Multi Channel",
           "Optional Fuse"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CIMRE_2_SS_8_0fd0bcf805.png"
+        "image": "/products/connectwell/interfacing-solutions-relay-interface-boards.webp"
       },
       {
         "name": "Connector to Connector Modules",
@@ -3636,7 +3634,7 @@ export const PRODUCT_PAGES = {
           "Ribbon Cable",
           "PLC Link"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/IMIDC_db9c5cce14.png"
+        "image": "/products/connectwell/interfacing-solutions-connector-to-connector-modules.webp"
       },
       {
         "name": "Passive & Protection Modules",
@@ -3647,7 +3645,7 @@ export const PRODUCT_PAGES = {
           "Protection",
           "Signal Conditioning"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/rcmodules_16x9_25a241cfcd.png"
+        "image": "/products/connectwell/interfacing-solutions-passive-protection-modules.webp"
       },
       {
         "name": "Custom Interface Modules",
@@ -3691,7 +3689,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Products",
     "tagline": "DIN rails, end clamps, markers, covers, sockets and assembly tools.",
     "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/MC_12_3934afeda7.png",
+    "heroImage": "/products/connectwell/installation-products-group-carriers-markers.webp",
     "seriesLabel": "Installation Range",
     "seriesTitle": "Installation Products",
     "series": [
@@ -3704,7 +3702,7 @@ export const PRODUCT_PAGES = {
           "Rails",
           "Supports"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/DIN_35_slotted_39db44b1ac.png"
+        "image": "/products/connectwell/installation-products-din-rails-supports.webp"
       },
       {
         "name": "End Clamps",
@@ -3715,7 +3713,7 @@ export const PRODUCT_PAGES = {
           "Screw / Snap-on",
           "DIN Rail"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CA_502_3bc90e8914.png"
+        "image": "/products/connectwell/installation-products-end-clamps.webp"
       },
       {
         "name": "Lightetch Laser Marking System",
@@ -3726,7 +3724,7 @@ export const PRODUCT_PAGES = {
           "Zero Consumable",
           "Markers"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/lightetch_printing_e2b51171c1.jpg"
+        "image": "/products/connectwell/installation-products-lightetch-laser-marking-system.webp"
       },
       {
         "name": "Group Carriers & Markers",
@@ -3737,7 +3735,7 @@ export const PRODUCT_PAGES = {
           "Carriers",
           "Labelling"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/MC_12_3934afeda7.png"
+        "image": "/products/connectwell/installation-products-group-carriers-markers.webp"
       },
       {
         "name": "Professional Tools",
@@ -3748,7 +3746,7 @@ export const PRODUCT_PAGES = {
           "Marking Tools",
           "Wiring"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/sca_assembly_5feedaf047.png"
+        "image": "/products/connectwell/installation-products-professional-tools.webp"
       },
       {
         "name": "Protective Covers & Supports",
@@ -3759,7 +3757,7 @@ export const PRODUCT_PAGES = {
           "Partitions",
           "Protection"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/CTSPC_760mm_2369fd96c2.png"
+        "image": "/products/connectwell/installation-products-protective-covers-supports.webp"
       },
       {
         "name": "DIN Rail Sockets",
@@ -3771,7 +3769,7 @@ export const PRODUCT_PAGES = {
         "UK version 13A at 220 to 240V, Schuko earth first contact",
         "LED indication and fuse terminal options"
       ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/Din_Socket_1_1c1f7c1fff.png"
+        "image": "/products/connectwell/installation-products-din-rail-sockets.webp"
       }
     ],
     "highlights": [
@@ -3804,7 +3802,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Control Solutions",
     "tagline": "DIN rail SMPS power supplies and fan monitoring and control devices.",
     "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/css240_274840e307.png",
+    "heroImage": "/products/connectwell/power-control-switch-mode-power-supply-smps.webp",
     "seriesLabel": "Power & Control Range",
     "seriesTitle": "Power & Control Solutions",
     "series": [
@@ -3817,7 +3815,7 @@ export const PRODUCT_PAGES = {
           "2.5 to 40A",
           "Redundancy"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/css240_274840e307.png"
+        "image": "/products/connectwell/power-control-switch-mode-power-supply-smps.webp"
       },
       {
         "name": "Fan Monitoring & Control Devices",
@@ -3828,7 +3826,7 @@ export const PRODUCT_PAGES = {
           "Temp / Airflow",
           "Alarm Output"
         ],
-        "image": "https://cw-strapi-prod.s3.ap-south-1.amazonaws.com/cfdtpr4_f652730ae0.png"
+        "image": "/products/connectwell/power-control-fan-monitoring-control-devices.webp"
       }
     ],
     "highlights": [
@@ -3861,7 +3859,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Contactors",
     "tagline": "AF electronic and AX classic contactors, 9A to 2650A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/1SBC101011V0000_master.png",
+    "heroImage": "/products/abb/contactors-af09-to-af96-series.webp",
     "seriesLabel": "Contactor Lineup",
     "seriesTitle": "ABB Contactor Series",
     "series": [
@@ -3875,7 +3873,7 @@ export const PRODUCT_PAGES = {
           "Coil: electronic wide band, 24 to 250V AC or DC",
           "Use: motor starting and power switching"
         ],
-        "image": "https://cdn.productimages.abb.com/1SBC101011V0000_master.png"
+        "image": "/products/abb/contactors-af09-to-af96-series.webp"
       },
       {
         "name": "AF116 to AF370 Series",
@@ -3887,7 +3885,7 @@ export const PRODUCT_PAGES = {
           "Coil: electronic wide band, low holding consumption",
           "Use: high power motor control and switching"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000125069_master.jpg"
+        "image": "/products/abb/contactors-af116-to-af370-series.webp"
       },
       {
         "name": "AX Series",
@@ -3899,7 +3897,7 @@ export const PRODUCT_PAGES = {
           "Coil: AC operated, single voltage 24 to 400V AC",
           "Use: three phase motor and power circuits up to 690V"
         ],
-        "image": "https://cdn.productimages.abb.com/1SBC101031V0014_master.jpg"
+        "image": "/products/abb/contactors-ax-series.webp"
       },
       {
         "name": "B6 / B7 Mini Contactors",
@@ -3911,11 +3909,11 @@ export const PRODUCT_PAGES = {
           "Coil: AC or DC operated, 12 to 240V",
           "Use: small motor and resistive load switching"
         ],
-        "image": "https://cdn.productimages.abb.com/2CDC211014S0011_master.jpg"
+        "image": "/products/abb/contactors-b6-b7-mini-contactors.webp"
       },
-      {"name": "A Series", "tag": "9 to 300A, AC coil", "desc": "Classic AC operated block contactors for switching three phase motors and power circuits across a wide rating span.", "features": ["Rating: 9 to 300 A AC-3, 4 to 160 kW at 400V", "Poles: 3", "Coil: AC operated", "Use: motor control, DOL and star delta starters up to 690V"], "image": "https://cdn.productimages.abb.com/1SBC101492F0014_master.jpg"},
-      {"name": "AFS Safety Contactors", "tag": "9 to 96A, mirror contacts", "desc": "AF contactors with mirror and mechanically linked auxiliary contacts dedicated to machine safety applications.", "features": ["Rating: 9 to 96 A AC-3, 4 to 45 kW at 400V", "Poles: 3", "Coil: electronic, 24 to 250V AC or DC", "Feature: mirror and mechanically linked contacts for safety", "Use: machine safety circuits and monitoring"], "image": "https://cdn.productimages.abb.com/9PAA00000154092_master.jpg"},
-      {"name": "UA / UA-RA Capacitor Contactors", "tag": "Capacitor duty", "desc": "Three pole contactors for switching capacitor banks, with UA-RA versions adding a damping resistor block to limit inrush current.", "features": ["Rating: capacitor banks 12.5 to 60 kVAr at 400V, UA16 to UA110", "Poles: 3", "Type: capacitor switching with damping resistors", "Use: power factor correction panels and capacitor bank switching"], "image": "https://cdn.productimages.abb.com/1SBC587794F0301_master.jpg"}
+      {"name": "A Series", "tag": "9 to 300A, AC coil", "desc": "Classic AC operated block contactors for switching three phase motors and power circuits across a wide rating span.", "features": ["Rating: 9 to 300 A AC-3, 4 to 160 kW at 400V", "Poles: 3", "Coil: AC operated", "Use: motor control, DOL and star delta starters up to 690V"], "image": "/products/abb/contactors-a-series.webp"},
+      {"name": "AFS Safety Contactors", "tag": "9 to 96A, mirror contacts", "desc": "AF contactors with mirror and mechanically linked auxiliary contacts dedicated to machine safety applications.", "features": ["Rating: 9 to 96 A AC-3, 4 to 45 kW at 400V", "Poles: 3", "Coil: electronic, 24 to 250V AC or DC", "Feature: mirror and mechanically linked contacts for safety", "Use: machine safety circuits and monitoring"], "image": "/products/abb/contactors-afs-safety-contactors.webp"},
+      {"name": "UA / UA-RA Capacitor Contactors", "tag": "Capacitor duty", "desc": "Three pole contactors for switching capacitor banks, with UA-RA versions adding a damping resistor block to limit inrush current.", "features": ["Rating: capacitor banks 12.5 to 60 kVAr at 400V, UA16 to UA110", "Poles: 3", "Type: capacitor switching with damping resistors", "Use: power factor correction panels and capacitor bank switching"], "image": "/products/abb/contactors-ua-ua-ra-capacitor-contactors.webp"}
     ],
     "highlights": [
       {
@@ -3947,7 +3945,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Starters",
     "tagline": "MS and MO manual motor starters and protectors, up to 100A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000366765_master.png",
+    "heroImage": "/products/abb/manual-motor-starters-ms496.webp",
     "seriesLabel": "MMS Lineup",
     "seriesTitle": "Manual Motor Starter Series",
     "series": [
@@ -3962,7 +3960,7 @@ export const PRODUCT_PAGES = {
           "Terminal: screw",
           "Use: motor protection with built in disconnect"
         ],
-        "image": "https://cdn.productimages.abb.com/2CDC241004V0017_master.jpg"
+        "image": "/products/abb/manual-motor-starters-ms116.webp"
       },
       {
         "name": "MS132",
@@ -3975,7 +3973,7 @@ export const PRODUCT_PAGES = {
           "Terminal: screw",
           "Use: motor protection and fuseless short circuit protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000045483_master.png"
+        "image": "/products/abb/manual-motor-starters-ms132.webp"
       },
       {
         "name": "MS165",
@@ -3988,7 +3986,7 @@ export const PRODUCT_PAGES = {
           "Terminal: screw",
           "Use: motor protection up to 45 kW with disconnect"
         ],
-        "image": "https://cdn.productimages.abb.com/1SFC132208F0002_master.jpg"
+        "image": "/products/abb/manual-motor-starters-ms165.webp"
       },
       {
         "name": "MO165",
@@ -4001,7 +3999,7 @@ export const PRODUCT_PAGES = {
           "Terminal: screw",
           "Use: short circuit protection and disconnect for feeders"
         ],
-        "image": "https://cdn.productimages.abb.com/1SBC101184F0014_master.jpg"
+        "image": "/products/abb/manual-motor-starters-mo165.webp"
       },
       {
         "name": "MS496",
@@ -4014,7 +4012,7 @@ export const PRODUCT_PAGES = {
           "Terminal: screw",
           "Use: motor protection for large motors up to 45 kW"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000366765_master.png"
+        "image": "/products/abb/manual-motor-starters-ms496.webp"
       }
     ],
     "highlights": [
@@ -4047,7 +4045,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "MCCBs",
     "tagline": "Tmax XT moulded case breakers, 160A to 630A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9IBA255010_master.png",
+    "heroImage": "/products/abb/mccb-tmax-xt2.webp",
     "seriesLabel": "MCCB Lineup",
     "seriesTitle": "Tmax XT MCCB Series",
     "series": [
@@ -4062,7 +4060,7 @@ export const PRODUCT_PAGES = {
           "Trip: thermomagnetic",
           "Use: feeder and cable protection in small panels"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA255044_master.png"
+        "image": "/products/abb/mccb-tmax-xt1.webp"
       },
       {
         "name": "Tmax XT2",
@@ -4075,7 +4073,7 @@ export const PRODUCT_PAGES = {
           "Trip: thermomagnetic or Ekip electronic",
           "Use: motor and feeder protection with metering"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA255010_master.png"
+        "image": "/products/abb/mccb-tmax-xt2.webp"
       },
       {
         "name": "Tmax XT3",
@@ -4088,7 +4086,7 @@ export const PRODUCT_PAGES = {
           "Trip: thermomagnetic",
           "Use: sub distribution and feeder protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA255289_master.png"
+        "image": "/products/abb/mccb-tmax-xt3.webp"
       },
       {
         "name": "Tmax XT4",
@@ -4101,7 +4099,7 @@ export const PRODUCT_PAGES = {
           "Trip: thermomagnetic or Ekip electronic",
           "Use: critical feeders, generators and motor circuits"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA191998_master.jpg"
+        "image": "/products/abb/mccb-tmax-xt4.webp"
       },
       {
         "name": "Tmax XT5",
@@ -4114,10 +4112,10 @@ export const PRODUCT_PAGES = {
           "Trip: thermomagnetic or Ekip electronic",
           "Use: main incomers and large feeder protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA261444_master.png"
+        "image": "/products/abb/mccb-tmax-xt5.webp"
       },
-      {"name": "DSP", "tag": "160 to 630A", "desc": "ABB SACE Formula DSP thermomagnetic moulded case range on P1, P2 and P3 frames for distribution and motor protection.", "features": ["Frame: 160 to 630 A", "Breaking: 18 / 25 / 36 / 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic, fixed or adjustable", "Use: industrial and commercial power distribution"], "image": "https://cdn.productimages.abb.com/9PAA00000049087_master.png"},
-      {"name": "DSA", "tag": "125 to 630A", "desc": "ABB SACE Formula DSA spanning A1, A2 and A3 frames with thermomagnetic or electronic releases for feeders and distribution boards.", "features": ["Frame: 125 to 630 A", "Breaking: 4.5 to 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: distribution boards, feeders and panel protection"], "image": "https://cdn.productimages.abb.com/9PAA00000229049_master.jpg"}
+      {"name": "DSP", "tag": "160 to 630A", "desc": "ABB SACE Formula DSP thermomagnetic moulded case range on P1, P2 and P3 frames for distribution and motor protection.", "features": ["Frame: 160 to 630 A", "Breaking: 18 / 25 / 36 / 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic, fixed or adjustable", "Use: industrial and commercial power distribution"], "image": "/products/abb/mccb-dsp.webp"},
+      {"name": "DSA", "tag": "125 to 630A", "desc": "ABB SACE Formula DSA spanning A1, A2 and A3 frames with thermomagnetic or electronic releases for feeders and distribution boards.", "features": ["Frame: 125 to 630 A", "Breaking: 4.5 to 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: distribution boards, feeders and panel protection"], "image": "/products/abb/mccb-dsa.webp"}
     ],
     "highlights": [
       {
@@ -4149,7 +4147,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Air Circuit Breakers",
     "tagline": "SACE Emax 2 air circuit breakers, 630A to 6300A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000042922_master.jpg",
+    "heroImage": "/products/abb/acb-emax-2-e6-2.webp",
     "seriesLabel": "ACB Lineup",
     "seriesTitle": "Emax 2 ACB Series",
     "series": [
@@ -4164,7 +4162,7 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000042854_master.jpg"
+        "image": "/products/abb/acb-emax-2-e1-2.webp"
       },
       {
         "name": "Emax 2 E2.2",
@@ -4177,7 +4175,7 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000042932_master.jpg"
+        "image": "/products/abb/acb-emax-2-e2-2.webp"
       },
       {
         "name": "Emax 2 E4.2",
@@ -4190,7 +4188,7 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000043360_master.jpg"
+        "image": "/products/abb/acb-emax-2-e4-2.webp"
       },
       {
         "name": "Emax 2 E6.2",
@@ -4203,9 +4201,9 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000042922_master.jpg"
+        "image": "/products/abb/acb-emax-2-e6-2.webp"
       },
-      {"name": "Formula A1 / A2 / A3", "tag": "Up to 630A", "desc": "ABB SACE Formula compact moulded case air break range with A1, A2 and A3 frames for low voltage circuit protection.", "features": ["Frame: A1 125 A, A2 250 A, A3 630 A", "Breaking: 36 to 50 kA at 415V", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: compact distribution and general circuit protection"], "image": "https://cdn.productimages.abb.com/9PAA00000045321_master.jpg"}
+      {"name": "Formula A1 / A2 / A3", "tag": "Up to 630A", "desc": "ABB SACE Formula compact moulded case air break range with A1, A2 and A3 frames for low voltage circuit protection.", "features": ["Frame: A1 125 A, A2 250 A, A3 630 A", "Breaking: 36 to 50 kA at 415V", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: compact distribution and general circuit protection"], "image": "/products/abb/acb-formula-a1-a2-a3.webp"}
     ],
     "highlights": [
       {
@@ -4237,7 +4235,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "MCBs & RCDs",
     "tagline": "System pro M compact MCBs, RCCBs and RCBOs.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000002966_master.png",
+    "heroImage": "/products/abb/mcb-mcbs-system-pro-m-compact.webp",
     "seriesLabel": "MCB Lineup",
     "seriesTitle": "System pro M compact Series",
     "series": [
@@ -4252,7 +4250,7 @@ export const PRODUCT_PAGES = {
           "Curve: B / C / D",
           "Use: final circuit and feeder protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000002927_master.png"
+        "image": "/products/abb/mcb-s200-mcb.webp"
       },
       {
         "name": "S800 High Performance MCB",
@@ -4265,7 +4263,7 @@ export const PRODUCT_PAGES = {
           "Curve: B / C / D / K",
           "Use: industrial heavy duty and back up protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000078044_master.png"
+        "image": "/products/abb/mcb-s800-high-performance-mcb.webp"
       },
       {
         "name": "F200 RCCB",
@@ -4278,7 +4276,7 @@ export const PRODUCT_PAGES = {
           "Breaking: 10 kA",
           "Use: earth fault and shock protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000398083_master.png"
+        "image": "/products/abb/mcb-f200-rccb.webp"
       },
       {
         "name": "DS201 RCBO",
@@ -4291,7 +4289,7 @@ export const PRODUCT_PAGES = {
           "Curve: B / C",
           "Use: combined overcurrent and residual current protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000036233_master.png"
+        "image": "/products/abb/mcb-ds201-rcbo.webp"
       }
     ],
     "highlights": [
@@ -4324,7 +4322,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Transfer",
     "tagline": "OT switch disconnectors and automatic transfer switches.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9IBA246891_master.png",
+    "heroImage": "/products/abb/ats-switches-truone-ats.webp",
     "seriesLabel": "Switch Lineup",
     "seriesTitle": "Switches & Transfer Equipment",
     "series": [
@@ -4338,7 +4336,7 @@ export const PRODUCT_PAGES = {
           "Type: switch disconnector",
           "Use: distribution boards, panels and machine isolation"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA040694_master.jpg"
+        "image": "/products/abb/ats-switches-ot-switch-disconnectors.webp"
       },
       {
         "name": "OS Fusible Switch Disconnectors",
@@ -4350,7 +4348,7 @@ export const PRODUCT_PAGES = {
           "Type: fusible switch disconnector",
           "Use: combined isolation and fuse protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA039702_master.jpg"
+        "image": "/products/abb/ats-switches-os-fusible-switch-disconnectors.webp"
       },
       {
         "name": "OTM Transfer Switch Equipment",
@@ -4362,7 +4360,7 @@ export const PRODUCT_PAGES = {
           "Type: automatic transfer switch",
           "Use: source changeover between mains and standby generator"
         ],
-        "image": "https://cdn.productimages.abb.com/1SCC301292V0015_master.jpg"
+        "image": "/products/abb/ats-switches-otm-transfer-switch-equipment.webp"
       },
       {
         "name": "TruONE ATS",
@@ -4374,7 +4372,7 @@ export const PRODUCT_PAGES = {
           "Type: automatic transfer switch",
           "Use: critical power backup for data centres, hospitals and industry"
         ],
-        "image": "https://cdn.productimages.abb.com/9IBA246891_master.png"
+        "image": "/products/abb/ats-switches-truone-ats.webp"
       }
     ],
     "highlights": [
@@ -4407,7 +4405,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Energy Meters",
     "tagline": "Network analysers and DIN rail energy meters with Modbus.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000040852_master.png",
+    "heroImage": "/products/abb/energy-meters-m2m-network-analyser.webp",
     "seriesLabel": "Meter Lineup",
     "seriesTitle": "ABB Energy Meters",
     "series": [
@@ -4422,7 +4420,7 @@ export const PRODUCT_PAGES = {
           "Mount: DIN rail or panel",
           "Use: energy efficiency and power quality monitoring"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000050184_master.jpg"
+        "image": "/products/abb/energy-meters-m4m-network-analyser.webp"
       },
       {
         "name": "M2M Network Analyser",
@@ -4435,7 +4433,7 @@ export const PRODUCT_PAGES = {
           "Mount: panel 96 x 96 mm",
           "Use: remote switchboard and generation monitoring"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000040852_master.png"
+        "image": "/products/abb/energy-meters-m2m-network-analyser.webp"
       },
       {
         "name": "EQmatic Energy Analyzer QA/S",
@@ -4448,7 +4446,7 @@ export const PRODUCT_PAGES = {
           "Mount: DIN rail",
           "Use: visualisation and cost analysis of up to 64 meters"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000040839_master.png"
+        "image": "/products/abb/energy-meters-eqmatic-energy-analyzer-qa-s.webp"
       },
       {
         "name": "B23 / B24 Energy Meter",
@@ -4461,7 +4459,7 @@ export const PRODUCT_PAGES = {
           "Mount: DIN rail, MID approved",
           "Use: sub metering, B23 direct 65 A, B24 via CT"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000095912_master.jpg"
+        "image": "/products/abb/energy-meters-b23-b24-energy-meter.webp"
       },
       {
         "name": "A43 / A44 Energy Meter",
@@ -4474,7 +4472,7 @@ export const PRODUCT_PAGES = {
           "Mount: DIN rail, class 0.5S options",
           "Use: advanced sub metering, A43 direct 80 A, A44 via CT"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000276803_master.jpg"
+        "image": "/products/abb/energy-meters-a43-a44-energy-meter.webp"
       }
     ],
     "highlights": [
@@ -4507,7 +4505,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Soft Starters",
     "tagline": "PSR, PSE and PSTX softstarters, 3A to 1250A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000054672_master.jpg",
+    "heroImage": "/products/abb/soft-starters-soft-starters.webp",
     "seriesLabel": "Soft Starter Lineup",
     "seriesTitle": "ABB Softstarter Series",
     "series": [
@@ -4522,7 +4520,7 @@ export const PRODUCT_PAGES = {
           "Control: 24V DC or 100 to 250V AC",
           "Use: pumps, fans, conveyors and small machinery"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000054646_master.jpg"
+        "image": "/products/abb/soft-starters-psr-compact.webp"
       },
       {
         "name": "PSE Efficient",
@@ -4535,7 +4533,7 @@ export const PRODUCT_PAGES = {
           "Control: 100 to 250V AC",
           "Use: pumps, fans, compressors and general industry"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000076490_master.jpg"
+        "image": "/products/abb/soft-starters-pse-efficient.webp"
       },
       {
         "name": "PSTX Advanced",
@@ -4548,7 +4546,7 @@ export const PRODUCT_PAGES = {
           "Control: 100 to 250V AC",
           "Use: heavy pumps, fans, crushers and high power processes"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000076831_master.jpg"
+        "image": "/products/abb/soft-starters-pstx-advanced.webp"
       }
     ],
     "highlights": [
@@ -4581,7 +4579,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "& Signalling",
     "tagline": "22mm pushbuttons, pilot lights, selectors and emergency stops.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000014507_master.jpg",
+    "heroImage": "/products/abb/push-buttons-push-buttons-signalling.webp",
     "seriesLabel": "Pilot Device Lineup",
     "seriesTitle": "22mm Pilot Devices",
     "series": [
@@ -4596,7 +4594,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 1 NO / 1 NC integrated",
           "Use: machine control panels"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000241726_master.jpg"
+        "image": "/products/abb/push-buttons-compact-pilot-devices.webp"
       },
       {
         "name": "CE4 Compact Emergency Stop",
@@ -4608,7 +4606,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 1 NC positive opening",
           "Use: safety stop circuits on machinery"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000287826_master.jpg"
+        "image": "/products/abb/push-buttons-ce4-compact-emergency-stop.webp"
       },
       {
         "name": "CL2 Compact Pilot Lights",
@@ -4620,7 +4618,7 @@ export const PRODUCT_PAGES = {
           "Illumination: built in LED",
           "Use: status and signalling on control panels"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000242378_master.jpg"
+        "image": "/products/abb/push-buttons-cl2-compact-pilot-lights.webp"
       },
       {
         "name": "Modular Pilot Devices",
@@ -4633,7 +4631,7 @@ export const PRODUCT_PAGES = {
           "Contacts: snap on 1 NO or 1 NC, stackable",
           "Use: custom built control and signalling stations"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000090392_master.jpg"
+        "image": "/products/abb/push-buttons-modular-pilot-devices.webp"
       },
       {
         "name": "Compact Selector Switches",
@@ -4646,7 +4644,7 @@ export const PRODUCT_PAGES = {
           "Contacts: maintained positions",
           "Use: manual mode selection on operator panels"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000242092_master.jpg"
+        "image": "/products/abb/push-buttons-compact-selector-switches.webp"
       }
     ],
     "highlights": [
@@ -4679,7 +4677,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Relays",
     "tagline": "TF thermal and EF electronic overload relays.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://cdn.productimages.abb.com/9PAA00000366714_master.jpg",
+    "heroImage": "/products/abb/overload-relays-tf42-thermal-overload-relay.webp",
     "seriesLabel": "OLR Lineup",
     "seriesTitle": "ABB Overload Relays",
     "series": [
@@ -4694,7 +4692,7 @@ export const PRODUCT_PAGES = {
           "Reset: manual or auto selectable",
           "Use: motor overload and phase loss protection"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000366714_master.jpg"
+        "image": "/products/abb/overload-relays-tf42-thermal-overload-relay.webp"
       },
       {
         "name": "TF65 Thermal Overload Relay",
@@ -4707,7 +4705,7 @@ export const PRODUCT_PAGES = {
           "Reset: manual or auto selectable",
           "Use: motor protection on AF40 to AF65 contactors"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000366716_master.png"
+        "image": "/products/abb/overload-relays-tf65-thermal-overload-relay.webp"
       },
       {
         "name": "TF96 Thermal Overload Relay",
@@ -4720,7 +4718,7 @@ export const PRODUCT_PAGES = {
           "Reset: manual or auto selectable",
           "Use: motor protection on AF80 to AF96 contactors"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000366717_master.png"
+        "image": "/products/abb/overload-relays-tf96-thermal-overload-relay.webp"
       },
       {
         "name": "TF140DU Thermal Overload Relay",
@@ -4733,7 +4731,7 @@ export const PRODUCT_PAGES = {
           "Reset: manual or auto selectable",
           "Use: motor protection on AF116 to AF146 contactors"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000366762_master.jpg"
+        "image": "/products/abb/overload-relays-tf140du-thermal-overload-relay.webp"
       },
       {
         "name": "EF19 / EF45 Electronic Overload Relay",
@@ -4746,7 +4744,7 @@ export const PRODUCT_PAGES = {
           "Reset: manual, auto or remote",
           "Use: accurate motor protection, trip class 10E to 30E"
         ],
-        "image": "https://cdn.productimages.abb.com/9PAA00000074260_master.jpg"
+        "image": "/products/abb/overload-relays-ef19-ef45-electronic-overload-relay.webp"
       }
     ],
     "highlights": [
@@ -4779,7 +4777,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Switches",
     "tagline": "Separate Actuator for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/62/d9/4a/1773076070/PHO_PRO_CAT_kaz16f01_SALL_AINT_V3.jpg?ts=1773076070",
+    "heroImage": "/products/schmersal/separate-actuator-switches-az-16.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Switches with Separate Actuator",
     "series": [
@@ -4793,7 +4791,7 @@ export const PRODUCT_PAGES = {
           "Actuation: separate coded actuator",
           "Housing: die-cast metal"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/3f/81/1a/1769806065/PHO_PRO_CAT_kaz15f05_SALL_AINT_V2.jpg?ts=1776603338"
+        "image": "/products/schmersal/separate-actuator-switches-az-15.webp"
       },
       {
         "name": "AZ 16",
@@ -4805,7 +4803,7 @@ export const PRODUCT_PAGES = {
           "Rated voltage: up to 240V AC",
           "Housing: thermoplastic, double insulated"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/62/d9/4a/1773076070/PHO_PRO_CAT_kaz16f01_SALL_AINT_V3.jpg?ts=1773076070"
+        "image": "/products/schmersal/separate-actuator-switches-az-16.webp"
       },
       {
         "name": "AZ 17",
@@ -4817,7 +4815,7 @@ export const PRODUCT_PAGES = {
           "Actuation: 8 actuating planes, coded actuator",
           "Housing: thermoplastic, double insulated"
         ],
-        "image": ""
+        "image": "/products/schmersal/separate-actuator-switches-az-17.webp"
       },
       {
         "name": "AZ 200",
@@ -4829,7 +4827,7 @@ export const PRODUCT_PAGES = {
           "Rated voltage: 24V DC",
           "Housing: thermoplastic"
         ],
-        "image": ""
+        "image": "/products/schmersal/separate-actuator-switches-az-200.webp"
       },
       {
         "name": "AZ 201",
@@ -4841,7 +4839,7 @@ export const PRODUCT_PAGES = {
           "Rated voltage: 24V DC",
           "Housing: thermoplastic with status LEDs"
         ],
-        "image": ""
+        "image": "/products/schmersal/separate-actuator-switches-az-201.webp"
       }
     ],
     "highlights": [
@@ -4874,7 +4872,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Interlocks",
     "tagline": "Guard Locking for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/0b/d4/62/1772694001/PHO_PRO_CAT_kazm1f08_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/solenoid-interlocks-azm161.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Solenoid Interlocks",
     "series": [
@@ -4888,7 +4886,7 @@ export const PRODUCT_PAGES = {
           "Output: 2 safety outputs (OSSD)",
           "Housing: thermoplastic, 119.5 x 40 x 20 mm"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/8b/d5/bf/1777353958/PHO_PRO_CAT_kaz40f21_SALL_AINT_V4.jpg"
+        "image": "/products/schmersal/solenoid-interlocks-azm40.webp"
       },
       {
         "name": "AZM150",
@@ -4900,7 +4898,7 @@ export const PRODUCT_PAGES = {
           "Contacts: NO / NC safety contacts",
           "Housing: glass fibre reinforced thermoplastic"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/24/c3/51/1772694024/PHO_PRO_CAT_azm150-1_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/solenoid-interlocks-azm150.webp"
       },
       {
         "name": "AZM161",
@@ -4912,7 +4910,7 @@ export const PRODUCT_PAGES = {
           "Contacts: up to 3, positive break NC",
           "Rated voltage: 24V DC or 230V AC"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/0b/d4/62/1772694001/PHO_PRO_CAT_kazm1f08_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/solenoid-interlocks-azm161.webp"
       },
       {
         "name": "AZM201",
@@ -4924,7 +4922,7 @@ export const PRODUCT_PAGES = {
           "Inputs/Outputs: 2 safety inputs and 2 outputs",
           "Housing: thermoplastic"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/06/b8/6d/1774078843/PHO_PRO_CAT_kazm2f63_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/solenoid-interlocks-azm201.webp"
       },
       {
         "name": "AZM300",
@@ -4936,7 +4934,7 @@ export const PRODUCT_PAGES = {
           "Output: 2 safety outputs (OSSD)",
           "Housing: thermoplastic, rotatable head"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/1b/e1/52/1772693746/PHO_PRO_CAT_kazm3f29_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/solenoid-interlocks-azm300.webp"
       }
     ],
     "highlights": [
@@ -4969,7 +4967,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Switches",
     "tagline": "Limit Switches for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/15/f9/c4/1772693757/PHO_PRO_CAT_kps1sf03_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/position-switches-ps116.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Position Switches / Limit Switches",
     "series": [
@@ -4983,7 +4981,7 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast zinc and thermoplastic, IP66/67",
           "Actuation: interchangeable actuators, elevator duty to EN 81"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/15/f9/c4/1772693757/PHO_PRO_CAT_kps1sf03_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/position-switches-ps116.webp"
       },
       {
         "name": "PS215",
@@ -4995,7 +4993,7 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast metal / thermoplastic, IP66/67",
           "Actuation: wide range of interchangeable actuators"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/2c/8c/97/1772693762/PHO_PRO_CAT_kps2sf01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/position-switches-ps215.webp"
       },
       {
         "name": "PS315",
@@ -5007,7 +5005,7 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast metal, IP66/67",
           "Actuation: interchangeable plungers and roller levers"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/14/a8/da/1772693783/PHO_PRO_CAT_kps3sf06_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/position-switches-ps315.webp"
       },
       {
         "name": "Z / T Series",
@@ -5019,7 +5017,7 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast metal or thermoplastic",
           "Actuation: plunger and roller lever"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/6a/e5/e3/1772693966/PHO_PRO_CAT_kz232f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/position-switches-z-t-series.webp"
       }
     ],
     "highlights": [
@@ -5052,7 +5050,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Emergency Stop",
     "tagline": "Rope Pull E-Stop for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/42/f4/63/1774089408/PHO_PRO_CAT_kzq90f08_SALL_AINT_V3.jpg",
+    "heroImage": "/products/schmersal/pull-wire-estop-zq-900.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Pull-Wire Emergency Stop Switches",
     "series": [
@@ -5066,7 +5064,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 2NC snap action",
           "Reset: manual latching, IP67"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/77/c8/2e/1772693803/PHO_PRO_CAT_kzq70f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/pull-wire-estop-zq-700.webp"
       },
       {
         "name": "ZQ 900",
@@ -5078,7 +5076,7 @@ export const PRODUCT_PAGES = {
           "Contacts: NC / NO combinations",
           "Reset: manual latch, metal housing"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/42/f4/63/1774089408/PHO_PRO_CAT_kzq90f08_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/pull-wire-estop-zq-900.webp"
       },
       {
         "name": "ZQ 901",
@@ -5090,7 +5088,7 @@ export const PRODUCT_PAGES = {
           "Contacts: NC / NO combinations",
           "Reset: manual latch, stainless housing"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/8d/60/7e/1772693804/PHO_PRO_CAT_kzq901f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/pull-wire-estop-zq-901.webp"
       },
       {
         "name": "RS 655",
@@ -5102,7 +5100,7 @@ export const PRODUCT_PAGES = {
           "Contacts: safety NC plus signalling",
           "Reset: manual latch"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/9c/3d/9b/1774091311/PHO_PRO_CAT_krs65f03_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/pull-wire-estop-rs-655.webp"
       },
       {
         "name": "T3Z 068",
@@ -5114,7 +5112,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 1NC / 1NO and variants",
           "Reset: manual latch, cast housing"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/63/ac/14/1774087475/PHO_PRO_CAT_kt3z0f02_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/pull-wire-estop-t3z-068.webp"
       }
     ],
     "highlights": [
@@ -5147,7 +5145,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Sensors",
     "tagline": "Non-Contact Sensors for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/d6/5a/19/1774080739/PHO_PRO_CAT_kcss3f31_SALL_AINT_V3.jpg",
+    "heroImage": "/products/schmersal/safety-sensors-css-300.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Sensors",
     "series": [
@@ -5161,7 +5159,7 @@ export const PRODUCT_PAGES = {
           "Output: 2 PNP safety outputs, cross monitored",
           "Use: series wiring up to 31 sensors"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/d6/5a/19/1774080739/PHO_PRO_CAT_kcss3f31_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/safety-sensors-css-300.webp"
       },
       {
         "name": "RSS 16",
@@ -5173,7 +5171,7 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 8 mm",
           "Output: 2 OSSD plus diagnostic"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/81/af/b7/1774083604/PHO_PRO_CAT_krss1f08_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/safety-sensors-rss-16.webp"
       },
       {
         "name": "RSS 260",
@@ -5185,7 +5183,7 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 8 mm",
           "Output: 2 OSSD plus diagnostic"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/86/14/5c/1769811015/PHO_PRO_CAT_krss2f01_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-sensors-rss-260.webp"
       },
       {
         "name": "BNS 33",
@@ -5197,7 +5195,7 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 5 to 8 mm",
           "Output: 2 channel reed (1NO + 1NC variants)"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/cd/9b/06/1769806701/PHO_PRO_CAT_kbns3f22_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-sensors-bns-33.webp"
       }
     ],
     "highlights": [
@@ -5230,7 +5228,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Curtains & Grids",
     "tagline": "Type 4 Light Curtains for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/dc/94/ac/1772693812/PHO_PRO_CAT_kslc4f37_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/light-curtains-slc-440.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Light Curtains & Light Grids",
     "series": [
@@ -5244,7 +5242,7 @@ export const PRODUCT_PAGES = {
           "Range: up to 10 m",
           "Use: finger and hand protection at access points"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/dc/94/ac/1772693812/PHO_PRO_CAT_kslc4f37_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/light-curtains-slc-440.webp"
       },
       {
         "name": "SLC 440 COM",
@@ -5256,7 +5254,7 @@ export const PRODUCT_PAGES = {
           "Range: up to 30 m",
           "Use: wide guarding zones with app diagnostics"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/4d/54/ff/1772693813/PHO_PRO_CAT_kslc4f67_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/light-curtains-slc-440-com.webp"
       },
       {
         "name": "SLC 420",
@@ -5268,7 +5266,7 @@ export const PRODUCT_PAGES = {
           "Range: 0.3 to 18 m",
           "Use: finger and hand protection, extended range"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/d4/41/25/1772693816/PHO_PRO_CAT_kslc4f20_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/light-curtains-slc-420.webp"
       },
       {
         "name": "SLG 440",
@@ -5280,7 +5278,7 @@ export const PRODUCT_PAGES = {
           "Range: up to 10 m",
           "Use: access guarding at machine entry points"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/a8/1a/a5/1772693813/PHO_PRO_CAT_kslc4f94_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/light-curtains-slg-440.webp"
       }
     ],
     "highlights": [
@@ -5313,7 +5311,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Buttons",
     "tagline": "E-Stop Devices for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/1d/e2/6a/1772693805/PHO_PRO_CAT_kedrrf24_SALL_AINT_V1.jpg",
+    "heroImage": "/products/schmersal/emergency-stop-buttons-emergency-stop-buttons.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Emergency Stop Buttons",
     "series": [
@@ -5327,7 +5325,7 @@ export const PRODUCT_PAGES = {
           "Reset: latching with manual release",
           "Mounting: surface or profile mount"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/66/55/6a/1772693809/PHO_PRO_CAT_kbdf2f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/emergency-stop-buttons-bdf-200.webp"
       },
       {
         "name": "NDR",
@@ -5339,7 +5337,7 @@ export const PRODUCT_PAGES = {
           "Reset: self latching, rotary release",
           "Mounting: 22.3 mm cutout, IP69K"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/e9/1f/65/1772693807/PHO_PRO_CAT_kndrzf01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/emergency-stop-buttons-ndr.webp"
       },
       {
         "name": "RDRZ 45",
@@ -5351,7 +5349,7 @@ export const PRODUCT_PAGES = {
           "Reset: self latching, twist to release",
           "Mounting: 22 mm panel cutout"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/c6/74/b7/1769810720/PHO_PRO_CAT_krdr4f04_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/emergency-stop-buttons-rdrz-45.webp"
       },
       {
         "name": "EDRR",
@@ -5363,7 +5361,7 @@ export const PRODUCT_PAGES = {
           "Reset: self latching, rotary release",
           "Mounting: 22 mm panel cutout"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/ca/ac/7f/1772693807/PHO_PRO_CAT_kedrrf19_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/emergency-stop-buttons-edrr.webp"
       },
       {
         "name": "HDR",
@@ -5375,7 +5373,6 @@ export const PRODUCT_PAGES = {
           "Reset: self latching, twist to release",
           "Mounting: 22 mm panel cutout"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/10/c5/49/1772693881/PHO_PRO_CAT_khdrzf08_SALL_AINT_V1.jpg"
       }
     ],
     "highlights": [
@@ -5408,7 +5405,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Devices",
     "tagline": "3-Position Enabling for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fc/8c/92/1769827347/PHO_PRO_CAT_kzsd6f03_SALL_AINT_V1.jpg",
+    "heroImage": "/products/schmersal/enabling-devices-zsd-6.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Enabling Devices",
     "series": [
@@ -5422,7 +5419,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 2NO enabling plus optional stop",
           "Rating: up to 24V DC, IP54"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fc/8c/92/1769827347/PHO_PRO_CAT_kzsd6f03_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/enabling-devices-zsd-6.webp"
       },
       {
         "name": "ZSD 5",
@@ -5434,7 +5431,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 2NO enabling",
           "Rating: up to 24V DC, IP54"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/ec/32/a4/1769817269/PHO_PRO_CAT_kzsd-f05_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/enabling-devices-zsd-5.webp"
       },
       {
         "name": "ZSD 6 Module",
@@ -5446,7 +5443,7 @@ export const PRODUCT_PAGES = {
           "Contacts: 2NO enabling plus stop option",
           "Rating: up to 24V DC, IP54"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fc/f4/a0/1769817275/PHO_PRO_CAT_kzsd6f02_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/enabling-devices-zsd-6-module.webp"
       }
     ],
     "highlights": [
@@ -5479,7 +5476,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "& Safety Edges",
     "tagline": "Pressure Sensitive for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fd/59/96/1772693825/PHO_PRO_CAT_ksms-f02_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/safety-mats-edges-sms-4.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Mats & Safety Edges",
     "series": [
@@ -5493,7 +5490,7 @@ export const PRODUCT_PAGES = {
           "Output: 4 wire short circuit to controller",
           "Use: floor area guarding around machinery"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fd/59/96/1772693825/PHO_PRO_CAT_ksms-f02_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/safety-mats-edges-sms-4.webp"
       },
       {
         "name": "SE-P 40",
@@ -5505,7 +5502,7 @@ export const PRODUCT_PAGES = {
           "Output: resistor terminated switching strip",
           "Use: edge protection on moving guards and gates"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/4c/38/53/1772693826/PHO_PRO_CAT_kse70f05_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/safety-mats-edges-se-p-40.webp"
       },
       {
         "name": "SE-P 70",
@@ -5517,7 +5514,7 @@ export const PRODUCT_PAGES = {
           "Output: resistor terminated switching strip",
           "Use: edge guarding on doors, lifts and moving parts"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/4c/38/53/1772693826/PHO_PRO_CAT_kse70f05_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/safety-mats-edges-se-p-40.webp"
       },
       {
         "name": "SSG Safety Bumper",
@@ -5529,7 +5526,7 @@ export const PRODUCT_PAGES = {
           "Output: dual channel switching",
           "Use: collision protection on AGVs and machines"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/a6/39/50/1772693829/PHO_PRO_CAT_ssg-f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/safety-mats-edges-ssg-safety-bumper.webp"
       }
     ],
     "highlights": [
@@ -5562,7 +5559,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Relays",
     "tagline": "SRB / SRR Relays for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/cf/84/58/1769824600/PHO_PRO_CAT_b-srb-e_PHO_PRO_CAT_INT.jpg",
+    "heroImage": "/products/schmersal/safety-relays-protect-srb-e.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Relays",
     "series": [
@@ -5576,7 +5573,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Use: universal signal evaluation"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/cf/84/58/1769824600/PHO_PRO_CAT_b-srb-e_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-relays-protect-srb-e.webp"
       },
       {
         "name": "SRB-E-301MC",
@@ -5588,7 +5585,7 @@ export const PRODUCT_PAGES = {
           "Safety: Cat. 4 / PL e / SIL 3",
           "Use: light grids, E-stop and contact sensors"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/8b/fc/fa/1769824599/PHO_PRO_CAT_b-srb-e_SALL_AINL_V4.jpg"
+        "image": "/products/schmersal/safety-relays-srb-e-301mc.webp"
       },
       {
         "name": "SRB-EXi",
@@ -5600,7 +5597,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Use: safe signal evaluation in Ex zones"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/98/ee/3a/1772693979/PHO_PRO_CAT_ksrb1f04_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/safety-relays-srb-exi.webp"
       }
     ],
     "highlights": [
@@ -5633,7 +5630,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Systems",
     "tagline": "Trapped Key for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/2f/c5/e0/1772693837/PHO_PRO_CAT_kshgvf12_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/key-transfer-shgv.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Key Transfer Systems",
     "series": [
@@ -5647,7 +5644,7 @@ export const PRODUCT_PAGES = {
           "Variant: EX-SHGV rated Ex Zone 1 and 21",
           "Use: distributed maintenance and service doors"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/2f/c5/e0/1772693837/PHO_PRO_CAT_kshgvf12_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/key-transfer-shgv.webp"
       },
       {
         "name": "SVE",
@@ -5659,7 +5656,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP65",
           "Use: sequences key release after safe standstill"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/6d/ec/75/1772693837/PHO_PRO_CAT_ksve-f03_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/key-transfer-sve.webp"
       },
       {
         "name": "SVM",
@@ -5671,7 +5668,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP65, stainless or plastic",
           "Use: coordinates access to multiple doors"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/15/0a/6a/1772693838/PHO_PRO_CAT_ksvm-f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/key-transfer-svm.webp"
       }
     ],
     "highlights": [
@@ -5704,7 +5701,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Control Panels",
     "tagline": "Two-Hand Control for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/df/af/80/1777354039/PHO_PRO_CAT_ksepgf01_SALL_AINT_V3.jpg",
+    "heroImage": "/products/schmersal/two-hand-control-sepg-05-3.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Two-Hand Control Panels",
     "series": [
@@ -5718,7 +5715,7 @@ export const PRODUCT_PAGES = {
           "Standard: EN ISO 13851",
           "Mounting: stand or wall"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/13/50/c9/1772693820/PHO_PRO_CAT_ksep2f03_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/two-hand-control-sepk-02-0.webp"
       },
       {
         "name": "SEPG 05.3",
@@ -5730,7 +5727,7 @@ export const PRODUCT_PAGES = {
           "Mounting: stand, up to 8 extra devices",
           "Housing: die-cast alloy"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/df/af/80/1777354039/PHO_PRO_CAT_ksepgf01_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/two-hand-control-sepg-05-3.webp"
       },
       {
         "name": "SEP 09.0",
@@ -5742,7 +5739,7 @@ export const PRODUCT_PAGES = {
           "Mounting: separate actuator mounting",
           "Housing: aluminium"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/40/75/8f/1772693821/PHO_PRO_CAT_ksep0f04_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/two-hand-control-sep-09-0.webp"
       }
     ],
     "highlights": [
@@ -5775,7 +5772,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Switches",
     "tagline": "Industrial Foot Switches for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/54/bc/05/1772693829/PHO_PRO_CAT_ktfh-f02_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/foot-switches-tfh-232.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Foot Switches",
     "series": [
@@ -5789,7 +5786,7 @@ export const PRODUCT_PAGES = {
           "Contacts: two or four contacts",
           "Rating: die-cast aluminium, IP65"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/54/bc/05/1772693829/PHO_PRO_CAT_ktfh-f02_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/foot-switches-tfh-232.webp"
       },
       {
         "name": "T2FH 232",
@@ -5801,7 +5798,7 @@ export const PRODUCT_PAGES = {
           "Contacts: four, six or eight",
           "Rating: die-cast aluminium, IP65"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/7d/31/61/1772693919/PHO_PRO_CAT_ktfh2f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/foot-switches-t2fh-232.webp"
       },
       {
         "name": "LKF",
@@ -5813,7 +5810,7 @@ export const PRODUCT_PAGES = {
           "Contacts: NO and NC elements",
           "Housing: glass fibre reinforced thermoplastic"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/4c/e4/a1/1772693919/PHO_PRO_CAT_klkf-f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/foot-switches-lkf.webp"
       },
       {
         "name": "NKF",
@@ -5825,7 +5822,7 @@ export const PRODUCT_PAGES = {
           "Contacts: NO / NC per pedal",
           "Use: ergonomic control in confined areas"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/1c/7f/55/1772693920/PHO_PRO_CAT_knkf3f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/foot-switches-nkf.webp"
       }
     ],
     "highlights": [
@@ -5858,7 +5855,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "PLCs",
     "tagline": "Programmable Safety for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/85/d3/37/1769824604/PHO_PRO_CAT_b-psc1_PHO_PRO_CAT_INT.jpg",
+    "heroImage": "/products/schmersal/safety-plcs-protect-psc1-c-10.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety PLCs",
     "series": [
@@ -5872,7 +5869,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Comms: EtherCAT, PROFINET, EtherNet/IP, Modbus TCP"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/85/d3/37/1769824604/PHO_PRO_CAT_b-psc1_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-plcs-protect-psc1-c-10.webp"
       },
       {
         "name": "PROTECT PSC1-C-100",
@@ -5884,7 +5881,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Comms: EtherCAT, PROFINET, EtherNet/IP, Modbus TCP"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/85/d3/37/1769824604/PHO_PRO_CAT_b-psc1_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-plcs-protect-psc1-c-10.webp"
       }
     ],
     "highlights": [
@@ -5917,7 +5914,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Field Boxes",
     "tagline": "Decentralised for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/44/e5/82/1769824613/PHO_PRO_CAT_b-sfb-folder_PHO_PRO_CAT_INT.jpg",
+    "heroImage": "/products/schmersal/safety-field-boxes-safety-fieldbox-sfb.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Field Boxes",
     "series": [
@@ -5931,7 +5928,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Comms: PROFIsafe, CIP Safety, FSoE"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/44/e5/82/1769824613/PHO_PRO_CAT_b-sfb-folder_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-field-boxes-safety-fieldbox-sfb.webp"
       },
       {
         "name": "SFB Port Extender",
@@ -5943,7 +5940,7 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Use: expanding diagnostic and signal capacity"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/10/10/ca/1769824612/PHO_PRO_CAT_b-sfb-folder_SDE_AINL_V1.jpg"
+        "image": "/products/schmersal/safety-field-boxes-sfb-port-extender.webp"
       }
     ],
     "highlights": [
@@ -5976,7 +5973,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Scanners",
     "tagline": "Laser Safety Scanners for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/87/19/1a/1769851152/PHO_PRO_CAT_khukof26_SALL_AINT_V1.jpg",
+    "heroImage": "/products/schmersal/safety-scanners-uam-05lp-t301.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Area Scanners",
     "series": [
@@ -5990,7 +5987,7 @@ export const PRODUCT_PAGES = {
           "Range: 5 m protection, up to 20 m warning",
           "Use: area and access protection"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/78/ac/b0/1769846789/PHO_PRO_CAT_khukof08_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/safety-scanners-uam-05lp.webp"
       },
       {
         "name": "UAM-05LP-T301",
@@ -6002,7 +5999,7 @@ export const PRODUCT_PAGES = {
           "Range: 5 m protection, 270 degree view",
           "Use: stationary area guarding"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/87/19/1a/1769851152/PHO_PRO_CAT_khukof26_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/safety-scanners-uam-05lp-t301.webp"
       },
       {
         "name": "UAM-05LPA-T301",
@@ -6014,7 +6011,7 @@ export const PRODUCT_PAGES = {
           "Range: 5 m protection, up to 20 m warning",
           "Use: multi-zone protection for AGVs"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/83/5b/7d/1781640411/PHO_PRO_CAT_khukof29_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/safety-scanners-uam-05lpa-t301.webp"
       }
     ],
     "highlights": [
@@ -6047,7 +6044,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Ex Zones",
     "tagline": "ATEX / IECEx Safety for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/da/39/87/1774080998/PHO_PRO_CAT_kexazf07_SALL_AINT_V4.jpg",
+    "heroImage": "/products/schmersal/ex-zone-devices-ex-az16.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Devices for Ex Zones",
     "series": [
@@ -6061,7 +6058,7 @@ export const PRODUCT_PAGES = {
           "Contacts: up to 3NC + 1NO, positive break",
           "Use: guards in hazardous Ex areas"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/da/39/87/1774080998/PHO_PRO_CAT_kexazf07_SALL_AINT_V4.jpg"
+        "image": "/products/schmersal/ex-zone-devices-ex-az16.webp"
       },
       {
         "name": "EX-AZM161",
@@ -6073,7 +6070,7 @@ export const PRODUCT_PAGES = {
           "Contacts: positive break NC and NO",
           "Use: guard locking in Ex zones"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/62/2b/8b/1774081015/PHO_PRO_CAT_kxazm1f06_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/ex-zone-devices-ex-azm161.webp"
       },
       {
         "name": "EX-T / EX-Z 235",
@@ -6085,7 +6082,7 @@ export const PRODUCT_PAGES = {
           "Contacts: slow or snap action",
           "Use: position and limit sensing in Ex areas"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/da/6f/f3/1774081221/PHO_PRO_CAT_k235rf01_SALL_AINT_V4.jpg"
+        "image": "/products/schmersal/ex-zone-devices-ex-t-ex-z-235.webp"
       }
     ],
     "highlights": [
@@ -6118,7 +6115,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Safety Products",
     "tagline": "Lift & Elevator for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fb/80/8d/1772693991/PHO_PRO_CAT_kaz05f01_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/elevator-safety-az-door-contacts.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Elevator Safety Products",
     "series": [
@@ -6132,7 +6129,7 @@ export const PRODUCT_PAGES = {
           "Contacts: positively driven NC",
           "Use: all elevator types, EN and US standards"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fb/80/8d/1772693991/PHO_PRO_CAT_kaz05f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/elevator-safety-az-door-contacts.webp"
       },
       {
         "name": "AZ 16 Keyed Interlocks",
@@ -6144,7 +6141,7 @@ export const PRODUCT_PAGES = {
           "Coding: multiple coding options",
           "Use: door position and locking monitoring"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/dc/24/4b/1772693989/PHO_PRO_CAT_kaz06f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/elevator-safety-az-16-keyed-interlocks.webp"
       },
       {
         "name": "AV 15 / 20 / 25 Door Locks",
@@ -6156,7 +6153,7 @@ export const PRODUCT_PAGES = {
           "Variants: metal or plastic, 1 or 2 elements",
           "Use: passenger lifts per EN 81-20/50"
         ],
-        "image": ""
+        "image": "/products/schmersal/elevator-safety-av-door-locks.webp"
       }
     ],
     "highlights": [
@@ -6189,7 +6186,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Door Contacts",
     "tagline": "Elevator Door Contacts for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fb/80/8d/1772693991/PHO_PRO_CAT_kaz05f01_SALL_AINT_V2.jpg",
+    "heroImage": "/products/schmersal/elevator-safety-az-door-contacts.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Positive-Operation Door Contacts",
     "series": [
@@ -6203,7 +6200,7 @@ export const PRODUCT_PAGES = {
           "Housing: thermoplastic, captive screws",
           "Use: door position and lock monitoring"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/fb/80/8d/1772693991/PHO_PRO_CAT_kaz05f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/elevator-safety-az-door-contacts.webp"
       },
       {
         "name": "AZ 06",
@@ -6215,7 +6212,7 @@ export const PRODUCT_PAGES = {
           "Actuation: plunger",
           "Use: interlock monitoring to ISO 14119"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/dc/24/4b/1772693989/PHO_PRO_CAT_kaz06f01_SALL_AINT_V2.jpg"
+        "image": "/products/schmersal/elevator-safety-az-16-keyed-interlocks.webp"
       },
       {
         "name": "AZ 13",
@@ -6227,7 +6224,7 @@ export const PRODUCT_PAGES = {
           "Actuation: lever / hinge",
           "Use: door closed verification"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/cc/98/a8/1774078422/PHO_PRO_CAT_kaz13f01_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/door-contacts-az-13.webp"
       },
       {
         "name": "AZ 15 Tongue",
@@ -6239,7 +6236,7 @@ export const PRODUCT_PAGES = {
           "Actuation: coded tongue actuator",
           "Use: removable and hinged guard doors"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/2f/9a/c8/1777354198/PHO_PRO_CAT_kaz15f03_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/door-contacts-az-15-tongue.webp"
       }
     ],
     "highlights": [
@@ -6272,7 +6269,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Inspection",
     "tagline": "Top of Car Inspection for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/0c/c1/48/1769823571/PHO_PRO_CAT_ktocif02_SALL_AINL_V2.jpg",
+    "heroImage": "/products/schmersal/toci-toci-inspection-unit.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Top of Car Inspection (TOCI)",
     "series": [
@@ -6286,7 +6283,7 @@ export const PRODUCT_PAGES = {
           "Build: custom assembled, pre wired",
           "Use: maintenance from the car roof"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/0c/c1/48/1769823571/PHO_PRO_CAT_ktocif02_SALL_AINL_V2.jpg"
+        "image": "/products/schmersal/toci-toci-inspection-unit.webp"
       }
     ],
     "highlights": [
@@ -6319,7 +6316,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Proximity Switches",
     "tagline": "Elevator Inductive for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/9b/0f/e9/1774081371/PHO_PRO_CAT_kifl2f33_SALL_AINT_V3.jpg",
+    "heroImage": "/products/schmersal/inductive-switches-ifl-333.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Inductive Proximity Switches",
     "series": [
@@ -6333,7 +6330,7 @@ export const PRODUCT_PAGES = {
           "Output: DC 3 or 4 wire PNP, NO and NC",
           "Use: floor and shaft position sensing in lifts"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/9b/0f/e9/1774081371/PHO_PRO_CAT_kifl2f33_SALL_AINT_V3.jpg"
+        "image": "/products/schmersal/inductive-switches-ifl-333.webp"
       },
       {
         "name": "IFL Cylindrical",
@@ -6345,7 +6342,7 @@ export const PRODUCT_PAGES = {
           "Mounting: cylindrical thread",
           "Use: position and limit sensing"
         ],
-        "image": ""
+        "image": "/products/schmersal/inductive-switches-ifl-cylindrical.webp"
       },
       {
         "name": "IFL Slot",
@@ -6390,7 +6387,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Reed Switches",
     "tagline": "Elevator Reed for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/46/b5/48/1769806187/PHO_PRO_CAT_kbn20f01_PHO_PRO_CAT_INT.jpg",
+    "heroImage": "/products/schmersal/reed-switches-bn-20.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Magnetic Reed Switches",
     "series": [
@@ -6404,7 +6401,7 @@ export const PRODUCT_PAGES = {
           "Output: 1 or 2 reed contacts",
           "Use: floor levelling and position signalling"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/46/b5/48/1769806187/PHO_PRO_CAT_kbn20f01_PHO_PRO_CAT_INT.jpg"
+        "image": "/products/schmersal/reed-switches-bn-20.webp"
       },
       {
         "name": "BN 310",
@@ -6416,7 +6413,7 @@ export const PRODUCT_PAGES = {
           "Output: 1 or 2 reed contacts",
           "Use: side actuated position sensing"
         ],
-        "image": ""
+        "image": "/products/schmersal/reed-switches-bn-310.webp"
       },
       {
         "name": "EX-BN 20",
@@ -6428,7 +6425,7 @@ export const PRODUCT_PAGES = {
           "Output: reed contacts NO and NC",
           "Use: ATEX rated areas"
         ],
-        "image": ""
+        "image": "/products/schmersal/reed-switches-ex-bn-20.webp"
       }
     ],
     "highlights": [
@@ -6461,7 +6458,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Control Systems",
     "tagline": "Lift Control Electronics for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/69/29/ce/1769816621/PHO_PRO_CAT_kusp-f09_SALL_AINL_V2.jpg",
+    "heroImage": "/products/schmersal/elevator-control-usp-ultrasonic-positioning.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Elevator Control Systems",
     "series": [
@@ -6475,7 +6472,7 @@ export const PRODUCT_PAGES = {
           "Range: up to 30 m (USP 30) or 130 m (USP 100)",
           "Use: cabin positioning, wear free"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/69/29/ce/1769816621/PHO_PRO_CAT_kusp-f09_SALL_AINL_V2.jpg"
+        "image": "/products/schmersal/elevator-control-usp-ultrasonic-positioning.webp"
       },
       {
         "name": "Magnetic Reed Position",
@@ -6487,7 +6484,7 @@ export const PRODUCT_PAGES = {
           "Actuation: by shaft magnet",
           "Use: positioning input to the controller"
         ],
-        "image": ""
+        "image": "/products/schmersal/elevator-control-magnetic-reed.webp"
       }
     ],
     "highlights": [
@@ -6520,7 +6517,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Camera",
     "tagline": "ToF Camera Sensor for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/d3/b5/93/1772693876/PHO_PRO_CAT_kamt1f05_SALL_AINT_V1.jpg",
+    "heroImage": "/products/schmersal/tof-camera-am-t100.webp",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Time-of-Flight (ToF) Camera",
     "series": [
@@ -6534,7 +6531,7 @@ export const PRODUCT_PAGES = {
           "Range: up to 6 m, 67 x 51 degree field",
           "Use: volume, fill level and 3D zone monitoring"
         ],
-        "image": "https://schmersal-prod-media-perf.s3.de.perf.cloud.ovh.net/media/d3/b5/93/1772693876/PHO_PRO_CAT_kamt1f05_SALL_AINT_V1.jpg"
+        "image": "/products/schmersal/tof-camera-am-t100.webp"
       }
     ],
     "highlights": [

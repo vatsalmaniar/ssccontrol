@@ -89,7 +89,7 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
             {note && <p className="tl-note">{note}</p>}
             <div className="tl-actions">
               {enquiry && (
-                <a className="tl-btn tl-btn-primary" href={enquiryPath(enquiry.brand, (enquiry.product || '').slice(0, 80))}>
+                <a rel="nofollow" className="tl-btn tl-btn-primary" href={enquiryPath(enquiry.brand, (enquiry.product || '').slice(0, 80))}>
                   Send enquiry for this
                 </a>
               )}

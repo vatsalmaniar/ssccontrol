@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './tools.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -5,11 +6,11 @@ import JsonLd from '@/components/JsonLd';
 import { TOOLS } from '@/lib/llms';
 import { graph, breadcrumbNode, webPageNode, abs } from '@/lib/schema';
 
-export const metadata = {
+export const metadata = withOg({
   alternates: { canonical: '/tools' },
   title: 'Free Selection Tools for Panel and Machine Builders',
   description: 'Free engineering tools: select an ABB Type 2 motor starter, size a panel air conditioner, and pick the right Mitsubishi FR-D800 or FR-A800 VFD. No sign-up.',
-};
+});
 
 const CARDS = [
   {

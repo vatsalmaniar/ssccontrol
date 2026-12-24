@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './downloads.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -6,12 +7,12 @@ import { ROUTES } from '@/lib/routes';
 import { DOWNLOADS, DOWNLOAD_CATEGORIES } from '@/data/downloads';
 import { brands } from '@/data/brands';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Downloads, Price Lists & Catalogues',
   alternates: { canonical: '/downloads' },
   description:
     'Download the latest price lists, product catalogues and datasheets from SSC Control, ABB, Mitsubishi Electric, Schmersal and more.',
-};
+});
 
 // Resolve each download's brand logo on the server so the client component
 // stays light (no brand-data import on the client).

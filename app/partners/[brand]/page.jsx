@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import { notFound } from 'next/navigation';
 import BrandPage from '@/components/BrandPage';
 import { brandSlugs, getBrand } from '@/data/brands';
@@ -21,7 +22,7 @@ export async function generateMetadata(props) {
   const long = `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat: ${b.titleEm}. Genuine products, warranty and selection help.`;
   const description = long.length <= 158 ? long : `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat. Genuine products, warranty and selection help.`;
   const url = `/partners/${params.brand}`;
-  return {
+  return withOg({
     title,
     description,
     alternates: { canonical: url },
@@ -39,7 +40,7 @@ export async function generateMetadata(props) {
       `${b.name} Gujarat`,
       `${b.name} India`,
     ],
-  };
+  }, { ownImage: true });
 }
 
 export default async function Page(props) {

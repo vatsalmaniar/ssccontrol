@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -10,13 +11,13 @@ import { ROUTES } from '@/lib/routes';
 const SITE = 'https://www.ssccontrol.com';
 const DESC = 'Components for control, MCC, PCC, VFD, heater, ATS and safety panels from one authorised partner: Mitsubishi Electric, ABB, Schmersal, nVent and more.';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'For Panel Builders',
   alternates: { canonical: '/solutions/panel-builders' },
   description: DESC,
   openGraph: { title: 'For Panel Builders | SSC Control', description: DESC, url: '/solutions/panel-builders', type: 'website' },
   twitter: { card: 'summary_large_image', title: 'For Panel Builders | SSC Control', description: DESC },
-};
+});
 
 const TOOLS = [
   {

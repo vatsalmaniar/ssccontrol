@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -5,12 +6,12 @@ import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Industrial Software Solutions',
   alternates: { canonical: '/solutions/industrial-software' },
   description:
     'SCADA, MES, data logging and energy management on Mitsubishi e-F@ctory and ICONICS, plus custom factory software built in-house by SSC Control.',
-};
+});
 
 const CAPABILITIES = [
   {

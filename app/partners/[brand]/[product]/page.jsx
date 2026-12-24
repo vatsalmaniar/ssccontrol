@@ -1,10 +1,11 @@
+import { withOg } from '@/lib/og';
 import { notFound } from 'next/navigation';
 import { getBrand } from '@/data/brands';
 import { PRODUCT_PAGES, getProductPage } from '@/data/products';
 import ProductDetail from '@/components/ProductDetail';
 import JsonLd from '@/components/JsonLd';
-import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
-import { quotePath } from '@/lib/routes';
+import { graph, breadcrumbNode, webPageNode } from '@/lib/schema';
+import { productFaqs } from '@/data/product-faqs';
 
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
@@ -38,7 +39,7 @@ export async function generateMetadata(props) {
   const title = base.length <= 26 ? `${base}: Models and Selection` : base;
   const description = metaDescription(base, product.series.map((s) => s.name));
   const url = `/partners/${params.brand}/${params.product}`;
-  return {
+  return withOg({
     title,
     description,
     alternates: { canonical: url },
@@ -52,7 +53,7 @@ export async function generateMetadata(props) {
       `${brand.name} ${product.category} Baroda`,
       `${brand.name} ${product.category} Gujarat`,
     ],
-  };
+  }, { ownImage: true });
 }
 
 const BASE = 'https://www.ssccontrol.com';
@@ -70,6 +71,8 @@ export default async function Page(props) {
   const name = `${brand.name} ${product.category}`;
   const description = `${name}: ${seriesNames}. Available from SSC Control, authorised channel partner and distributor in Ahmedabad, Vadodara, Gujarat and across India.`;
 
+  const faqs = productFaqs(params.brand, params.product);
+
   const ld = graph(
     breadcrumbNode([
       ['Home', '/'],
@@ -78,33 +81,31 @@ export default async function Page(props) {
       [product.category, path],
     ]),
     webPageNode({ type: 'ItemPage', path, name, description, extra: { mainEntity: { '@id': `${url}#product` } } }),
+    // A page covers a range of models with no public prices, so it is a ProductGroup without
+    // an offer: an Offer needs a price, and stock is confirmed per enquiry.
     {
-      '@type': 'Product',
+      '@type': 'ProductGroup',
       '@id': `${url}#product`,
       name,
+      productGroupID: path.slice('/partners/'.length),
       category: product.category,
       description,
       brand: { '@type': 'Brand', name: brand.name },
       url,
-      ...(product.heroImage ? { image: product.heroImage } : {}),
-      // Each series is a model line within this category.
+      ...(product.heroImage ? { image: new URL(product.heroImage, BASE).href } : {}),
       hasVariant: product.series.map((s) => ({
         '@type': 'Product',
-        name: s.name,
+        name: `${brand.name} ${s.name}`,
         description: s.desc,
         brand: { '@type': 'Brand', name: brand.name },
+        ...(s.image ? { image: new URL(s.image, BASE).href } : {}),
       })),
-      // Prices are quoted per enquiry, so the offer says who sells it and where,
-      // and points at the pre-filled quote form.
-      offers: {
-        '@type': 'Offer',
-        seller: orgRef,
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'INR',
-        areaServed: { '@type': 'Country', name: 'India' },
-        url: `${BASE}${quotePath(name)}`,
-      },
     },
+    ...(faqs.length ? [{
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }] : []),
   );
 
   return (

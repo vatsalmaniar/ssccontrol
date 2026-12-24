@@ -1,12 +1,13 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './careers.css';
 import CadBackdrop from '@/components/CadBackdrop';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Careers',
   alternates: { canonical: '/careers' },
   description: 'Build your career with SSC Control, 60 years of industrial automation and electrical distribution excellence.',
-};
+});
 
 export default function CareersPage() {
   return (

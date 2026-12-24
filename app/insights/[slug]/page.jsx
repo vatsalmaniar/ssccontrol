@@ -289,7 +289,7 @@ export default async function InsightPost({ params }) {
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href={products[0] ? enquiryPath(products[0].brandSlug, products[0].name) : '/enquiry'} className="btn-white">
+            <Link href={products[0] ? enquiryPath(products[0].brandSlug, products[0].name) : '/enquiry'} rel="nofollow" className="btn-white">
               {products[0] ? `Enquire about ${products[0].name}` : 'Get in Touch'}
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -10,13 +11,13 @@ import { ROUTES } from '@/lib/routes';
 const SITE = 'https://www.ssccontrol.com';
 const DESC = 'Control, motion, safety and switchgear for machine builders: moulding machines, presses, pharma lines, cranes and EV chargers. Mitsubishi, ABB and more.';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'For Machine Builders (OEMs)',
   alternates: { canonical: '/solutions/machine-builders' },
   description: DESC,
   openGraph: { title: 'For Machine Builders (OEMs) | SSC Control', description: DESC, url: '/solutions/machine-builders', type: 'website' },
   twitter: { card: 'summary_large_image', title: 'For Machine Builders (OEMs) | SSC Control', description: DESC },
-};
+});
 
 const MORE = [
   'Plastics & extrusion', 'Pharma & packaging', 'Food & beverage', 'Textiles', 'Printing & converting',

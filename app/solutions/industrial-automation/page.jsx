@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -5,12 +6,12 @@ import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, serviceNode } from '@/lib/schema';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Industrial Automation Solutions',
   alternates: { canonical: '/solutions/industrial-automation' },
   description:
     'Mitsubishi Electric automation with engineering support: product selection, control architecture, PLC programming and HMI design, by SSC Control.',
-};
+});
 
 const CAPABILITIES = [
   {

@@ -1,11 +1,12 @@
+import { withOg } from '@/lib/og';
 import './terms.css';
 import CadBackdrop from '@/components/CadBackdrop';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Terms of Use',
   alternates: { canonical: '/terms' },
   description: 'The terms governing use of the SSC Control Pvt Ltd website.',
-};
+});
 
 export default function TermsPage() {
   return (

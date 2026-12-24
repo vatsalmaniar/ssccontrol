@@ -1,3 +1,4 @@
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './insights.css';
 import { getAllPosts, formatDate } from '@/lib/insights';
@@ -6,18 +7,12 @@ import CadBackdrop from '@/components/CadBackdrop';
 
 export const dynamic = 'force-static';
 
-export const metadata = {
+export const metadata = withOg({
   title: 'Insights, News & Awards',
   alternates: { canonical: '/insights' },
   description:
     'News, awards, partner updates and technical guides from SSC Control, industrial automation and electrical distribution specialists in Ahmedabad since 1966.',
-  openGraph: {
-    type: 'website',
-    title: 'Insights, News & Awards | SSC Control',
-    description:
-      'News, awards, partner updates and technical guides from SSC Control, industrial automation and electrical distribution specialists since 1966.',
-  },
-};
+});
 
 export default function InsightsPage() {
   // Dates and read times are resolved here so the client list component stays
