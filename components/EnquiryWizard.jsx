@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import './enquiry-wizard.css';
+import { track } from '@/lib/track';
 
 // Step-by-step enquiry — four quick steps. Each answer is saved as a DRAFT as it is given.
 // The CRM lead is created only when the enquiry is COMPLETE (step 4): type, brand or need,
@@ -131,7 +132,7 @@ export default function EnquiryWizard({ presetBrand = '', presetNeed = '', onSav
   }, [live, turnstileSiteKey, step]);
 
   const mOk = mobileOk(mobile), eOk = emailOk(email);
-  const pickType = (t) => { setType(t); save('type', { customer_type: t }); setStep(1); };
+  const pickType = (t) => { setType(t); save('type', { customer_type: t }); setStep(1); if (live) track('enquiry_start', { customer_type: t }); };
   const pickBrand = (b) => setBrand(b === brand ? '' : b);
   const needDone = () => { save('need', { brand, need }); setStep(2); };
   const sendContact = async (e) => {
@@ -148,6 +149,7 @@ export default function EnquiryWizard({ presetBrand = '', presetNeed = '', onSav
     setBusy(false);
     if (!r.ok) { setContactErr(r.error || 'Something went wrong — please try again, or email sales@ssccontrol.com.'); return; }
     if (!company) setCompany(companyFromEmail(email.trim()));
+    if (live) track('enquiry_contact_step', { customer_type: type, brand });
     setStep(3);
   };
   const sendWho = async (e) => {
@@ -170,6 +172,7 @@ export default function EnquiryWizard({ presetBrand = '', presetNeed = '', onSav
       if (window.turnstile && tsRef.current) window.turnstile.reset(tsRef.current);
       return;
     }
+    if (live) track('generate_lead', { customer_type: type, brand });
     setStep(4);
   };
 

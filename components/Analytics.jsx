@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { GA_MEASUREMENT_ID } from '@/lib/analyticsConfig';
 import { CONSENT_EVENT, CONSENT_KEY } from '@/components/CookieConsent';
+import { track, leadEventForLink } from '@/lib/track';
 
 // Loads Google Analytics only after the visitor accepts cookies in the banner.
 export default function Analytics() {
@@ -19,6 +20,18 @@ export default function Analytics() {
     window.addEventListener(CONSENT_EVENT, onConsent);
     return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, []);
+
+  // One listener for every enquiry, WhatsApp, phone and email link on the site.
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID || !allowed) return undefined;
+    const onClick = (e) => {
+      const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+      const ev = a && leadEventForLink(a);
+      if (ev) track(ev[0], ev[1]);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [allowed]);
 
   if (!GA_MEASUREMENT_ID || !allowed) return null;
   return (
