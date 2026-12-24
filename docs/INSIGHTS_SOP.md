@@ -184,8 +184,9 @@ lowercase keyword words. **Never rename a published post**: that breaks its URL 
 6. Remove `draft: true`, set `date` to the publish day, run the check again.
 7. Commit the file and push to `main` (Vercel deploys). Nothing else needs touching: the listing, sitemap,
    `/llms.txt`, `/llms-full.txt` and structured data all update automatically.
-8. After it's live: request indexing for the URL in Google Search Console, and share it on
-   LinkedIn.
+8. After it's live: run `npm run indexnow -- /insights/<slug>/` (tells Bing, which also feeds
+   ChatGPT search and Copilot), request indexing for the URL in Google Search Console, and share
+   it on LinkedIn.
 
 ## 10. What the site does automatically (don't do by hand)
 

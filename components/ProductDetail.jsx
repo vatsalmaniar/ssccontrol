@@ -58,7 +58,7 @@ export default function ProductDetail({ product, brand }) {
               <div className="pd-series-card" key={s.name}>
                 {s.image && (
                   <div className="pd-series-photo">
-                    <img src={s.image} alt={`${brand.name} ${s.name}`} />
+                    <img src={s.image} alt={`${brand.name} ${s.name}`} loading="lazy" decoding="async" />
                   </div>
                 )}
                 <div className="pd-series-body">

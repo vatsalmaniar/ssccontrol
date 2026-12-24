@@ -180,7 +180,7 @@ export default function Navbar() {
       <div className={`nav-shell${mega ? ' mega-open' : ''}`} onMouseLeave={() => setMega(null)}>
         <nav>
           <Link href={ROUTES.home} onMouseEnter={() => setMega(null)}>
-            <img src="/ssc-60th-logo-color.png" className="logo-img" alt={`${COMPANY.name} logo`} />
+            <img src="/ssc-logo-nav.png" width={640} height={360} className="logo-img" alt={`${COMPANY.name} logo`} />
           </Link>
 
           <div className="nav-links">
