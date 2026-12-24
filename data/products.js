@@ -6558,6 +6558,424 @@ export const PRODUCT_PAGES = {
     "ctaTitle": "Need a safety device?",
     "ctaText": "Our team can match the safety device, PL or SIL level and wiring to your machine."
   },
+  "klauke/crimping-tools": {
+    "brandSlug": "klauke",
+    "slug": "crimping-tools",
+    "category": "Hand Crimping Tools",
+    "label": "Crimping Tools",
+    "title": "Klauke",
+    "titleEm": "Hand Crimping Tools",
+    "tagline": "Ratchet crimping tools for ferrules, insulated terminals and lugs from 0.08 to 50 mm².",
+    "intro": "Klauke is a German maker of cable connection technology and the tools to install it. Its hand crimping tools use a ratchet that only releases once the crimp is complete, so every connection gets the full press, every time. SSC Control is an authorised Klauke partner, supplying genuine tools and dies with manufacturer warranty across Gujarat and India.",
+    "heroImage": "/products/klauke/klauke-k507wf-crimping-tool.jpg",
+    "seriesLabel": "Tool Lineup",
+    "seriesTitle": "Klauke Hand Crimping Tools",
+    "series": [
+      {
+        "name": "K507",
+        "tag": "Interchangeable dies, 0.5 to 10 mm²",
+        "desc": "Ratchet crimping tool with dies that change without tools or readjustment. Spare dies store in the handle.",
+        "features": [
+          "Dies: IS5071, AE5071, Q5071",
+          "Insulated connectors 0.5 to 6 mm²",
+          "End sleeves 0.5 to 6 mm²",
+          "Wear adjusting disc",
+          "Length 220 mm, 0.635 kg"
+        ],
+        "image": "/products/klauke/klauke-k507-crimping-tool.jpg"
+      },
+      {
+        "name": "K507WF",
+        "tag": "End sleeves 0.5 to 50 mm²",
+        "desc": "Ferrule crimping tool covering 0.5 to 50 mm² with one crimp profile for every size.",
+        "features": [
+          "Supplied with AE5071, AE5072, AE5073 dies",
+          "0.5 to 6, 10 to 25, 35 to 50 mm²",
+          "Twin ferrule die ZAE5072 (2×6 to 2×16)",
+          "One crimp profile for all sizes",
+          "Length 220 mm, 0.657 kg"
+        ],
+        "image": "/products/klauke/klauke-k507wf-crimping-tool.jpg"
+      },
+      {
+        "name": "K50",
+        "tag": "Series 50 dies, 0.1 to 50 mm²",
+        "desc": "Ratchet crimping tool with parallel guided jaws for the full Series 50 die range.",
+        "features": [
+          "Dies from 0.1 to 50 mm²",
+          "Parallel guided jaws",
+          "Fast die change with locating pins",
+          "Slip guard handle",
+          "Length 220 mm, 0.6 kg, case MK55"
+        ],
+        "image": "/products/klauke/klauke-k50-crimping-tool.jpg"
+      },
+      {
+        "name": "K30/3 (K303)",
+        "tag": "End sleeves 0.08 to 10 mm²",
+        "desc": "Square crimp for end sleeves going into box and spring clamp terminals, with lateral insertion.",
+        "features": [
+          "End sleeves 0.08 to 10 mm²",
+          "Twin sleeves 2×0.25 to 2×4 mm²",
+          "Square crimp profile",
+          "Lateral insertion, ratchet",
+          "Length 190 mm, 0.3 kg"
+        ],
+        "image": "/products/klauke/klauke-k303-ferrule-crimping-tool.jpg"
+      },
+      {
+        "name": "K30/4 K (K304K)",
+        "tag": "Self adjusting, 0.08 to 16 mm²",
+        "desc": "Self adjusting ferrule tool that sets itself to the sleeve size, with a positioner for small sleeves.",
+        "features": [
+          "End sleeves 0.08 to 16 mm²",
+          "Twin sleeves 2×0.5 to 2×6 mm²",
+          "Self adjusting to cross section",
+          "Positioner for small sleeves",
+          "Length 215 mm, 0.5 kg"
+        ],
+        "image": "/products/klauke/klauke-k304k-ferrule-crimping-tool.jpg"
+      },
+      {
+        "name": "K32 TWIST-it",
+        "tag": "Auto adjusting, 0.14 to 10 mm²",
+        "desc": "Adjusts to the cross section automatically and switches between front and lateral insertion.",
+        "features": [
+          "End sleeves 0.14 to 10 mm²",
+          "Twin sleeves 2×0.25 to 2×4 mm²",
+          "Front or lateral insertion",
+          "For push-in, spring clamp and screw terminals",
+          "Length 177 mm, 0.298 kg"
+        ],
+        "image": "/products/klauke/klauke-k32-twist-it-crimping-tool.jpg"
+      },
+      {
+        "name": "K36",
+        "tag": "Front insertion, 0.5 to 6 mm²",
+        "desc": "Light ferrule crimping tool with front insertion and a spring that opens the handles.",
+        "features": [
+          "End sleeves 0.5 to 2.5 and 4 to 6 mm²",
+          "Twin 2×0.25 to 2×1.5 and 2×2.5 to 2×4 mm²",
+          "Front insertion",
+          "Spring opening handles",
+          "Length 200 mm, 0.22 kg"
+        ],
+        "image": "/products/klauke/klauke-k36-ferrule-crimping-tool.jpg"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine Klauke",
+        "text": "Authentic Klauke tools and dies with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Klauke Partner",
+        "text": "SSC Control is an authorised channel partner for Klauke."
+      },
+      {
+        "title": "Delivery Across India",
+        "text": "Supplied across Gujarat and India from our Ahmedabad and Baroda offices."
+      },
+      {
+        "title": "Tool Selection",
+        "text": "Help matching the tool and die to your ferrules, lugs and terminals."
+      }
+    ],
+    "ctaTitle": "Need a Klauke crimping tool?",
+    "ctaText": "Tell us the terminal type and cross section and we will match the tool and die."
+  },
+  "klauke/crimping-dies": {
+    "brandSlug": "klauke",
+    "slug": "crimping-dies",
+    "category": "Series 50 Crimping Dies",
+    "label": "Crimping Dies",
+    "title": "Klauke",
+    "titleEm": "Series 50 Crimping Dies",
+    "tagline": "One tool, many profiles: indent, hexagon, square and oval dies from 0.1 to 50 mm².",
+    "intro": "Klauke is a German maker of cable connection technology and the tools to install it. Series 50 dies fit the K50 hand tool and the EK 50 ML battery tool, so one tool covers lugs, ferrules, terminals and connectors by changing the die. The AE and ZAE dies also fit the K507 and K507WF. SSC Control is an authorised Klauke partner, supplying genuine tools and dies with manufacturer warranty across Gujarat and India.",
+    "heroImage": "/products/klauke/klauke-k50-crimping-tool.jpg",
+    "seriesLabel": "Die Lineup",
+    "seriesTitle": "Series 50 Dies by Profile",
+    "series": [
+      {
+        "name": "R50 indent",
+        "tag": "Tubular lugs, 0.75 to 10 mm²",
+        "desc": "Indent crimp for tubular copper cable lugs and connectors.",
+        "features": [
+          "R501: 0.75 to 2.5 mm²",
+          "R502: 4 to 10 mm²",
+          "Indent profile"
+        ],
+        "image": "/products/klauke/klauke-r501-crimping-die.jpg"
+      },
+      {
+        "name": "R50 hexagon",
+        "tag": "Tubular lugs, 6 to 25 mm²",
+        "desc": "Hexagon crimp for standard tubular copper cable lugs.",
+        "features": [
+          "R504: 6 to 16 mm²",
+          "R505: 16 to 25 mm²",
+          "Hexagon profile"
+        ],
+        "image": "/products/klauke/klauke-r504-crimping-die.jpg"
+      },
+      {
+        "name": "D50 hexagon",
+        "tag": "DIN lugs, 6 to 25 mm²",
+        "desc": "Hexagon crimp for DIN 46235 compression lugs and DIN 46267-1 connectors.",
+        "features": [
+          "D504: 6 to 16 mm²",
+          "D505: 16 to 25 mm²",
+          "DIN 46235 / DIN 46267-1"
+        ],
+        "image": "/products/klauke/klauke-d504-crimping-die.jpg"
+      },
+      {
+        "name": "Q50",
+        "tag": "DIN terminals, 0.5 to 10 mm²",
+        "desc": "Crimp for DIN 46234 terminals, DIN 46230 pin terminals and DIN 46341 connectors.",
+        "features": [
+          "Q501: 0.5 to 10 mm²",
+          "DIN 46234 / 46230 / 46341"
+        ],
+        "image": "/products/klauke/klauke-q501-crimping-die.jpg"
+      },
+      {
+        "name": "M50",
+        "tag": "Solid conductor lugs",
+        "desc": "For cable lugs made for solid conductors.",
+        "features": [
+          "M50154: 1.5 to 4 mm²",
+          "M50610: 6 to 10 mm²"
+        ],
+        "image": "/products/klauke/klauke-m50-crimping-die.jpg"
+      },
+      {
+        "name": "AE507",
+        "tag": "End sleeves, 0.5 to 50 mm²",
+        "desc": "Square crimp for end sleeves. Also fits the K507 and K507WF.",
+        "features": [
+          "AE5071: 0.5 to 6 mm²",
+          "AE5072: 10 to 25 mm²",
+          "AE5073: 35 to 50 mm²"
+        ],
+        "image": "/products/klauke/klauke-ae507-crimping-die.jpg"
+      },
+      {
+        "name": "ZAE507",
+        "tag": "Twin end sleeves",
+        "desc": "Square crimp for twin end sleeves.",
+        "features": [
+          "ZAE5072: 2×6 to 2×16 mm²"
+        ],
+        "image": "/products/klauke/klauke-zae507-crimping-die.jpg"
+      },
+      {
+        "name": "IS50 single",
+        "tag": "Insulated, 0.5 to 16 mm²",
+        "desc": "Oval crimp in one step for insulated connectors, terminals and pin terminals.",
+        "features": [
+          "IS504: 0.5 to 2.5 mm²",
+          "IS505: 4 to 6 mm²",
+          "IS5072: 10 to 16 mm²"
+        ],
+        "image": "/products/klauke/klauke-is50-single-crimping-die.jpg"
+      },
+      {
+        "name": "IS50 double",
+        "tag": "Insulated, 0.1 to 6 mm²",
+        "desc": "Double crimp that grips the conductor and the insulation of insulated terminals.",
+        "features": [
+          "IS503: 0.1 to 1 mm²",
+          "IS5071: 0.5 to 6 mm²"
+        ],
+        "image": "/products/klauke/klauke-is50-double-crimping-die.jpg"
+      },
+      {
+        "name": "CR50",
+        "tag": "Receptacles, 0.25 to 6 mm²",
+        "desc": "For non-insulated receptacles with 2.8, 4.8 and 6.3 mm tabs.",
+        "features": [
+          "CR501: 0.25 to 6 mm² (2.8 / 6.3)",
+          "CR502: 0.5 to 2.5 mm² (4.8)",
+          "CR504: 0.5 to 2.5 mm² (6.3)",
+          "CR505: 0.5 to 1.5 mm² (6.3)"
+        ],
+        "image": "/products/klauke/klauke-cr50-crimping-die.jpg"
+      },
+      {
+        "name": "SB50",
+        "tag": "Turned pins, 0.1 to 4 mm²",
+        "desc": "For turned pin receptacles and pin connectors.",
+        "features": [
+          "SB501: 0.1 to 1, 1.5 to 2.5, 4 mm²"
+        ],
+        "image": "/products/klauke/klauke-sb50-crimping-die.jpg"
+      },
+      {
+        "name": "BNC50",
+        "tag": "Coax connectors",
+        "desc": "For BNC coaxial connectors. Tell us the cable type and we will confirm the die.",
+        "features": [
+          "BNC501"
+        ],
+        "image": "/products/klauke/klauke-bnc50-crimping-die.jpg"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine Klauke",
+        "text": "Authentic Klauke tools and dies with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Klauke Partner",
+        "text": "SSC Control is an authorised channel partner for Klauke."
+      },
+      {
+        "title": "Delivery Across India",
+        "text": "Supplied across Gujarat and India from our Ahmedabad and Baroda offices."
+      },
+      {
+        "title": "Die Matching",
+        "text": "Send the lug or terminal part number and we will confirm the right die."
+      }
+    ],
+    "ctaTitle": "Not sure which die?",
+    "ctaText": "Share the lug, ferrule or terminal and the cross section. We will match the die and tool."
+  },
+  "klauke/cable-cutters": {
+    "brandSlug": "klauke",
+    "slug": "cable-cutters",
+    "category": "Cable Cutters",
+    "label": "Cable Cutters",
+    "title": "Klauke",
+    "titleEm": "Cable Cutters",
+    "tagline": "Hand cable cutters for copper and aluminium cables up to 20 mm diameter.",
+    "intro": "Klauke is a German maker of cable connection technology and the tools to install it. Its hand cable cutters shear cleanly without crushing the conductor, so lugs and ferrules go on a round, full cross section. SSC Control is an authorised Klauke partner, supplying genuine tools and dies with manufacturer warranty across Gujarat and India.",
+    "heroImage": "/products/klauke/klauke-k102-cable-cutter.jpg",
+    "seriesLabel": "Cutter Lineup",
+    "seriesTitle": "Klauke Hand Cable Cutters",
+    "series": [
+      {
+        "name": "K118",
+        "tag": "One hand, up to 12 mm",
+        "desc": "One hand cutter with two cutting profiles, for cables up to 12 mm diameter such as 1×50 mm² H07V-K.",
+        "features": [
+          "Up to 12 mm diameter",
+          "Cu class 5/6 up to 50 mm²",
+          "Cu class 2 up to 16 mm², Al class 2 up to 25 mm²",
+          "Solid class 1 up to 10 mm²",
+          "Length 165 mm, 0.17 kg"
+        ],
+        "image": "/products/klauke/klauke-k118-cable-cutter.jpg"
+      },
+      {
+        "name": "K100",
+        "tag": "Two hand, up to 14 mm",
+        "desc": "Compact two hand cable cutter for cables up to 14 mm diameter.",
+        "features": [
+          "Up to 14 mm diameter",
+          "Two hand operation",
+          "Length 280 mm, 0.55 kg"
+        ],
+        "image": "/products/klauke/klauke-k100-cable-cutter.jpg"
+      },
+      {
+        "name": "K102",
+        "tag": "Fine strand, up to 20 mm",
+        "desc": "For fine and superfine stranded copper (class 5 and 6) up to 20 mm diameter, such as 1×95 mm² H07V-K.",
+        "features": [
+          "Up to 20 mm diameter",
+          "Cu class 5 and 6",
+          "Adjustable pivot",
+          "Two hand locking",
+          "Length 210 mm, 0.38 kg"
+        ],
+        "image": "/products/klauke/klauke-k102-cable-cutter.jpg"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine Klauke",
+        "text": "Authentic Klauke tools and dies with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Klauke Partner",
+        "text": "SSC Control is an authorised channel partner for Klauke."
+      },
+      {
+        "title": "Delivery Across India",
+        "text": "Supplied across Gujarat and India from our Ahmedabad and Baroda offices."
+      },
+      {
+        "title": "Cutter Selection",
+        "text": "Help choosing a cutter by cable diameter and conductor class (DIN EN 60228)."
+      }
+    ],
+    "ctaTitle": "Need a cable cutter?",
+    "ctaText": "Tell us the cable size and conductor class and we will suggest the right cutter."
+  },
+  "klauke/wire-strippers": {
+    "brandSlug": "klauke",
+    "slug": "wire-strippers",
+    "category": "Wire Strippers",
+    "label": "Wire Strippers",
+    "title": "Klauke",
+    "titleEm": "Automatic Wire Strippers",
+    "tagline": "Self adjusting strippers for flexible conductors from 0.02 to 16 mm².",
+    "intro": "Klauke is a German maker of cable connection technology and the tools to install it. The K43/2 strippers adjust to the insulation themselves and pull it off without nicking or splicing the strands. SSC Control is an authorised Klauke partner, supplying genuine tools and dies with manufacturer warranty across Gujarat and India.",
+    "heroImage": "/products/klauke/klauke-k432-wire-stripper.jpg",
+    "seriesLabel": "Stripper Lineup",
+    "seriesTitle": "Klauke Wire Strippers",
+    "series": [
+      {
+        "name": "K43/2 (K432)",
+        "tag": "Flexible 0.02 to 10 mm²",
+        "desc": "Automatic wire stripper with replaceable blade cassettes and a built in side cutter.",
+        "features": [
+          "Flexible 0.02 to 10 mm², solid to 1.5 mm²",
+          "K432E cassette (black): 0.02 to 10 mm²",
+          "K432E2 cassette (blue): PTFE 0.1 to 4 mm²",
+          "K432E3 cassette (red): 4 to 16 mm²",
+          "Integrated side cutter, 140 g"
+        ],
+        "image": "/products/klauke/klauke-k432-wire-stripper.jpg"
+      },
+      {
+        "name": "K43/2 U (K432U)",
+        "tag": "Flexible 4 to 16 mm²",
+        "desc": "Stripper for larger flexible conductors in wind energy, robotics, eMobility, marine and rail wiring.",
+        "features": [
+          "4 to 16 mm²",
+          "Automatic jaw opening",
+          "No splicing of strands",
+          "Adjustable stop, metric and imperial",
+          "Length 190 mm, 140 g"
+        ],
+        "image": "/products/klauke/klauke-k432u-wire-stripper.jpg"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine Klauke",
+        "text": "Authentic Klauke tools and dies with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Klauke Partner",
+        "text": "SSC Control is an authorised channel partner for Klauke."
+      },
+      {
+        "title": "Delivery Across India",
+        "text": "Supplied across Gujarat and India from our Ahmedabad and Baroda offices."
+      },
+      {
+        "title": "Cassette Selection",
+        "text": "Help choosing the blade cassette for your wire size and insulation."
+      }
+    ],
+    "ctaTitle": "Need a wire stripper?",
+    "ctaText": "Tell us the wire sizes and insulation and we will match the stripper and cassette."
+  },
 };
 
 export const PRODUCT_KEYS = Object.keys(PRODUCT_PAGES);

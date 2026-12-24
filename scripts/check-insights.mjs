@@ -127,7 +127,7 @@ function check(file, routes) {
   const all = [...related.map((r) => r.href), ...bodyLinks].filter(Boolean);
   if (guide && !all.some((h) => h.startsWith('/partners/'))) err('guide links to no product page (/partners/...)');
   if (guide && !all.some((h) => h.startsWith('/tools/'))) warn('guide links to no tool; link one if any tool fits');
-  if (!bodyLinks.some((h) => h.startsWith('/contact'))) warn('no /contact link in the body');
+  if (!bodyLinks.some((h) => h.startsWith('/contact') || h.startsWith('/enquiry'))) warn('no /enquiry or /contact link in the body');
 
   // House rules
   const text = `${fm.title} ${fm.excerpt} ${content} ${summary.join(' ')} ${faq.map((f) => `${f?.q} ${f?.a}`).join(' ')}`;
