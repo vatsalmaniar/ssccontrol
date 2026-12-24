@@ -14,7 +14,7 @@ const specHot = (kind, id) => {
   return { hx: x, hy: y };
 };
 const SPEC_TBD = 'Supplied to your specification';
-const ASK = { label: 'Ask our team', href: '/contact' };
+const ASK = { label: 'Ask our team', href: '/enquiry/' };
 
 export const PANELS = {
   control: {

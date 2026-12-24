@@ -8,7 +8,7 @@ import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
 
 const SITE = 'https://www.ssccontrol.com';
-const DESC = 'Everything that goes inside a control, MCC / PCC, VFD, heater, pump, ATS / AMF or safety panel, from one authorised partner: Mitsubishi Electric, ABB, Schmersal, Connectwell, nVent Hoffman, Hicool, Hummel, Klauke, Unison, GIC and Secure Meters. Explore each panel component by component.';
+const DESC = 'Components for control, MCC, PCC, VFD, heater, ATS and safety panels from one authorised partner: Mitsubishi Electric, ABB, Schmersal, nVent and more.';
 
 export const metadata = {
   title: 'For Panel Builders',
@@ -101,7 +101,7 @@ export default function PanelBuildersPage() {
           <h2>Building a panel? Send us your BOM.</h2>
           <p>Our team will check selections, suggest equivalents and quote genuine products.</p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">Get in Touch</Link>
+            <Link href={ROUTES.enquiry} className="btn-w">Get in Touch</Link>
             <Link href={ROUTES.partners} className="btn-ghost">View All Partners</Link>
           </div>
         </div>

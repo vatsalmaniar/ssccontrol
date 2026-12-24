@@ -8,7 +8,7 @@ import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
 
 const SITE = 'https://www.ssccontrol.com';
-const DESC = 'Control, motion, safety and switchgear for machine builders (OEMs): injection moulding and extrusion machines, power presses, palletising robots, pharma and textile printing lines, furnaces, RMC plants, overhead cranes, elevators and AC EV chargers. Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, GIC, Novotechnik, Sensopart, Hicool, Hummel and Secure Meters.';
+const DESC = 'Control, motion, safety and switchgear for machine builders: moulding machines, presses, pharma lines, cranes and EV chargers. Mitsubishi, ABB and more.';
 
 export const metadata = {
   title: 'For Machine Builders (OEMs)',
@@ -86,7 +86,7 @@ export default function MachineBuildersPage() {
           <h2>Building a machine? Talk to our engineers.</h2>
           <p>Share your machine and its I/O, motion and safety needs, and we will put together the right selection.</p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">Get in Touch</Link>
+            <Link href={ROUTES.enquiry} className="btn-w">Get in Touch</Link>
             <Link href={ROUTES.partners} className="btn-ghost">View All Partners</Link>
           </div>
         </div>
