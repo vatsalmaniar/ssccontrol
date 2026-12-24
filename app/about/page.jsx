@@ -206,7 +206,7 @@ export default function AboutPage() {
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="ui-btn ui-btn-primary">Get in Touch</Link>
+            <Link href="/enquiry" className="ui-btn ui-btn-primary">Get in Touch</Link>
           </div>
         </div>
       </div>

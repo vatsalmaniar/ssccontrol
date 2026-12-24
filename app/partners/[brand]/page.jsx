@@ -17,7 +17,9 @@ export async function generateMetadata(props) {
   const b = getBrand(params.brand);
   if (!b) return {};
   const title = `${b.name} Authorised Channel Partner & Distributor`;
-  const description = `SSC Control, authorised channel partner, distributor and dealer for ${b.name} (${b.titleEm}) in Ahmedabad, Baroda (Vadodara), Gujarat and across India. ${b.heroSub}`;
+  // about 155 characters, so search results show it whole
+  const long = `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat: ${b.titleEm}. Genuine products, warranty and selection help.`;
+  const description = long.length <= 158 ? long : `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat. Genuine products, warranty and selection help.`;
   const url = `/partners/${params.brand}`;
   return {
     title,

@@ -286,6 +286,25 @@ export function makeParts(THREE, { S, X, Y, plateZ }) {
       box(g, W * 0.86, H * 0.56, 0.62, own('glass'), 0, H * 0.18, 0.45);
       return { g, top: 1.07 };
     },
+    // elevator controller: grey housing, status display, LED rows, plug-in connectors
+    liftctl(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.1;
+      box(g, W, H, d, own('offWhite'), 0, 0, 0);
+      box(g, W * 0.94, H * 0.62, 0.05, own('slateDark'), 0, 0, d);
+      const face = tex(384, 256, (q) => {
+        q.fillStyle = '#2f363d'; q.fillRect(0, 0, 384, 256);
+        q.fillStyle = '#f5c518'; q.fillRect(0, 0, 384, 40);
+        q.fillStyle = '#1d2024'; q.font = 'bold 25px sans-serif'; q.fillText('SCHMERSAL', 14, 30);
+        q.fillStyle = '#0d2a48'; q.fillRect(16, 58, 190, 118);
+        q.fillStyle = '#9fe2b5'; q.font = 'bold 28px monospace'; q.fillText('NORMAL', 32, 98); q.fillText('NO FAULT', 32, 134); q.font = 'bold 18px monospace'; q.fillText('SAFETY CHAIN', 32, 164);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { q.fillStyle = (r + c) % 4 === 3 ? '#4a525c' : '#22c55e'; q.beginPath(); q.arc(232 + c * 24, 72 + r * 28, 7, 0, 7); q.fill(); }
+        for (let c = 0; c < 4; c++) { q.fillStyle = '#4a525c'; q.fillRect(16 + c * 48, 194, 40, 40); }
+      });
+      label(g, W * 0.9, H * 0.58, face, 0, 0, d + 0.05);
+      [1, -1].forEach((s) => { for (let i = 0; i < 7; i++) box(g, W * 0.115, H * 0.12, 0.22, own('green'), -W * 0.4 + i * W * 0.133, s * H * 0.41, d); });
+      return { g, top: d + 0.22 };
+    },
     // Schmersal SRB safety relay: black body, yellow front, grey screw terminals
     srb(rect) {
       const { g, W, H } = at(rect);
@@ -398,6 +417,111 @@ export function makeParts(THREE, { S, X, Y, plateZ }) {
       for (let i = 0; i < 3; i++) box(g, W * 0.7, H * 0.08, 0.12, own('black'), 0, H * 0.12 - i * H * 0.14, d);
       box(g, W * 0.9, H * 0.04, 0.02, own('mitRed'), 0, -H * 0.36, d);
       return { g, top: d + 0.12 };
+    },
+    // Unison thyristor power controller: finned heatsink, dark cover, load bars, status display
+    thyristor(rect) {
+      const { g, W, H } = at(rect);
+      box(g, W, H, 0.24, own('silver'), 0, 0, 0);
+      for (let i = 0; i < 9; i++) box(g, W * 0.05, H * 0.98, 0.95, own('silver'), -W * 0.46 + i * W * 0.115, 0, 0.24);
+      box(g, W * 0.96, H * 0.66, 0.7, own('slateDark'), 0, H * 0.02, 1.19);
+      const face = tex(192, 256, (q) => {
+        q.fillStyle = '#2b323a'; q.fillRect(0, 0, 192, 256);
+        q.fillStyle = '#1b4f9a'; q.fillRect(0, 0, 192, 42);
+        q.fillStyle = '#ffffff'; q.font = 'bold 26px sans-serif'; q.textAlign = 'center'; q.fillText('UNISON', 96, 30);
+        q.fillStyle = '#1a0606'; q.fillRect(26, 60, 140, 56);
+        q.fillStyle = '#ff5a3c'; q.font = 'bold 44px monospace'; q.fillText('72%', 96, 103);
+        ['#22c55e', '#f59e0b', '#ef4444'].forEach((c, i) => { q.fillStyle = c; q.beginPath(); q.arc(48 + i * 48, 146, 8, 0, 7); q.fill(); });
+        q.fillStyle = '#4a525c'; for (let i = 0; i < 3; i++) q.fillRect(28 + i * 48, 176, 40, 26);
+        q.fillStyle = '#c3c8ce'; q.fillRect(28, 218, 136, 8); q.fillRect(28, 232, 100, 8);
+      });
+      label(g, W * 0.9, H * 0.6, face, 0, H * 0.02, 1.89);
+      [1, -1].forEach((s) => {
+        box(g, W * 0.9, H * 0.1, 0.5, own('black'), 0, s * H * 0.42, 1.0);
+        for (let i = 0; i < 3; i++) { box(g, W * 0.18, H * 0.075, 0.1, own('copperBright'), -W * 0.29 + i * W * 0.29, s * H * 0.42, 1.5); screw(g, -W * 0.29 + i * W * 0.29, s * H * 0.42, 1.6, 0.07); }
+      });
+      return { g, top: 1.92 };
+    },
+    // ABB soft starter: light grey body, dark cover, keypad with display, terminals top and bottom
+    softstarter(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.7;
+      box(g, W, H, d, own('abbLight'), 0, 0, 0);
+      box(g, W * 0.96, H * 0.58, 0.14, own('abbDark'), 0, 0, d);
+      const face = tex(192, 192, (q) => {
+        q.fillStyle = '#55595f'; q.fillRect(0, 0, 192, 192);
+        q.fillStyle = '#e30613'; q.fillRect(12, 12, 54, 24); q.fillStyle = '#ffffff'; q.font = 'bold 20px sans-serif'; q.fillText('ABB', 19, 31);
+        q.fillStyle = '#c9e7ff'; q.fillRect(24, 50, 144, 48); q.fillStyle = '#123258'; q.font = 'bold 28px monospace'; q.fillText('RUN 86A', 34, 84);
+        q.fillStyle = '#2b2f35'; [[40, 116], [84, 116], [128, 116], [84, 150]].forEach(([x, y]) => q.fillRect(x, y, 32, 24));
+        q.fillStyle = '#22c55e'; q.beginPath(); q.arc(156, 25, 7, 0, 7); q.fill();
+      });
+      label(g, W * 0.86, H * 0.52, face, 0, 0, d + 0.14);
+      [1, -1].forEach((s) => {
+        box(g, W * 0.94, H * 0.13, 0.16, own('abbGrey'), 0, s * H * 0.41, d);
+        for (let i = 0; i < 3; i++) screw(g, -W * 0.3 + i * W * 0.3, s * H * 0.41, d + 0.16, 0.09);
+      });
+      return { g, top: d + 0.16 };
+    },
+    // air circuit breaker: deep dark frame, trip unit, ON / OFF, flags, charging handle
+    acb(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.8;
+      box(g, W, H, d, own('abbDark'), 0, 0, 0);
+      box(g, W * 0.92, H * 0.66, 0.16, own('abbLight'), 0, -H * 0.04, d);
+      const trip = tex(256, 128, (q) => {
+        q.fillStyle = '#20252b'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#7fb2e5'; q.fillRect(18, 22, 130, 78);
+        q.fillStyle = '#0d2a48'; q.font = 'bold 32px monospace'; q.fillText('1600A', 30, 72);
+        q.fillStyle = '#e30613'; q.fillRect(176, 22, 62, 30); q.fillStyle = '#ffffff'; q.font = 'bold 22px sans-serif'; q.fillText('ABB', 184, 45);
+        q.fillStyle = '#22c55e'; q.beginPath(); q.arc(196, 82, 8, 0, 7); q.fill(); q.fillStyle = '#5b636c'; q.beginPath(); q.arc(222, 82, 8, 0, 7); q.fill();
+      });
+      label(g, W * 0.8, H * 0.24, trip, 0, H * 0.14, d + 0.16);
+      disc(g, W * 0.075, 0.12, own('green'), -W * 0.26, -H * 0.1, d + 0.16);
+      disc(g, W * 0.075, 0.12, own('abbRed'), -W * 0.06, -H * 0.1, d + 0.16);
+      box(g, W * 0.2, H * 0.06, 0.04, own('yellow'), W * 0.24, -H * 0.07, d + 0.16);
+      box(g, W * 0.2, H * 0.06, 0.04, own('white'), W * 0.24, -H * 0.15, d + 0.16);
+      box(g, W * 0.16, H * 0.2, 0.3, own('black'), 0, -H * 0.27, d + 0.16);
+      for (let i = 0; i < 3; i++) { box(g, W * 0.2, H * 0.1, 0.18, own('copperBright'), -W * 0.3 + i * W * 0.3, H * 0.42, d); box(g, W * 0.2, H * 0.1, 0.18, own('copperBright'), -W * 0.3 + i * W * 0.3, -H * 0.43, d); }
+      return { g, top: d + 0.46 };
+    },
+    // ABB automatic transfer switch: two pole sets, source marks, drive with handle
+    atsw(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.6;
+      box(g, W, H, d, own('abbGrey'), 0, 0, 0);
+      [1, -1].forEach((s) => { box(g, W * 0.96, H * 0.17, 0.16, own('abbLight'), 0, s * H * 0.4, d); for (let i = 0; i < 4; i++) { box(g, W * 0.13, H * 0.13, 0.1, own('copperBright'), -W * 0.36 + i * W * 0.24, s * H * 0.41, d + 0.16); screw(g, -W * 0.36 + i * W * 0.24, s * H * 0.41, d + 0.26, 0.09); } });
+      box(g, W * 0.94, H * 0.5, 0.22, own('slateDark'), 0, 0, d);
+      const face = tex(384, 160, (q) => {
+        q.fillStyle = '#2f363d'; q.fillRect(0, 0, 384, 160);
+        q.fillStyle = '#e30613'; q.fillRect(14, 12, 58, 26); q.fillStyle = '#ffffff'; q.font = 'bold 21px sans-serif'; q.fillText('ABB', 22, 33);
+        q.font = 'bold 22px sans-serif'; q.fillText('I  MAINS', 20, 78); q.fillText('II  DG', 20, 118);
+        q.fillStyle = '#22c55e'; q.beginPath(); q.arc(150, 71, 9, 0, 7); q.fill(); q.fillStyle = '#5b636c'; q.beginPath(); q.arc(150, 111, 9, 0, 7); q.fill();
+      });
+      label(g, W * 0.9, H * 0.44, face, 0, 0, d + 0.22);
+      disc(g, W * 0.13, 0.16, own('black'), W * 0.24, 0, d + 0.22);
+      const hd = box(g, W * 0.07, H * 0.32, 0.22, own('abbRed'), W * 0.24, 0, d + 0.38); hd.rotation.z = 0.75;
+      return { g, top: d + 0.6 };
+    },
+    // Schmersal safety controller: yellow-striped base unit, LED field, expansion slices
+    safetyplc(rect) {
+      const { g, W, H } = at(rect);
+      const d = 1.25; const cw = W * 0.42;
+      box(g, cw * 0.98, H, d, own('black'), -W / 2 + cw / 2, 0, 0);
+      const face = tex(256, 256, (q) => {
+        q.fillStyle = '#23282e'; q.fillRect(0, 0, 256, 256); q.fillStyle = '#f5c518'; q.fillRect(0, 0, 256, 54);
+        q.fillStyle = '#1d2024'; q.font = 'bold 27px sans-serif'; q.fillText('SCHMERSAL', 34, 37);
+        q.fillStyle = '#ffffff'; q.font = 'bold 22px sans-serif'; q.fillText('SAFETY PLC', 24, 92);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { q.fillStyle = (r * 3 + c) % 7 === 5 ? '#f59e0b' : '#22c55e'; q.beginPath(); q.arc(34 + c * 27, 124 + r * 24, 6, 0, 7); q.fill(); }
+        q.fillStyle = '#5b9bd5'; q.fillRect(24, 218, 80, 24); q.fillRect(116, 218, 80, 24);
+      });
+      label(g, cw * 0.9, H * 0.66, face, -W / 2 + cw / 2, 0, d);
+      const n = 5; const mw = (W - cw) / n;
+      for (let i = 0; i < n; i++) {
+        const cx = -W / 2 + cw + mw * (i + 0.5);
+        box(g, mw * 0.92, H, d, own('black'), cx, 0, 0);
+        box(g, mw * 0.72, H * 0.6, 0.05, own('yellow'), cx, 0, d);
+        for (let k = 0; k < 4; k++) box(g, mw * 0.2, H * 0.05, 0.03, mat('spled', { color: '#22c55e', emissive: '#16a34a', emissiveIntensity: 0.9 }), cx, H * 0.2 - k * H * 0.12, d + 0.05);
+      }
+      [1, -1].forEach((s) => { for (let i = 0; i < 7; i++) box(g, W * 0.12, H * 0.12, 0.16, own('relayBase'), -W * 0.42 + i * W * 0.14, s * H * 0.42, d); });
+      return { g, top: d + 0.16 };
     },
     // Connectwell DIN plug socket
     socket(rect) {

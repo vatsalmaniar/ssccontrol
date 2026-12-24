@@ -5,7 +5,7 @@ date: 2026-08-10
 category: News & Awards
 author: SSC Control
 featured: true
-excerpt: For the fifth consecutive year, SSC Control has been recognised by Mitsubishi Electric for the highest sales in Final Distribution Products across India, awarded at the Annual Channel Meet 2026 in Vietnam.
+excerpt: SSC Control wins Mitsubishi Electric's All India Highest Sales award for Final Distribution Products, FY25, presented at the 2026 Channel Meet in Vietnam.
 cover: /insights/mitsubishi-channel-meet-2026/award-ceremony.jpg
 coverAlt: SSC Control receiving the All India Highest Sales FY25 award at the Mitsubishi Electric Annual Channel Meet 2026 in Vietnam
 tags:

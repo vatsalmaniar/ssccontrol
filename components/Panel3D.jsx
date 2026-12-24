@@ -3,39 +3,54 @@
 import { useEffect, useRef, useState } from 'react';
 import { makeParts } from './panel3d-parts';
 import { OPEN_SPECS } from './panel-specs';
-import { buildImm, buildExtrusion, buildPharma, buildRmc, buildEv } from './machines3d';
+import { buildImm, buildExtrusion, buildPharma, buildRmc, buildEv, buildElevator } from './machines3d';
+import { mix } from './machine-motion';
+import { buildPress, buildPallet, buildTextile, buildFurnace, buildCrane } from './machines3d-more';
 
-const MACHINE_BUILDERS = { imm: buildImm, extrusion: buildExtrusion, pharma: buildPharma, rmc: buildRmc, ev: buildEv };
+const MACHINE_BUILDERS = { imm: buildImm, extrusion: buildExtrusion, pharma: buildPharma, rmc: buildRmc, ev: buildEv, elevator: buildElevator,
+  press: buildPress, pallet: buildPallet, textile: buildTextile, furnace: buildFurnace, crane: buildCrane };
 
 // Real-time 3D panels (three.js; loaded only on this page, only when the panel
 // scrolls into view). kind="control": an open double-door PLC panel. kind="power":
 // a closed MCC lineup. The FRONT of every part uses the approved 2D artwork,
 // rendered into a texture atlas from a hidden layer of the 2D drawing, so 3D and
-// 2D always match. Soft studio light + soft shadows give the rendered look.
-// Callout leader lines and hotspots follow the parts on screen. If WebGL is not
-// available the 2D drawing simply stays.
+// 2D always match. The studio look (bevels, light, shadows, outline, framing) lives
+// in studio3d.js. Hotspots follow the parts on screen. Frames are drawn only when
+// something changes. If WebGL is not available the 2D drawing simply stays.
 
 const S = 0.04; // 2D drawing units -> 3D units
 const X = (x) => (x - 600) * S;
 
+// viewing angle per model; distance and centre are worked out from its size
 const MODELS = {
-  control: { atlas: { x: 410, y: 50, w: 380, h: 510 }, floorY: 622, target: [0, 11.6, 0], azimuth: 0, visH: 31, turn: 0.42 },
-  power: { atlas: { x: 376, y: 54, w: 448, h: 536 }, floorY: 604, target: [0, 10.8, 0], azimuth: 0.36, visH: 27.5, turn: 0.5 },
-  vfd: { atlas: null, floorY: 622, target: [0, 11.6, 0], azimuth: 0, visH: 31, turn: 0.42 },
-  apfc: { atlas: null, floorY: 622, target: [0, 11.6, 0], azimuth: 0, visH: 31, turn: 0.42 },
-  extrusion: { atlas: null, floorY: 622, target: [-1.6, 3.2, 0.4], azimuth: 0.4, polar: 0.24, visH: 11, fitW: 35, narrowW: 30, turn: 0.6, focus: true },
-  pharma: { atlas: null, floorY: 622, target: [1.6, 3.8, 0.3], azimuth: 0.38, polar: 0.24, visH: 11, fitW: 34, narrowW: 30, turn: 0.6, focus: true },
-  rmc: { atlas: null, floorY: 622, target: [0.6, 6.4, 0.8], azimuth: 0.5, polar: 0.2, visH: 18, fitW: 40, narrowW: 30, turn: 0.6, focus: true },
-  ev: { atlas: null, floorY: 622, target: [0, 5.0, 0.8], azimuth: 0.42, polar: 0.18, visH: 13, fitW: 16, narrowW: 14, turn: 0.6, focus: true },
-  imm: { atlas: null, floorY: 622, target: [-0.6, 3.6, 0.4], azimuth: 0.42, polar: 0.26, visH: 14, fitW: 40, narrowW: 27, turn: 0.6, focus: true },
+  control: { atlas: { x: 410, y: 50, w: 380, h: 510 }, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  power: { atlas: { x: 376, y: 54, w: 448, h: 536 }, floorY: 604, azimuth: 0.4, polar: 0.12, turn: 0.6, zoom: 0.45 },
+  vfd: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  heater: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  water: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  ats: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  safety: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  apfc: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  extrusion: { atlas: null, floorY: 622, azimuth: 0.52, polar: 0.26, turn: 0.7, zoom: 0.34 },
+  pharma: { atlas: null, floorY: 622, azimuth: 0.46, polar: 0.26, turn: 0.7, zoom: 0.34 },
+  rmc: { atlas: null, floorY: 622, azimuth: 0.5, polar: 0.22, turn: 0.7, zoom: 0.34 },
+  ev: { atlas: null, floorY: 622, azimuth: 0.2, polar: 0.2, turn: 0.7, zoom: 0.36 },
+  elevator: { atlas: null, floorY: 622, azimuth: 0.36, polar: 0.14, turn: 0.6, zoom: 0.32 },
+  press: { atlas: null, floorY: 622, azimuth: 0.42, polar: 0.2, turn: 0.7, zoom: 0.36 },
+  pallet: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.3, turn: 0.7, zoom: 0.34 },
+  textile: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.46, turn: 0.7, zoom: 0.34 },
+  furnace: { atlas: null, floorY: 622, azimuth: 0.36, polar: 0.26, turn: 0.7, zoom: 0.34 },
+  crane: { atlas: null, floorY: 622, azimuth: 0.36, polar: 0.12, turn: 0.7, zoom: 0.34 },
+  imm: { atlas: null, floorY: 622, azimuth: 0.42, polar: 0.26, turn: 0.7, zoom: 0.36 },
 };
+const DOOR_OPEN = 104; const DOOR_START = 28; // degrees
 
 // ── control panel layout (2D rects: x, y, w, h), depth off the plate, side colour, part ──
 const PLATE_Z = -2.0;
 const CONTROL_BOXES = [
   ...[[474, 100, 116, 12], [468, 112, 13, 168], [484, 168, 106, 11], [484, 222, 106, 11], [422, 282, 168, 12],
     [500, 296, 11, 140], [422, 440, 168, 12], [612, 128, 170, 12], [612, 196, 170, 12],
-    ...[0, 1, 2, 3].map((r) => [612, 240 + r * 52, 170, 10]), [612, 462, 170, 10]].map((r) => ({ r, d: 0.62, c: '#8a8ebd' })),
+    ...[0, 1, 2, 3].map((r) => [612, 240 + r * 52, 170, 10]), [612, 462, 170, 10]].map((r) => ({ r, d: 0.62, c: '#a9acca' })),
 ];
 // components, modelled after the real products (components/panel3d-parts.js)
 const CONTROL_PARTS = [
@@ -65,7 +80,7 @@ const FRONT_Z = 2.6;
 const SECTIONS = [[380, 500], [500, 540], [540, 660], [660, 700], [700, 820]];
 const MCC_MODULES = [
   ...[[384, 112], [504, 32], [544, 112], [664, 32], [704, 112]].map(([x, w]) => ({ r: [x, 70, w, 46], id: 'p-encl' })),
-  { r: [384, 120, 112, 462], id: 'p-door' },
+  { r: [384, 120, 112, 462] },
   { r: [400, 190, 80, 112], id: 'p-acb', d: 0.2 },
   { r: [504, 120, 32, 462], id: 'p-terms' },
   { r: [664, 120, 32, 462], id: 'p-terms' },
@@ -120,7 +135,7 @@ function perfTexture(THREE) {
   return t;
 }
 
-export default function Panel3D({ kind = 'control', layout, active, onActive, focus, narrow, atlasRef, onReady, onFail }) {
+export default function Panel3D({ kind = 'control', layout, active, onActive, focus, narrow, atlasRef, snapRef, onReady, onFail }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const overlayRef = useRef(null);
@@ -131,7 +146,9 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
   const highlightRef = useRef(() => {});
   const focusRef = useRef(() => {});
   const resetRef = useRef(() => {});
+  const playRef = useRef(() => {});
   const [zoomed, setZoomed] = useState(false);
+  const [moving, setMoving] = useState(null); // null: nothing to play; true / false: playing / paused
   activeRef.current = active;
   onActiveRef.current = onActive;
   layoutRef.current = layout;
@@ -148,11 +165,11 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
     const Y = (y) => (M.floorY - y) * S;
 
     (async () => {
-      let THREE, OrbitControls, RoomEnvironment;
+      let THREE, OrbitControls, studio;
       try {
-        THREE = await import('three');
+        studio = await import('./studio3d');
+        THREE = studio.bevelledThree();
         ({ OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js'));
-        ({ RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js'));
       } catch { onFail?.(); return; }
       if (disposed) return;
 
@@ -160,39 +177,35 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       const wrap = wrapRef.current;
       let renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
       } catch { onFail?.(); return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrowRef.current ? 1.5 : 2));
+      let ratio = Math.min(window.devicePixelRatio || 1, narrowRef.current ? 1.5 : 1.75);
+      renderer.setPixelRatio(ratio);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       // neutral tone mapping keeps product colours true (ACES washes reds out)
       renderer.toneMapping = THREE.NeutralToneMapping;
-      renderer.toneMappingExposure = 0.92;
+      renderer.toneMappingExposure = 1.0;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false; // the model is still: redraw shadows only when a door moves
 
       const scene = new THREE.Scene();
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.environmentIntensity = 0.32; // reflections only; the key light does the shaping
-      const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 400);
-
-      scene.add(new THREE.HemisphereLight('#ffffff', '#b9bdc4', 0.42));
-      const key = new THREE.DirectionalLight('#fffaf2', 2.6);
-      key.position.set(-6, 30, 44); // mostly frontal: no door-shadow patches inside
-      key.castShadow = true;
-      key.shadow.mapSize.set(narrowRef.current ? 1024 : 2048, narrowRef.current ? 1024 : 2048);
-      Object.assign(key.shadow.camera, { left: -22, right: 22, top: 28, bottom: -6, near: 1, far: 100 });
-      key.shadow.bias = -0.0006;
-      key.shadow.normalBias = 0.02;
-      scene.add(key);
+      const env = studio.studioEnvironment(renderer);
+      scene.environment = env.texture;
+      scene.environmentIntensity = 0.62;
+      scene.background = studio.studioBackdrop();
+      const camera = new THREE.PerspectiveCamera(24, 1, 2, 260);
+      const shade = studio.studioLights(scene, narrowRef.current);
+      const redrawShadows = () => { shade.redraw(); renderer.shadowMap.needsUpdate = true; };
 
       const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0.05, ...o });
       const add = (mesh, { cast = true, receive = true } = {}, parent = scene) => { mesh.castShadow = cast; mesh.receiveShadow = receive; parent.add(mesh); return mesh; };
       const boxMesh = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      const cyl = (r, len, mat, seg = 20) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat); m.rotation.x = Math.PI / 2; return m; };
+      const cyl = (r, len, mat, seg = 40) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat); m.rotation.x = Math.PI / 2; return m; };
 
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(140, 90), new THREE.ShadowMaterial({ opacity: 0.22 }));
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(140, 90), new THREE.ShadowMaterial({ opacity: 0.1 }));
       floor.rotation.x = -Math.PI / 2;
+      floor.userData.noFit = true;
       add(floor, { cast: false });
 
       // texture atlas from the hidden 2D layer
@@ -208,7 +221,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
 
       // a box whose FRONT face (+z) samples its region of the atlas
       const texturedBox = ([x, y, w, h], d, sideColor, z0) => {
-        const geo = new THREE.BoxGeometry(w * S, h * S, d);
+        const geo = new THREE.PlainBoxGeometry(w * S, h * S, d); // fixed vertex order for the atlas
         const uv = geo.attributes.uv;
         const u0 = (x - A.x) / A.w, u1 = (x + w - A.x) / A.w;
         const v1 = 1 - (y - A.y) / A.h, v0 = 1 - (y + h - A.y) / A.h;
@@ -225,17 +238,23 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       const byPart = {};
       const tag = (mesh, id, mats) => { if (!id) return; mesh.userData.part = id; pickables.push(mesh); (byPart[id] ||= []).push(...mats); };
       const anchors = {};
-      let keepGlow = null;
+      const doors = [];
+      const breathe = () => new Promise((r) => { setTimeout(r, 0); }); // let the page draw between the heavy steps
+      let motion = null; // see machine-motion.js
 
+      await breathe();
+      if (disposed) { renderer.dispose(); return; }
       if (MACHINE_BUILDERS[kind]) {
         const addMats = (id, mats) => { (byPart[id] ||= []).push(...mats); };
-        const pts = MACHINE_BUILDERS[kind](THREE, { std, add, boxMesh, cyl, scene, tag, addMats, makeParts });
-        layoutRef.current.forEach((p) => { if (pts[p.id]) anchors[p.id] = { pos: pts[p.id] }; });
+        const pts = MACHINE_BUILDERS[kind](THREE, { std, add, boxMesh, cyl, scene, tag, addMats, makeParts, studio });
+        motion = pts.motion || null;
+        // a part on a moving group gives { obj, off } instead of a fixed point
+        layoutRef.current.forEach(({ id }) => { if (pts[id]) anchors[id] = pts[id].obj ? pts[id] : { pos: pts[id] }; });
       } else if (kind !== 'power') {
         const spec = OPEN_SPECS[kind];
         const partTop = {};
         // cabinet
-        const ralInner = std('#b9bbb6'); // inside walls read darker: depth
+        const ralInner = std('#d3d5d1');
         add(boxMesh(16.6, 0.72, 5.2, std('#1d242c', { roughness: 0.8 }))).position.set(0, 0.36, 0);
         add(boxMesh(16.16, 22.72, 0.12, ralInner)).position.set(0, Y(320), -2.42);
         add(boxMesh(0.14, 22.72, 4.84, ralInner)).position.set(-8.01, Y(320), 0);
@@ -269,6 +288,8 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           (byPart[id] ||= []).push(...mset);
         });
 
+        // duct under the starters: outgoing motor cables
+        add(boxMesh(168 * S, 12 * S, 0.62, std('#a9acca'))).position.set(X(506), Y(536), PLATE_Z + 0.31);
         // incoming black supply cables, landing on the MCCB
         const cableMat = std('#16191d', { roughness: 0.55 });
         [432, 444, 456].forEach((x, i) => {
@@ -302,8 +323,8 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         const slotCanvas = document.createElement('canvas');
         slotCanvas.width = 64; slotCanvas.height = 32;
         const sg = slotCanvas.getContext('2d');
-        sg.fillStyle = '#9a9dc8'; sg.fillRect(0, 0, 64, 32);
-        sg.fillStyle = '#7d80b0'; for (let k = 0; k < 4; k++) sg.fillRect(6 + k * 16, 4, 5, 24);
+        sg.fillStyle = '#b4b6cf'; sg.fillRect(0, 0, 64, 32);
+        sg.fillStyle = '#8c8fb2'; for (let k = 0; k < 4; k++) sg.fillRect(6 + k * 16, 4, 5, 24);
         spec.ducts.forEach(([x, y, w, h]) => {
           const t = new THREE.CanvasTexture(slotCanvas);
           t.colorSpace = THREE.SRGBColorSpace;
@@ -327,7 +348,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           (byPart[id] ||= []).push(...mset);
         });
         // incoming supply cables, landing on the incomer MCCB
-        const inc = spec.parts.find((q) => q.t === 'mccb').r;
+        const inc = spec.parts.find((q) => q.t === 'mccb' || q.t === 'acb').r;
         const cableMat = std('#16191d', { roughness: 0.55 });
         spec.cables.forEach((x, i) => {
           const curve = new THREE.CatmullRomCurve3([
@@ -339,6 +360,12 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           add(new THREE.Mesh(new THREE.TubeGeometry(curve, 30, 0.1, 8, false), cableMat));
         });
         }
+
+        // LED strip under the roof lights the plate, as in a real cabinet
+        add(boxMesh(13.6, 0.16, 0.34, std('#ffffff', { emissive: '#ffffff', emissiveIntensity: 1.6 })), { cast: false }).position.set(0, Y(48), 1.5);
+        [-4, 4].forEach((lx) => { const lamp = new THREE.PointLight('#fff8ec', 11, 26, 1.6); lamp.position.set(lx, Y(62), 2.0); scene.add(lamp); });
+        // wires from every device into the ducts
+        studio.addWiring(scene, kind === 'control' ? CONTROL_PARTS : spec.parts, kind === 'control' ? [...CONTROL_BOXES.map((b) => b.r), [422, 530, 168, 12]] : spec.ducts, { S, X, Y, plateZ: PLATE_Z });
 
         // doors, hinged open, with gasket, hinges and door-mounted parts
         const doorMat = std('#d7d8d3', { roughness: 0.58 });
@@ -355,7 +382,8 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
             g.add(gk);
           });
           [3.6, 12.1, 20.4].forEach((yy) => { const hg = boxMesh(0.22, 0.9, 0.4, std('#9a9d97', { metalness: 0.5, roughness: 0.4 })); hg.position.set(0, yy, 0); g.add(hg); });
-          g.rotation.y = sign * THREE.MathUtils.degToRad(104); // open at a steep angle: frames the cabinet
+          g.rotation.y = sign * THREE.MathUtils.degToRad(DOOR_OPEN); // open at a steep angle: frames the cabinet
+          doors.push({ g, sign });
           scene.add(g);
           return { g, dw };
         };
@@ -366,10 +394,10 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         const hmiMat = std('#262c34', { roughness: 0.5 });
         const hmi = add(boxMesh(3.0, 3.8, 0.45, hmiMat), {}, left.g);
         hmi.position.set(left.dw / 2, 15.6, -0.38);
-        const screenMat = std('#1e5faa', { roughness: 0.25, emissive: '#0d3b78', emissiveIntensity: 0.35 });
-        const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.0), screenMat);
+        const hmiTex = studio.screenTexture('Line 1');
+        const screenMat = std('#ffffff', { map: hmiTex, emissiveMap: hmiTex, roughness: 0.25, emissive: '#ffffff', emissiveIntensity: 0.35 });
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), screenMat);
         screen.rotation.y = Math.PI; screen.position.set(left.dw / 2, 15.6, -0.61); left.g.add(screen);
-        keepGlow = screenMat;
         const meterMat = std('#2b3038', { roughness: 0.5 });
         const meter = add(boxMesh(1.8, 1.7, 0.36, meterMat), {}, left.g);
         meter.position.set(left.dw / 2, 11.4, -0.33);
@@ -405,14 +433,14 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           q.fillStyle = fg; q.font = 'bold 58px monospace'; q.textAlign = 'center'; q.fillText(text, 128, 84);
           const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
         };
-        const doorItem = ({ door, t, y, id }) => {
+        const doorItem = ({ door, t, y, id, text, title, values, noStop }) => {
           const D = door === 'L' ? left : right;
           const px = door === 'L' ? left.dw / 2 : -right.dw / 2;
           const face = (w, h, map, yy, z) => { const pm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), std('#ffffff', { map, roughness: 0.3, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.25 })); pm.rotation.y = Math.PI; pm.position.set(px, yy, z); D.g.add(pm); };
           let mesh; let mats = [];
           if (t === 'meter') { // Secure Meters multifunction meter
             const mm = std('#2b3038', { roughness: 0.5 }); mesh = add(boxMesh(2.0, 2.0, 0.4, mm), {}, D.g); mesh.position.set(px, y, -0.35);
-            face(1.5, 0.8, lcdTex('415.2V', '#c8f0d4', '#14361f'), y + 0.25, -0.556); mats = [mm];
+            face(1.5, 0.8, lcdTex(text || '415.2V', '#c8f0d4', '#14361f'), y + 0.25, -0.556); mats = [mm];
           } else if (t === 'apfc') { // Secure Meters APFC relay
             const mm = std('#23282e', { roughness: 0.5 }); mesh = add(boxMesh(2.4, 2.4, 0.45, mm), {}, D.g); mesh.position.set(px, y, -0.38);
             face(1.8, 0.9, lcdTex('PF 0.98', '#1a0606', '#ff2b2b'), y + 0.35, -0.61); mats = [mm];
@@ -420,6 +448,52 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           } else if (t === 'lamps') { // ABB indicating lamps R / Y / B
             const pm = std('#3a3f45'); mesh = add(boxMesh(2.2, 0.8, 0.1, pm), {}, D.g); mesh.position.set(px, y, -0.2); mats = [pm];
             ['#ef4444', '#f59e0b', '#3b82f6'].forEach((c, k) => { const l = add(cyl(0.2, 0.22, std(c, { emissive: c, emissiveIntensity: 1.2, roughness: 0.3 })), {}, D.g); l.position.set(px - 0.6 + k * 0.6, y, -0.36); });
+          } else if (t === 'hmi') { // Mitsubishi GOT
+            const mm = std('#262c34', { roughness: 0.5 }); mesh = add(boxMesh(4.2, 3.0, 0.45, mm), {}, D.g); mesh.position.set(px, y, -0.38); mats = [mm];
+            face(3.8, 2.45, studio.screenTexture(title, values), y, -0.61);
+          } else if (t === 'goc') { // Mitsubishi GOC: live values going out to the cloud
+            const mm = std('#262c34', { roughness: 0.5 }); mesh = add(boxMesh(2.9, 3.3, 0.4, mm), {}, D.g); mesh.position.set(px, y, -0.36); mats = [mm];
+            face(2.5, 1.7, studio.screenTexture('MQTT \u2192 Cloud', ['118 kW', '0.98 PF', 'Online']), y + 0.5, -0.565);
+            for (let k = 0; k < 6; k++) { const b = add(boxMesh(0.32, 0.3, 0.08, std('#4a525c')), {}, D.g); b.position.set(px - 1.05 + k * 0.42, y - 0.85, -0.6); }
+          } else if (t === 'pid') { // four temperature controllers
+            const pm = std('#23282e', { roughness: 0.5 });
+            const pt = (sv, pv) => { const c = document.createElement('canvas'); c.width = c.height = 192; const q = c.getContext('2d'); q.fillStyle = '#16191d'; q.fillRect(0, 0, 192, 192); q.textAlign = 'center'; q.font = 'bold 62px monospace'; q.fillStyle = '#ff4a3c'; q.fillText(pv, 96, 70); q.font = 'bold 46px monospace'; q.fillStyle = '#4ade80'; q.fillText(sv, 96, 124); q.fillStyle = '#4a525c'; for (let k = 0; k < 4; k++) q.fillRect(14 + k * 43, 146, 34, 26); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return x; };
+            [[-1, 1, '180', '180'], [1, 1, '195', '194'], [-1, -1, '210', '209'], [1, -1, '210', '211']].forEach(([sx, sy, sv, pv], k) => {
+              const m = add(boxMesh(1.7, 1.7, 0.4, pm), {}, D.g); m.position.set(px + sx * 1.0, y + sy * 1.0, -0.35);
+              const f = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.45), std('#ffffff', { map: pt(sv, pv), roughness: 0.3, emissive: '#ffffff', emissiveIntensity: 0.3 })); f.material.emissiveMap = f.material.map; f.rotation.y = Math.PI; f.position.set(px + sx * 1.0, y + sy * 1.0, -0.556); D.g.add(f);
+              if (k) tag(m, id, []); else { mesh = m; mats = [pm]; }
+            });
+            anchors[id] = { pos: null, obj: D.g, off: new THREE.Vector3(px, y, -0.7) };
+          } else if (t === 'amf') { // mains-failure controller: source status and mode keys
+            const mm = std('#23282e', { roughness: 0.5 }); mesh = add(boxMesh(4.0, 3.2, 0.45, mm), {}, D.g); mesh.position.set(px, y, -0.38); mats = [mm];
+            const c = document.createElement('canvas'); c.width = 384; c.height = 300; const q = c.getContext('2d');
+            q.fillStyle = '#2b323a'; q.fillRect(0, 0, 384, 300); q.fillStyle = '#c9e7ff'; q.fillRect(92, 20, 200, 96);
+            q.fillStyle = '#123258'; q.font = 'bold 28px monospace'; q.fillText('MAINS OK', 116, 58); q.fillText('415V 50Hz', 108, 96);
+            q.strokeStyle = '#c9ced4'; q.lineWidth = 5; q.beginPath(); q.moveTo(40, 160); q.lineTo(344, 160); q.stroke();
+            [[48, '#22c55e', 'MAINS'], [192, '#22c55e', 'LOAD'], [336, '#5b636c', 'DG']].forEach(([x, col, l]) => { q.fillStyle = col; q.beginPath(); q.arc(x, 160, 14, 0, 7); q.fill(); q.fillStyle = '#ffffff'; q.font = 'bold 20px sans-serif'; q.textAlign = 'center'; q.fillText(l, x, 200); });
+            [['#c5342c', 'STOP'], ['#2a4a72', 'MAN'], ['#1f9d4d', 'AUTO'], ['#4a525c', 'TEST']].forEach(([col, l], k) => { q.fillStyle = col; q.fillRect(22 + k * 88, 226, 76, 50); q.fillStyle = '#ffffff'; q.font = 'bold 20px sans-serif'; q.fillText(l, 60 + k * 88, 258); });
+            const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; face(3.7, 2.9, x, y, -0.61);
+          } else if (t === 'pilot' || t === 'estop') { // push buttons, selector, emergency stop
+            const pm = std('#3a3f45'); const ring = std('#d4d8dc', { metalness: 0.75, roughness: 0.25 }); const red = std('#d0342c', { roughness: 0.35 });
+            const mush = (x, yy, s) => { const parts = [[boxMesh(1.5 * s, 1.5 * s, 0.1, std('#f5c518', { roughness: 0.45 })), -0.24], [cyl(0.32 * s, 0.34, std('#2a2f35')), -0.42], [cyl(0.52 * s, 0.24, red), -0.66]]; parts.forEach(([m, z]) => { add(m, {}, D.g).position.set(x, yy, z); tag(m, id, []); }); };
+            if (t === 'estop') {
+              const ym = std('#f5c518', { roughness: 0.45 }); mesh = add(boxMesh(2.5, 2.5, 0.5, ym), {}, D.g); mesh.position.set(px, y, -0.4); mats = [ym];
+              [[cyl(0.55, 0.3, std('#2a2f35')), -0.75], [cyl(0.88, 0.32, red), -1.0]].forEach(([m, z]) => { add(m, {}, D.g).position.set(px, y, z); tag(m, id, []); });
+            } else {
+              mesh = add(boxMesh(4.6, 1.9, 0.1, pm), {}, D.g); mesh.position.set(px, y, -0.2); mats = [pm];
+              [['#1f9d4d', 1.7], ['#d0342c', 0.7], ['#1e5faa', -0.3]].slice(0, noStop ? 3 : 2).forEach(([c, dx]) => { [[cyl(0.36, 0.14, ring), -0.3], [cyl(0.27, 0.26, std(c, { roughness: 0.4 })), -0.4]].forEach(([m, z]) => { add(m, {}, D.g).position.set(px + dx, y, z); tag(m, id, []); }); });
+              const sx = noStop ? -1.5 : -0.3;
+              [[cyl(0.4, 0.12, ring), -0.3], [cyl(0.33, 0.2, std('#202327')), -0.38]].forEach(([m, z]) => { add(m, {}, D.g).position.set(px + sx, y, z); tag(m, id, []); });
+              const kb = add(boxMesh(0.18, 0.62, 0.24, std('#202327')), {}, D.g); kb.position.set(px + sx, y, -0.56); kb.rotation.z = 0.6; tag(kb, id, []);
+              if (!noStop) mush(px - 1.5, y, 1);
+            }
+          } else if (t === 'keys') { // trapped-key station: three coded locks, one key in place
+            const ym = std('#c9ced4', { metalness: 0.6, roughness: 0.35 }); mesh = add(boxMesh(4.4, 2.0, 0.5, ym), {}, D.g); mesh.position.set(px, y, -0.4); mats = [ym];
+            [-1.4, 0, 1.4].forEach((dx, k) => {
+              const l = add(cyl(0.5, 0.3, std('#f5c518', { roughness: 0.45 })), {}, D.g); l.position.set(px + dx, y, -0.76); tag(l, id, []);
+              const s = add(boxMesh(0.12, 0.5, 0.04, std('#1d2024')), {}, D.g); s.position.set(px + dx, y, -0.92);
+              if (k < 2) { const kk = add(boxMesh(0.16, 0.62, 0.7, std('#d9dde1', { metalness: 0.8, roughness: 0.25 })), {}, D.g); kk.scale.z = 0.5; kk.position.set(px + dx, y, -1.05); tag(kk, id, []); const tg = add(boxMesh(0.2, 0.9, 0.5, std(k ? '#1e5faa' : '#d0342c')), {}, D.g); tg.scale.z = 0.5; tg.position.set(px + dx, y, -1.32); tag(tg, id, []); }
+            });
           } else if (t === 'ac') { // nVent Hoffman panel AC
             const am = std('#eef0f1', { roughness: 0.4, metalness: 0.1 }); mesh = add(boxMesh(3.6, 9.7, 1.5, am), {}, D.g); mesh.position.set(px, y, -0.9); mats = [am];
             const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.07, 10, 40), std('#8d97a3', { metalness: 0.4 })); ring.position.set(px, y + 3, -1.66); D.g.add(ring);
@@ -459,35 +533,58 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         const at = (m, x, y, z) => { m.position.set(X(x), Y(y), z); add(m); return m; };
         // small canvas faces: analogue ammeter dial, meter LCD, ACB trip unit
         const faceTex = (draw, w = 128, h = 128) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-        const dialTex = faceTex((q) => {
-          q.fillStyle = '#f4f5f2'; q.fillRect(0, 0, 128, 128);
-          q.strokeStyle = '#1d2024'; q.lineWidth = 3; q.beginPath(); q.arc(64, 96, 60, Math.PI * 1.2, Math.PI * 1.8); q.stroke();
-          for (let k = 0; k <= 10; k++) { const a = Math.PI * (1.2 + k * 0.06); q.beginPath(); q.moveTo(64 + Math.cos(a) * 52, 96 + Math.sin(a) * 52); q.lineTo(64 + Math.cos(a) * 60, 96 + Math.sin(a) * 60); q.stroke(); }
-          q.strokeStyle = '#d0342c'; q.lineWidth = 3; q.beginPath(); q.moveTo(64, 96); q.lineTo(64 + Math.cos(Math.PI * 1.45) * 54, 96 + Math.sin(Math.PI * 1.45) * 54); q.stroke();
-          q.fillStyle = '#1d2024'; q.font = 'bold 18px sans-serif'; q.textAlign = 'center'; q.fillText('A', 64, 120);
-        });
-        const lcdT = faceTex((q) => { q.fillStyle = '#c8f0d4'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#14361f'; q.font = 'bold 54px monospace'; q.textAlign = 'center'; q.fillText('415.2V', 128, 82); }, 256, 128);
+        // Secure Meters MFM face: brand strip, three-line LCD, keys
+        const mfmTex = (rows) => faceTex((q) => {
+          q.fillStyle = '#23282e'; q.fillRect(0, 0, 256, 256);
+          q.fillStyle = '#ffffff'; q.font = 'bold 30px sans-serif'; q.textAlign = 'center'; q.fillText('SECURE', 128, 36);
+          q.fillStyle = '#c8f0d4'; q.fillRect(20, 50, 216, 146);
+          q.fillStyle = '#14361f'; q.font = 'bold 40px monospace';
+          rows.forEach((r, k) => q.fillText(r, 128, 88 + k * 46));
+          q.fillStyle = '#4a525c'; for (let k = 0; k < 4; k++) q.fillRect(24 + k * 54, 212, 44, 26);
+        }, 256, 256);
         const tripT = faceTex((q) => { q.fillStyle = '#20252b'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#7fb2e5'; q.fillRect(20, 18, 140, 70); q.fillStyle = '#0d2a48'; q.font = 'bold 30px monospace'; q.fillText('1250A', 30, 64); q.fillStyle = '#e30613'; q.fillRect(180, 20, 56, 20); q.fillStyle = '#ffffff'; q.font = 'bold 15px sans-serif'; q.fillText('ACB', 190, 36); }, 256, 128);
         const facePlane = (w, h, map, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), std('#ffffff', { map, roughness: 0.35 })); m.position.set(X(x), Y(y), z); scene.add(m); return m; };
         const bezel = std('#2a2f35', { roughness: 0.5 });
+        const mfm = (x, y, rows, size = 0.98) => {
+          tag(at(boxMesh(size, size, 0.2, bezel), x, y, zf + 0.1), 'p-door', []);
+          const f = facePlane(size * 0.9, size * 0.9, mfmTex(rows), x, y, zf + 0.206);
+          f.material.emissive.set('#ffffff'); f.material.emissiveMap = f.material.map; f.material.emissiveIntensity = 0.18;
+        };
+        // ABB pilot devices: chrome ring on a legend plate, then the actuator
+        const green = std('#1f9d4d', { roughness: 0.4 });
+        const chrome = std('#d4d8dc', { metalness: 0.75, roughness: 0.25 });
+        const pilot = (m) => { tag(m, 'p-pilot', []); return m; };
+        const pushButton = (mat, x, y) => { pilot(at(cyl(0.27, 0.1, chrome), x, y, zf + 0.05)); pilot(at(cyl(0.2, 0.2, mat), x, y, zf + 0.12)); };
+        const legendT = (text, bg, fg) => faceTex((q) => { q.fillStyle = bg; q.fillRect(0, 0, 256, 64); q.fillStyle = fg; q.font = 'bold 34px sans-serif'; q.textAlign = 'center'; q.fillText(text, 128, 44); }, 256, 64);
+        // emergency stop: yellow plate, red mushroom head
+        pilot(at(boxMesh(1.3, 1.3, 0.08, std('#f5c518', { roughness: 0.45 })), 420, 384, zf + 0.04));
+        pilot(at(cyl(0.3, 0.3, bezel), 420, 384, zf + 0.2));
+        pilot(at(cyl(0.44, 0.2, red), 420, 384, zf + 0.42));
+        facePlane(1.2, 0.3, legendT('E-STOP', '#f5c518', '#1d2024'), 420, 406, zf + 0.012);
+        // selector switch: ring, knob and white pointer, turned to AUTO
+        pilot(at(cyl(0.4, 0.1, chrome), 460, 384, zf + 0.05));
+        pilot(at(cyl(0.33, 0.16, black), 460, 384, zf + 0.12));
+        const knob = pilot(at(boxMesh(0.18, 0.62, 0.24, black), 460, 384, zf + 0.28)); knob.rotation.z = -0.6;
+        const mark = at(boxMesh(0.05, 0.26, 0.02, white), 460 + 0.1 / S, 384 - 0.15 / S, zf + 0.41); mark.rotation.z = -0.6;
+        facePlane(1.3, 0.3, legendT('MAN  AUTO', '#eef0f1', '#1d2024'), 460, 365, zf + 0.012);
         [121, 197, 273, 349, 425, 501].forEach((y, i) => {
           const x = 542;
           // door-coupled MCCB rotary handle: square base + lever
           at(boxMesh(0.62, 0.62, 0.12, std('#3a3f45')), x + 66, y + 34, zf + 0.06);
           const lever = at(boxMesh(0.2, 0.74, 0.22, black), x + 66, y + 34, zf + 0.23);
           lever.rotation.z = i === 4 ? Math.PI / 2 : 0.0;
-          // analogue ammeter
-          at(boxMesh(0.74, 0.74, 0.16, bezel), x + 23, y + 50, zf + 0.08);
-          facePlane(0.6, 0.6, dialTex, x + 23, y + 50, zf + 0.165);
-          at(cyl(0.22, 0.22, black), x + 86, y + 34, zf + 0.11);
-          at(cyl(0.22, 0.22, red), x + 102, y + 34, zf + 0.11);
+          // one MFM per feeder
+          mfm(x + 25, y + 51, [['415.2V', '182.4A', '118 kW'], ['414.8V', '96.1A', '61 kW'], ['415.0V', '44.7A', '29 kW'], ['415.1V', '0.0A', '0 kW'], ['414.9V', '0.0A', '0 kW'], ['239.6V', '18.3A', '4 kW']][i]);
+          // start (green) and stop (red) push buttons
+          pushButton(green, x + 86, y + 34);
+          pushButton(red, x + 102, y + 34);
           [['#ef4444', 'r', 14], ['#f59e0b', 'a', 24], ['#22c55e', 'g', 34]].forEach(([c, k, dx]) => {
-            at(cyl(0.13, 0.12, lampMat(c, FEEDER_LIT[i] === k)), x + dx, y + 15, zf + 0.06);
+            pilot(at(cyl(0.13, 0.12, lampMat(c, FEEDER_LIT[i] === k)), x + dx, y + 15, zf + 0.06));
           });
-          at(boxMesh(0.15, 0.7, 0.28, handle), x + 108, y + 36, zf + 0.14);
+          at(boxMesh(0.14, 0.7, 0.28, handle), x + 112, y + 36, zf + 0.14);
         });
         // incomer: R/Y/B lamps, ACB handle, door handle
-        [['#ef4444', 452], ['#f59e0b', 466], ['#3b82f6', 480]].forEach(([c, x]) => at(cyl(0.15, 0.12, lampMat(c, true)), x, 151, zf + 0.06));
+        [['#ef4444', 452], ['#f59e0b', 466], ['#3b82f6', 480]].forEach(([c, x]) => tag(at(cyl(0.15, 0.12, lampMat(c, true)), x, 151, zf + 0.06), 'p-pilot', []));
         // ACB behind a glass window: body, trip unit, ON/OFF buttons, charging handle, status flags
         at(boxMesh(2.9, 4.0, 0.55, std('#3c4248', { roughness: 0.5 })), 440, 246, zf - 0.35);
         at(boxMesh(2.2, 1.0, 0.05, std('#20252b')), 440, 214, zf + 0.21);
@@ -532,9 +629,11 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         const link = new THREE.Line(linkGeo, new THREE.LineDashedMaterial({ color: '#0a62d9', dashSize: 0.3, gapSize: 0.2 }));
         link.computeLineDistances(); scene.add(link);
 
-        // Secure Meters multifunction meter on the incomer door
-        at(boxMesh(1.45, 1.1, 0.2, bezel), 421, 151, zf + 0.1);
-        facePlane(1.15, 0.6, lcdT, 421, 151, zf + 0.205);
+        // Secure Meters MFM in the incomer, changeover, drive and heater compartments
+        mfm(421, 151, ['415.2V', '864.0A', '598 kW'], 1.4);
+        mfm(732, 196, ['415.0V', '50.0Hz', 'MAINS']);
+        mfm(760, 333, ['414.7V', '72.5A', '45 kW']);
+        mfm(737, 492, ['415.1V', '60.2A', '43 kW'], 1.24);
         at(boxMesh(0.16, 1.6, 0.3, handle), 488, 350, zf + 0.15);
         // ATS selector, drive-door handle, heater push buttons
         at(cyl(0.36, 0.32, black), 790, 195, zf + 0.16);
@@ -545,6 +644,10 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
 
         layoutRef.current.forEach((p) => { anchors[p.id] = { pos: new THREE.Vector3(X(p.hx), Y(p.hy), FRONT_Z + 0.3) }; });
       }
+
+      await breathe();
+      if (disposed) { renderer.dispose(); return; }
+      studio.mergeForDrawing(scene, [...doors.map((d) => d.g), ...(motion?.movers || [])]);
 
       // per-frame extras (data-link dashes on the MCC); off under reduced motion
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -562,72 +665,141 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         }
       }
 
-      // highlight: soft blue emissive tint on the active part
-      const blue = new THREE.Color('#0a62d9');
-      const none = new THREE.Color('#000000');
-      highlightRef.current = (id) => {
-        Object.entries(byPart).forEach(([pid, mats]) => mats.forEach((m) => {
-          if (m === keepGlow) return;
-          m.emissive = pid === id ? blue : none;
-          m.emissiveIntensity = pid === id ? 0.14 : 0;
-        }));
-      };
-      highlightRef.current(activeRef.current);
+      // selection: a blue outline around the part; product colours stay true
+      const outline = studio.outliner(scene);
+      let dirty = true;
+      highlightRef.current = (id) => { outline.set(pickables.filter((m) => m.userData.part === id)); dirty = true; };
 
-      // focus (machines): clicking / tapping a part eases the camera toward it
+      // machine movement: plays by itself (once on phones, never under reduced motion),
+      // stops for a clicked part and eases back to the still view the parts are shown in
+      const rest = motion?.state(0);
+      let pose = rest; let clock = 0; let speed = 0;
+      let wanted = Boolean(motion) && !still; // the visitor has not paused it
+      let settle = null; // easing back to rest: { from, k, speed }
+      let inView = false;
+      const show = (s, dt) => { pose = s; motion.apply(s, dt); outline.sync(); if (!motion.lightOnly) { shade.redrawNext(); renderer.shadowMap.needsUpdate = true; } dirty = true; };
+      const atRest = (fn) => { if (!motion) return fn(); const now = pose; motion.apply(rest, 0); const out = fn(); motion.apply(now, 0); return out; };
+      const settleDown = () => {
+        if (!motion || pose === rest) return;
+        if (still) { clock = 0; show(rest, 0); redrawShadows(); } else settle ||= { from: pose, k: 0, speed };
+      };
+      const setWanted = (on) => { wanted = on; setMoving(on); if (!on) { redrawShadows(); dirty = true; } };
+      const dropMotion = () => { settleDown(); wanted = false; setMoving(null); }; // this device is struggling: stay still
+      playRef.current = () => setWanted(!wanted);
+      setMoving(motion ? wanted : null);
+      // returns true when it moved something
+      const moveOn = (dt) => {
+        if (settle) {
+          settle.k = Math.min(1, settle.k + dt / 0.9);
+          const k = settle.k * settle.k * (3 - 2 * settle.k);
+          show(mix(settle.from, rest, k), dt * settle.speed * (1 - k));
+          if (settle.k === 1) { pose = rest; clock = 0; speed = 0; settle = null; redrawShadows(); }
+          return true;
+        }
+        const run = wanted && inView && !zoomedIn && !intro;
+        speed = run ? Math.min(1, speed + dt / 0.6) : 0; // spinning parts run up gently
+        if (!run) return false;
+        clock += dt;
+        if (clock >= motion.period) {
+          clock %= motion.period;
+          if (narrowRef.current) { clock = 0; pose = { ...rest }; setWanted(false); settleDown(); return true; }
+        }
+        show(motion.state(clock), dt * speed);
+        return true;
+      };
+
+      // focus: clicking / tapping a part eases the camera toward it
+      const anchorAt = (a, out) => (a.obj ? a.obj.localToWorld(out.copy(a.off)) : out.copy(a.pos));
       const focusTarget = new THREE.Vector3();
       let focusDist = 0;
       focusRef.current = (id) => {
-        if (!M.focus) return;
         const a = anchors[id];
-        if (!a || !a.pos) return;
-        focusTarget.copy(baseTarget).lerp(a.pos, 0.9);
-        focusDist = baseDist * 0.36;
-        focusing = true;
+        if (!a) return;
+        intro = null;
+        atRest(() => focusTarget.copy(baseTarget).lerp(anchorAt(a, new THREE.Vector3()), 0.92));
+        settleDown();
+        focusDist = baseDist * M.zoom;
+        // parts on an open door are seen edge-on from the front: turn to face the door,
+        // and turn back for the next part inside the cabinet
+        const door = a.obj && doors.find(({ g }) => a.obj === g || a.obj.parent === g);
+        focusAz = door ? azimuth - door.sign * (M.turn - 0.02) : facingDoor ? azimuth : null;
+        facingDoor = Boolean(door);
+        focusing = zoomedIn = true;
         setZoomed(true);
       };
       resetRef.current = () => {
         focusTarget.copy(baseTarget);
         focusDist = baseDist;
-        focusing = true;
+        focusAz = facingDoor ? azimuth : null; facingDoor = false;
+        focusing = true; zoomedIn = false;
         setZoomed(false);
       };
 
-      // controls: gentle turn on desktop only (phones keep normal scrolling)
-      const target = new THREE.Vector3(...M.target);
-      const baseTarget = target.clone();
+      // controls: a gentle turn. On touch, sideways drags turn the model and
+      // vertical swipes keep scrolling the page.
+      const azimuth = M.azimuth + (narrowRef.current && MACHINE_BUILDERS[kind] ? 0.3 : 0);
+      const dir0 = new THREE.Vector3().setFromSphericalCoords(1, Math.PI / 2 - M.polar, azimuth);
+      const baseTarget = new THREE.Vector3();
       let baseDist = 60;
       let focusing = false;
+      let zoomedIn = false;
+      let focusAz = null;
+      let intro = still ? null : { t: 0 }; // opening move: the camera glides in from further back and to one side
+      let facingDoor = false;
+      const orbit = new THREE.Spherical();
       const controls = new OrbitControls(camera, canvas);
-      controls.target.copy(target);
       controls.enableZoom = false;
       controls.enablePan = false;
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
       controls.rotateSpeed = 0.45;
-      controls.minAzimuthAngle = M.azimuth - M.turn;
-      controls.maxAzimuthAngle = M.azimuth + M.turn;
-      controls.minPolarAngle = Math.PI / 2 - Math.max(0.32, (M.polar ?? 0) + 0.15);
-      controls.maxPolarAngle = Math.PI / 2 + 0.02;
-      controls.enabled = window.matchMedia('(pointer: fine)').matches && !narrowRef.current;
+      controls.minAzimuthAngle = azimuth - M.turn;
+      controls.maxAzimuthAngle = azimuth + M.turn;
+      controls.minPolarAngle = Math.PI / 2 - Math.max(0.36, M.polar + 0.18);
+      controls.maxPolarAngle = Math.PI / 2 - 0.01;
+      canvas.style.touchAction = 'pan-y';
+      controls.addEventListener('start', () => { intro = null; });
+      const glide = () => {
+        const e = 1 - (1 - intro.t) ** 4; // starts at once, settles slowly
+        orbit.setFromVector3(dir0);
+        orbit.theta += 0.34 * (1 - e); orbit.phi -= 0.07 * (1 - e); orbit.radius = baseDist * (1 + 0.22 * (1 - e));
+        controls.target.copy(baseTarget); camera.position.setFromSpherical(orbit).add(baseTarget);
+        dirty = true;
+      };
 
-      // framing: keep the chosen viewing angle, fit the panel to the stage
-      camera.position.copy(target).add(new THREE.Vector3().setFromSphericalCoords(60, Math.PI / 2 - (M.polar ?? 0.15), M.azimuth));
+      // framing: the whole model fills the stage, whatever its size or shape
+      const contact = studio.contactShadow(renderer, scene);
+      const fine = window.matchMedia('(pointer: fine)').matches && !narrowRef.current;
+      let ao = null;
+      if (fine) { try { ao = studio.aoPipeline(renderer, scene, camera); } catch { ao = null; } }
+      const resize = () => {
+        const w = wrap.clientWidth, h = wrap.clientHeight;
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(w, h, false);
+        ao?.setSize(w, h, ratio);
+        outline.setSize(w, h);
+        dirty = true;
+      };
       const fit = () => {
         const w = wrap.clientWidth, h = wrap.clientHeight;
         if (!w || !h) return;
-        renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
-        const visH = narrowRef.current ? 28 : M.visH;
-        const needW = narrowRef.current ? (M.narrowW || (kind === 'power' ? 23 : 27)) : (M.fitW || 0);
-        const dist = Math.max(visH / t, needW / (t * camera.aspect));
-        baseDist = dist;
-        const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(dist);
-        camera.position.copy(controls.target).add(dir);
         camera.updateProjectionMatrix();
+        const angles = doors.map(({ g }) => g.rotation.y);
+        doors.forEach(({ g, sign }) => { g.rotation.y = sign * THREE.MathUtils.degToRad(DOOR_OPEN); });
+        const f = atRest(() => studio.frameModel(scene, camera, dir0, narrowRef.current ? 0.95 : 0.9, 0.86));
+        doors.forEach(({ g }, i) => { g.rotation.y = angles[i]; });
+        baseTarget.copy(f.target); baseDist = f.dist;
+        if (!zoomedIn) {
+          const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target).normalize() : dir0;
+          controls.target.copy(baseTarget);
+          camera.position.copy(baseTarget).addScaledVector(dir, baseDist);
+          focusing = false;
+        }
+        resize();
       };
       fit();
+      highlightRef.current(activeRef.current);
       const ro = new ResizeObserver(fit);
       ro.observe(wrap);
 
@@ -635,6 +807,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       const ray = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
       const pick = (e) => {
+        if (e.type === 'pointermove' && e.buttons) return; // turning, not pointing
         const r = canvas.getBoundingClientRect();
         ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
         ray.setFromCamera(ndc, camera);
@@ -657,72 +830,129 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       canvas.addEventListener('pointerdown', onDown);
       canvas.addEventListener('pointerup', onUp);
 
-      // overlay: leader lines + hotspots follow the parts every frame
+      // overlay: hotspots follow the parts
       const overlay = overlayRef.current;
       const v = new THREE.Vector3();
       const updateOverlay = () => {
         const w = wrap.clientWidth, h = wrap.clientHeight;
         layoutRef.current.forEach((p) => {
           const a = anchors[p.id];
-          if (!a) return;
-          if (a.obj) { v.copy(a.off); a.obj.localToWorld(v); } else v.copy(a.pos);
-          v.project(camera);
+          const hot = a && overlay.querySelector(`[data-hot="${p.id}"]`);
+          if (!hot) return;
+          anchorAt(a, v).project(camera);
           const px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h;
-          const onStage = v.z < 1 && px > 6 && px < w - 6 && py > 6 && py < h - 6;
-          const hot = overlay.querySelector(`[data-hot="${p.id}"]`);
-          if (hot) { hot.style.transform = `translate(${px}px, ${py}px)`; hot.style.visibility = onStage ? 'visible' : 'hidden'; }
-          const line = overlay.querySelector(`[data-line="${p.id}"]`);
-          if (line) line.style.visibility = onStage ? 'visible' : 'hidden';
-          if (line && onStage && !narrowRef.current) {
-            const cy = (p.cy / 660) * h;
-            const edge = p.side === 'L' ? w * 0.262 : w * 0.738;
-            const bend = p.side === 'L' ? Math.max(edge + 10, Math.min(px - 18, w * 0.33)) : Math.min(edge - 10, Math.max(px + 18, w * 0.67));
-            line.setAttribute('d', `M${edge} ${cy} H${bend} L${px} ${py}`);
-          }
+          hot.style.transform = `translate(${px}px, ${py}px)`;
+          hot.style.visibility = v.z < 1 && px > 6 && px < w - 6 && py > 6 && py < h - 6 ? 'visible' : 'hidden';
         });
-        const svg = overlay.querySelector('svg');
-        if (svg) svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       };
 
-      // render only while on screen and the tab is visible
+      // doors swing open once, when the panel first appears
+      const swing = (deg) => doors.forEach(({ g, sign }) => { g.rotation.y = sign * THREE.MathUtils.degToRad(deg); });
+      let opening = doors.length > 0 && !still;
+      let openAt = 0;
+      if (opening) swing(DOOR_START);
+      scene.updateMatrixWorld(true);
+      outline.sync();
+      contact.update();
+      redrawShadows();
+
+      // render only while on screen, and only when something changed
       let visible = true;
-      let first = true;
-      const loop = () => {
+      let built = false; let first = true; let shown = false; let lastIntro = 0;
+      let last = 0; let slow = 0; let lastTick = 0; let lastMove = 0; let slowMoves = 0;
+      const loop = (now = 0) => {
         cancelAnimationFrame(raf);
-        if (disposed || !visible || document.hidden) return;
+        if (disposed || !built || !visible || document.hidden) return;
+        raf = requestAnimationFrame(loop);
+        if (opening && shown) {
+          openAt ||= now + 250;
+          const k = Math.min(1, Math.max(0, (now - openAt) / 1300));
+          swing(DOOR_START + (DOOR_OPEN - DOOR_START) * (1 - (1 - k) ** 3));
+          redrawShadows();
+          dirty = true;
+          if (k === 1) { opening = false; scene.updateMatrixWorld(true); contact.update(); }
+          scene.updateMatrixWorld(true); outline.sync();
+        }
+        if (motion && !first && (!narrowRef.current || now - lastMove > 30)) { // phones: 30 frames a second is enough
+          const gap = now - lastMove; lastMove = now;
+          const moved = moveOn(Math.min(gap, 60) / 1000);
+          if (moved && narrowRef.current && gap < 1000) {
+            slowMoves = gap > 60 ? slowMoves + 1 : Math.max(0, slowMoves - 1);
+            if (slowMoves > 14) { slowMoves = 0; dropMotion(); }
+          }
+        }
+        if (intro) {
+          if (shown) intro.t = Math.min(1, intro.t + Math.min(now - lastIntro, 34) / 1700);
+          lastIntro = now; glide();
+          if (intro.t === 1) intro = null;
+        }
         if (focusing) {
-          const k = still ? 1 : 0.07;
+          const k = still ? 1 : 0.09;
           const off = camera.position.clone().sub(controls.target);
           controls.target.lerp(focusTarget, k);
           const len = off.length() + (focusDist - off.length()) * k;
+          let turnLeft = 0;
+          if (focusAz !== null) {
+            orbit.setFromVector3(off);
+            orbit.theta += (focusAz - orbit.theta) * k;
+            turnLeft = Math.abs(focusAz - orbit.theta);
+            off.setFromSpherical(orbit);
+          }
           camera.position.copy(controls.target).add(off.normalize().multiplyScalar(len));
-          if (controls.target.distanceTo(focusTarget) < 0.01 && Math.abs(len - focusDist) < 0.01) focusing = false;
+          if (controls.target.distanceTo(focusTarget) < 0.01 && Math.abs(len - focusDist) < 0.01 && turnLeft < 0.002) focusing = false;
+          dirty = true;
         }
-        controls.update();
-        if (tick) tick();
-        renderer.render(scene, camera);
+        if (controls.update()) dirty = true;
+        if (tick && now - lastTick > 40) { lastTick = now; tick(); dirty = true; }
+        if (!dirty) { last = 0; return; }
+        dirty = false;
+        // slower machines: lower the resolution first, then drop the extra shading
+        if (last && fine && (!tick || (motion && wanted)) && !intro) {
+          slow = now - last > 34 ? slow + 1 : Math.max(0, slow - 1);
+          if (slow > 14) {
+            slow = 0;
+            if (ratio > 1.25) ratio = 1.25; else if (ao) { ao.dispose(); ao = null; } else if (motion && wanted) dropMotion();
+            resize(); dirty = false;
+          }
+        }
+        last = now;
+        if (ao) ao.render(); else renderer.render(scene, camera);
         updateOverlay();
-        if (first) { first = false; onReady?.(); }
-        raf = requestAnimationFrame(loop);
+        // the first frame is drawn unseen (it is the slow one); the view fades in from the second
+        if (first) { first = false; last = 0; dirty = true; } else if (!shown) { shown = true; last = 0; lastIntro = now; onReady?.(); }
       };
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }, { rootMargin: '100px' });
+      if (snapRef) {
+        snapRef.current = () => {
+          if (ao) ao.render(); else renderer.render(scene, camera); // same task as the copy, so the picture is still there
+          const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+          c.getContext('2d').drawImage(canvas, 0, 0); return c;
+        };
+      }
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { dirty = true; loop(); } }, { rootMargin: '100px' });
       io.observe(wrap);
-      const onVis = () => { if (!document.hidden) loop(); };
+      const seen = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }); // movement waits until a good part of it is on screen
+      seen.observe(wrap);
+      const onVis = () => { if (!document.hidden) { dirty = true; loop(); } };
       document.addEventListener('visibilitychange', onVis);
-      loop();
 
       cleanup = () => {
+        if (snapRef) snapRef.current = null;
         cancelAnimationFrame(raf);
-        io.disconnect(); ro.disconnect();
+        io.disconnect(); seen.disconnect(); ro.disconnect();
         document.removeEventListener('visibilitychange', onVis);
         canvas.removeEventListener('pointermove', pick);
         canvas.removeEventListener('pointerdown', onDown);
         canvas.removeEventListener('pointerup', onUp);
         controls.dispose();
-        scene.traverse((o) => { o.geometry?.dispose?.(); [].concat(o.material || []).forEach((m) => { m.map?.dispose?.(); m.dispose?.(); }); });
-        pmrem.dispose();
+        scene.traverse((o) => { o.geometry?.dispose?.(); [].concat(o.material || []).forEach((m) => { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); }); });
+        scene.background?.dispose(); env.dispose(); contact.dispose(); outline.dispose(); ao?.dispose();
         renderer.dispose();
       };
+
+      // compile the materials before the first frame, off the main thread where the browser can
+      try { if (ao) renderer.setRenderTarget(ao.target); const done = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); await Promise.race([done, new Promise((r) => { setTimeout(r, 1500); })]); } catch { renderer.setRenderTarget(null); }
+      built = true;
+      if (!disposed) loop();
     })();
 
     return () => { disposed = true; cleanup(); };
@@ -734,17 +964,15 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       {zoomed && (
         <button type="button" className="p3-reset" onClick={() => resetRef.current()}>Full view</button>
       )}
+      {moving !== null && !zoomed && (
+        <button type="button" className="p3-reset p3-play" onClick={() => playRef.current()} aria-label={moving ? 'Pause the machine' : 'Run the machine'}>{moving ? 'Pause' : 'Play'}</button>
+      )}
       <div ref={overlayRef} className="p3-overlay" aria-hidden="true">
-        {!narrow && (
-          <svg className="p3-lines" preserveAspectRatio="none">
-            {layout.map((p) => <path key={p.id} data-line={p.id} className={`pe-leader${active === p.id ? ' is-active' : ''}`} />)}
-          </svg>
-        )}
         {layout.map((p) => (
           <button key={p.id} type="button" data-hot={p.id} tabIndex={-1}
             className={`p3-hot${active === p.id ? ' is-active' : ''}`}
-            onMouseEnter={() => onActive(p.id)} onClick={() => onActive(p.id)}>
-            {narrow ? <span className="p3-hot-n">{p.n}</span> : <span className="p3-hot-dot" />}
+            onMouseEnter={() => onActive(p.id)} onClick={() => { onActive(p.id); focusRef.current(p.id); }}>
+            <span className="p3-hot-n">{p.n}</span>
           </button>
         ))}
       </div>

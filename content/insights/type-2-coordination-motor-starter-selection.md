@@ -147,4 +147,4 @@ The line and delta contactors carry about 58% of line current. The star contacto
 
 Our [Type-2 Motor Starter Selection Tool](/tools/motor-starter) has ABB's 415 V, 50 kA coordination tables built in for MMS and MCCB, DOL and star-delta. Enter the motor kW and it returns the matched combination, ready to copy into your bill of materials.
 
-If your motor, voltage or fault level falls outside these tables, [send us the details](/contact) and our team will share the correct manufacturer table.
+If your motor, voltage or fault level falls outside these tables, [send us the details](/enquiry/?brand=abb&product=ABB+motor+starter) and our team will share the correct manufacturer table.

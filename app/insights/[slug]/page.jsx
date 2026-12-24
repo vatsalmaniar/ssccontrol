@@ -7,6 +7,7 @@ import { PRODUCT_PAGES } from '@/data/products';
 import { getBrand } from '@/data/brands';
 import { COMPANY } from '@/data/site';
 import { ORG_ID, WEBSITE_ID, orgRef, graph, breadcrumbNode } from '@/lib/schema';
+import { enquiryPath } from '@/lib/routes';
 
 export const dynamic = 'force-static';
 // Only posts that exist at build time are served; any other slug is a 404.
@@ -35,6 +36,7 @@ function productsInPost(post) {
     out.push({
       href: `/partners/${key}`,
       brand: brand.name,
+      brandSlug: m[1],
       category: page.category,
       name: `${brand.name} ${page.category}`,
       image: page.heroImage,
@@ -287,7 +289,9 @@ export default async function InsightPost({ params }) {
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Get in Touch</Link>
+            <Link href={products[0] ? enquiryPath(products[0].brandSlug, products[0].name) : '/enquiry'} className="btn-white">
+              {products[0] ? `Enquire about ${products[0].name}` : 'Get in Touch'}
+            </Link>
           </div>
         </div>
       </div>

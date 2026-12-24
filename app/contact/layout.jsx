@@ -4,7 +4,7 @@ import { graph, breadcrumbNode, webPageNode, orgRef } from '@/lib/schema';
 export const metadata = {
   alternates: { canonical: '/contact' },
   title: 'Contact Us, Offices Across Gujarat',
-  description: 'Reach SSC Control across Gujarat, Head Office in Ahmedabad, Baroda branch in Vadodara, and fulfilment centre in Sarkhej. Product inquiries and support within 2 business hours.',
+  description: 'Call, WhatsApp or visit SSC Control: head office in Ahmedabad, branch in Vadodara (Baroda) and fulfilment centre in Sarkhej. Replies within 2 business hours.',
 };
 const ld = graph(
   breadcrumbNode([

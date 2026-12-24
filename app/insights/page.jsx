@@ -58,7 +58,7 @@ export default function InsightsPage() {
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-white">Get in Touch</Link>
+            <Link href="/enquiry" className="btn-white">Get in Touch</Link>
           </div>
         </div>
       </div>

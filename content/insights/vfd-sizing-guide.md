@@ -1,6 +1,6 @@
 ---
 title: "VFD Sizing Guide: Why Motor kW Alone Isn't Enough"
-metaTitle: 'How to Select a VFD: Sizing by Current, Duty & Derating'
+metaTitle: 'How to Size a VFD: Current, Duty and Derating'
 date: 2026-11-29
 category: Technical Guides
 author: Ashish
@@ -112,4 +112,4 @@ Drive ratings assume standard conditions. Outside them, a drive has to be derate
 
 Our [VFD Selection Tool](/tools/vfd) has the full Mitsubishi FR-A840 / FR-A842 400 V range built in. Enter the motor kW or HP, choose the duty, and it shows the matching drive and its rated current. Then check that current against your motor nameplate as described above.
 
-For applications that need derating, braking or multi-motor control, [send us the details](/contact) and our drives team will size it with you.
+For applications that need derating, braking or multi-motor control, [send us the details](/enquiry/?brand=mitsubishi&product=Mitsubishi+VFD) and our drives team will size it with you.

@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Industrial Software Solutions',
   alternates: { canonical: '/solutions/industrial-software' },
   description:
-    'Digital-factory software by SSC Control, SCADA, MES, data logging and energy management built on Mitsubishi e-F@ctory and ICONICS, plus custom factory software developed in-house at SSC.',
+    'SCADA, MES, data logging and energy management on Mitsubishi e-F@ctory and ICONICS, plus custom factory software built in-house by SSC Control.',
 };
 
 const CAPABILITIES = [
@@ -287,7 +287,7 @@ export default function IndustrialSoftwarePage() {
             SCADA / MES / data solution, and build any custom software your plant requires.
           </p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">
+            <Link href={ROUTES.enquiry} className="btn-w">
               Talk to Our Software Team
             </Link>
             <Link href={ROUTES.brand('mitsubishi')} className="btn-ghost">

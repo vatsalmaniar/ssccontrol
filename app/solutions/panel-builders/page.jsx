@@ -2,13 +2,13 @@ import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import PanelExplorer from '@/components/PanelExplorer';
-import ComponentDirectory, { audienceLd } from '@/components/ComponentDirectory';
+import { audienceLd } from '@/lib/audienceLd';
 import { PANELS } from '@/components/panels-data';
 import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
 
 const SITE = 'https://www.ssccontrol.com';
-const DESC = 'Everything that goes inside a control panel, MCC / PCC or VFD panel, from one authorised partner: Mitsubishi Electric, ABB, Schmersal, Connectwell, nVent Hoffman, Hicool, Hummel, Klauke, Unison and Secure Meters. Explore each panel component by component.';
+const DESC = 'Everything that goes inside a control, MCC / PCC, VFD, heater, pump, ATS / AMF or safety panel, from one authorised partner: Mitsubishi Electric, ABB, Schmersal, Connectwell, nVent Hoffman, Hicool, Hummel, Klauke, Unison, GIC and Secure Meters. Explore each panel component by component.';
 
 export const metadata = {
   title: 'For Panel Builders',
@@ -59,6 +59,7 @@ export default function PanelBuildersPage() {
           <div className="sol-hero-badges">
             <span className="sol-badge">Control panels</span>
             <span className="sol-badge">Power panels</span>
+            <span className="sol-badge">Safety panels</span>
             <span className="sol-badge">Free selection tools</span>
           </div>
         </div>
@@ -75,9 +76,6 @@ export default function PanelBuildersPage() {
           <PanelExplorer />
         </div>
       </section>
-
-      {/* EVERY COMPONENT, AS TEXT (crawlable / agent-readable) */}
-      <ComponentDirectory items={PANELS} label="Component Guide" heading="Every component in each panel" />
 
       {/* TOOLS */}
       <section className="sol-section">

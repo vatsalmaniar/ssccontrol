@@ -1,8 +1,9 @@
 'use client';
-
-import { useState, useCallback, useRef } from 'react';
+import '../tools.css';
 import './motor-starter.css';
-import CadBackdrop from '@/components/CadBackdrop';
+import { useState } from 'react';
+import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { TOOL_INFO } from '@/data/tool-info';
 
 /* ─── SELECTION DATA (preserved exactly from type2_selection_tool.html) ─── */
 const DATA = {
@@ -148,264 +149,142 @@ const DATA = {
   }
 };
 
-const SCPD_DESC = {
-  MMS:  "MS132 / MS165 series. Embedded overload protection. 0.16A to 65A.",
-  MCCB: "XT2S / XT3S / XT5S / XT6S series. Separate TOL overload relay required. Up to 400kW."
+const STARTS = [
+  { key: 'DOL-NS', short: 'DOL', name: 'Direct on line', desc: 'Full voltage start. Simplest and cheapest.' },
+  { key: 'SD-NS', short: 'SD', name: 'Star-delta', desc: 'Three contactors, lower starting current.' },
+];
+const DEVICES = [
+  { key: 'MMS', name: 'Manual motor starter', desc: 'MS132 / MS165, overload built in. Up to 30 kW.' },
+  { key: 'MCCB', name: 'MCCB + overload relay', desc: 'XT2 to XT6 with a separate thermal relay. Up to 400 kW.' },
+];
+const LABEL = {
+  'Im Trip [A]': 'Magnetic trip (Im)', 'Setting Range': 'Overload setting', 'Contactor': 'Contactor',
+  'Line': 'Line contactor', 'Delta': 'Delta contactor', 'Star': 'Star contactor',
+  'OLR Type': 'Overload relay', 'OLR Range [A]': 'Overload setting', 'Thermal': 'Overload relay', 'Range [A]': 'Overload setting',
+};
+const nearest = (rows, kw) => {
+  if (!(kw > 0)) return -1;
+  const i = rows.findIndex((r) => r[0] >= kw);
+  return i >= 0 ? i : rows.length - 1;
 };
 
-const START_DESC = {
-  "DOL-NS": "Direct-on-line starting with non-self-protected MMS or MCCB.",
-  "SD-NS":  "Star-delta starting with three contactors for reduced starting current."
-};
-
-/* ─── Helper: compute tick label indices ─── */
-function getTickIndices(len) {
-  return [
-    0,
-    Math.floor(len / 4),
-    Math.floor(len / 2),
-    Math.floor(3 * len / 4),
-    len - 1
-  ];
-}
-
-/* ─── Component ─── */
 export default function MotorStarterPage() {
-  const [startMode, setStartMode] = useState('DOL-NS');
-  const [scpdMode,  setScpdMode]  = useState('MMS');
-  const [kwIndex,   setKwIndex]   = useState(-1);
-  const [showTable, setShowTable] = useState(false);
+  const [start, setStart] = useState('DOL-NS');
+  const [device, setDevice] = useState('MMS');
+  const [kw, setKw] = useState(7.5);
 
-  /* Derived table for current config */
-  const tableKey  = scpdMode + '-' + startMode;
-  const tableData = DATA[tableKey];
-  const rows      = tableData.rows;
-  const tickIdx   = getTickIndices(rows.length);
+  useUrlState({ start: start.replace('-NS', ''), device, kw }, (q) => {
+    const s = (q.get('start') || '').toUpperCase();
+    if (s === 'DOL' || s === 'SD') setStart(s + '-NS');
+    const dv = (q.get('device') || '').toUpperCase();
+    if (dv === 'MMS' || dv === 'MCCB') setDevice(dv);
+    const k = parseFloat(q.get('kw'));
+    if (k > 0) setKw(k);
+  });
 
-  /* Slider fill % (clamped to [0,100]) */
-  const sliderMax = rows.length - 1;
-  const sliderPct = kwIndex < 0 ? 0 : Math.max(0, (kwIndex / sliderMax) * 100);
+  const table = DATA[device + '-' + start];
+  const rows = table.rows;
+  const idx = nearest(rows, kw);
+  const row = idx >= 0 ? rows[idx] : null;
+  const moved = row && row[0] !== kw;
+  const st = STARTS.find((s) => s.key === start);
+  const dv = DEVICES.find((d) => d.key === device);
 
-  /* Current result row (null if no selection) */
-  const selectedRow = kwIndex >= 0 && kwIndex < rows.length ? rows[kwIndex] : null;
+  const parts = row ? table.resultCols.slice(1).filter((c) => !/Im|Range/.test(c.l)).map((c) => row[c.k]) : [];
+  const product = row ? `ABB ${row[2]} + ${[...new Set(parts)].join(' + ')}, ${row[0]} kW ${st.short} Type 2` : '';
 
-  /* ─── Handlers ─── */
-  const handleToggleStart = useCallback(() => {
-    setStartMode(prev => prev === 'DOL-NS' ? 'SD-NS' : 'DOL-NS');
-    setKwIndex(-1);
-  }, []);
-
-  const handleScpdChange = useCallback((e) => {
-    setScpdMode(e.target.value);
-    setKwIndex(-1);
-  }, []);
-
-  const handleSlider = useCallback((e) => {
-    setKwIndex(parseInt(e.target.value, 10));
-  }, []);
-
-  const handleToggleTable = useCallback((e) => {
-    setShowTable(e.target.checked);
-  }, []);
-
-  const downloadReport = useCallback(() => {
-    if (kwIndex < 0) { alert('Please select a motor rating first.'); return; }
-    const table = DATA[scpdMode + '-' + startMode];
-    const row   = table.rows[kwIndex];
-    const nl    = '\n';
-    let c = 'SSC CONTROL PVT LTD - MOTOR STARTER SELECTION' + nl;
-    c += 'Generated: ' + new Date().toLocaleString('en-IN') + nl;
-    c += '================================================' + nl;
-    c += 'Tool: ABB Type 2 | 400/415V | 50kA' + nl;
-    c += 'Starting: ' + startMode + nl + 'Device: ' + scpdMode + nl;
-    c += 'Motor: ' + row[0] + ' kW / ' + row[1] + ' A' + nl + nl;
-    c += 'RESULT' + nl;
-    table.resultCols.forEach(col => { c += col.l + ': ' + row[col.k] + nl; });
-    c += nl + 'SSC Control Pvt Ltd | Authorised ABB Partner' + nl;
-    c += 'sales@ssccontrol.com | +91 93130 80866' + nl;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([c], { type: 'text/plain' }));
-    a.download = 'SSC_Starter_Report_' + new Date().toISOString().slice(0, 10) + '.txt';
-    a.click();
-  }, [kwIndex, startMode, scpdMode]);
-
-  /* ─── Badge text ─── */
-  const badgeText = selectedRow
-    ? selectedRow[0] + ' kW | ' + selectedRow[1] + ' A | ' + startMode + ' | ' + scpdMode
-    : 'Move slider to select motor rating';
+  const report = () => {
+    if (!row) return;
+    download('SSC_Starter_Selection_' + new Date().toISOString().slice(0, 10) + '.txt', [
+      'SSC CONTROL PVT LTD, MOTOR STARTER SELECTION',
+      'Generated: ' + new Date().toLocaleString('en-IN'),
+      '================================================',
+      'Basis: ABB IEC Type 2 coordination, 400/415 V, 50 kA',
+      `Starting: ${st.name} | Protection: ${dv.name}`,
+      `Motor: ${row[0]} kW, ${row[1]} A`,
+      '',
+      'RESULT',
+      ...table.resultCols.map((c) => `${c.l}: ${row[c.k]}`),
+      '',
+      'Selection link: ' + window.location.href,
+      '',
+      'SSC Control Pvt Ltd | Authorised ABB Partner',
+      'sales@ssccontrol.com | +91 93130 80866',
+    ].join('\n'));
+  };
 
   return (
     <main className="page-motor-starter">
-      {/* HERO */}
-      <div className="page-hero">
-        <CadBackdrop variant="starter" align="right" />
-        <div className="page-hero-inner">
-          <div className="hero-tag">ABB &middot; IEC Type 2 &middot; 400/415V &middot; 50kA</div>
-          <h1>Motor Starter Selection Tool</h1>
-          <p>Instantly find the correct contactor, overload relay, and SCPD combination for your motor. Select your starting method, protection type, and motor rating below.</p>
+      <ToolHero
+        variant="starter"
+        tag="IEC Type 2 motor starter selection"
+        title="Motor Starter Selection Tool"
+        sub="Pick the starting method, protection and motor power, and get the coordinated ABB breaker, contactor and overload combination."
+        chips={['Free, no sign-up', 'ABB Type 2 coordination', '400/415 V, 50 kA', 'DOL and star-delta']}
+      />
+
+      <div className="tl-work">
+        <div className="tl-steps">
+          <Step n="1" title="Starting method">
+            <div className="tl-options">
+              {STARTS.map((o) => (
+                <button key={o.key} type="button" className="tl-opt" aria-pressed={start === o.key} onClick={() => setStart(o.key)}>
+                  <span className="tl-opt-t">{o.name}</span>
+                  <span className="tl-opt-s">{o.desc}</span>
+                </button>
+              ))}
+            </div>
+          </Step>
+
+          <Step n="2" title="Short-circuit protection">
+            <div className="tl-options">
+              {DEVICES.map((o) => (
+                <button key={o.key} type="button" className="tl-opt" aria-pressed={device === o.key} onClick={() => setDevice(o.key)}>
+                  <span className="tl-opt-t">{o.name}</span>
+                  <span className="tl-opt-s">{o.desc}</span>
+                </button>
+              ))}
+            </div>
+          </Step>
+
+          <Step n="3" title="Motor rated power" hint={`Sizes covered by this combination: ${rows[0][0]} to ${rows[rows.length - 1][0]} kW.`}>
+            <div className="tl-presets" role="group" aria-label="Motor power in kW">
+              {rows.map((r, i) => (
+                <button key={i} type="button" className="tl-preset" aria-pressed={i === idx} onClick={() => setKw(r[0])}>{r[0]} kW</button>
+              ))}
+            </div>
+            {moved && <p className="tl-help">No {kw} kW row for this combination, so the next size up is shown.</p>}
+          </Step>
         </div>
+
+        <ResultPanel
+          empty={!row && 'Pick a motor power to see the starter combination.'}
+          eyebrow="Coordinated combination"
+          headline={row?.[2]}
+          headlineSub={row && `${device === 'MMS' ? 'Manual motor starter' : 'MCCB'} for ${row[0]} kW, ${row[1]} A, ${st.name.toLowerCase()}`}
+          rows={row ? table.resultCols.slice(1).map((c) => [LABEL[c.l] || c.l, String(row[c.k]) + (/Im|Range/.test(c.l) ? ' A' : '')]) : []}
+          note={row && 'ABB IEC 60947-4-1 Type 2 combination for 400/415 V and up to 50 kA. Confirm the overload range covers your motor nameplate current.'}
+          enquiry={row && { brand: 'abb', product }}
+          onDownload={report}
+        />
       </div>
 
-      <div className="tool-wrapper">
-        <div className="steps-row">
-
-          {/* STEP 1: TOGGLE */}
-          <div className="step-card">
-            <div className="step-num">Step 1</div>
-            <div className="step-title">Starting Method</div>
-            <div>
-              <div
-                className={'toggle-switch-label' + (startMode === 'SD-NS' ? ' right' : '')}
-                onClick={handleToggleStart}
-              >
-                <div className="ts-slider"></div>
-                <div className={'ts-option' + (startMode === 'DOL-NS' ? ' active' : '')}>
-                  DOL-NS<br /><small className="ts-sub">Direct On Line</small>
-                </div>
-                <div className={'ts-option' + (startMode === 'SD-NS' ? ' active' : '')}>
-                  SD-NS<br /><small className="ts-sub">Star Delta</small>
-                </div>
-              </div>
-              <div className="step-desc">
-                {START_DESC[startMode]}
-              </div>
-            </div>
-          </div>
-
-          {/* STEP 2: DROPDOWN */}
-          <div className="step-card">
-            <div className="step-num">Step 2</div>
-            <div className="step-title">Protection Device</div>
-            <div>
-              <div className="custom-select-wrap">
-                <select
-                  className="custom-select"
-                  value={scpdMode}
-                  onChange={handleScpdChange}
-                >
-                  <option value="MMS">MMS - Manual Motor Starter</option>
-                  <option value="MCCB">MCCB - Moulded Case CB</option>
-                </select>
-                <span className="select-arrow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </span>
-              </div>
-              <div className="scpd-desc">{SCPD_DESC[scpdMode]}</div>
-            </div>
-          </div>
-
-          {/* STEP 3: SLIDER */}
-          <div className="step-card">
-            <div className="step-num">Step 3</div>
-            <div className="step-title">Motor Rated Power</div>
-            <div className="slider-wrap">
-              <div className={'slider-display' + (kwIndex >= 0 ? ' active' : '')}>
-                <span className="slider-val-badge">
-                  {selectedRow ? selectedRow[0] : ', '}
-                </span>
-                <span className="slider-unit-lbl">kW</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={sliderMax}
-                step={1}
-                value={kwIndex < 0 ? 0 : kwIndex}
-                onChange={handleSlider}
-                style={{ '--pct': sliderPct + '%' }}
-              />
-              <div className="slider-minmax">
-                {rows.map((r, i) => (
-                  <span key={i}>{tickIdx.includes(i) ? r[0] : ''}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* RESULTS */}
-        <div className="results-section">
-          <div className="results-header">
-            <h2>Selection Result</h2>
-            <span className="results-badge">{badgeText}</span>
-          </div>
-          <div>
-            {selectedRow ? (
-              <>
-                <div className="result-cards">
-                  {/* Motor power card */}
-                  <div className="result-card">
-                    <div className="rc-label">Motor Power</div>
-                    <div className="rc-value rc-motor">{selectedRow[0]} kW</div>
-                    <div className="rc-sub">{selectedRow[1]} A rated current</div>
-                  </div>
-                  {/* Dynamic result cards */}
-                  {tableData.resultCols.map((col) => (
-                    <div className="result-card" key={col.l}>
-                      <div className="rc-label">{col.l}</div>
-                      <div className="rc-value">{selectedRow[col.k]}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="specs-bar">
-                  <span className="spec-item">
-                    <strong>Configuration:</strong> {tableData.specs}
-                  </span>
-                </div>
-                <div className="rc-actions">
-                  <button className="btn-download" onClick={downloadReport}>
-                    &#8659; Download Report
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="no-result">
-                <div className="no-result-icon">&#9889;</div>
-                <p>Configure steps 1 &amp; 2, then drag the slider to select motor power.</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* TABLE TOGGLE */}
-        <div className="table-toggle-row">
-          <label>
-            <input
-              type="checkbox"
-              checked={showTable}
-              onChange={handleToggleTable}
-            />
-            Show full selection chart for current configuration
-          </label>
-        </div>
-
-        {/* FULL TABLE */}
-        {showTable && (
-          <div className="table-section">
-            <table>
-              <thead>
-                <tr>
-                  {tableData.headers.map((h) => (
-                    <th key={h}>{h}</th>
-                  ))}
+      <div className="tl-below">
+        <FullTable title={`Full selection chart: ${st.name}, ${dv.name}`}>
+          <table>
+            <thead><tr>{table.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={i} className={i === idx ? 'on' : ''} onClick={() => setKw(r[0])} title={`Select ${r[0]} kW`}>
+                  {r.map((c, j) => <td key={j}>{c}</td>)}
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((r, i) => (
-                  <tr key={i} className={i === kwIndex ? 'highlighted' : ''}>
-                    {r.map((cell, j) => (
-                      <td key={j}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+              ))}
+            </tbody>
+          </table>
+        </FullTable>
       </div>
+
+      <ToolInfo info={TOOL_INFO['motor-starter']} />
     </main>
   );
 }

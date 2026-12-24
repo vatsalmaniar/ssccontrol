@@ -137,4 +137,4 @@ Notice that the wall gain is less than a third of the total here. The internal l
 
 Our [Panel AC Sizing Calculator](/tools/panel-ac) runs exactly this method. Enter the enclosure size, material, temperatures and internal load, and it recommends a standard AC capacity. You can email the result or download it for your records.
 
-For help choosing a specific unit, or for panels with very high loads, [contact our team](/contact).
+For help choosing a specific unit, or for panels with very high loads, [contact our team](/enquiry/?brand=nvent&product=nVent+Hoffman+panel+AC).

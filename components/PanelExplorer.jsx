@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import PartsGuide from './PartsGuide';
 import dynamic from 'next/dynamic';
 import './panel-explorer.css';
 import { OPEN_SPECS, doorPoint } from './panel-specs';
@@ -11,15 +12,12 @@ import { MACHINES } from './machines-data';
 // 3D view: separate chunk, loaded only when the panel nears the viewport
 const Panel3D = dynamic(() => import('./Panel3D'), { ssr: false });
 
-// Interactive 2D front view of an open double-door panel, with numbered callouts
-// joined to each component by leader lines. Two panels: a Control (PLC) panel
-// and a Power panel. Hover / tap / focus a callout or hotspot to highlight the
-// component and show its range below. Blue pulses show power and signals moving
-// through the panel. Phones get the panel drawing with numbered hotspots plus a
-// numbered list. Motion stops under prefers-reduced-motion.
+// Interactive panels and machines: a wide 3D stage with a numbered hotspot on
+// every component, beside a panel with the selected component's details and the
+// full component list. Hover / focus selects, click or tap also zooms in. Until
+// 3D is ready (or without WebGL) a 2D drawing stands in. Phones stack the same
+// three blocks: stage, details, list.
 
-const VB_W = 1200;
-const VB_H = 660;
 // brand name (as written in a part's "brand" line) -> logo file
 const LOGOS = {
   'Mitsubishi Electric': '/logos/mitsubishi-brand.svg',
@@ -31,13 +29,9 @@ const LOGOS = {
   Hummel: '/logos/hummel.png',
   Klauke: '/logos/klauke.png',
   Unison: '/logos/unison.png',
+  GIC: '/logos/gic.webp',
   'Secure Meters': '/logos/secure.png',
 };
-
-// callout rows: spread evenly down the stage for however many are on a side
-const rowsFor = (n) => Array.from({ length: n }, (_, i) => (n === 1 ? 300 : n > 7 ? 46 + (i * 568) / (n - 1) : 84 + (i * 450) / (n - 1)));
-
-
 
 /* ── drawing primitives ─────────────────────────────────────────────────── */
 const Duct = ({ x, y, w, h = 14, v = '' }) => (
@@ -495,7 +489,7 @@ const Feeder = ({ x, y, w = 116, h = 72, lit = 'g', aux = false }) => (
     <circle className={`pd-lamp-s l-g${lit === 'g' ? ' on' : ''}`} cx={x + 34} cy={y + 15} r="3.4" />
     <rect className="pd-label" x={x + 10} y={y + 26} width="24" height="7" rx="1" />
     {aux
-      ? <rect className="pd-meter-s" x={x + 10} y={y + 40} width="40" height="20" rx="1.5" />
+      ? <rect className="pd-meter-s" x={x + 10} y={y + 42} width="26" height="16" rx="1.5" />
       : <rect className="pd-meter-s" x={x + 10} y={y + 42} width="26" height="16" rx="1.5" />}
     <circle className="pd-sel" cx={x + 66} cy={y + 34} r="7" />
     <rect className="pd-sel-bar" x={x + 64.5} y={y + 27} width="3" height="14" rx="1" />
@@ -552,6 +546,15 @@ export function PowerDrawing({ hl, layer }) {
         <text className="pd-tag" x="440" y="216" textAnchor="middle">ACB</text>
       </g>
       <path className="pd-warn" d="M440 328 l10 17 h-20 z" />
+      {/* ABB E-stop and selector (3D adds its own on the front layer) */}
+      {!front && (
+        <g className={g('p-pilot')}>
+          <rect fill="#f5c518" x="404" y="368" width="32" height="32" rx="2" />
+          <circle className="pd-pb-r" cx="420" cy="384" r="11" />
+          <circle className="pd-sel" cx="460" cy="384" r="10" />
+          <rect className="pd-sel-bar" x="458.5" y="375" width="3" height="11" rx="1" transform="rotate(35 460 384)" />
+        </g>
+      )}
       <g className={g('p-goc')}>
         <rect className="pd-hmi" x="414" y="420" width="52" height="64" rx="4" />
         <rect className="pd-hmi-screen" x="419" y="425" width="42" height="40" rx="2" />
@@ -625,7 +628,8 @@ export function PowerDrawing({ hl, layer }) {
 
 // 2D fallback for the VFD / APFC panels (shown until 3D loads, or without WebGL)
 const FILL = { mccb: 'c-black', smps: 'c-silver', mcb: 'c-white', vfd: 'c-black', contactor: 'c-abb', olr: 'c-olr', relaycard: 'c-lgrey',
-  terms: 'c-tgrey', reactor: 'pd-thy', capacitor: 'c-silver', filter: 'pd-beige', busbar: 'c-orange' };
+  terms: 'c-tgrey', reactor: 'pd-thy', capacitor: 'c-silver', filter: 'pd-beige', busbar: 'c-orange',
+  thyristor: 'c-silver', ssr: 'c-silver', softstarter: 'c-abb', acb: 'c-black', atsw: 'c-abb', safetyplc: 'pd-thy', iqr: 'c-black', rio: 'c-black', srb: 'c-yellow', elr: 'c-white', glassrelay: 'c-lgrey' };
 function SpecDrawing({ kind, hl }) {
   const sp = OPEN_SPECS[kind];
   const g = (id) => `pd-part${hl === id ? ' is-hl' : ''}`;
@@ -650,10 +654,10 @@ function SpecDrawing({ kind, hl }) {
 }
 
 // placeholder for machines while the 3D scene loads (or without WebGL)
-const MachinePlaceholder = () => (
+const MachinePlaceholder = ({ failed }) => (
   <g aria-hidden="true">
-    <rect x="330" y="120" width="540" height="420" rx="22" className="pe-ph" />
-    <text x="600" y="336" textAnchor="middle" className="pe-ph-t">Loading the 3D machine…</text>
+    {failed && <rect x="330" y="120" width="540" height="420" rx="22" className="pe-ph" />}
+    <text x="600" y="336" textAnchor="middle" className="pe-ph-t">{failed ? '3D view is not available on this device' : ''}</text>
   </g>
 );
 
@@ -669,6 +673,8 @@ export default function PanelExplorer({ set = 'panels' }) {
   const [near, setNear] = useState(false);   // panel is close to the viewport
   const [ready3d, setReady3d] = useState(false);
   const [failed3d, setFailed3d] = useState(false);
+  const snapRef = useRef(null);  // Panel3D: a picture of the current view
+  const ghostRef = useRef(null); // holds that picture while the next model is built
 
   useEffect(() => {
     const el = stageRef.current;
@@ -687,16 +693,23 @@ export default function PanelExplorer({ set = 'panels' }) {
   }, []);
 
   const switchPanel = (k) => {
+    if (k === panelKey) return; // already showing: keep the running 3D view
+    const pic = show3d && snapRef.current?.();
+    if (pic) { ghostRef.current.replaceChildren(pic); ghostRef.current.dataset.on = 'yes'; }
+    setFocus(null);
     setPanelKey(k);
     setReady3d(false);
     setActive(ALL[k].parts[0].id);
   };
 
   const parts = panel.parts.map((p, i) => ({ ...p, n: i + 1 }));
-  const left = parts.filter((p) => p.side === 'L');
-  const right = parts.filter((p) => p.side === 'R');
   const part = parts.find((p) => p.id === active) || parts[0];
 
+  // the new model is on screen: let the picture of the last one fade away
+  const onReady = () => { setReady3d(true); if (ghostRef.current) ghostRef.current.dataset.on = 'no'; };
+  const showPart = (id) => { pick(id); stageRef.current?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+
+  const step = (d) => pick(parts[(part.n - 1 + d + parts.length) % parts.length].id);
   const pick = (id) => { setActive(id); setFocus({ id, k: Date.now() }); };
   const select = (id) => ({
     onMouseEnter: () => setActive(id),
@@ -705,28 +718,29 @@ export default function PanelExplorer({ set = 'panels' }) {
   });
 
   const Drawing = set === 'machines' ? MachinePlaceholder : panelKey === 'control' ? ControlDrawing : panelKey === 'power' ? PowerDrawing : (props) => <SpecDrawing kind={panelKey} {...props} />;
-  const callY = (p) => (p.side === 'L' ? rowsFor(left.length)[left.indexOf(p)] : rowsFor(right.length)[right.indexOf(p)]);
   const use3d = near && !failed3d;
   const show3d = use3d && ready3d;
-  const layout3d = parts.map((p) => ({ id: p.id, n: p.n, side: p.side, cy: callY(p), hx: p.hx, hy: p.hy }));
+  const layout3d = parts.map((p) => ({ id: p.id, n: p.n, hx: p.hx, hy: p.hy }));
 
   return (
     <div className="pe">
-      <div className="pe-switch" role="tablist" aria-label="Panel type">
+      <div className="pe-tabs">
+      <div className="pe-switch" role="tablist" aria-label={set === 'machines' ? 'Machine' : 'Panel type'}>
         {Object.entries(ALL).filter(([, v]) => !v.hidden).map(([k, v]) => (
           <button key={k} type="button" role="tab" aria-selected={panelKey === k}
-            className={`pe-switch-btn${panelKey === k ? ' active' : ''}`} onClick={() => switchPanel(k)}>
+            className={`pe-switch-btn${panelKey === k ? ' active' : ''}`} onClick={(e) => { switchPanel(k); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }}>
             {v.label}
           </button>
         ))}
       </div>
-      <p className="pe-intro">{panel.intro}</p>
+      </div>
 
-      <div ref={stageRef} className={`pe-stage${show3d ? ' is-3d' : ''}${Math.max(left.length, right.length) > 6 ? ' is-dense' : ''}`}>
+      <div className="pe-layout">
+      <div ref={stageRef} className={`pe-stage${show3d ? ' is-3d' : use3d ? ' is-loading' : ''}`}>
         {use3d && (
           <>
             {/* hidden: the 2D layer serialised into the 3D texture atlas */}
-            {set === 'machines' || panelKey === 'vfd' || panelKey === 'apfc' ? null : panelKey === 'control' ? (
+            {set === 'machines' || OPEN_SPECS[panelKey] ? null : panelKey === 'control' ? (
               <svg key="atlas-c" ref={atlasRef} className="pe-atlas" viewBox="410 50 380 510" width="380" height="510" aria-hidden="true">
                 <ControlDrawing hl={null} layer="plate" />
               </svg>
@@ -735,81 +749,67 @@ export default function PanelExplorer({ set = 'panels' }) {
                 <PowerDrawing hl={null} layer="front" />
               </svg>
             )}
-            <Panel3D key={panelKey} kind={panelKey} layout={layout3d} active={active} onActive={setActive} focus={focus} narrow={narrow} atlasRef={atlasRef}
-              onReady={() => setReady3d(true)} onFail={() => setFailed3d(true)} />
+            <Panel3D key={panelKey} kind={panelKey} layout={layout3d} active={active} onActive={setActive} focus={focus} narrow={narrow} atlasRef={atlasRef} snapRef={snapRef}
+              onReady={onReady} onFail={() => setFailed3d(true)} />
           </>
         )}
-        <svg className="pe-svg" viewBox={narrow ? '322 30 556 600' : `0 0 ${VB_W} ${VB_H}`} aria-hidden="true">
-          <Drawing hl={active} />
-          {/* leader lines (desktop) */}
-          {!narrow && parts.filter((p) => p.hx != null).map((p) => {
-            const y = callY(p);
-            const x0 = p.side === 'L' ? 314 : 886;
-            const xBend = p.side === 'L' ? Math.min(p.hx - 18, 404) : Math.max(p.hx + 18, 796);
-            return (
-              <path key={p.id} className={`pe-leader${active === p.id ? ' is-active' : ''}`}
-                d={`M${x0} ${y} H${xBend} L${p.hx} ${p.hy}`} />
-            );
-          })}
+        <svg className="pe-svg" viewBox="322 30 556 600" aria-hidden="true">
+          <Drawing hl={active} failed={failed3d} />
           {/* hotspots */}
           {parts.filter((p) => p.hx != null).map((p) => (
             <g key={p.id} className={`pe-hot${active === p.id ? ' is-active' : ''}`} {...select(p.id)}>
               <circle className="pe-hot-halo" cx={p.hx} cy={p.hy} r="14" />
               <circle className="pe-hot-ring" cx={p.hx} cy={p.hy} r="9" />
-              {narrow
-                ? <text className="pe-hot-n" x={p.hx} y={p.hy + 3.6} textAnchor="middle">{p.n}</text>
-                : <circle className="pe-hot-dot" cx={p.hx} cy={p.hy} r="3.5" />}
+              <text className="pe-hot-n" x={p.hx} y={p.hy + 3.6} textAnchor="middle">{p.n}</text>
             </g>
           ))}
         </svg>
 
-        {/* callouts (desktop): HTML boxes placed on the same grid as the leader lines */}
-        {!narrow && parts.map((p) => (
-          <button key={p.id} type="button"
-            className={`pe-call pe-call-${p.side}${active === p.id ? ' is-active' : ''}`}
-            style={{ top: `${(callY(p) / VB_H) * 100}%` }}
-            aria-pressed={active === p.id} {...select(p.id)}>
-            <span className="pe-call-n">{String(p.n).padStart(2, '0')}</span>
-            <span className="pe-call-name">{p.name}</span>
-            <span className="pe-call-sub">{p.sub}</span>
-          </button>
-        ))}
+        <div ref={ghostRef} className="pe-ghost" aria-hidden="true" />
+        {use3d && !ready3d && <p className="pe-wait" aria-hidden="true">Loading</p>}
+        {show3d && <p className="pe-hint" aria-hidden="true">{narrow ? 'Swipe sideways to turn · Tap a part' : 'Drag to turn · Click a part to zoom in'}</p>}
       </div>
 
-      {/* detail card for the selected component */}
-      <div className="pe-card" aria-live="polite">
-        <div className="pe-card-head">
-          <span className="pe-card-n">{String(part.n).padStart(2, '0')}</span>
-          <div>
+      <div className="pe-side">
+        {/* the selected component */}
+        <div className="pe-card">
+          <div className="pe-card-top">
+            <span className="pe-card-n">{part.n} of {parts.length}</span>
+            <span className="pe-card-step">
+              <button type="button" aria-label="Previous component" onClick={() => step(-1)}>‹</button>
+              <button type="button" aria-label="Next component" onClick={() => step(1)}>›</button>
+            </span>
+          </div>
+          <div aria-live="polite">
             <h3 className="pe-card-name">{part.name}</h3>
             <div className="pe-card-logos">
               {part.brand.split(' · ').map((b) => (LOGOS[b]
                 ? <img key={b} className="pe-logo" src={LOGOS[b]} alt={b} loading="lazy" decoding="async" />
                 : <span key={b} className="pe-card-brand">{b}</span>))}
             </div>
+            <p className="pe-card-desc">{part.desc}</p>
+          </div>
+          <div className="pe-card-links">
+            {part.links.map((l) => <Link key={l.href + l.label} href={l.href} className="ui-link">{l.label}</Link>)}
+            {part.tool && <Link href={part.tool.href} className="ui-link pe-card-tool">{part.tool.label}</Link>}
           </div>
         </div>
-        <p className="pe-card-desc">{part.desc}</p>
-        <div className="pe-card-links">
-          {part.links.map((l) => <Link key={l.href + l.label} href={l.href} className="ui-link">{l.label}</Link>)}
-          {part.tool && <Link href={part.tool.href} className="ui-link pe-card-tool">{part.tool.label}</Link>}
-        </div>
-      </div>
-      {/* phones: numbered list */}
-      {narrow && (
+        {/* every component */}
         <ol className="pe-list">
           {parts.map((p) => (
             <li key={p.id}>
               <button type="button" className={`pe-list-item${active === p.id ? ' is-active' : ''}`}
-                aria-pressed={active === p.id} onClick={() => pick(p.id)}>
-                <span className="pe-call-n">{String(p.n).padStart(2, '0')}</span>
+                aria-pressed={active === p.id} {...select(p.id)}>
+                <span className="pe-list-n">{p.n}</span>
                 <span className="pe-list-name">{p.name}</span>
               </button>
             </li>
           ))}
         </ol>
-      )}
+      </div>
+      </div>
 
+      <PartsGuide items={ALL} selected={panelKey} logos={LOGOS} onShow={showPart} noun={set === 'machines' ? 'machine' : 'panel'} />
     </div>
   );
 }

@@ -10,7 +10,7 @@ import { graph, webPageNode, offerCatalogNode, orgRef } from '@/lib/schema';
 export const metadata = {
   title: { absolute: 'Industrial Automation & Electrical Solutions | SSC Control' },
   description:
-    'SSC Control Pvt Ltd, 60 years in industrial automation, electrical distribution, machine safety, industrial software and panel manufacturing. Authorised partner for Mitsubishi Electric, ABB, Schmersal and more, serving OEMs, panel builders and industry from Ahmedabad and Baroda (Vadodara), across India.',
+    'Authorised Mitsubishi Electric, ABB and Schmersal partner in Ahmedabad and Vadodara. Automation, switchgear, machine safety and panel cooling since 1966.',
 };
 
 const ld = graph(
@@ -339,7 +339,7 @@ export default function HomePage() {
           <p>Discover how our industrial automation solutions can elevate your business performance and safety standards. Contact us today to schedule a consultation.</p>
           <div className="cta-btns">
             <a href="mailto:sales@ssccontrol.com" className="ui-btn ui-btn-primary">Schedule Consultation</a>
-            <Link href="/contact" className="ui-btn ui-btn-outline">Contact Sales</Link>
+            <Link href="/enquiry" className="ui-btn ui-btn-outline">Contact Sales</Link>
           </div>
         </div>
       </div>

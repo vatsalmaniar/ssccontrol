@@ -10,7 +10,7 @@ export const metadata = {
   title: 'Product Distribution Solutions',
   alternates: { canonical: '/solutions/product-distribution' },
   description:
-    'SSC Control is a solutions-focused distributor for OEMs, panel builders and end users, Mitsubishi & ABB low-voltage switchgear, nVent Hoffman, Schmersal, Connectwell, Hicool, GIC and Unison, backed by application support and 60 years of domain expertise.',
+    'Genuine Mitsubishi and ABB switchgear, Schmersal, nVent Hoffman, Connectwell, Hicool and more for OEMs and panel builders, with selection support.',
 };
 
 const CHECK = (
@@ -252,7 +252,7 @@ export default function ProductDistributionPage() {
             supply the right products for your application.
           </p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">
+            <Link href={ROUTES.enquiry} className="btn-w">
               Talk to Our Team
             </Link>
             <Link href={ROUTES.partners} className="btn-ghost">

@@ -9,6 +9,21 @@ import { quotePath } from '@/lib/routes';
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
 
+// Description that fits a search result (about 155 characters): as many series names as fit.
+const TAIL = '. Genuine, with warranty and selection help from SSC Control.';
+function metaDescription(base, names, max = 155) {
+  let list = '';
+  for (let i = 0; i < names.length; i++) {
+    const next = list ? `${list}, ${names[i]}` : names[i];
+    const more = i < names.length - 1 ? ' and more' : '';
+    if (`${base}: ${next}${more}${TAIL}`.length > max) break;
+    list = next;
+  }
+  if (!list) return `${base}${TAIL}`;
+  const shown = list.split(', ').length;
+  return `${base}: ${list}${shown < names.length ? ' and more' : ''}${TAIL}`;
+}
+
 export function generateStaticParams() {
   return Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug }));
 }
@@ -18,9 +33,10 @@ export async function generateMetadata(props) {
   const product = getProductPage(params.brand, params.product);
   const brand = getBrand(params.brand);
   if (!product || !brand) return {};
-  const seriesNames = product.series.map((s) => s.name).join(', ');
-  const title = `${brand.name} ${product.category}, Full Series & Lineup`;
-  const description = `${brand.name} ${product.category}: ${seriesNames}. Authorised channel partner and distributor SSC Control, genuine products, warranty and technical support in Ahmedabad, Baroda (Vadodara), Gujarat and across India.`;
+  // Search results show about 60 characters of title (with " | SSC Control") and 155 of description.
+  const base = `${brand.name} ${product.category}`;
+  const title = base.length <= 26 ? `${base}: Models and Selection` : base;
+  const description = metaDescription(base, product.series.map((s) => s.name));
   const url = `/partners/${params.brand}/${params.product}`;
   return {
     title,

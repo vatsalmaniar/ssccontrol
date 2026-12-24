@@ -8,7 +8,7 @@ export const metadata = {
   title: 'Awards & Recognitions',
   alternates: { canonical: '/about/awards' },
   description:
-    'SSC Control has been repeatedly recognised by Mitsubishi Electric, Schmersal, nVent Hoffman, Hicool and other principals for sales performance, growth and partnership.',
+    'Awards SSC Control has won from Mitsubishi Electric, Schmersal, nVent Hoffman, Hicool and other principals for sales performance and partnership.',
 };
 
 export default function AwardsPage() {
@@ -52,7 +52,7 @@ export default function AwardsPage() {
           <h2>Let&apos;s Build Something Great Together</h2>
           <p>Partner with SSC Control for your next automation, electrical, or safety project.</p>
           <div className="cta-btns">
-            <Link href="/contact" className="ui-btn ui-btn-primary">Get in Touch</Link>
+            <Link href="/enquiry" className="ui-btn ui-btn-primary">Get in Touch</Link>
           </div>
         </div>
       </div>

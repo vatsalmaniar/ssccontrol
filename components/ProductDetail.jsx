@@ -2,6 +2,10 @@ import Link from 'next/link';
 import './product.css';
 import { ROUTES, enquiryPath } from '@/lib/routes';
 import CadBackdrop from '@/components/CadBackdrop';
+import { COMPANY } from '@/data/site';
+
+const WA = (COMPANY.phoneHref || '').replace(/[^0-9]/g, '');
+const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 const CHECK = (
   <svg className="pd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -66,6 +70,9 @@ export default function ProductDetail({ product, brand }) {
                       <li key={f}>{CHECK}{f}</li>
                     ))}
                   </ul>
+                  <Link href={enquiryPath(brand.slug, `${brand.name} ${s.name}`)} className="pd-series-enq">
+                    Enquire about {s.name}
+                  </Link>
                 </div>
               </div>
             ))}
@@ -97,7 +104,11 @@ export default function ProductDetail({ product, brand }) {
           <p>{product.ctaText}</p>
           <div className="pd-cta-btns">
             <Link href={enquiryPath(brand.slug, `${brand.name} ${product.category}`)} className="pd-btn-white">Enquire Now</Link>
-            <Link href={ROUTES.contact} className="pd-btn-ow">Contact Us</Link>
+            {WA && (
+              <a href={waLink(`Hi SSC Control, I need price and availability for ${brand.name} ${product.category}.`)} className="pd-btn-ow" target="_blank" rel="noopener noreferrer">
+                WhatsApp us
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Industrial Automation Solutions',
   alternates: { canonical: '/solutions/industrial-automation' },
   description:
-    'Engineering-led industrial automation by SSC Control, product selection, application development, control architecture, PLC programming and HMI design, powered by Mitsubishi Electric.',
+    'Mitsubishi Electric automation with engineering support: product selection, control architecture, PLC programming and HMI design, by SSC Control.',
 };
 
 const CAPABILITIES = [
@@ -245,7 +245,7 @@ export default function IndustrialAutomationPage() {
             Mitsubishi hardware, design the architecture, and build it end to end.
           </p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">
+            <Link href={ROUTES.enquiry} className="btn-w">
               Talk to an Engineer
             </Link>
             <Link href={ROUTES.brand('mitsubishi')} className="btn-ghost">

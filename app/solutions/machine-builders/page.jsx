@@ -2,13 +2,13 @@ import Link from 'next/link';
 import '../solution.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import PanelExplorer from '@/components/PanelExplorer';
-import ComponentDirectory, { audienceLd } from '@/components/ComponentDirectory';
+import { audienceLd } from '@/lib/audienceLd';
 import { MACHINES } from '@/components/machines-data';
 import { jsonLd } from '@/lib/jsonLd';
 import { ROUTES } from '@/lib/routes';
 
 const SITE = 'https://www.ssccontrol.com';
-const DESC = 'Control, motion, safety and switchgear for machine builders (OEMs): injection moulding and extrusion machines, pharma filling, labelling and packaging lines, RMC batching plants and AC EV chargers. Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, Novotechnik, Sensopart, Hicool, Hummel and Secure Meters.';
+const DESC = 'Control, motion, safety and switchgear for machine builders (OEMs): injection moulding and extrusion machines, power presses, palletising robots, pharma and textile printing lines, furnaces, RMC plants, overhead cranes, elevators and AC EV chargers. Mitsubishi Electric, Schmersal, ABB, Connectwell, Unison, GIC, Novotechnik, Sensopart, Hicool, Hummel and Secure Meters.';
 
 export const metadata = {
   title: 'For Machine Builders (OEMs)',
@@ -20,7 +20,7 @@ export const metadata = {
 
 const MORE = [
   'Plastics & extrusion', 'Pharma & packaging', 'Food & beverage', 'Textiles', 'Printing & converting',
-  'Material handling', 'Ready-mix concrete', 'Ceramics & glass', 'Metal processing', 'Water & wastewater', 'EV charging',
+  'Material handling', 'Ready-mix concrete', 'Ceramics & glass', 'Metal processing', 'Furnaces & kilns', 'Cranes & hoists', 'Elevators', 'Water & wastewater', 'EV charging',
 ];
 
 export default function MachineBuildersPage() {
@@ -62,9 +62,6 @@ export default function MachineBuildersPage() {
           <PanelExplorer set="machines" />
         </div>
       </section>
-
-      {/* EVERY COMPONENT, AS TEXT (crawlable / agent-readable) */}
-      <ComponentDirectory items={MACHINES} label="Component Guide" heading="Every component on each machine" />
 
       {/* MORE INDUSTRIES */}
       <section className="sol-section">

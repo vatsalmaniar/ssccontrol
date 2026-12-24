@@ -29,6 +29,7 @@ const STATIC_ROUTES = [
   '/solutions/robotics',
   '/solutions/panel-builders',
   '/solutions/machine-builders',
+  '/tools',
   '/tools/motor-starter',
   '/tools/panel-ac',
   '/tools/vfd',

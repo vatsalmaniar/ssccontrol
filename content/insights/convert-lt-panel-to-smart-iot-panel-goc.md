@@ -1,10 +1,10 @@
 ---
 title: 'How to Convert a Traditional LT, MCC or PCC Panel into a Smart IoT Panel with Mitsubishi GOC43'
-metaTitle: 'Convert an LT, MCC or PCC Panel to a Smart IoT Panel'
+metaTitle: 'Convert an LT or MCC Panel to a Smart IoT Panel'
 date: 2026-11-30
 category: Technical Guides
 author: SSC Control Technical Team
-excerpt: 'How panel builders can turn a standard LT, MCC or PCC panel into a cloud-connected smart panel using a Mitsubishi GOC43, Modbus and MQTT, without a separate IoT gateway.'
+excerpt: 'Turn a standard LT, MCC or PCC panel into a cloud-connected smart panel with a Mitsubishi GOC43, Modbus and MQTT, without a separate IoT gateway.'
 cover: /insights/convert-lt-panel-to-smart-iot-panel-goc/goc43-smart-panel.svg
 coverAlt: 'Energy meters over Modbus RTU on RS-485, breaker status and trip contacts, and motor running and overload contacts feed a Mitsubishi GOC43 (HMI, PLC and soft gateway). A GC-MODEM-40 4G LTE module publishes the data over MQTT 3.1.1 with TLS 1.2 on port 8883 to an MQTT broker, which feeds a cloud dashboard.'
 coverCaption: 'The data path of a GOC43 smart panel: meters and contacts in, MQTT to the cloud over 4G.'
@@ -173,4 +173,4 @@ An MCC with one ACB incomer, 12 motor feeders and two energy meters (one on the 
 
 ## Start your first smart panel
 
-See how a GOC43 fits into an MCC on our [Panel Builders page](/solutions/panel-builders), where you can explore a 3D MCC, PCC and VFD panel and every component inside it. For the GOC43, GC modules and help setting up your first MQTT-connected panel, [talk to our team](/contact/?type=product&product=Mitsubishi+GOC43).
+See how a GOC43 fits into an MCC on our [Panel Builders page](/solutions/panel-builders), where you can explore a 3D MCC, PCC and VFD panel and every component inside it. For the GOC43, GC modules and help setting up your first MQTT-connected panel, [talk to our team](/enquiry/?brand=mitsubishi&product=Mitsubishi+GOC43).

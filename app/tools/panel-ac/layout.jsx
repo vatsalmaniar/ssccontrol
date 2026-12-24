@@ -1,6 +1,7 @@
 import JsonLd from '@/components/JsonLd';
 import { TOOLS } from '@/lib/llms';
-import { graph, breadcrumbNode, toolNode } from '@/lib/schema';
+import { graph, breadcrumbNode, toolNode, abs } from '@/lib/schema';
+import { TOOL_INFO } from '@/data/tool-info';
 
 export const metadata = {
   alternates: { canonical: '/tools/panel-ac' },
@@ -11,10 +12,19 @@ const tool = TOOLS[1];
 const ld = graph(
   breadcrumbNode([
     ['Home', '/'],
-    ['Tools', tool.path],
+    ['Tools', '/tools'],
     [tool.name, tool.path],
   ]),
   toolNode({ path: tool.path, name: tool.name, description: tool.summary, featureList: tool.features }),
+  {
+    '@type': 'FAQPage',
+    '@id': `${abs(tool.path)}#faq`,
+    mainEntity: TOOL_INFO['panel-ac'].faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
 );
 
 export default function Layout({ children }) {

@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: '/enquiry' },
   title: 'Product Enquiry',
   description:
-    'Send SSC Control a product enquiry in four quick steps: Mitsubishi Electric, ABB, Schmersal, nVent Hoffman, Connectwell, Hicool and more. Our team replies within 2 business hours.',
+    'Send a product enquiry in four quick steps: Mitsubishi Electric, ABB, Schmersal, nVent Hoffman, Hicool and more. Our team replies within 2 business hours.',
 };
 
 const ld = graph(

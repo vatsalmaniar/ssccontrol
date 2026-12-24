@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Robotics Solutions',
   alternates: { canonical: '/solutions/robotics' },
   description:
-    'Vision-guided robotic automation by SSC Control, application study, robot selection, vision integration, cell design, programming and commissioning, powered by Mitsubishi MELFA robots and Sensopart machine vision.',
+    'Mitsubishi MELFA robots and Sensopart vision: application study, robot selection, cell design, programming and commissioning, by SSC Control.',
 };
 
 const CHK = (
@@ -285,7 +285,7 @@ export default function RoboticsPage() {
             robot and Sensopart vision, and build the cell end to end.
           </p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">
+            <Link href={ROUTES.enquiry} className="btn-w">
               Talk to a Robotics Engineer
             </Link>
             <Link href={ROUTES.brand('mitsubishi')} className="btn-ghost">

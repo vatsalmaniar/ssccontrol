@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Industrial Safety Solutions',
   alternates: { canonical: '/solutions/industrial-safety' },
   description:
-    'Engineering-led machine safety by SSC Control, risk assessment, safety concept & design, product selection, safety circuit architecture, safety-controller programming and validation, powered by Schmersal.',
+    'Machine safety from risk assessment to validation: safety concept, circuit design, safety-controller programming and Schmersal products, by SSC Control.',
 };
 
 const CAPABILITIES = [
@@ -246,7 +246,7 @@ export default function IndustrialSafetyPage() {
             Schmersal devices, design the safety circuit, and validate it to standard.
           </p>
           <div className="sol-cta-btns">
-            <Link href={ROUTES.contact} className="btn-w">
+            <Link href={ROUTES.enquiry} className="btn-w">
               Talk to a Safety Engineer
             </Link>
             <Link href={ROUTES.brand('schmersal')} className="btn-ghost">
