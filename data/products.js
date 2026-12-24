@@ -124,7 +124,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Servo Systems",
     "tagline": "Precision motion, from a single axis to fully synchronised systems.",
     "intro": "Mitsubishi Electric's MELSERVO range delivers high-speed, high-precision servo amplifiers and motors for positioning and synchronised motion across every machine type. SSC Control supplies the full MR lineup with genuine products, full warranty and expert commissioning support.",
-    "heroImage": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/drv/servo/items/assets/img/mr-j5-main-banner.ashx?h=496&w=880&la=en&hash=380B871D2C4F046C6ED22F53B37AEE36",
+    "heroImage": "/products/mitsubishi/cards/servo.webp",
     "seriesLabel": "MELSERVO Lineup",
     "seriesTitle": "Servo Amplifiers & Motors",
     "series": [
@@ -137,7 +137,7 @@ export const PRODUCT_PAGES = {
           "Advanced vibration control",
           "CC-Link IE TSN ready"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/drv/servo/items/assets/img/mr-j5-main-banner.ashx?h=496&w=880&la=en&hash=380B871D2C4F046C6ED22F53B37AEE36"
+        "image": "/products/mitsubishi/cards/servo.webp"
       },
       {
         "name": "MR-J4 Series",
@@ -203,7 +203,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Inverters (VFD)",
     "tagline": "Energy-saving motor control for fans, pumps and demanding drives.",
     "intro": "Mitsubishi Electric's FREQROL FR series inverters (variable frequency drives) deliver precise motor speed control, energy savings and process control from fractional to high horsepower. SSC Control supplies the complete FR range with genuine products, full warranty and application support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_a/img/img_mv-1.png",
+    "heroImage": "/products/mitsubishi/cards/inverters.webp",
     "seriesLabel": "FREQROL Lineup",
     "seriesTitle": "An Inverter for Every Application",
     "series": [
@@ -216,7 +216,7 @@ export const PRODUCT_PAGES = {
           "Position & torque control",
           "Up to high horsepower"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/drv/inv/items/fr_a/img/img_mv-1.png"
+        "image": "/products/mitsubishi/cards/inverters.webp"
       },
       {
         "name": "FR-F800 Series",
@@ -293,7 +293,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Industrial Robots",
     "tagline": "Fast, precise robots for assembly, handling and welding.",
     "intro": "Mitsubishi Electric's MELFA industrial robots bring high speed and high precision to assembly, handling, palletising and welding, with tight integration into MELSEC PLCs and the iQ Platform. SSC Control supplies the full MELFA range with genuine products and application support.",
-    "heroImage": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/rbt/robot/items/vertical/img/vertical-main-banner.ashx?h=496&w=880&la=en&hash=3D68B069CF9C8B0964661F1CF3C1317F",
+    "heroImage": "/products/mitsubishi/cards/robots.webp",
     "seriesLabel": "MELFA Lineup",
     "seriesTitle": "Robots for Every Cell",
     "series": [
@@ -306,7 +306,7 @@ export const PRODUCT_PAGES = {
           "High speed & precision",
           "Wide payload range"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/rbt/robot/items/vertical/img/vertical-main-banner.ashx?h=496&w=880&la=en&hash=3D68B069CF9C8B0964661F1CF3C1317F"
+        "image": "/products/mitsubishi/cards/robots.webp"
       },
       {
         "name": "RH Series",
@@ -372,7 +372,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Controllers",
     "tagline": "Synchronised multi-axis motion, integrated with your PLC.",
     "intro": "Mitsubishi Electric's motion controllers deliver synchronised multi-axis control, cam profiles and advanced motion, tightly integrated with MELSEC PLCs and MR servos. SSC Control supplies the full motion lineup with genuine products and engineering support.",
-    "heroImage": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/cnt/ssc/pmerit/assets/iq-r-motion-controller.ashx?h=372&w=660&la=en&hash=967FA61DE51CE5032D3426510DC080B8",
+    "heroImage": "/products/mitsubishi/cards/motion-controllers.webp?h=372&w=660&la=en&hash=967FA61DE51CE5032D3426510DC080B8",
     "seriesLabel": "Motion Lineup",
     "seriesTitle": "Motion for Every Architecture",
     "series": [
@@ -407,7 +407,7 @@ export const PRODUCT_PAGES = {
           "High-performance",
           "Multi-axis synchronised"
         ],
-        "image": "https://us.mitsubishielectric.com/fa/en/-/media/images/webredesign/products/cnt/ssc/pmerit/assets/iq-r-motion-controller.ashx?h=372&w=660&la=en&hash=967FA61DE51CE5032D3426510DC080B8"
+        "image": "/products/mitsubishi/cards/motion-controllers.webp?h=372&w=660&la=en&hash=967FA61DE51CE5032D3426510DC080B8"
       }
     ],
     "highlights": [
@@ -519,7 +519,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "HMI + PLC",
     "tagline": "Display and logic in one compact, all-in-one unit.",
     "intro": "Mitsubishi Electric's GOC series combines an HMI display and PLC logic in a single compact controller, ideal for cost-sensitive machines that need both visualisation and control. SSC Control supplies the GOC range with genuine products and support.",
-    "heroImage": "https://mitsubishielectric.in/fa/img/goc.png",
+    "heroImage": "/products/mitsubishi/cards/goc.webp",
     "seriesLabel": "GOC Lineup",
     "seriesTitle": "All-in-One Controllers",
     "series": [
@@ -532,7 +532,7 @@ export const PRODUCT_PAGES = {
           "Function keypad",
           "Compact & economical"
         ],
-        "image": "https://mitsubishielectric.in/fa/img/goc.png"
+        "image": "/products/mitsubishi/cards/goc.webp"
       },
       {
         "name": "GOC43",
@@ -576,7 +576,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Breakers (ACB)",
     "tagline": "Main incomer and distribution protection up to 6300 A.",
     "intro": "Mitsubishi Electric's AE-SW (Super AE) air circuit breakers provide reliable main-incomer and distribution protection up to 6300 A, with advanced electronic trip and metering. SSC Control supplies the full ACB range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/acb.jpg",
+    "heroImage": "/products/mitsubishi/cards/acb.webp",
     "seriesLabel": "ACB Lineup",
     "seriesTitle": "Air Circuit Breakers",
     "series": [
@@ -589,7 +589,7 @@ export const PRODUCT_PAGES = {
           "Up to 6300 A",
           "Draw-out & fixed types"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/acb.jpg"
+        "image": "/products/mitsubishi/cards/acb.webp"
       }
     ],
     "highlights": [
@@ -622,7 +622,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Breakers (MCCB)",
     "tagline": "Feeder and motor protection with high breaking capacity.",
     "intro": "Mitsubishi Electric's NF series no-fuse / moulded case circuit breakers (MCCB) deliver feeder and motor-circuit protection across a wide current range, in both fixed thermal-magnetic and adjustable electronic trip types. SSC Control supplies the full NF range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mccb.jpg",
+    "heroImage": "/products/mitsubishi/cards/mccb.webp",
     "seriesLabel": "NF Lineup",
     "seriesTitle": "Fixed & Adjustable MCCBs",
     "series": [
@@ -635,7 +635,7 @@ export const PRODUCT_PAGES = {
           "Economical",
           "General feeder protection"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mccb.jpg"
+        "image": "/products/mitsubishi/cards/mccb.webp"
       },
       {
         "name": "NF-SV Series",
@@ -646,7 +646,7 @@ export const PRODUCT_PAGES = {
           "Fixed type",
           "Wide current range"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mccb.jpg"
+        "image": "/products/mitsubishi/cards/mccb.webp"
       },
       {
         "name": "NF-SEW Series",
@@ -657,7 +657,7 @@ export const PRODUCT_PAGES = {
           "Metering & communication",
           "Precise coordination"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mccb.jpg"
+        "image": "/products/mitsubishi/cards/mccb.webp"
       }
     ],
     "highlights": [
@@ -690,7 +690,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Breakers (MCB)",
     "tagline": "Final-circuit protection in compact DIN-rail devices.",
     "intro": "Mitsubishi Electric's BH-D series miniature circuit breakers (MCB) protect final distribution and control circuits, available across B, C and D tripping characteristics to suit different load types. SSC Control supplies the full MCB range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mcb.jpg",
+    "heroImage": "/products/mitsubishi/cards/mcb.webp",
     "seriesLabel": "BH-D Lineup",
     "seriesTitle": "MCBs by Tripping Curve",
     "series": [
@@ -703,7 +703,7 @@ export const PRODUCT_PAGES = {
           "Lighting & heating",
           "DIN-rail mount"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mcb.jpg"
+        "image": "/products/mitsubishi/cards/mcb.webp"
       },
       {
         "name": "C Type",
@@ -714,7 +714,7 @@ export const PRODUCT_PAGES = {
           "General-purpose",
           "Most common"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mcb.jpg"
+        "image": "/products/mitsubishi/cards/mcb.webp"
       },
       {
         "name": "D Type",
@@ -725,7 +725,7 @@ export const PRODUCT_PAGES = {
           "High-inrush loads",
           "Motors & transformers"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/mcb.jpg"
+        "image": "/products/mitsubishi/cards/mcb.webp"
       }
     ],
     "highlights": [
@@ -758,7 +758,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Breakers (RCCB)",
     "tagline": "Earth-leakage protection for people and equipment.",
     "intro": "Mitsubishi Electric's NV series earth-leakage circuit breakers (RCCB / ELCB) protect personnel and equipment against earth faults and leakage currents, with selectable sensitivity. SSC Control supplies the full NV range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/elcb.jpg",
+    "heroImage": "/products/mitsubishi/cards/rccb.webp",
     "seriesLabel": "NV Lineup",
     "seriesTitle": "Earth-Leakage Breakers",
     "series": [
@@ -771,7 +771,7 @@ export const PRODUCT_PAGES = {
           "30 / 100 / 500 mA",
           "Test button"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvcb/img/elcb.jpg"
+        "image": "/products/mitsubishi/cards/rccb.webp"
       }
     ],
     "highlights": [
@@ -804,7 +804,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "& Starters",
     "tagline": "Reliable motor switching and starting.",
     "intro": "Mitsubishi Electric's S-T and S-N series magnetic contactors and starters provide reliable switching and control for motors and loads across a wide current range. SSC Control supplies the full contactor and starter range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvsw/img/3_Contactors.jpg",
+    "heroImage": "/products/mitsubishi/cards/contactors.webp",
     "seriesLabel": "Contactor Lineup",
     "seriesTitle": "Contactors & Starters",
     "series": [
@@ -817,7 +817,7 @@ export const PRODUCT_PAGES = {
           "Wide accessory range",
           "General switching"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvsw/img/3_Contactors.jpg"
+        "image": "/products/mitsubishi/cards/contactors.webp"
       },
       {
         "name": "S-N Series",
@@ -861,7 +861,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Relays",
     "tagline": "Dependable motor overload protection.",
     "intro": "Mitsubishi Electric's TH-T series thermal overload relays provide reliable motor overload protection and combine directly with S-T and S-N magnetic contactors to form complete starters. SSC Control supplies the full overload-relay range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/lvd/lvsw/items/thr/img/th-t25kp.png",
+    "heroImage": "/products/mitsubishi/cards/overload-relays.webp",
     "seriesLabel": "TH-T Lineup",
     "seriesTitle": "Thermal Overload Relays",
     "series": [
@@ -874,7 +874,7 @@ export const PRODUCT_PAGES = {
           "Direct contactor mount",
           "Reliable motor protection"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/lvd/lvsw/items/thr/img/th-t25kp.png"
+        "image": "/products/mitsubishi/cards/overload-relays.webp"
       }
     ],
     "highlights": [
@@ -907,7 +907,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "& Measuring Units",
     "tagline": "Power, energy and demand visibility for smarter operations.",
     "intro": "Mitsubishi Electric's EcoMonitor (EMU4) energy measuring units deliver accurate power, energy and demand monitoring to enable energy management and ISO 50001 visibility. SSC Control supplies the full EcoMonitor range with genuine products and support.",
-    "heroImage": "https://www.mitsubishielectric.com/fa/products/pmng/ems/items/ecomonitor/img/ecomonitor01.jpg",
+    "heroImage": "/products/mitsubishi/cards/energy-meters.webp",
     "seriesLabel": "EcoMonitor Lineup",
     "seriesTitle": "Energy Measuring Units",
     "series": [
@@ -920,7 +920,7 @@ export const PRODUCT_PAGES = {
           "Power quality",
           "Communication ready"
         ],
-        "image": "https://www.mitsubishielectric.com/fa/products/pmng/ems/items/ecomonitor/img/ecomonitor01.jpg"
+        "image": "/products/mitsubishi/cards/energy-meters.webp"
       },
       {
         "name": "EcoMonitorLight",
