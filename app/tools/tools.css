@@ -66,6 +66,8 @@
 .tl-row dd{margin:0;font-size:15px;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;}
 .tl-row dd small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:2px;}
 .tl-note{font-size:13px;color:var(--ink-2);line-height:1.5;margin:14px 0 0;background:var(--surface);border-radius:12px;padding:10px 12px;}
+.tl-note-check{background:#fff4e0;color:#5c3a00;}
+.tl-table-foot{font-size:13px;color:var(--ink-2);line-height:1.5;margin:12px 0 0;}
 .tl-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px;}
 .tl-actions-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .tl-btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:980px;padding:12px 16px;font-size:15px;font-weight:500;}

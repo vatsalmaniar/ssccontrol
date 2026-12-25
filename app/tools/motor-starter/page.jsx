@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
 import { TOOL_INFO } from '@/data/tool-info';
 
-/* ─── SELECTION DATA (preserved exactly from type2_selection_tool.html) ─── */
+/* ─── SELECTION DATA (from type2_selection_tool.html; 30 kW DOL current
+   corrected to 55 A per ABB 1SBC100202L0201, page 33) ─── */
 const DATA = {
   "MMS-DOL-NS": {
     specs: "SCPD: MMS | 400/415V | 50kA | DOL-NS | IEC Type 2 | OLR: Embedded",
@@ -31,7 +32,7 @@ const DATA = {
       [18.5,35,"MS165-42",630,"30.00-42.00","A63"],
       [22,41,"MS165-54",810,"40.00-54.00","A63"],
       [25,46.6,"MS165-54",810,"40.00-54.00","A75"],
-      [30,45.5,"MS165-65",975,"52.00-65.00","A75"]
+      [30,55,"MS165-65",975,"52.00-65.00","A75"]
     ],
     resultCols: [
       {l:"SCPD / MMS",k:2},
@@ -149,6 +150,15 @@ const DATA = {
   }
 };
 
+// Rows whose values do not agree with each other or with ABB's published DOL table. They show a
+// note until checked against ABB's original tables. Key: table, then motor kW.
+const CHECK_ROWS = {
+  'MMS-DOL-NS': [1.1, 1.5],
+  'MMS-SD-NS': [7.5],
+  'MCCB-DOL-NS': [1.1],
+};
+const CHECK_NOTE = 'Confirm this combination with our engineers before use. We are checking this row against the ABB tables.';
+
 const STARTS = [
   { key: 'DOL-NS', short: 'DOL', name: 'Direct on line', desc: 'Full voltage start. Simplest and cheapest.' },
   { key: 'SD-NS', short: 'SD', name: 'Star-delta', desc: 'Three contactors, lower starting current.' },
@@ -182,7 +192,9 @@ export default function MotorStarterPage() {
     if (k > 0) setKw(k);
   });
 
-  const table = DATA[device + '-' + start];
+  const tableKey = device + '-' + start;
+  const table = DATA[tableKey];
+  const needsCheck = (r) => !!r && (CHECK_ROWS[tableKey] || []).includes(r[0]);
   const rows = table.rows;
   const idx = nearest(rows, kw);
   const row = idx >= 0 ? rows[idx] : null;
@@ -205,6 +217,7 @@ export default function MotorStarterPage() {
       '',
       'RESULT',
       ...table.resultCols.map((c) => `${c.l}: ${row[c.k]}`),
+      ...(needsCheck(row) ? ['', 'IMPORTANT: ' + CHECK_NOTE] : []),
       '',
       'Selection link: ' + window.location.href,
       '',
@@ -266,7 +279,9 @@ export default function MotorStarterPage() {
           note={row && 'ABB IEC 60947-4-1 Type 2 combination for 400/415 V and up to 50 kA. Confirm the overload range covers your motor nameplate current.'}
           enquiry={row && { brand: 'abb', product }}
           onDownload={report}
-        />
+        >
+          {needsCheck(row) && <p className="tl-note tl-note-check" role="note"><strong>Check before use.</strong> {CHECK_NOTE}</p>}
+        </ResultPanel>
       </div>
 
       <div className="tl-below">
@@ -276,11 +291,12 @@ export default function MotorStarterPage() {
             <tbody>
               {rows.map((r, i) => (
                 <tr key={i} className={i === idx ? 'on' : ''} onClick={() => setKw(r[0])} title={`Select ${r[0]} kW`}>
-                  {r.map((c, j) => <td key={j}>{c}</td>)}
+                  {r.map((c, j) => <td key={j}>{c}{j === 0 && needsCheck(r) ? ' *' : ''}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
+          {rows.some(needsCheck) && <p className="tl-table-foot">* {CHECK_NOTE}</p>}
         </FullTable>
       </div>
 
