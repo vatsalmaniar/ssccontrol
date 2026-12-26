@@ -89,7 +89,7 @@ export default function HeritagePage() {
             </div>
           </div>
           <div className="archive-grid">
-            <figure className="archive-fig"><img src="/heritage/storefront-1983.jpg" alt="The Sales & Service Corporation storefront on inauguration day" loading="lazy" /><figcaption>The original storefront, garlanded on inauguration day</figcaption></figure>
+            <figure className="archive-fig"><img src="/heritage/storefront-1983.jpg" alt="The Sales & Service Corporation storefront on inauguration day" loading="lazy" style={{ objectPosition: "center 14%" }} /><figcaption>The original storefront, garlanded on inauguration day</figcaption></figure>
             <figure className="archive-fig"><img src="/heritage/archive-1.jpg" alt="Showcasing products at an industry exhibition" loading="lazy" /><figcaption>Showcasing products at an industry exhibition</figcaption></figure>
             <figure className="archive-fig"><img src="/heritage/archive-2.jpg" alt="At the SSC product showcase" loading="lazy" /><figcaption>At the product showcase</figcaption></figure>
             <figure className="archive-fig"><img src="/heritage/archive-3.jpg" alt="Explaining a component to a customer" loading="lazy" /><figcaption>Explaining a component to a customer</figcaption></figure>
