@@ -2,12 +2,16 @@ import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import './careers.css';
 import CadBackdrop from '@/components/CadBackdrop';
+import { OPENINGS, CAREERS_EMAIL } from '@/data/openings';
 
 export const metadata = withOg({
   title: 'Careers',
   alternates: { canonical: '/careers' },
   description: 'Build your career with SSC Control, 60 years of industrial automation and electrical distribution excellence.',
 });
+
+const applyHref = (title, place) =>
+  `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${title}, ${place}`)}`;
 
 export default function CareersPage() {
   return (
@@ -23,6 +27,9 @@ export default function CareersPage() {
             Join a 60-year legacy in industrial automation, electrical distribution, machine safety, and panel manufacturing.
             Work alongside a team that takes pride in engineering excellence and helping industry move forward.
           </p>
+          {OPENINGS.length > 0 && (
+            <a href="#openings" className="btn-cta-primary careers-hero-btn">See {OPENINGS.length} open {OPENINGS.length === 1 ? 'role' : 'roles'}</a>
+          )}
           <div className="careers-hero-stats">
             <div className="careers-hero-stat">
               <div className="chs-num"><em>60</em>+</div>
@@ -165,10 +172,45 @@ export default function CareersPage() {
       </div>
 
       {/* CURRENT OPENINGS */}
-      <div className="careers-section careers-openings">
+      <div className="careers-section careers-openings" id="openings">
         <div className="careers-inner">
           <div className="sec-label">Current Openings</div>
           <div className="sec-title">Join the Team</div>
+          {OPENINGS.map((o) => (
+            <article className="role" id={o.id} key={o.id}>
+              <header className="role-head">
+                <div>
+                  <h3>{o.title}</h3>
+                  <p className="role-line">{o.line}</p>
+                </div>
+                <dl className="role-facts">
+                  <div><dt>Location</dt><dd>{o.locations.join(' and ')}</dd></div>
+                  <div><dt>Experience</dt><dd>{o.experience}</dd></div>
+                  <div><dt>Type</dt><dd>{o.type}</dd></div>
+                </dl>
+              </header>
+              <div className="role-body">
+                <div>
+                  <h4>What you will do</h4>
+                  <ul>{o.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
+                </div>
+                <div>
+                  <h4>Qualification</h4>
+                  <p>{o.qualification}</p>
+                  <h4>Experience</h4>
+                  <p>{o.background}</p>
+                  <h4>Skills</h4>
+                  <ul>{o.skills.map((r) => <li key={r}>{r}</li>)}</ul>
+                </div>
+              </div>
+              <div className="role-apply">
+                {o.locations.map((l) => (
+                  <a key={l} className="btn-cta-primary" href={applyHref(o.title, l)}>Apply for {l}</a>
+                ))}
+                <span>Attach your resume and send it to <a href={applyHref(o.title, o.locations.join(' or '))} className="openings-email">{CAREERS_EMAIL}</a></span>
+              </div>
+            </article>
+          ))}
           <div className="openings-box">
             <div className="openings-icon">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -178,10 +220,9 @@ export default function CareersPage() {
                 <line x1="10" y1="14" x2="14" y2="14" />
               </svg>
             </div>
-            <h3 className="openings-title">We're Always Looking for Great People</h3>
+            <h3 className="openings-title">{OPENINGS.length ? 'Don\u2019t see your role?' : 'We\u2019re always looking for great people'}</h3>
             <p className="openings-desc">
-              We don't always have open roles listed publicly, but we are continuously building our
-              team across sales, technical, and operations functions. If you are passionate about
+              We are continuously building our team across sales, technical, and operations functions. If you are passionate about
               industrial automation, electrical distribution, or machine safety, we want to hear from you.
             </p>
             <p className="openings-areas">

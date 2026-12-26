@@ -44,7 +44,26 @@
 .page-careers .ls-num span{color:var(--action);}
 .page-careers .ls-lbl{font-size:13px;font-weight:500;color:var(--ink-2);}
 
-/* CURRENT OPENINGS — one flat centred tile */
+/* OPEN ROLES — one flat tile per role (data/openings.js) */
+.page-careers .careers-hero-btn{margin-top:28px;}
+.page-careers .careers-openings{scroll-margin-top:var(--nav-h);}
+.page-careers .role{background:var(--surface);border-radius:22px;padding:44px;margin-bottom:16px;scroll-margin-top:calc(var(--nav-h) + 20px);}
+.page-careers .role-head{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 56px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--hair);}
+.page-careers .role h3{margin:0;font-size:clamp(26px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--ink);}
+.page-careers .role-line{margin-top:10px;font-size:17px;line-height:1.5;color:var(--ink-2);}
+.page-careers .role-facts{display:flex;flex-wrap:wrap;gap:16px 36px;}
+.page-careers .role-facts dt{font-size:13px;color:var(--ink-2);}
+.page-careers .role-facts dd{margin-top:4px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
+.page-careers .role-body{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding:32px 0 36px;}
+.page-careers .role h4{margin:0 0 12px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
+.page-careers .role-body p{margin-bottom:26px;font-size:15px;line-height:1.55;color:var(--ink-2);}
+.page-careers .role ul{list-style:none;}
+.page-careers .role li{position:relative;padding:0 0 9px 18px;font-size:15px;line-height:1.5;color:var(--ink-2);}
+.page-careers .role li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--action);}
+.page-careers .role-apply{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+.page-careers .role-apply span{margin-left:8px;font-size:14px;line-height:1.5;color:var(--ink-2);}
+
+/* OPEN INVITATION — one flat centred tile */
 .page-careers .openings-box{background:var(--surface);border:0;border-radius:22px;padding:64px 60px;text-align:center;display:flex;flex-direction:column;align-items:center;}
 .page-careers .openings-icon{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--action);display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
 .page-careers .openings-icon svg{width:30px;height:30px;}
@@ -87,4 +106,11 @@
   .page-careers .why-grid{grid-template-columns:1fr;}
   .page-careers .life-stats{grid-template-columns:1fr 1fr;}
   .page-careers .openings-box{padding:44px 24px;}
+}
+@media (max-width:768px){
+  .page-careers .role{padding:28px 22px;}
+  .page-careers .role-head,.page-careers .role-body{grid-template-columns:1fr;gap:24px;}
+  .page-careers .role-body p{margin-bottom:22px;}
+  .page-careers .role-apply .btn-cta-primary{flex:1 1 100%;justify-content:center;min-height:44px;}
+  .page-careers .role-apply span{margin-left:0;}
 }
