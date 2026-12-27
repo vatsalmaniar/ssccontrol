@@ -9,7 +9,7 @@ import { graph, breadcrumbNode, webPageNode, abs } from '@/lib/schema';
 export const metadata = withOg({
   alternates: { canonical: '/tools' },
   title: 'Free Selection Tools for Panel and Machine Builders',
-  description: 'Free engineering tools: select an ABB Type 2 motor starter, size a panel air conditioner, and pick the right Mitsubishi FR-D800 or FR-A800 VFD. No sign-up.',
+  description: 'Free engineering tools: select an ABB Type 2 motor starter, size a panel air conditioner, and pick the right Mitsubishi VFD and convert motor HP to kW. No sign-up.',
 });
 
 const CARDS = [
@@ -33,6 +33,13 @@ const CARDS = [
     name: 'VFD Selection',
     text: 'Pick the drive model and rated current for your motor, supply and duty.',
     points: ['FR-D800 and FR-A800', '230 V single-phase to 400 V', '0.1 to 630 kW, SLD, LD and ND'],
+  },
+  {
+    path: '/tools/hp-to-kw',
+    tag: 'Motor power',
+    name: 'HP to kW Converter',
+    text: 'Convert motor power both ways and see the standard size and approximate amps.',
+    points: ['1 HP = 0.746 kW', 'Nearest standard size and next size up', 'HP, kW and amps table'],
   },
 ];
 
@@ -67,7 +74,7 @@ export default function ToolsPage() {
           </nav>
           <div className="tl-tag">Free tools</div>
           <h1>Selection tools for panel and machine builders</h1>
-          <p>Size the parts for your next panel in a minute, from the manufacturers&apos; own rating tables. Free, no sign-up, and every result can be shared as a link.</p>
+          <p>Size the parts for your next panel in a minute, using the manufacturers&apos; own rating tables. Free, no sign-up, and every result can be shared as a link.</p>
         </div>
       </header>
       <div className="tl-hub">

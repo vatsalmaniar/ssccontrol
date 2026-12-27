@@ -33,6 +33,7 @@ const STATIC_ROUTES = [
   '/tools/motor-starter',
   '/tools/panel-ac',
   '/tools/vfd',
+  '/tools/hp-to-kw',
 ];
 
 function priorityFor(path) {

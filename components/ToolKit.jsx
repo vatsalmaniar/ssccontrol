@@ -44,6 +44,19 @@ export function Step({ n, title, hint, children }) {
   );
 }
 
+// Labelled number box with its unit. `error` marks it invalid; `errorId` is the message's id.
+export function NumField({ id, label, unit, error, errorId, ...input }) {
+  return (
+    <div className="tl-field">
+      <label htmlFor={id}>{label}</label>
+      <div className="tl-num">
+        <input id={id} type="number" inputMode="decimal" step="any" min="0" aria-invalid={!!error} aria-describedby={error ? errorId : undefined} {...input} />
+        <span>{unit}</span>
+      </div>
+    </div>
+  );
+}
+
 // Result panel. `rows` = [[label, value, note?]], `enquiry` = { brand, product }.
 export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, enquiry, onDownload, empty, children }) {
   const [copied, setCopied] = useState(false);
@@ -105,9 +118,9 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
   );
 }
 
-export function FullTable({ title, children }) {
+export function FullTable({ title, open = false, children }) {
   return (
-    <details className="tl-table">
+    <details className="tl-table" open={open}>
       <summary>{title}</summary>
       <div className="tl-table-scroll">{children}</div>
     </details>

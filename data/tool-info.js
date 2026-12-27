@@ -99,4 +99,49 @@ export const TOOL_INFO = {
     guides: [{ label: 'VFD sizing: why motor kW alone isn\u2019t enough', href: '/insights/vfd-sizing-guide' }],
     products: [{ label: 'Mitsubishi Electric Inverters (VFDs)', href: '/partners/mitsubishi/inverter' }],
   },
+  'hp-to-kw': {
+    how: [
+      'Type the motor power in HP or kW. The tool multiplies HP by 0.746 to get kW, or divides kW by 0.746 to get HP.',
+      'It compares the result with standard motor sizes. HP names are rounded, so 15 HP (11.19 kW) is shown as the 11 kW size. If the power falls between two sizes, you see the nearest one and the next size up.',
+      'It works out the approximate three-phase full load current from the voltage, efficiency and power factor. The starting values are 415 V, 90% and 0.85.',
+    ],
+    formula: [
+      'kW = HP \u00d7 0.746',
+      'HP = kW \u00f7 0.746',
+      'I (A) = kW \u00d7 1000 \u00f7 (1.732 \u00d7 V \u00d7 efficiency \u00d7 power factor)',
+      'Example: 7.5 \u00d7 1000 \u00f7 (1.732 \u00d7 415 \u00d7 0.90 \u00d7 0.85) = 13.6 A',
+    ],
+    faq: [
+      {
+        q: 'How do I convert HP to kW?',
+        a: 'Multiply the HP by 0.746. For example, 5 HP \u00d7 0.746 = 3.73 kW, which is sold as a 3.7 kW motor. To go from kW to HP, divide by 0.746.',
+      },
+      {
+        q: 'How many kW is a 10 HP motor?',
+        a: '10 HP is 7.46 kW. The standard motor size is 7.5 kW.',
+      },
+      {
+        q: 'What is the difference between HP and metric HP?',
+        a: 'Mechanical HP, used in this tool, is 0.746 kW. Metric HP, written PS or CV on some European nameplates, is 0.7355 kW, about 1.4% less. If the nameplate also gives kW, use the kW value.',
+      },
+      {
+        q: 'How many amps does a 10 HP, 415 V three-phase motor draw?',
+        a: 'Roughly 14 to 16 A at full load. For 7.5 kW the formula gives 13.6 A at 90% efficiency and 0.85 power factor, and ABB\u2019s 400/415 V starter table lists 15.5 A. The real value depends on the motor, so use the nameplate current.',
+      },
+      {
+        q: 'Why does the nameplate show more current than the formula?',
+        a: 'The formula uses one efficiency and one power factor. Small motors and motors with more poles usually have lower values, so they draw more current. Enter the efficiency and power factor from the nameplate for a closer result, and use the nameplate current to select the parts.',
+      },
+      {
+        q: 'My power falls between two motor sizes. Which one should I choose?',
+        a: 'Choose the next size up if the load really needs that power. A motor smaller than the load runs overloaded and hot. If the load changes a lot or starts heavy, send us the details and our engineers will help you select it.',
+      },
+    ],
+    guides: [{ label: 'VFD sizing: why motor kW alone isn\u2019t enough', href: '/insights/vfd-sizing-guide' }],
+    products: [
+      { label: 'ABB Manual Motor Starters', href: '/partners/abb/manual-motor-starters' },
+      { label: 'ABB Contactors', href: '/partners/abb/contactors' },
+      { label: 'Mitsubishi Electric Inverters (VFDs)', href: '/partners/mitsubishi/inverter' },
+    ],
+  },
 };

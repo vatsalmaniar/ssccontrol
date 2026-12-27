@@ -1,0 +1,14 @@
+/* HP to kW converter, scoped under .page-hpkw. Shared layout: app/tools/tools.css */
+.page-hpkw{background:#fff;color:var(--ink);}
+.page-hpkw .hk-next{margin-top:18px;border-top:1px solid rgba(0,0,0,.07);padding-top:14px;}
+.page-hpkw .hk-next-t{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 4px;}
+.page-hpkw .hk-next a{display:block;font-size:15px;color:var(--link);text-decoration:none;padding:7px 0;}
+.page-hpkw .hk-next a:hover{text-decoration:underline;}
+.page-hpkw .hk-pick{all:unset;cursor:pointer;color:var(--link);font-weight:600;padding:2px 4px;margin:-2px -4px;border-radius:6px;}
+.page-hpkw .hk-pick:focus-visible{box-shadow:0 0 0 3px rgba(10,98,217,.35);}
+.page-hpkw .tl-table tr{cursor:default;}
+.page-hpkw .tl-table .tl-table-foot{padding:0 8px;white-space:normal;}
+@media (max-width:560px){
+  .page-hpkw .tl-table-scroll{padding:0 10px 16px;}
+  .page-hpkw .tl-table th,.page-hpkw .tl-table td{padding:9px 8px;white-space:normal;}
+}

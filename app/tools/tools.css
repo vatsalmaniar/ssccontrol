@@ -51,6 +51,8 @@
 .tl-num input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px 44px 12px 14px;font:600 19px/1.2 var(--font-sans);color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:none;font-variant-numeric:tabular-nums;}
 .tl-num input:focus{box-shadow:inset 0 0 0 1px var(--link),0 0 0 4px rgba(10,98,217,.18);}
 .tl-num span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink-3);pointer-events:none;}
+.tl-num input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #b42318;}
+.tl-err{font-size:14px;line-height:1.45;color:#b42318;margin:0;}
 .tl-help{font-size:13px;color:var(--ink-2);line-height:1.45;}
 .tl-help strong{color:var(--ink);font-weight:600;}
 
@@ -133,7 +135,7 @@
 .tl-faq p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--ink-2);}
 
 /* HUB (/tools) */
-.tl-hub{max-width:1200px;margin:0 auto;padding:40px 22px 96px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tl-hub{max-width:1200px;margin:0 auto;padding:40px 22px 96px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
 .tl-hub-card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:22px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:background-color .15s ease;}
 .tl-hub-card:hover{background:var(--surface-hover);}
 .tl-hub-card .tl-tag{margin:0;font-size:13px;}

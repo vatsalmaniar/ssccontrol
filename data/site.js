@@ -50,6 +50,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Motor Starter Selection', href: ROUTES.tools.motorStarter, badge: 'FREE' },
       { label: 'Panel AC Selection', href: ROUTES.tools.panelAc, badge: 'FREE' },
       { label: 'VFD Selection Tool', href: ROUTES.tools.vfd, badge: 'FREE' },
+      { label: 'HP to kW Converter', href: ROUTES.tools.hpToKw, badge: 'FREE' },
     ],
   },
   {
