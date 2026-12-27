@@ -51,6 +51,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Panel AC Selection', href: ROUTES.tools.panelAc, badge: 'FREE' },
       { label: 'VFD Selection Tool', href: ROUTES.tools.vfd, badge: 'FREE' },
       { label: 'HP to kW Converter', href: ROUTES.tools.hpToKw, badge: 'FREE' },
+      { label: 'Cable Size Calculator', href: ROUTES.tools.cableSize, badge: 'FREE' },
     ],
   },
   {

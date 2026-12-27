@@ -9,7 +9,7 @@ import { graph, breadcrumbNode, webPageNode, abs } from '@/lib/schema';
 export const metadata = withOg({
   alternates: { canonical: '/tools' },
   title: 'Free Selection Tools for Panel and Machine Builders',
-  description: 'Free engineering tools: select an ABB Type 2 motor starter, size a panel air conditioner, and pick the right Mitsubishi VFD and convert motor HP to kW. No sign-up.',
+  description: 'Free engineering tools: select an ABB Type 2 motor starter, size a panel air conditioner, and pick a Mitsubishi VFD, convert HP to kW and find the cable size. No sign-up.',
 });
 
 const CARDS = [
@@ -40,6 +40,13 @@ const CARDS = [
     name: 'HP to kW Converter',
     text: 'Convert motor power both ways and see the standard size and approximate amps.',
     points: ['1 HP = 0.746 kW', 'Nearest standard size and next size up', 'HP, kW and amps table'],
+  },
+  {
+    path: '/tools/cable-size',
+    tag: 'Power cables',
+    name: 'Cable Size Calculator',
+    text: 'Find the cable size for your load, length and laying conditions.',
+    points: ['Current, voltage drop and short circuit', 'Copper or aluminium, XLPE or PVC', 'Shows every step of the working'],
   },
 ];
 

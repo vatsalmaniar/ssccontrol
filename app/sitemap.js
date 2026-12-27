@@ -34,6 +34,7 @@ const STATIC_ROUTES = [
   '/tools/panel-ac',
   '/tools/vfd',
   '/tools/hp-to-kw',
+  '/tools/cable-size',
 ];
 
 function priorityFor(path) {

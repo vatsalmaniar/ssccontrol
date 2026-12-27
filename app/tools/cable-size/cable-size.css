@@ -1,0 +1,33 @@
+/* Cable size tool, scoped under .page-cable. Shared layout: app/tools/tools.css */
+.page-cable{background:#fff;color:var(--ink);}
+.page-cable .cb-group{display:flex;flex-direction:column;gap:8px;}
+.page-cable .cb-label{font-size:13px;font-weight:500;color:var(--ink-2);margin:0;}
+.page-cable .cb-work{margin-top:16px;background:var(--surface);border-radius:20px;padding:22px 24px 24px;}
+.page-cable .cb-work h2{font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin:0 0 14px;}
+.page-cable .cb-work ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.page-cable .cb-work li{background:#fff;border-radius:14px;padding:14px 16px;}
+.page-cable .cb-work h3{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 4px;}
+.page-cable .cb-work li p{font-size:14.5px;line-height:1.5;color:var(--ink-2);margin:0;overflow-wrap:anywhere;}
+.page-cable .cb-work li p + p{margin-top:4px;}
+.page-cable .cb-work li strong{color:var(--ink);font-weight:600;}
+.page-cable .cb-basis{margin-top:16px;background:var(--surface);border-radius:20px;padding:22px 24px;}
+.page-cable .cb-basis h2{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin:0 0 10px;}
+.page-cable .cb-basis ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5;color:var(--ink-2);}
+.page-cable .cb-guide{font-size:14.5px;font-weight:600;color:#5c3a00;background:#fff4e0;border-radius:12px;padding:12px 14px;margin:14px 0 0;}
+.page-cable .cb-links a{display:block;font-size:15px;color:var(--link);text-decoration:none;padding:6px 0;}
+.page-cable .cb-links{margin-top:14px;}
+.page-cable .tl-table tr{cursor:default;}
+.page-cable .tl-table th,.page-cable .tl-table td{white-space:normal;}
+.page-cable .cb-no{color:#b42318;font-weight:600;}
+.page-cable .cb-yes{color:#15803d;font-weight:600;}
+@media (max-width:560px){
+  .page-cable .cb-work,.page-cable .cb-basis{padding:18px 14px;border-radius:18px;}
+  .page-cable .tl-table-scroll{padding:0 8px 14px;}
+  .page-cable .tl-table table{font-size:12px;}
+  .page-cable .tl-table th,.page-cable .tl-table td{padding:8px 4px;}
+}
+@media (max-width:360px){
+  .page-cable .tl-table-scroll{padding:0 4px 12px;}
+  .page-cable .tl-table table{font-size:11px;}
+  .page-cable .tl-table th,.page-cable .tl-table td{padding:7px 2px;}
+}

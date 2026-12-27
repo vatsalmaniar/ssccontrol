@@ -144,4 +144,51 @@ export const TOOL_INFO = {
       { label: 'Mitsubishi Electric Inverters (VFDs)', href: '/partners/mitsubishi/inverter' },
     ],
   },
+  'cable-size': {
+    how: [
+      'Design current: the tool works out the load current from the kW or HP, voltage, efficiency and power factor. If you enter a breaker rating, the cable is sized for that.',
+      'Derating: it multiplies the temperature factor by the grouping factor, then divides the current by the result to get the rating the cable needs.',
+      'Current: it picks the smallest size with at least that rating for the way the cable is laid.',
+      'Voltage drop: it checks the drop over the full length and goes up in size until it is within your limit.',
+      'Short circuit: if you give the fault current and clearing time, it checks that the conductor can withstand them and goes up in size if needed.',
+    ],
+    formula: [
+      'Three-phase: I = kW \u00d7 1000 \u00f7 (1.732 \u00d7 V \u00d7 efficiency \u00d7 power factor)',
+      'Single-phase: I = kW \u00d7 1000 \u00f7 (V \u00d7 efficiency \u00d7 power factor)',
+      'Rating needed = I \u00f7 (temperature factor \u00d7 grouping factor)',
+      'Voltage drop = b \u00d7 I \u00d7 L \u00d7 (R cos\u03c6 + X sin\u03c6), b = 1.732 for three-phase, 2 for single-phase',
+      'Short circuit withstand = K \u00d7 size \u00f7 \u221atime',
+    ],
+    faq: [
+      {
+        q: 'How do I calculate the cable size for a load?',
+        a: 'Work out the load current, divide it by the temperature and grouping factors, and choose the smallest cable with that rating. Then check the voltage drop over the length and the short-circuit withstand. If a check fails, go up one size and check again.',
+      },
+      {
+        q: 'Why does a long cable need a larger size?',
+        a: 'Voltage drop increases with length. A cable can carry the current safely and still drop too much voltage by the time it reaches the load. On long runs the voltage drop often decides the size, not the current.',
+      },
+      {
+        q: 'What is derating?',
+        a: 'Catalogue ratings are for one cable at a set temperature, 40\u00b0C in air or 30\u00b0C in the ground in this tool. In hotter places, or with other loaded cables close by, a cable cannot lose heat as well, so it must carry less current. The derating factor is that reduction.',
+      },
+      {
+        q: 'Copper or aluminium cable: what changes?',
+        a: 'Aluminium has a higher resistance, so it needs a larger size for the same current and voltage drop. It is lighter and usually costs less. It also needs aluminium lugs, or bimetal lugs where it connects to copper terminals.',
+      },
+      {
+        q: 'What is the difference between XLPE and PVC cable?',
+        a: 'XLPE insulation can run at 90\u00b0C and PVC at 70\u00b0C. For the same size, XLPE carries more current and withstands a higher short-circuit current. Check that the switchgear terminals are suitable before you use the full 90\u00b0C rating.',
+      },
+      {
+        q: 'Can I use the result directly?',
+        a: 'Use it for guidance. The tool uses one maker\u2019s catalogue data and cannot see your site. A qualified engineer must check the final selection, the protection and the data sheet of the cable you use.',
+      },
+    ],
+    products: [
+      { label: 'Klauke Copper Cable Lugs', href: '/partners/klauke' },
+      { label: 'Hummel Cable Glands', href: '/partners/hummel' },
+      { label: 'ABB MCCBs', href: '/partners/abb/mccb' },
+    ],
+  },
 };
