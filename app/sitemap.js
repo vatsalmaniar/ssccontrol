@@ -1,4 +1,5 @@
 import { brandSlugs } from '@/data/brands';
+import { PANELS, PM_BASE } from '@/data/panels';
 import { PRODUCT_PAGES } from '@/data/products';
 import { getAllPosts } from '@/lib/insights';
 
@@ -23,6 +24,7 @@ const STATIC_ROUTES = [
   '/privacy',
   '/terms',
   '/solutions/industrial-automation',
+  '/solutions/panel-manufacturing',
   '/solutions/industrial-safety',
   '/solutions/industrial-software',
   '/solutions/product-distribution',
@@ -58,7 +60,8 @@ export default function sitemap() {
   const postDates = Object.fromEntries(posts.map((p) => [`/insights/${p.slug}`, p.date]));
   const insightRoutes = Object.keys(postDates);
 
-  const allRoutes = [...STATIC_ROUTES, ...brandRoutes, ...productRoutes, ...insightRoutes];
+  const panelRoutes = [`${PM_BASE}/factory`, ...PANELS.map((p) => `${PM_BASE}/${p.slug}`)];
+  const allRoutes = [...STATIC_ROUTES, ...panelRoutes, ...brandRoutes, ...productRoutes, ...insightRoutes];
 
   return allRoutes.map((path) => ({
     url: `${BASE}${path}/`,

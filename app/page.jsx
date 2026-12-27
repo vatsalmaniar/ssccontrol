@@ -49,7 +49,7 @@ const SOLUTIONS = [
   { t: 'Industrial Safety', d: 'Machine safety up to PLe that protects people and keeps production moving.', img: '/solution-industrial-safety.jpg', href: ROUTES.industrialSafety },
   { t: 'Robotics', d: 'Mitsubishi Electric robots with vision, for picking, placing and handling.', img: '/solution-robotics.jpg', href: ROUTES.robotics },
   { t: 'Industrial Software', d: 'SCADA, MES and IIoT that turn machine data into decisions.', img: '/solution-industrial-software.webp', href: ROUTES.industrialSoftware },
-  { t: 'Panel Manufacturing', d: 'Control and power panels, designed and built by SSC Automation.', img: '/solution-panel-manufacturing.jpg', href: ROUTES.panelManufacturing, external: true },
+  { t: 'Panel Manufacturing', d: 'Control and power panels, designed and built by SSC Automation.', img: '/solution-panel-manufacturing.jpg', href: ROUTES.panelManufacturing },
   { t: 'Product Distribution', d: 'Genuine components from global brands, with the engineering advice to use them well.', img: '/solution-product-distribution.jpg', href: ROUTES.productDistribution },
 ];
 

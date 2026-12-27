@@ -113,6 +113,9 @@ body.menu-open .wa-fab,body.menu-open .cookie-bar{display:none;}
 .mobile-nav .mnav-sub{display:flex;flex-direction:column;padding:2px 0 12px 2px;margin-bottom:4px;border-bottom:1px solid var(--hair);}
 .mobile-nav .mnav-sub a{padding:7px 0;font-size:17px;font-weight:500;letter-spacing:-0.01em;color:var(--ink-2);}
 .mobile-nav .mnav-sub a.active{color:var(--action);}
+.mobile-nav .mnav-head{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:0;padding:12px 0 4px;}
+.mobile-nav .mnav-head:first-child{padding-top:4px;}
+.mobile-nav .mnav-head + a{padding-top:4px;}
 .mobile-nav .nav-cta{align-self:flex-start;margin-top:22px;padding:11px 22px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#fff;}
 
 /* Mega menu: unrolls from under the bar while the page behind blurs.

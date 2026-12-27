@@ -129,7 +129,7 @@ function MegaPanel({ which, onNavigate }) {
 
 // Mobile menu sub-items (same lists as the desktop mega menus).
 const MOBILE_SUBS = {
-  solutions: [...SOLUTION_LINKS, ...AUDIENCE_LINKS],
+  solutions: [{ heading: 'What We Do' }, ...SOLUTION_LINKS, { heading: 'Who We Serve' }, ...AUDIENCE_LINKS],
   partners: [{ label: 'All partners', href: ROUTES.partners }, ...BRAND_LINKS],
   tools: TOOL_LINKS,
   about: ABOUT_LINKS,
@@ -238,7 +238,7 @@ export default function Navbar() {
             <div className="mnav-group" key={l.label}>
               <button
                 type="button"
-                className={`mnav-toggle${sub === l.mega ? ' open' : ''}${isActive(pathname, l.href) || MOBILE_SUBS[l.mega].some((x) => isActive(pathname, x.href)) ? ' active' : ''}`}
+                className={`mnav-toggle${sub === l.mega ? ' open' : ''}${isActive(pathname, l.href) || MOBILE_SUBS[l.mega].some((x) => x.href && isActive(pathname, x.href)) ? ' active' : ''}`}
                 aria-expanded={sub === l.mega}
                 onClick={() => setSub((v) => (v === l.mega ? null : l.mega))}
               >
@@ -248,7 +248,9 @@ export default function Navbar() {
               {sub === l.mega && (
                 <div className="mnav-sub">
                   {MOBILE_SUBS[l.mega].map((x) =>
-                    x.external ? (
+                    x.heading ? (
+                      <div key={x.heading} className="mnav-head">{x.heading}</div>
+                    ) : x.external ? (
                       <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
                         {x.label}
                       </a>
