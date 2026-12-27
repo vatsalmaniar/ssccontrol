@@ -89,11 +89,15 @@
 
 /* Section menu, shared by every Panel Manufacturing page */
 .page-pm .pm-subnav{position:sticky;top:var(--nav-h);z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--hair);padding:10px 22px;display:flex;justify-content:center;}
-.page-pm .pm-subnav-inner{display:inline-flex;max-width:100%;gap:2px;padding:3px;border-radius:980px;background:rgba(118,118,128,.12);overflow-x:auto;scrollbar-width:none;}
+.page-pm .pm-subnav-inner{display:inline-flex;max-width:100%;gap:2px;padding:3px;border-radius:980px;background:rgba(118,118,128,.12);overflow-x:auto;position:relative;scrollbar-width:none;}
 .page-pm .pm-subnav-inner::-webkit-scrollbar{display:none;}
-.page-pm .pm-tab{flex:none;white-space:nowrap;padding:8px 16px;border-radius:980px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:background-color .2s ease,color .2s ease;}
+.page-pm .pm-tab{flex:none;white-space:nowrap;padding:8px 16px;border-radius:980px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;position:relative;z-index:1;transition:background-color .2s ease,color .2s ease;}
 .page-pm .pm-tab:hover{color:var(--ink);background:rgba(255,255,255,.5);}
-.page-pm .pm-tab.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+.page-pm .pm-tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+.page-pm .pm-thumb{position:absolute;top:3px;bottom:3px;left:0;border-radius:980px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .32s cubic-bezier(.32,.72,0,1),width .32s cubic-bezier(.32,.72,0,1);}
+.page-pm .pm-subnav-inner[data-ready] .pm-tab.active{background:none;box-shadow:none;}
+.page-pm .pm-subnav-inner[data-ready] .pm-tab:hover:not(.active){background:none;color:var(--ink);}
+@media (prefers-reduced-motion:reduce){.page-pm .pm-thumb{transition:none;}}
 .page-pm .pm-anchor{scroll-margin-top:calc(var(--nav-h) + 60px);}
 
 /* Linked panel cards */
