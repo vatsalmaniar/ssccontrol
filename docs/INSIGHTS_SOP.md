@@ -155,7 +155,7 @@ LinkedIn, WhatsApp and X. Nothing to do.
 | `date` | yes | `YYYY-MM-DD`, first publication. |
 | `updated` | no | `YYYY-MM-DD`, last material revision. |
 | `draft` | no | `true` = visible on localhost only, left out of production. |
-| `category` | yes | `Technical Guides`, `News & Awards`, `Partner Updates` or `Company`. |
+| `category` | yes | `Technical Guides`, `Project Stories`, `News & Awards`, `Partner Updates` or `Company`. |
 | `author` / `authorRole` | yes / guides | Named engineer and job title. |
 | `reviewedBy` | guides | Engineer who checked the facts. |
 | `excerpt` | yes | 120 to 160 characters. The meta description and card text. |

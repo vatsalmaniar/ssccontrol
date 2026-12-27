@@ -8,7 +8,7 @@ import matter from 'gray-matter';
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, 'content', 'insights');
-const CATEGORIES = ['News & Awards', 'Partner Updates', 'Technical Guides', 'Company'];
+const CATEGORIES = ['News & Awards', 'Partner Updates', 'Technical Guides', 'Project Stories', 'Company'];
 const GENERIC_AUTHORS = /^(SSC Control( Technical Team)?|Admin|Team)$/i;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
