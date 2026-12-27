@@ -9,14 +9,18 @@ import { ROUTES, quotePath } from '@/lib/routes';
 import { PANELS, PM_BASE, panelHref } from '@/data/panels';
 import PanelNav from './PanelNav';
 import PmCta from './PmCta';
+import PmContact from './PmContact';
+import PmStory from './PmStory';
+import PmFaq, { faqNode } from './PmFaq';
+import { OVERVIEW_FAQ } from '@/data/panel-seo';
 
 const SITE = 'https://www.ssccontrol.com';
 const PATH = '/solutions/panel-manufacturing';
 const DESC =
-  'LT power panels (PCC, MCC, APFC, ATS) and automation panels (PLC, VFD, servo, safety PLC) designed, built, tested and commissioned by our sister concern SSC Automation Pvt Ltd. Up to 5000 A, IEC 61439, Form 4b.';
+  'PCC, MCC, APFC, ATS, PLC, VFD and servo panels designed, built, tested and commissioned by our sister concern SSC Automation, Ahmedabad. Up to 5000 A.';
 
 export const metadata = withOg({
-  title: 'Panel Manufacturing, by SSC Automation',
+  title: 'Electrical Control Panel Manufacturer in India',
   alternates: { canonical: PATH },
   description: DESC,
 });
@@ -35,9 +39,10 @@ const WHY = [
   '60 years of legacy in the electrical and automation industry',
   'Panels designed to IS and CE standards and safety norms',
   'In-house design and manufacturing',
-  'Industry-standard design',
+  'Designed in ETAP and SEE Electrical',
   'Strong service support and execution record',
   'Engineering with aesthetics',
+  'A QR code on every panel for its drawings and warranty',
 ];
 
 const PROCESS = [
@@ -81,10 +86,10 @@ const ld = graph(
       name: 'SSC Automation Pvt Ltd',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '17 & 18, Block A, Pushkar Industrial & Logistic Park, Sarkhej-Bavla Road',
-        addressLocality: 'Changodar, Ahmedabad',
+        streetAddress: 'Survey No. 421/P, Mahagujarat Industrial Estate',
+        addressLocality: 'Moraiya, Ahmedabad',
         addressRegion: 'Gujarat',
-        postalCode: '382210',
+        postalCode: '382213',
         addressCountry: 'IN',
       },
     },
@@ -96,6 +101,7 @@ const ld = graph(
       itemListElement: PANELS.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, description: p.card, url: `${SITE}${panelHref(p.slug)}` } })),
     },
   },
+  faqNode(`${SITE}${PATH}`, OVERVIEW_FAQ),
 );
 
 const Check = () => (
@@ -131,34 +137,31 @@ export default function PanelManufacturingPage() {
 
       {/* HERO */}
       <div className="sol-hero">
-        <CadBackdrop variant="distribution" align="right" />
-        <div className="sol-hero-inner pm-hero">
-          <div>
-            <div className="breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
-              <span>/</span>
-              <span>Solutions</span>
-              <span>/</span>
-              <span>Panel Manufacturing</span>
-            </div>
-            <div className="hero-tag">Our sister concern, SSC Automation</div>
-            <h1>Panel Manufacturing</h1>
-            <p className="sol-hero-sub">
-              Power and automation panels, designed, built, tested and commissioned by SSC Automation
-              Pvt Ltd in its own factory, with genuine components from SSC Control.
-            </p>
-            <div className="pm-hero-btns">
-              <Link href={quotePath('Control panel')} className="btn-w">Share Your Panel Requirement</Link>
-              <a href="#power" className="btn-ghost">See the Panels We Build</a>
-            </div>
+        <CadBackdrop variant="pcc" align="right" />
+        <div className="sol-hero-inner">
+          <div className="breadcrumb">
+            <Link href={ROUTES.home}>Home</Link>
+            <span>/</span>
+            <span>Solutions</span>
+            <span>/</span>
+            <span>Panel Manufacturing</span>
           </div>
-          <div className="pm-hero-photo">
-            <img src="/hero/panel.jpg" alt="Control panels being assembled and tested on the shop floor" fetchPriority="high" decoding="async" />
+          <div className="hero-tag">Solutions</div>
+          <h1>Panel Manufacturing</h1>
+          <p className="sol-hero-sub">
+            Power and automation panels, designed, built, tested and commissioned by our sister
+            concern SSC Automation Pvt Ltd in its own factory, with genuine components from SSC Control.
+          </p>
+          <div className="sol-hero-badges">
+            <span className="sol-badge">Sister concern: SSC Automation</span>
+            <span className="sol-badge">Up to 5000 A, IEC 61439</span>
+            <span className="sol-badge">Own factory, Moraiya</span>
           </div>
         </div>
       </div>
 
       <PanelNav active="overview" />
+      <PmContact />
 
       {/* NUMBERS */}
       <div className="pm-stats">
@@ -194,17 +197,25 @@ export default function PanelManufacturingPage() {
         </div>
       </section>
 
-      {/* ZERO DOWNTIME */}
+      {/* WHY US */}
       <section className="sol-section alt pm-zero">
         <div className="sol-wrap">
-          <h2 className="sec-title pm-zero-title">Zero downtime. Maximum efficiency.</h2>
+          <h2 className="sec-title pm-zero-title">Built to reduce downtime</h2>
           <div className="pm-zero-grid">
-            <img className="pm-zero-photo" src="/panel-manufacturing/factory.webp" alt="Inside the SSC Automation factory at Changodar" loading="lazy" decoding="async" />
+            <img className="pm-zero-photo" src="/panel-manufacturing/factory.webp" alt="Inside the SSC Automation factory at Moraiya" loading="lazy" decoding="async" />
             <ul className="pm-zero-list">
               {WHY.map((w) => (
                 <li key={w}>
                   <Check />
-                  <span className="pm-zero-t">{w}</span>
+                  <span className="pm-zero-t">
+                    {w}
+                    {w.startsWith('Designed in ETAP') && (
+                      <span className="pm-tools" aria-hidden="true">
+                        <img src="/logos/etap.svg" alt="" className="pm-tool-etap" />
+                        <span className="pm-tool-see">SEE Electrical</span>
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -232,7 +243,7 @@ export default function PanelManufacturingPage() {
           </div>
           <figure className="pm-team">
             <img src="/panel-manufacturing/team.webp" alt="The SSC Automation team on the shop floor" loading="lazy" decoding="async" />
-            <figcaption>The SSC Automation team, Changodar factory</figcaption>
+            <figcaption>The SSC Automation team, Moraiya factory</figcaption>
           </figure>
         </div>
       </section>
@@ -287,16 +298,19 @@ export default function PanelManufacturingPage() {
             <div className="pm-factory-label">Visit the factory</div>
             <h3>SSC Automation Pvt Ltd</h3>
             <p>
-              17 &amp; 18, Block A, Pushkar Industrial &amp; Logistic Park,<br />
-              Sarkhej-Bavla Road, Changodar, Ahmedabad, Gujarat 382210
+              Survey No. 421/P, Mahagujarat Industrial Estate,<br />
+              Moraiya, Ahmedabad, Gujarat 382213
             </p>
             <div className="pm-factory-btns">
-              <a className="btn-w" href="https://maps.app.goo.gl/QBRD7HaA5NRYQzKr7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+              <a className="btn-w" href="https://www.google.com/maps/search/?api=1&query=Survey+No+421%2FP+Mahagujarat+Industrial+Estate+Moraiya+Ahmedabad+382213" target="_blank" rel="noopener noreferrer">Get Directions</a>
               <Link className="btn-ghost" href={`${PM_BASE}/factory`}>Factory &amp; Quality</Link>
             </div>
           </div>
         </div>
       </section>
+
+      <PmStory builders />
+      <PmFaq items={OVERVIEW_FAQ} title="About our panels" alt />
 
       <PmCta />
     </main>

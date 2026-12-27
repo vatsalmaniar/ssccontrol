@@ -10,6 +10,10 @@ import { ROUTES, quotePath } from '@/lib/routes';
 import { PANELS, PM_BASE, LT_SPECS, AUTO_SPECS, panelBySlug, panelHref } from '@/data/panels';
 import PanelNav from '../PanelNav';
 import PmCta from '../PmCta';
+import PmContact from '../PmContact';
+import PmStory from '../PmStory';
+import PmFaq, { faqNode } from '../PmFaq';
+import { PANEL_SEO, withArticle } from '@/data/panel-seo';
 
 const SITE = 'https://www.ssccontrol.com';
 
@@ -18,14 +22,17 @@ export function generateStaticParams() {
   return PANELS.map((p) => ({ panel: p.slug }));
 }
 
-const describe = (p) => `${p.name} manufacturing by SSC Automation Pvt Ltd, the sister concern of SSC Control. ${p.card}`;
+const describe = (p) => PANEL_SEO[p.slug].desc;
+
+// Panels like the ones in the tube extrusion project story
+const IN_STORY = ['plc-panel', 'vfd-panel', 'servo-panel'];
 
 export async function generateMetadata({ params }) {
   const { panel } = await params;
   const p = panelBySlug(panel);
   if (!p) return {};
   return withOg({
-    title: `${p.name} Manufacturer`,
+    title: `${p.short} Manufacturer in India`,
     alternates: { canonical: panelHref(p.slug) },
     description: describe(p),
   });
@@ -37,6 +44,8 @@ export default async function PanelPage({ params }) {
   if (!p) notFound();
 
   const specs = p.specs === 'lt' ? LT_SPECS : AUTO_SPECS;
+  const { faq } = PANEL_SEO[p.slug];
+  const story = IN_STORY.includes(p.slug);
   const related = p.related.map(panelBySlug).filter(Boolean);
   const groupLabel = p.group === 'power' ? 'Power Panels' : 'Automation Panels';
 
@@ -56,6 +65,7 @@ export default async function PanelPage({ params }) {
       category: groupLabel,
       manufacturer: { '@type': 'Organization', name: 'SSC Automation Pvt Ltd' },
     },
+    faqNode(`${SITE}${panelHref(p.slug)}`, faq),
   );
 
   return (
@@ -63,37 +73,51 @@ export default async function PanelPage({ params }) {
       <JsonLd data={ld} />
 
       <div className="sol-hero">
-        <CadBackdrop variant={p.group === 'power' ? 'distribution' : 'automation'} align="right" />
-        <div className="sol-hero-inner pm-hero">
-          <div>
-            <div className="breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
-              <span>/</span>
-              <Link href={PM_BASE}>Panel Manufacturing</Link>
-              <span>/</span>
-              <span>{p.short}</span>
-            </div>
-            <div className="hero-tag">{groupLabel}, by SSC Automation</div>
-            <h1 className="pm-h1-panel">{p.name}</h1>
-            <p className="sol-hero-sub">{p.intro}</p>
-            <div className="pm-hero-btns">
-              <Link href={quotePath(p.short)} className="btn-w">Share Your {p.short} Requirement</Link>
-              <a href="#inside" className="btn-ghost">What Goes Inside</a>
-            </div>
+        <CadBackdrop variant={p.drawing} align="right" />
+        <div className="sol-hero-inner">
+          <div className="breadcrumb">
+            <Link href={ROUTES.home}>Home</Link>
+            <span>/</span>
+            <Link href={PM_BASE}>Panel Manufacturing</Link>
+            <span>/</span>
+            <span>{p.short}</span>
           </div>
-          <div className="pm-hero-photo">
-            <img src={p.photo} alt={`${p.name} built by SSC Automation`} fetchPriority="high" decoding="async" />
+          <div className="hero-tag">Panel Manufacturing</div>
+          <h1 className="pm-h1-panel">{p.name}</h1>
+          <p className="sol-hero-sub">{p.card}</p>
+          <div className="sol-hero-badges">
+            <span className="sol-badge">{groupLabel}</span>
+            <span className="sol-badge">Built by SSC Automation</span>
+            <span className="sol-badge">{p.specs === 'lt' ? 'Up to 5000 A, IEC 61439' : 'IP54 to IP65'}</span>
           </div>
         </div>
       </div>
 
       <PanelNav active={p.group} />
+      <PmContact ask={p.short} />
+
+      {/* OVERVIEW */}
+      <section className="sol-section">
+        <div className="sol-wrap pm-group">
+          <div>
+            <div className="sec-label">Overview</div>
+            <h2 className="sec-title">What {withArticle(p.short)} does</h2>
+            <p className="sec-body">{p.intro}</p>
+            <div className="pm-hero-btns pm-mt">
+              <Link href={quotePath(p.short)} className="btn-w">Share Your {p.short} Requirement</Link>
+            </div>
+          </div>
+          <figure className="pm-team">
+            <img src={p.photo} alt={`${p.name} built by SSC Automation`} fetchPriority="high" decoding="async" />
+          </figure>
+        </div>
+      </section>
 
       {/* INSIDE */}
-      <section className="sol-section" id="inside">
+      <section className="sol-section alt" id="inside">
         <div className="sol-wrap">
           <div className="sec-label">Inside the Panel</div>
-          <h2 className="sec-title">What goes into a {p.short}</h2>
+          <h2 className="sec-title">What goes into {withArticle(p.short)}</h2>
           <p className="sec-body pm-lead">Genuine components from the brands SSC Control represents, with full manufacturer warranty.</p>
           <ul className="pm-inside">
             {p.inside.map((i) => (
@@ -111,7 +135,7 @@ export default async function PanelPage({ params }) {
       </section>
 
       {/* OPTIONS + USES */}
-      <section className="sol-section alt">
+      <section className="sol-section">
         <div className="sol-wrap pm-two">
           <div>
             <div className="sec-label">Build Options</div>
@@ -131,7 +155,7 @@ export default async function PanelPage({ params }) {
       </section>
 
       {/* RATINGS */}
-      <section className="sol-section">
+      <section className="sol-section alt">
         <div className="sol-wrap pm-spec-wrap">
           <div>
             <div className="sec-label">Specification</div>
@@ -153,8 +177,10 @@ export default async function PanelPage({ params }) {
         </div>
       </section>
 
+      {story && <PmStory />}
+
       {/* RELATED */}
-      <section className="sol-section alt">
+      <section className={`sol-section${story ? ' alt' : ''}`}>
         <div className="sol-wrap">
           <div className="sec-label center">More Panels</div>
           <h2 className="sec-title center">Often built alongside</h2>
@@ -173,7 +199,9 @@ export default async function PanelPage({ params }) {
         </div>
       </section>
 
-      <PmCta title={`Planning a ${p.short}? Send us the drawing.`} ask={p.short} />
+      <PmFaq items={faq} title={`${p.short} questions`} alt={!story} />
+
+      <PmCta title={`Planning ${withArticle(p.short)}? Send us the drawing.`} ask={p.short} />
     </main>
   );
 }

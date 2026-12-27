@@ -45,6 +45,10 @@ related:
     href: /partners/mitsubishi/hmi
   - label: ICONICS SCADA Software
     href: /solutions/industrial-software
+  - label: PLC Control Panels
+    href: /solutions/panel-manufacturing/plc-panel
+  - label: Panel Manufacturing
+    href: /solutions/panel-manufacturing
   - label: Solutions for Machine Builders
     href: /solutions/machine-builders
 ---

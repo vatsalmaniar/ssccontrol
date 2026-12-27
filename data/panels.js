@@ -36,6 +36,7 @@ const P = (brand, path = '') => `/partners/${brand}${path ? `/${path}` : ''}`;
 export const PANELS = [
   {
     slug: 'pcc-panel',
+    drawing: 'pcc',
     group: 'power',
     photo: '/panel-manufacturing/pcc-lt-panel.webp',
     name: 'Power Control Centre (PCC)',
@@ -58,6 +59,7 @@ export const PANELS = [
   },
   {
     slug: 'mcc-panel',
+    drawing: 'mcc',
     group: 'power',
     photo: '/panel-manufacturing/mcc.webp',
     name: 'Motor Control Centre (MCC)',
@@ -81,6 +83,7 @@ export const PANELS = [
   },
   {
     slug: 'apfc-panel',
+    drawing: 'apfc',
     group: 'power',
     photo: '/panel-manufacturing/apfc.webp',
     name: 'APFC Panel',
@@ -102,6 +105,7 @@ export const PANELS = [
   },
   {
     slug: 'ats-panel',
+    drawing: 'ats',
     group: 'power',
     photo: '/panel-manufacturing/ats.webp',
     name: 'ATS Panel',
@@ -122,6 +126,7 @@ export const PANELS = [
   },
   {
     slug: 'ddc-panel',
+    drawing: 'ddc',
     group: 'power',
     photo: '/panel-manufacturing/ddc.webp',
     name: 'DDC Panel',
@@ -143,6 +148,7 @@ export const PANELS = [
   },
   {
     slug: 'plc-panel',
+    drawing: 'automation',
     group: 'automation',
     photo: '/panel-manufacturing/plc.webp',
     name: 'PLC Control Panel',
@@ -165,6 +171,7 @@ export const PANELS = [
   },
   {
     slug: 'vfd-panel',
+    drawing: 'vfd',
     group: 'automation',
     photo: '/panel-manufacturing/vfd.webp',
     name: 'VFD Panel',
@@ -187,6 +194,7 @@ export const PANELS = [
   },
   {
     slug: 'servo-panel',
+    drawing: 'servo',
     group: 'automation',
     photo: '/panel-manufacturing/servo.webp',
     name: 'Servo Control Panel',
@@ -208,6 +216,7 @@ export const PANELS = [
   },
   {
     slug: 'starter-panel',
+    drawing: 'starter',
     group: 'automation',
     photo: '/panel-manufacturing/starter.webp',
     name: 'Starter Panel',
@@ -229,6 +238,7 @@ export const PANELS = [
   },
   {
     slug: 'safety-plc-panel',
+    drawing: 'safety',
     group: 'automation',
     photo: '/panel-manufacturing/safety.webp',
     name: 'Safety PLC Panel',

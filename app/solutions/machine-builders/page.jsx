@@ -80,6 +80,35 @@ export default function MachineBuildersPage() {
         </div>
       </section>
 
+      {/* FINISHED PANELS */}
+      <section className="sol-section alt">
+        <div className="sol-wrap">
+          <div className="sec-label">Control Panels</div>
+          <h2 className="sec-title">Need the finished panel too?</h2>
+          <p className="sec-body" style={{ maxWidth: '720px' }}>
+            Our sister concern SSC Automation designs, builds and commissions machine control panels
+            in its own factory, with the PLC program and HMI screens.
+          </p>
+          <div className="cap-grid" style={{ marginTop: '32px' }}>
+            <Link href="/solutions/panel-manufacturing/plc-panel" className="cap-card">
+              <h3>PLC control panels</h3>
+              <p>PLC, HMI, I/O and networking, built to your control architecture.</p>
+              <span className="sol-link">See PLC panels ›</span>
+            </Link>
+            <Link href="/solutions/panel-manufacturing/servo-panel" className="cap-card">
+              <h3>Servo and VFD panels</h3>
+              <p>Drives and servo amplifiers with the right protection, layout and cooling.</p>
+              <span className="sol-link">See servo panels ›</span>
+            </Link>
+            <Link href="/solutions/panel-manufacturing" className="cap-card">
+              <h3>All panels</h3>
+              <p>Every power and automation panel we build, from PCC and MCC to safety PLC.</p>
+              <span className="sol-link">See panel manufacturing ›</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <div className="sol-cta">
         <CadBackdrop variant="rung" grid={false} />

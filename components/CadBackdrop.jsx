@@ -461,6 +461,243 @@ function Contact() {
   );
 }
 
+
+/* ── Panel pages: one single-line / control diagram per panel type ──────── */
+const Contactor = ({ x, y, i = 0 }) => <P i={i} d={`M${x} ${y} V${y + 10} M${x - 8} ${y + 10} H${x + 8} M${x - 8} ${y + 18} H${x + 8} M${x} ${y + 18} V${y + 28}`} />;
+const Olr = ({ x, y, i = 0 }) => <P i={i} d={`M${x} ${y} l6 5 l-12 6 l12 6 l-12 6 l6 5`} />;
+
+/* PCC: transformer and DG incomers, ACBs, bus coupler, outgoing feeders */
+function Pcc() {
+  const xs = [900, 980, 1060, 1210, 1290, 1370];
+  const amps = ['630A', '400A', '250A', '630A', '400A', '250A'];
+  return (
+    <>
+      <P i={0} d="M960 16 V48" />
+      <Circle x={960} y={60} r={12} i={0} />
+      <Circle x={960} y={78} r={12} i={0} />
+      <P i={1} d="M960 90 V112" />
+      <T x={980} y={72}>TR-1 · 1000 kVA</T>
+      <Circle x={1290} y={66} r={18} i={0} />
+      <T x={1290} y={71} a="middle" c="ct ct-m">G</T>
+      <P i={1} d="M1290 84 V112" />
+      <T x={1316} y={70}>DG-1</T>
+      <Breaker x={960} y={112} i={1} />
+      <Breaker x={1290} y={112} i={1} />
+      <T x={980} y={128}>Q1 · ACB 1600A</T>
+      <T x={1310} y={128}>Q2 · ACB</T>
+      <P i={2} d="M960 136 V170 M1290 136 V170" />
+      <P i={2} c="cd cb" d="M880 170 H1112 M1158 170 H1390" />
+      <Box x={1112} y={160} w={46} h={20} i={3} />
+      <P i={3} d="M1112 160 L1158 180 M1158 160 L1112 180" />
+      <T x={1135} y={152} a="middle">BUS COUPLER</T>
+      {xs.map((x, n) => (
+        <g key={x}>
+          <P i={4 + n} d={`M${x} 170 V196`} />
+          <Mccb x={x} y={196} i={4 + n} />
+          <P i={4 + n} d={`M${x} 214 V266 M${x - 6} 256 L${x} 266 L${x + 6} 256`} />
+          <T x={x} y={288} a="middle">F{n + 1}</T>
+          <T x={x} y={302} a="middle">{amps[n]}</T>
+          <F i={n} d={`M${n < 3 ? 960 : 1290} 16 V170 H${x} V266`} />
+        </g>
+      ))}
+      <Dim x1={880} x2={1390} y={360} label="PCC · 415V 3Φ 50Hz · FORM 4b" i={6} />
+      <Mark x={860} y={420} /><Mark x={1410} y={30} />
+    </>
+  );
+}
+
+/* MCC: incomer, bus and four motor feeders (DOL, star-delta, VFD, soft starter) */
+function Mcc() {
+  const f = [
+    { x: 930, t: 'DOL', kw: '7.5 kW' },
+    { x: 1060, t: 'Y-Δ', kw: '30 kW' },
+    { x: 1190, t: 'VFD', kw: '22 kW' },
+    { x: 1320, t: 'SS', kw: '45 kW' },
+  ];
+  return (
+    <>
+      <P i={0} d="M1125 16 V52" />
+      <Breaker x={1125} y={52} i={1} />
+      <P i={1} d="M1125 76 V112" />
+      <T x={1145} y={34}>INCOMER · 415V</T>
+      <T x={1145} y={70}>Q0 · MCCB 630A</T>
+      <P i={2} c="cd cb" d="M880 112 H1390" />
+      <T x={880} y={102}>MCC-01 BUS</T>
+      {f.map((m, n) => (
+        <g key={m.t}>
+          <P i={3 + n} d={`M${m.x} 112 V136`} />
+          <Mccb x={m.x} y={136} i={3 + n} />
+          <P i={3 + n} d={`M${m.x} 154 V176`} />
+          {m.t === 'DOL' ? (
+            <>
+              <Contactor x={m.x} y={176} i={3 + n} />
+              <Olr x={m.x} y={204} i={3 + n} />
+              <P i={3 + n} d={`M${m.x} 232 V276`} />
+            </>
+          ) : (
+            <>
+              <Box x={m.x - 22} y={176} w={44} h={44} i={3 + n} />
+              <T x={m.x} y={202} a="middle">{m.t}</T>
+              <P i={3 + n} d={`M${m.x} 220 V276`} />
+            </>
+          )}
+          <Motor x={m.x} y={296} i={3 + n} />
+          <T x={m.x} y={338} a="middle">M{n + 1} · {m.t}</T>
+          <T x={m.x} y={352} a="middle">{m.kw}</T>
+          <F i={n} d={`M1125 16 V112 H${m.x} V276`} />
+        </g>
+      ))}
+      <Dim x1={880} x2={1390} y={400} label="MOTOR CONTROL CENTRE · 4 FEEDERS" i={7} />
+      <Mark x={860} y={30} /><Mark x={1410} y={430} />
+    </>
+  );
+}
+
+/* APFC: CT to the relay, capacitor steps with contactor and detuned reactor */
+function Apfc() {
+  const xs = [990, 1080, 1170, 1260, 1350];
+  const kvar = ['25', '25', '50', '50', '50'];
+  return (
+    <>
+      <P i={0} d="M920 16 V110" />
+      <Circle x={920} y={52} r={9} i={0} />
+      <T x={900} y={56} a="end">CT</T>
+      <P i={1} c="cd cdash" d="M929 52 H1250" />
+      <Box x={1250} y={28} w={140} h={50} i={1} />
+      <T x={1320} y={50} a="middle">APFC RELAY</T>
+      <T x={1320} y={66} a="middle">PF 0.99</T>
+      <P i={2} c="cd cb" d="M880 110 H1390" />
+      <T x={880} y={100}>APFC · 415V BUS</T>
+      {xs.map((x, n) => (
+        <g key={x}>
+          <P i={3 + n} d={`M${x} 110 V132`} />
+          <Mccb x={x} y={132} i={3 + n} />
+          <P i={3 + n} d={`M${x} 150 V166`} />
+          <Contactor x={x} y={166} i={3 + n} />
+          <P i={3 + n} d={`M${x} 194 V204 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V262`} />
+          <P i={3 + n} d={`M${x - 14} 262 H${x + 14} M${x - 14} 272 H${x + 14} M${x} 272 V288`} />
+          <Earth x={x} y={288} i={3 + n} />
+          <T x={x} y={340} a="middle">STEP {n + 1}</T>
+          <T x={x} y={354} a="middle">{kvar[n]} kVAr</T>
+          <F i={n} d={`M920 16 V110 H${x} V262`} />
+        </g>
+      ))}
+      <T x={1360} y={226}>7% REACTOR</T>
+      <Dim x1={960} x2={1380} y={400} label="200 kVAr · 5 STEPS" i={8} />
+      <Mark x={860} y={430} /><Mark x={1410} y={100} />
+    </>
+  );
+}
+
+/* ATS: mains and DG, interlocked breakers, controller, critical load bus */
+function Ats() {
+  return (
+    <>
+      <T x={980} y={30} a="middle">MAINS</T>
+      <P i={0} d="M980 40 V70" />
+      <Circle x={1280} y={52} r={18} i={0} />
+      <T x={1280} y={57} a="middle" c="ct ct-m">G</T>
+      <T x={1306} y={36}>DG</T>
+      <P i={0} d="M1280 70 V70" />
+      <Breaker x={980} y={70} i={1} />
+      <Breaker x={1280} y={70} i={1} />
+      <T x={998} y={86}>Q1</T>
+      <T x={1262} y={86} a="end">Q2</T>
+      <P i={2} c="cd cdash" d="M992 82 H1268" />
+      <T x={1130} y={76} a="middle">MECH + ELEC INTERLOCK</T>
+      <Box x={1080} y={120} w={100} h={50} i={3} />
+      <T x={1130} y={142} a="middle">ATS</T>
+      <T x={1130} y={158} a="middle">CONTROLLER</T>
+      <P i={3} c="cd cdash" d="M1080 145 H1000 V94 M1180 145 H1260 V94" />
+      <P i={4} d="M980 94 V220 M1280 94 V220" />
+      <P i={4} c="cd cb" d="M920 220 H1340" />
+      <T x={920} y={210}>CRITICAL LOAD BUS</T>
+      {[1000, 1130, 1260].map((x, n) => (
+        <g key={x}>
+          <P i={5 + n} d={`M${x} 220 V246`} />
+          <Mccb x={x} y={246} i={5 + n} />
+          <P i={5 + n} d={`M${x} 264 V316 M${x - 6} 306 L${x} 316 L${x + 6} 306`} />
+          <T x={x} y={338} a="middle">L{n + 1}</T>
+        </g>
+      ))}
+      <F i={0} d="M980 40 V220 H1260 V316" />
+      <F i={2} d="M1280 70 V220 H1000 V316" />
+      <Dim x1={920} x2={1340} y={390} label="AUTOMATIC TRANSFER · MAINS ⇄ DG" i={8} />
+      <Mark x={870} y={60} /><Mark x={1410} y={430} />
+    </>
+  );
+}
+
+/* DDC: controller reading sensors and driving the AHU damper, valve and fan */
+function Ddc() {
+  const ins = [
+    { y: 130, t: 'AI-1 · SUPPLY TEMP', s: 'T' },
+    { y: 210, t: 'AI-2 · DUCT PRESS', s: 'P' },
+    { y: 290, t: 'DI-1 · FILTER', s: 'Δ' },
+  ];
+  return (
+    <>
+      <P i={0} d="M1130 30 V150" />
+      <T x={1144} y={40}>BMS · BACnet</T>
+      <Box x={1060} y={150} w={140} h={120} i={1} />
+      <T x={1130} y={204} a="middle">DDC-01</T>
+      <T x={1130} y={222} a="middle">AHU CONTROL</T>
+      {ins.map((n, k) => (
+        <g key={n.t}>
+          <Circle x={900} y={n.y} r={13} i={2 + k} />
+          <T x={900} y={n.y + 5} a="middle" c="ct ct-m">{n.s}</T>
+          <P i={2 + k} d={`M913 ${n.y} H980 V${170 + k * 40} H1060`} />
+          <T x={920} y={n.y - 18}>{n.t}</T>
+          <F i={k} d={`M913 ${n.y} H980 V${170 + k * 40} H1060`} />
+        </g>
+      ))}
+      <P i={5} d="M1200 175 H1270 V110 H1300 M1200 210 H1300 M1200 245 H1270 V310 H1290" />
+      <Box x={1300} y={92} w={70} h={36} i={6} />
+      <T x={1335} y={115} a="middle">DAMPER</T>
+      <P i={6} d="M1300 198 L1324 222 V198 L1300 222 Z M1324 198 L1348 222 V198 L1324 222" />
+      <T x={1360} y={214}>CHW VALVE</T>
+      <Box x={1290} y={292} w={50} h={36} i={7} />
+      <T x={1315} y={315} a="middle">VFD</T>
+      <P i={7} d="M1340 310 H1356" />
+      <Motor x={1374} y={310} r={16} i={7} />
+      <T x={1315} y={352} a="middle">SUPPLY FAN</T>
+      <F i={3} d="M1200 210 H1300" />
+      <F i={4} d="M1200 245 H1270 V310 H1290" />
+      <Mark x={870} y={420} /><Mark x={1410} y={40} />
+    </>
+  );
+}
+
+/* Servo: motion controller over the servo network to three axes with feedback */
+function Servo() {
+  const ax = [{ x: 1080, a: 'X' }, { x: 1210, a: 'Y' }, { x: 1340, a: 'Z' }];
+  return (
+    <>
+      <Box x={890} y={60} w={140} h={60} i={0} />
+      <T x={960} y={86} a="middle">MOTION</T>
+      <T x={960} y={102} a="middle">CONTROLLER</T>
+      <P i={1} c="cd cdash" d="M960 120 V160 H1340" />
+      <T x={980} y={152}>SSCNET III/H · OPTICAL</T>
+      {ax.map((m, n) => (
+        <g key={m.a}>
+          <P i={2 + n} d={`M${m.x} 160 V190`} />
+          <Box x={m.x - 30} y={190} w={60} h={62} i={2 + n} />
+          <T x={m.x} y={218} a="middle">AMP</T>
+          <T x={m.x} y={234} a="middle">{m.a}-AXIS</T>
+          <P i={2 + n} d={`M${m.x} 252 V292`} />
+          <Circle x={m.x} y={314} r={22} i={2 + n} />
+          <T x={m.x} y={319} a="middle" c="ct ct-m">SM</T>
+          <P i={2 + n} c="cd cdash" d={`M${m.x + 22} 314 H${m.x + 44} V222 H${m.x + 30}`} />
+          <T x={m.x} y={364} a="middle">ENC FB</T>
+          <F i={n} d={`M960 120 V160 H${m.x} V292`} />
+        </g>
+      ))}
+      <Dim x1={1050} x2={1384} y={410} label="3-AXIS SERVO · SAFE TORQUE OFF" i={6} />
+      <Mark x={870} y={430} /><Mark x={1410} y={40} />
+    </>
+  );
+}
+
 const DIAGRAMS = {
   home: { el: Home, vb: '0 0 1440 620' },
   automation: { el: Automation, vb: '0 0 1440 460' },
@@ -474,6 +711,12 @@ const DIAGRAMS = {
   rung: { el: Rung, vb: '0 0 1440 400' },
   heritage: { el: Heritage, vb: '0 0 1440 460' },
   contact: { el: Contact, vb: '0 0 1440 460' },
+  pcc: { el: Pcc, vb: '0 0 1440 460' },
+  mcc: { el: Mcc, vb: '0 0 1440 460' },
+  apfc: { el: Apfc, vb: '0 0 1440 460' },
+  ats: { el: Ats, vb: '0 0 1440 460' },
+  ddc: { el: Ddc, vb: '0 0 1440 460' },
+  servo: { el: Servo, vb: '0 0 1440 460' },
   grid: { el: () => null, vb: '0 0 1440 460' },
 };
 

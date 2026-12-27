@@ -95,6 +95,19 @@ export default function PanelBuildersPage() {
         </div>
       </section>
 
+      {/* FINISHED PANELS */}
+      <section className="sol-section alt">
+        <div className="sol-wrap">
+          <div className="sec-label">Extra Capacity</div>
+          <h2 className="sec-title">Need a panel built for you?</h2>
+          <p className="sec-body" style={{ maxWidth: '720px' }}>
+            When your shop floor is full, or a project needs a panel you do not usually make, our
+            sister concern SSC Automation can build it to your drawing.
+          </p>
+          <Link href="/solutions/panel-manufacturing" className="sol-link">See panel manufacturing ›</Link>
+        </div>
+      </section>
+
       {/* CTA */}
       <div className="sol-cta">
         <CadBackdrop variant="rung" grid={false} />

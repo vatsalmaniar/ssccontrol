@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CadBackdrop from '@/components/CadBackdrop';
-import { ROUTES, quotePath } from '@/lib/routes';
+import { quotePath } from '@/lib/routes';
+import { whatsappHref } from './PmContact';
 
 export default function PmCta({ title = 'Planning a panel? Send us the drawing.', ask = 'Control panel' }) {
   return (
@@ -14,6 +15,7 @@ export default function PmCta({ title = 'Planning a panel? Send us the drawing.'
         </p>
         <div className="sol-cta-btns">
           <Link href={quotePath(ask)} className="btn-w">Share Your Panel Requirement</Link>
+          <a href={whatsappHref(ask)} className="btn-ghost" target="_blank" rel="noopener noreferrer">Send Your Drawing on WhatsApp</a>
           <a href="tel:+919313080866" className="btn-ghost">Call +91 93130 80866</a>
         </div>
       </div>

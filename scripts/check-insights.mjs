@@ -30,6 +30,8 @@ function knownRoutes() {
   for (const m of block.slice(0, block.indexOf('};')).matchAll(/^\s*([a-z0-9]+),/gm)) routes.add(`/partners/${m[1]}`);
   const products = fs.readFileSync(path.join(ROOT, 'data/products.js'), 'utf8');
   for (const m of products.matchAll(/^\s*['"]([a-z0-9-]+\/[a-z0-9-]+)['"]\s*:/gm)) routes.add(`/partners/${m[1]}`);
+  const panels = fs.readFileSync(path.join(ROOT, 'data/panels.js'), 'utf8');
+  for (const m of panels.matchAll(/^\s*slug: '([a-z0-9-]+)'/gm)) routes.add(`/solutions/panel-manufacturing/${m[1]}`);
   // Drafts aren't built in production, so only a draft may link to another draft.
   const drafts = new Set();
   for (const f of fs.readdirSync(DIR)) {

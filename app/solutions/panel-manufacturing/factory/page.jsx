@@ -9,13 +9,16 @@ import { ROUTES } from '@/lib/routes';
 import { PM_BASE } from '@/data/panels';
 import PanelNav from '../PanelNav';
 import PmCta from '../PmCta';
+import PmContact from '../PmContact';
+import PmFaq, { faqNode } from '../PmFaq';
+import { FACTORY_FAQ } from '@/data/panel-seo';
 
 const PATH = `${PM_BASE}/factory`;
 const DESC =
-  'The SSC Automation panel factory at Changodar, Ahmedabad: a 4,000 sq ft shop floor, in-house design and manufacturing, inspection before dispatch, and commissioning at site.';
+  'Visit the SSC Automation control panel factory at Moraiya, Ahmedabad: in-house design, wiring and testing, with inspection before dispatch.';
 
 export const metadata = withOg({
-  title: 'Panel Factory & Quality, SSC Automation',
+  title: 'Control Panel Factory in Ahmedabad',
   alternates: { canonical: PATH },
   description: DESC,
 });
@@ -36,6 +39,7 @@ const CHECKS = [
   'Functional testing of the control circuits',
   'Final inspection before dispatch, open to your team',
   'Drawings and documents handed over with the panel',
+  'A QR code on every panel that opens its drawings and warranty',
 ];
 
 const ld = graph(
@@ -44,6 +48,7 @@ const ld = graph(
     ['Panel Manufacturing', PM_BASE],
     ['Factory & Quality', PATH],
   ]),
+  faqNode(`https://www.ssccontrol.com${PATH}`, FACTORY_FAQ),
 );
 
 export default function FactoryPage() {
@@ -53,33 +58,30 @@ export default function FactoryPage() {
 
       <div className="sol-hero">
         <CadBackdrop variant="distribution" align="right" />
-        <div className="sol-hero-inner pm-hero">
-          <div>
-            <div className="breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
-              <span>/</span>
-              <Link href={PM_BASE}>Panel Manufacturing</Link>
-              <span>/</span>
-              <span>Factory &amp; Quality</span>
-            </div>
-            <div className="hero-tag">SSC Automation, Changodar</div>
-            <h1>Factory &amp; Quality</h1>
-            <p className="sol-hero-sub">
-              Every panel is designed, built and checked under one roof, at SSC Automation&apos;s
-              factory in Changodar, Ahmedabad.
-            </p>
-            <div className="pm-hero-btns">
-              <a className="btn-w" href="https://maps.app.goo.gl/QBRD7HaA5NRYQzKr7" target="_blank" rel="noopener noreferrer">Get Directions</a>
-              <a className="btn-ghost" href="tel:+919313080866">Call to Plan a Visit</a>
-            </div>
+        <div className="sol-hero-inner">
+          <div className="breadcrumb">
+            <Link href={ROUTES.home}>Home</Link>
+            <span>/</span>
+            <Link href={PM_BASE}>Panel Manufacturing</Link>
+            <span>/</span>
+            <span>Factory &amp; Quality</span>
           </div>
-          <div className="pm-hero-photo">
-            <img src="/panel-manufacturing/factory.webp" alt="Inside the SSC Automation factory at Changodar" fetchPriority="high" decoding="async" />
+          <div className="hero-tag">Panel Manufacturing</div>
+          <h1>Factory &amp; Quality</h1>
+          <p className="sol-hero-sub">
+            Every panel is designed, built and checked under one roof, at SSC Automation&apos;s
+            factory in Moraiya, Ahmedabad.
+          </p>
+          <div className="sol-hero-badges">
+            <span className="sol-badge">4,000 sq ft shop floor</span>
+            <span className="sol-badge">In-house design and manufacturing</span>
+            <span className="sol-badge">Visits welcome</span>
           </div>
         </div>
       </div>
 
       <PanelNav active="factory" />
+      <PmContact />
 
       <div className="pm-stats">
         <div className="pm-stat"><b>4,000 sq ft</b><span>Shop floor</span></div>
@@ -132,7 +134,7 @@ export default function FactoryPage() {
         <div className="sol-wrap pm-group">
           <figure className="pm-team">
             <img src="/panel-manufacturing/team.webp" alt="The SSC Automation team on the shop floor" loading="lazy" decoding="async" />
-            <figcaption>The SSC Automation team, Changodar factory</figcaption>
+            <figcaption>The SSC Automation team, Moraiya factory</figcaption>
           </figure>
           <div>
             <div className="sec-label">The Team</div>
@@ -149,23 +151,28 @@ export default function FactoryPage() {
 
       {/* VISIT */}
       <section className="sol-section alt">
-        <div className="sol-wrap">
-          <div className="pm-visit">
+        <div className="sol-wrap pm-group">
+          <figure className="pm-team">
+            <img src="/panel-manufacturing/factory.webp" alt="Inside the SSC Automation factory at Moraiya" loading="lazy" decoding="async" />
+          </figure>
+          <div className="pm-visit-copy">
             <div>
               <div className="sec-label">Visit the Factory</div>
               <h2 className="sec-title">See your panel being built</h2>
               <p className="sec-body">
-                SSC Automation Pvt Ltd, 17 &amp; 18, Block A, Pushkar Industrial &amp; Logistic Park,
-                Sarkhej-Bavla Road, Changodar, Ahmedabad, Gujarat 382210.
+                SSC Automation Pvt Ltd, Survey No. 421/P, Mahagujarat Industrial Estate,
+                Moraiya, Ahmedabad, Gujarat 382213.
               </p>
             </div>
             <div className="pm-factory-btns">
-              <a className="btn-w" href="https://maps.app.goo.gl/QBRD7HaA5NRYQzKr7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+              <a className="btn-w" href="https://www.google.com/maps/search/?api=1&query=Survey+No+421%2FP+Mahagujarat+Industrial+Estate+Moraiya+Ahmedabad+382213" target="_blank" rel="noopener noreferrer">Get Directions</a>
               <a className="btn-ghost" href="tel:+919313080866">Call to Plan a Visit</a>
             </div>
           </div>
         </div>
       </section>
+
+      <PmFaq items={FACTORY_FAQ} title="About the factory" />
 
       <PmCta />
     </main>
