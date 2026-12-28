@@ -84,16 +84,16 @@ export const PRODUCT_PAGES = {
     series: [
       {
         name: 'GOT2000 Series',
-        tag: 'Flagship HMI',
-        desc: 'The flagship GOT family, high-performance graphic operation terminals (GT27, GT25, GT23 and GT21 models) with vivid multi-touch displays, fast response and broad connectivity to PLCs, drives and networks.',
-        features: ['GT27 / GT25 / GT23 / GT21 models', 'Multi-touch, high-resolution displays', 'Direct PLC, drive & network connectivity'],
+        tag: 'Proven Range',
+        desc: 'Touch screens from 3.8 to 15 inch for most machines and plants. GT27 has two finger gestures, GT25 covers standard and wide screens, and GT21 is the compact model.',
+        features: ['GT27, GT25 and GT21 models', 'AC or 24 V DC supply', 'Handheld, open frame and rugged versions'],
         image: '/products/mitsubishi/hmi-got2000-series.webp',
       },
       {
         name: 'GOT3000 Series',
-        tag: 'Established',
-        desc: 'The established GOT3000 generation, connecting people, systems and IT infrastructure with refined, proven technology across a wide range of screen sizes.',
-        features: ['Wide range of screen sizes', 'Proven, reliable platform', 'Broad device compatibility'],
+        tag: 'Newest Range',
+        desc: 'The newest GOT generation. GT37 screens have two gigabit Ethernet ports, HDMI output, USB Type-C and a tag reader for operator login.',
+        features: ['GT37 models', 'Two gigabit Ethernet ports', 'HDMI output and USB Type-C'],
         image: '/products/mitsubishi/hmi-got3000-series.webp',
       },
       {
@@ -210,9 +210,9 @@ export const PRODUCT_PAGES = {
         "tag": "High-Performance",
         "desc": "The flagship high-performance vector inverter for the most demanding drive, positioning and torque-control applications.",
         "features": [
-          "Real sensorless vector",
-          "Position & torque control",
-          "Up to high horsepower"
+          "200 V and 400 V class",
+          "Crane, roll to roll, logistics and elevator versions",
+          "IP55 and separate converter types"
         ],
         "image": "/products/mitsubishi/cards/inverters.webp"
       },
@@ -221,9 +221,9 @@ export const PRODUCT_PAGES = {
         "tag": "Fan & Pump",
         "desc": "Optimised for fans, pumps and HVAC, with advanced energy-saving control and PID functions.",
         "features": [
-          "Energy-saving optimised",
+          "0.75 to 315 kW, 400 V class",
           "Built-in PID",
-          "Fan / pump focused"
+          "Light and super light duty ratings"
         ],
         "image": "/products/mitsubishi/inverter-fr-f800-series.webp"
       },
@@ -232,9 +232,9 @@ export const PRODUCT_PAGES = {
         "tag": "Compact High-Function",
         "desc": "A compact inverter packed with functions, including built-in safety, networking and predictive maintenance.",
         "features": [
-          "Built-in safety & networking",
-          "Predictive maintenance",
-          "Compact, high-function"
+          "Single and three phase supply",
+          "EtherNet/IP or PROFINET built in",
+          "SIL3 safety versions"
         ],
         "image": "/products/mitsubishi/inverter-fr-e800-series.webp"
       },
@@ -243,9 +243,9 @@ export const PRODUCT_PAGES = {
         "tag": "Compact Standard",
         "desc": "A compact, easy-to-use standard inverter for general machine and conveyor control.",
         "features": [
-          "Easy setup",
-          "Compact standard",
-          "Wide capacity range"
+          "Up to 7.5 kW",
+          "Single phase 200 V or three phase 400 V",
+          "RS-485 or Ethernet"
         ],
         "image": "/products/mitsubishi/inverter-fr-d800-series.webp"
       },

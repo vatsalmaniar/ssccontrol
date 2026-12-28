@@ -13,6 +13,9 @@ const contactor = {
 };
 const energy = { type: 'Energy Measuring Unit', choose: 'Model', compare: ['Accuracy, A, V and W', '3 phase 4 wire', 'Size (W x H x D), mm'] };
 
+const drive = { type: 'Inverter (VFD)', titleType: 'VFD', compare: ['Motor, normal duty', 'Output current', 'Size (W x H x D)', 'Weight'] };
+const hmi = { type: 'HMI', group: 'hmi', choose: 'Model', compareTitle: 'Compare GOT models', compare: ['Screen', 'Resolution', 'Supply', 'Panel cut-out (W x H)', 'Weight'] };
+
 export const MITSUBISHI_SERIES = {
   ST: { ...contactor, name: 'S-T', taxonomy: ['Low Voltage Switchgear', 'Magnetic Contactors', 'S-T'] },
   SN: { ...contactor, name: 'S-N', taxonomy: ['Low Voltage Switchgear', 'Magnetic Contactors', 'S-N'] },
@@ -64,4 +67,13 @@ export const MITSUBISHI_SERIES = {
   },
   EL: { ...energy, name: 'EcoMonitorLight', compareTitle: 'Compare EcoMonitorLight models', taxonomy: ['Energy Management', 'Energy Measuring Units', 'EcoMonitorLight'] },
   EP: { ...energy, name: 'EcoMonitorPlus', compareTitle: 'Compare EcoMonitorPlus base units', taxonomy: ['Energy Management', 'Energy Measuring Units', 'EcoMonitorPlus'] },
+  FRA800: { ...drive, name: 'FR-A800', compareTitle: 'Compare FR-A800 ratings', taxonomy: ['Drives', 'Inverters', 'FR-A800'] },
+  FRF800: { ...drive, name: 'FR-F800', compareTitle: 'Compare FR-F800 ratings', compare: ['Motor, light duty', ...drive.compare.slice(1)], taxonomy: ['Drives', 'Inverters', 'FR-F800'] },
+  FRE800: { ...drive, name: 'FR-E800', compareTitle: 'Compare FR-E800 ratings', taxonomy: ['Drives', 'Inverters', 'FR-E800'] },
+  FRD800: { ...drive, name: 'FR-D800', compareTitle: 'Compare FR-D800 ratings', taxonomy: ['Drives', 'Inverters', 'FR-D800'] },
+  GT37: { ...hmi, group: 'GT37', name: 'GOT3000 GT37', taxonomy: ['HMI', 'GOT3000', 'GT37'] },
+  GT27: { ...hmi, group: 'GT27', name: 'GOT2000 GT27', taxonomy: ['HMI', 'GOT2000', 'GT27'] },
+  GT25: { ...hmi, group: 'GT25', name: 'GOT2000 GT25', taxonomy: ['HMI', 'GOT2000', 'GT25'] },
+  GT21: { ...hmi, group: 'GT21', name: 'GOT2000 GT21', taxonomy: ['HMI', 'GOT2000', 'GT21'] },
+  GS21: { ...hmi, group: 'GS21', name: 'GOT SIMPLE GS21', taxonomy: ['HMI', 'GOT SIMPLE', 'GS21'] },
 };
