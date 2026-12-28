@@ -7,7 +7,7 @@ import { PRODUCT_PAGES } from '@/data/products';
 import { productFaqs, productGuides } from '@/data/product-faqs';
 
 const WA = (COMPANY.phoneHref || '').replace(/[^0-9]/g, '');
-const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+export const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 const CHECK = (
   <svg className="pd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -17,7 +17,7 @@ const CHECK = (
 
 // "Label: value" features become a comparison table. Columns are the labels most models share.
 const SPEC = /^([A-Z][^:]{1,22}): (.+)$/;
-function specTable(series) {
+export function specTable(series) {
   if (series.length < 2) return null;
   const rows = series.map((s) => ({
     name: s.name,
@@ -30,7 +30,7 @@ function specTable(series) {
 }
 
 // The next products of the same brand, wrapping round, so every page is linked from several others.
-function relatedProducts(product) {
+export function relatedProducts(product) {
   const all = Object.values(PRODUCT_PAGES).filter((p) => p.brandSlug === product.brandSlug);
   const i = all.findIndex((p) => p.slug === product.slug);
   return [...all.slice(i + 1), ...all.slice(0, i)].slice(0, 6);

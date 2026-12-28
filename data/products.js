@@ -573,21 +573,32 @@ export const PRODUCT_PAGES = {
     "title": "Air Circuit",
     "titleEm": "Breakers (ACB)",
     "tagline": "Main incomer and distribution protection up to 6300 A.",
-    "intro": "Mitsubishi Electric's AE-SW (Super AE) air circuit breakers provide reliable main-incomer and distribution protection up to 6300 A, with advanced electronic trip and metering. SSC Control supplies the full ACB range with genuine products and support.",
+    "intro": "AE-SW air circuit breakers protect the main incomer and the largest feeders, from 630 to 6300 A. Every breaker has an electronic trip unit with LSIG protection. SSC Control supplies the range with accessories, and helps you set the protection.",
     "heroImage": "/products/mitsubishi/cards/acb.webp",
-    "seriesLabel": "ACB Lineup",
+    "seriesLabel": "AE-SW Lineup",
     "seriesTitle": "Air Circuit Breakers",
     "series": [
       {
-        "name": "AE-SW (Super AE) Series",
-        "tag": "Up to 6300 A",
-        "desc": "Air circuit breakers with electronic trip units, accurate metering and communication for main and distribution protection.",
+        "name": "AE-SW",
+        "tag": "630 to 6300 A",
+        "desc": "Draw-out air circuit breakers for main and distribution panels, with manual or electrical operation.",
         "features": [
-          "Electronic trip & metering",
-          "Up to 6300 A",
-          "Draw-out & fixed types"
+          "Rated current: 630 to 6300 A",
+          "Poles: 3 and 4",
+          "Icu at 500 V: 65, 85 or 130 kA",
+          "Trip unit: Electronic, LSIG"
         ],
-        "image": "/products/mitsubishi/cards/acb.webp"
+        "image": "/products/mitsubishi/models/ae-sw.webp"
+      },
+      {
+        "name": "ACB accessories",
+        "tag": "For AE-SW",
+        "desc": "Shunt trips, closing coils, undervoltage controllers, interlocks and communication units for AE-SW breakers.",
+        "features": [
+          "Electrical: Trips, coils and motor charging",
+          "Mechanical: Interlocks, locks, counter",
+          "Data: MODBUS RTU, display unit"
+        ]
       }
     ],
     "highlights": [
@@ -619,43 +630,55 @@ export const PRODUCT_PAGES = {
     "title": "Moulded Case",
     "titleEm": "Breakers (MCCB)",
     "tagline": "Feeder and motor protection with high breaking capacity.",
-    "intro": "Mitsubishi Electric's NF series no-fuse / moulded case circuit breakers (MCCB) deliver feeder and motor-circuit protection across a wide current range, in both fixed thermal-magnetic and adjustable electronic trip types. SSC Control supplies the full NF range with genuine products and support.",
+    "intro": "NF series moulded case circuit breakers protect feeders and equipment from 3 to 1600 A. Choose by the fault level first, then by the trip unit: fixed, adjustable or electronic. SSC Control supplies the range and helps you match it to the cable and the load.",
     "heroImage": "/products/mitsubishi/cards/mccb.webp",
     "seriesLabel": "NF Lineup",
     "seriesTitle": "Fixed & Adjustable MCCBs",
     "series": [
       {
-        "name": "NF-CV Series",
-        "tag": "Fixed / Economy",
-        "desc": "Economical fixed thermal-magnetic MCCBs for general feeder and circuit protection.",
+        "name": "NF-C Series",
+        "tag": "Economy",
+        "desc": "Compact breakers for panels with a lower fault level. NF125-CV covers 50 to 125 A.",
         "features": [
-          "Fixed thermal-magnetic",
-          "Economical",
-          "General feeder protection"
+          "Models: NF125-CV",
+          "Current: 50 to 125 A",
+          "Icu at 415 V: 10 kA",
+          "Trip unit: Fixed"
         ],
-        "image": "/products/mitsubishi/cards/mccb.webp"
+        "image": "/products/mitsubishi/models/nf125-sv-3p.webp"
       },
       {
-        "name": "NF-SV Series",
-        "tag": "Fixed / Standard",
-        "desc": "Standard fixed-type MCCBs with higher breaking capacity for demanding distribution circuits.",
+        "name": "NF-S Series",
+        "tag": "Standard",
+        "desc": "The main range, from small feeders to 1600 A incomers. Includes NF-SV, NF-SGV, NF-SEV and NF-SEW models.",
         "features": [
-          "Higher breaking capacity",
-          "Fixed type",
-          "Wide current range"
+          "Models: NF125 to NF1600",
+          "Current: 16 to 1600 A",
+          "Icu at 415 V: 30 to 85 kA",
+          "Trip unit: Fixed, adjustable, electronic"
         ],
-        "image": "/products/mitsubishi/cards/mccb.webp"
+        "image": "/products/mitsubishi/models/nf400-3p.webp"
       },
       {
-        "name": "NF-SEW Series",
-        "tag": "Adjustable / Electronic",
-        "desc": "Electronic-trip MCCBs with adjustable settings and metering for precise, flexible protection.",
+        "name": "NF-H Series",
+        "tag": "High performance",
+        "desc": "Higher breaking capacity in the same frame size as the standard range. Includes NF-HV, NF-HGV, NF-HEV and NF-HEW models.",
         "features": [
-          "Adjustable electronic trip",
-          "Metering & communication",
-          "Precise coordination"
+          "Models: NF63 to NF630",
+          "Current: 3 to 630 A",
+          "Icu at 415 V: 10 to 70 kA",
+          "Trip unit: Fixed, adjustable, electronic"
         ],
-        "image": "/products/mitsubishi/cards/mccb.webp"
+        "image": "/products/mitsubishi/models/nf125-hgv-3p.webp"
+      },
+      {
+        "name": "MCCB accessories",
+        "tag": "For NF breakers",
+        "desc": "Shunt trips, auxiliary and alarm switches, rotary handles, spreaders and interlocks for NF breakers.",
+        "features": [
+          "Internal: Shunt trip, AX, AL, UVT",
+          "External: Handles, spreaders, interlocks"
+        ]
       }
     ],
     "highlights": [
@@ -683,47 +706,66 @@ export const PRODUCT_PAGES = {
     "brandSlug": "mitsubishi",
     "slug": "mcb",
     "category": "Miniature Circuit Breakers (MCB)",
-    "label": "MCB, BH-D Series",
+    "label": "MCB, BHW-T10 and BH-D",
     "title": "Miniature Circuit",
     "titleEm": "Breakers (MCB)",
     "tagline": "Final-circuit protection in compact DIN-rail devices.",
-    "intro": "Mitsubishi Electric's BH-D series miniature circuit breakers (MCB) protect final distribution and control circuits, available across B, C and D tripping characteristics to suit different load types. SSC Control supplies the full MCB range with genuine products and support.",
+    "intro": "BHW-T10 miniature circuit breakers protect final distribution and control circuits from 0.5 to 63 A, with 10 kA breaking capacity. KBW-T isolators and ready distribution boards complete the panel. SSC Control supplies the range and helps you choose the curve.",
     "heroImage": "/products/mitsubishi/cards/mcb.webp",
-    "seriesLabel": "BH-D Lineup",
-    "seriesTitle": "MCBs by Tripping Curve",
+    "seriesLabel": "DIN Rail Lineup",
+    "seriesTitle": "MCBs, Isolators and Distribution Boards",
     "series": [
       {
         "name": "B Type",
         "tag": "B Curve",
-        "desc": "B-curve MCBs (3,5x In) for resistive and long cable-run circuits such as lighting and heating.",
+        "desc": "B curve breakers trip instantly between 3 and 5 times rated current. For heaters, sockets and long cable runs.",
         "features": [
-          "B curve (3,5x In)",
-          "Lighting & heating",
-          "DIN-rail mount"
+          "Model: BHW-T10",
+          "Current: 6 to 63 A",
+          "Poles: 1 to 4",
+          "Breaking: 10 kA"
         ],
-        "image": "/products/mitsubishi/cards/mcb.webp"
+        "image": "/products/mitsubishi/models/bhw-t10-1p.webp"
       },
       {
         "name": "C Type",
         "tag": "C Curve",
-        "desc": "C-curve MCBs (5,10x In) for general-purpose circuits with moderate inrush, the most common choice.",
+        "desc": "C curve breakers trip instantly between 5 and 10 times rated current. The usual choice where a load draws a surge at switch on.",
         "features": [
-          "C curve (5,10x In)",
-          "General-purpose",
-          "Most common"
+          "Model: BHW-T10",
+          "Current: 0.5 to 63 A",
+          "Poles: 1 to 4",
+          "Breaking: 10 kA"
         ],
-        "image": "/products/mitsubishi/cards/mcb.webp"
+        "image": "/products/mitsubishi/models/bhw-t10-3p.webp"
       },
       {
         "name": "D Type",
         "tag": "D Curve",
-        "desc": "D-curve MCBs (10,20x In) for high-inrush loads such as motors and transformers.",
+        "desc": "D curve breakers from the BH-D range, for loads with a high surge such as transformers. Ask us for the model.",
         "features": [
-          "D curve (10,20x In)",
-          "High-inrush loads",
-          "Motors & transformers"
+          "Curve: 10 to 20 times rated current"
+        ]
+      },
+      {
+        "name": "KBW-T Isolators",
+        "tag": "Isolator",
+        "desc": "Isolators for the incoming side of a distribution board, without overload protection.",
+        "features": [
+          "Current: 25 to 125 A",
+          "Poles: 2 to 4",
+          "Category: AC-22A"
         ],
-        "image": "/products/mitsubishi/cards/mcb.webp"
+        "image": "/products/mitsubishi/models/kbw-t.webp"
+      },
+      {
+        "name": "Distribution Boards",
+        "tag": "MEIDB",
+        "desc": "SPN, TPN, vertical TPN, per phase isolation, phase selector and flexi boards for DIN rail devices.",
+        "features": [
+          "Types: SPN, TPN, VTPN, PPI, flexi",
+          "Doors: Double door, or IP43 flexi"
+        ]
       }
     ],
     "highlights": [
@@ -751,25 +793,54 @@ export const PRODUCT_PAGES = {
     "brandSlug": "mitsubishi",
     "slug": "rccb",
     "category": "Residual Current Circuit Breakers",
-    "label": "RCCB / ELCB, NV Series",
+    "label": "RCCB, BVW-T and NV Series",
     "title": "Residual Current",
     "titleEm": "Breakers (RCCB)",
     "tagline": "Earth-leakage protection for people and equipment.",
-    "intro": "Mitsubishi Electric's NV series earth-leakage circuit breakers (RCCB / ELCB) protect personnel and equipment against earth faults and leakage currents, with selectable sensitivity. SSC Control supplies the full NV range with genuine products and support.",
+    "intro": "Earth leakage protection for people and equipment: BVW-T residual current circuit breakers for final circuits, NV breakers with overcurrent protection, and relays with a separate CBCT for larger feeders. SSC Control helps you choose the sensitivity.",
     "heroImage": "/products/mitsubishi/cards/rccb.webp",
-    "seriesLabel": "NV Lineup",
-    "seriesTitle": "Earth-Leakage Breakers",
+    "seriesLabel": "Earth Leakage Lineup",
+    "seriesTitle": "RCCBs and Earth Leakage Relays",
     "series": [
       {
+        "name": "BVW-T",
+        "tag": "RCCB",
+        "desc": "DIN rail residual current circuit breakers for final circuits. Use with an MCB for overload and short circuit.",
+        "features": [
+          "Current: 16 to 100 A",
+          "Poles: 2 and 4",
+          "Sensitivity: 30, 100, 300 mA",
+          "Type: AC"
+        ],
+        "image": "/products/mitsubishi/models/bvw-t-2p.webp"
+      },
+      {
         "name": "NV-C / NV-S Series",
-        "tag": "Earth Leakage",
-        "desc": "NV series ELCB / RCCB with combined overcurrent and earth-leakage protection and selectable trip sensitivity.",
+        "tag": "Earth Leakage Breaker",
+        "desc": "NV series breakers combine overcurrent and earth leakage protection in one moulded case body.",
         "features": [
           "Overcurrent + earth leakage",
-          "30 / 100 / 500 mA",
           "Test button"
         ],
         "image": "/products/mitsubishi/cards/rccb.webp"
+      },
+      {
+        "name": "Earth fault relays",
+        "tag": "EF0580, EF1080",
+        "desc": "Earth fault relays with a core balance CT, for feeders protected by an MCCB or ACB.",
+        "features": [
+          "Setting: 5 to 80% or 10 to 80%",
+          "CBCT: 40 to 300 mm, or rectangular"
+        ]
+      },
+      {
+        "name": "Earth leakage relays",
+        "tag": "EL3030, EL3003",
+        "desc": "Earth leakage relays with a core balance CT, with or without a display.",
+        "features": [
+          "Setting: 30 mA to 30 A, or 30 mA to 3 A",
+          "CBCT: 40 to 300 mm"
+        ]
       }
     ],
     "highlights": [
@@ -801,32 +872,43 @@ export const PRODUCT_PAGES = {
     "title": "Magnetic Contactors",
     "titleEm": "& Starters",
     "tagline": "Reliable motor switching and starting.",
-    "intro": "Mitsubishi Electric's S-T and S-N series magnetic contactors and starters provide reliable switching and control for motors and loads across a wide current range. SSC Control supplies the full contactor and starter range with genuine products and support.",
+    "intro": "S-T and S-N contactors switch motors from 4 to 220 kW at 415 V, with AC or DC coils. SR-T relays handle interlocks and signals. SSC Control supplies the range with matching overload relays, and helps you select a complete starter.",
     "heroImage": "/products/mitsubishi/cards/contactors.webp",
     "seriesLabel": "Contactor Lineup",
     "seriesTitle": "Contactors & Starters",
     "series": [
       {
         "name": "S-T Series",
-        "tag": "Compact",
-        "desc": "Compact magnetic contactors for general motor and load switching, with a wide accessory range.",
+        "tag": "9 to 105 A",
+        "desc": "Compact contactors for most motor circuits, up to 55 kW. SD-T models have a DC coil.",
         "features": [
-          "Compact design",
-          "Wide accessory range",
-          "General switching"
+          "AC-3: 9 to 105 A at 380 to 440 V",
+          "Motor: 4 to 55 kW",
+          "Coil: 24 to 550 V AC, 12 to 220 V DC"
         ],
-        "image": "/products/mitsubishi/cards/contactors.webp"
+        "image": "/products/mitsubishi/models/s-t10.webp"
       },
       {
         "name": "S-N Series",
-        "tag": "Standard / Larger",
-        "desc": "Standard S-N series contactors for higher currents and heavy-duty motor switching.",
+        "tag": "120 to 400 A",
+        "desc": "Larger contactors for motors from 60 to 220 kW. SD-N models have a DC coil.",
         "features": [
-          "Higher current ratings",
-          "Heavy-duty switching",
-          "Proven reliability"
+          "AC-3: 120 to 400 A at 380 to 440 V",
+          "Motor: 60 to 220 kW",
+          "Coil: 24 to 550 V AC, 12 to 220 V DC"
         ],
-        "image": "/products/mitsubishi/contactor-s-n400.webp"
+        "image": "/products/mitsubishi/models/s-n400.webp"
+      },
+      {
+        "name": "SR-T Series",
+        "tag": "Contactor relay",
+        "desc": "Control relays with 5 or 9 contacts for interlocks and signals. SRD-T models have a DC coil.",
+        "features": [
+          "Contacts: 5 or 9",
+          "AC-15: 3 A at 240 V",
+          "Coil: 24 to 550 V AC, 12 to 220 V DC"
+        ],
+        "image": "/products/mitsubishi/models/sr-t5.webp"
       }
     ],
     "highlights": [
@@ -854,25 +936,47 @@ export const PRODUCT_PAGES = {
     "brandSlug": "mitsubishi",
     "slug": "overload-relay",
     "category": "Overload Relays",
-    "label": "Overload Relays, TH-T Series",
+    "label": "Overload Relays, TH and ET-N",
     "title": "Thermal Overload",
     "titleEm": "Relays",
     "tagline": "Dependable motor overload protection.",
-    "intro": "Mitsubishi Electric's TH-T series thermal overload relays provide reliable motor overload protection and combine directly with S-T and S-N magnetic contactors to form complete starters. SSC Control supplies the full overload-relay range with genuine products and support.",
+    "intro": "An overload relay protects the motor, while the contactor only switches it. TH relays cover 0.1 to 400 A and fit directly on S-T and S-N contactors. ET-N adds reverse phase protection and a selectable trip time.",
     "heroImage": "/products/mitsubishi/cards/overload-relays.webp",
-    "seriesLabel": "TH-T Lineup",
+    "seriesLabel": "Overload Relay Lineup",
     "seriesTitle": "Thermal Overload Relays",
     "series": [
       {
         "name": "TH-T Series",
-        "tag": "Motor Protection",
-        "desc": "Thermal overload relays with adjustable trip current, mounting directly to matching S-T and S-N contactors.",
+        "tag": "0.1 to 100 A",
+        "desc": "Thermal overload relays for S-T contactors, with overload and open phase protection.",
         "features": [
-          "Adjustable trip current",
-          "Direct contactor mount",
-          "Reliable motor protection"
+          "Setting: 0.1 to 100 A",
+          "Fits: S-T10 to S-T100",
+          "Contacts: 1 NO + 1 NC"
         ],
-        "image": "/products/mitsubishi/cards/overload-relays.webp"
+        "image": "/products/mitsubishi/models/th-t25.webp"
+      },
+      {
+        "name": "TH-N Series",
+        "tag": "43 to 400 A",
+        "desc": "Thermal overload relays for the larger S-N contactors.",
+        "features": [
+          "Setting: 43 to 400 A",
+          "Fits: S-N125 to S-N400",
+          "Contacts: 1 NO + 1 NC"
+        ],
+        "image": "/products/mitsubishi/models/th-n120.webp"
+      },
+      {
+        "name": "ET-N Series",
+        "tag": "0.25 to 360 A",
+        "desc": "Electronic relays for overload, open phase and reverse phase, with a trip time of 3 to 30 seconds.",
+        "features": [
+          "Setting: 0.25 to 360 A",
+          "Supply: 200 to 240 V AC",
+          "Contacts: 1 NO + 1 NC"
+        ],
+        "image": "/products/mitsubishi/models/et-n.webp"
       }
     ],
     "highlights": [
@@ -900,36 +1004,55 @@ export const PRODUCT_PAGES = {
     "brandSlug": "mitsubishi",
     "slug": "energy-meters",
     "category": "Energy Meters & Measuring Units",
-    "label": "Energy Measuring, EcoMonitor",
+    "label": "Energy Meters, EcoMonitor and ME96",
     "title": "Energy Meters",
     "titleEm": "& Measuring Units",
     "tagline": "Power, energy and demand visibility for smarter operations.",
-    "intro": "Mitsubishi Electric's EcoMonitor (EMU4) energy measuring units deliver accurate power, energy and demand monitoring to enable energy management and ISO 50001 visibility. SSC Control supplies the full EcoMonitor range with genuine products and support.",
+    "intro": "Measure power, energy and power quality at the machine, the feeder or the incomer. EcoMonitor units clip around running cables, and ME96SS meters fit the panel door. All send their values over MODBUS RTU. SSC Control helps you choose the model and the CTs.",
     "heroImage": "/products/mitsubishi/cards/energy-meters.webp",
-    "seriesLabel": "EcoMonitor Lineup",
+    "seriesLabel": "Energy Meter Lineup",
     "seriesTitle": "Energy Measuring Units",
     "series": [
       {
         "name": "EcoMonitorPlus",
-        "tag": "Advanced",
-        "desc": "Advanced multi-circuit energy measuring units for detailed power, energy, demand and power-quality monitoring.",
+        "tag": "DIN rail, expandable",
+        "desc": "Base units that grow with extension units, for several circuits in one panel. EMU4-LG1-MB monitors insulation.",
         "features": [
-          "Multi-circuit measurement",
-          "Power quality",
-          "Communication ready"
+          "Size: 37.5 x 90 x 92.9 mm",
+          "Accuracy: ±1.0%",
+          "Data: MODBUS RTU"
         ],
-        "image": "/products/mitsubishi/cards/energy-meters.webp"
+        "image": "/products/mitsubishi/models/emu4-plus.webp"
       },
       {
         "name": "EcoMonitorLight",
-        "tag": "Compact",
-        "desc": "Compact, cost-effective energy measuring units for essential power and energy monitoring per circuit.",
+        "tag": "DIN rail, with display",
+        "desc": "One unit for one machine or feeder, with the values on a built-in screen.",
         "features": [
-          "Compact & economical",
-          "Essential measurement",
-          "DIN-rail mount"
+          "Size: 75 x 90 x 75 mm",
+          "Accuracy: ±1.0% or ±0.5%",
+          "Data: MODBUS RTU"
         ],
-        "image": "/products/mitsubishi/energy-meters-ecomonitorlight.webp"
+        "image": "/products/mitsubishi/models/emu4-light.webp"
+      },
+      {
+        "name": "ME96SS",
+        "tag": "Panel meter",
+        "desc": "96 x 96 mm multifunction meters for the panel door, with harmonics and built-in logging.",
+        "features": [
+          "Size: 96 x 96 x 90 mm",
+          "Accuracy: ±0.1% or ±0.2%",
+          "Data: MODBUS RTU"
+        ],
+        "image": "/products/mitsubishi/models/me96ss.webp"
+      },
+      {
+        "name": "Panel meters",
+        "tag": "MFM and EMM",
+        "desc": "Multifunction panel meters with an LED or LCD display and MODBUS RTU.",
+        "features": [
+          "Models: MFM-LED96-MB, MFM-LCD96-MB, EMMS796EA-MB"
+        ]
       }
     ],
     "highlights": [
@@ -2366,7 +2489,7 @@ export const PRODUCT_PAGES = {
     "titleEm": "Wall Mount Enclosures",
     "tagline": "Single and double door steel enclosures up to IP66.",
     "intro": "nVent Hoffman is a global leader in enclosures and protection for electrical infrastructure. SSC Control, nVent Hoffman's No.1 channel partner since 2006, supplies the full range with genuine products, warranty and complete project support across Gujarat and India.",
-    "heroImage": "/products/nvent/ms-wall-mount-mas-single-door.webp",
+    "heroImage": "/products/nvent/parts/mas.webp",
     "seriesLabel": "Wall Mount Lineup",
     "seriesTitle": "Mild Steel Wall Mount Series",
     "series": [
@@ -2379,9 +2502,9 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035 structured powder coat",
           "Rating: IP66 / Type 4, 12 / IK10",
           "Door: single, concealed hinges, 130 degree opening",
-          "Sizes: 300x250x155 up to 1000x600x400 mm"
+          "Sizes: 200x200x155 up to 1400x800x400 mm"
         ],
-        "image": "/products/nvent/ms-wall-mount-mas-single-door.webp"
+        "image": "/products/nvent/parts/mas.webp"
       },
       {
         "name": "MAD Double Door",
@@ -2392,9 +2515,9 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035 structured powder coat",
           "Rating: IP55 / Type 12 / IK10",
           "Door: double",
-          "Sizes: 800x1000x210 up to 1200x1200x400 mm"
+          "Sizes: 800 to 1400 mm high, 1000 to 1200 mm wide"
         ],
-        "image": "/products/nvent/ms-wall-mount-mad-double-door.webp"
+        "image": "/products/nvent/parts/mad.webp"
       }
     ],
     "highlights": [
@@ -2440,7 +2563,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: single door, combinable and bayable",
-          "Sizes: 1800 to 2200 mm H, 600 to 1000 mm W, 400 to 800 mm D"
+          "Sizes: 1600 to 2200 mm H, 600 to 1000 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
@@ -2453,7 +2576,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: double door, combinable and bayable",
-          "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W"
+          "Sizes: 1600 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       },
@@ -2466,7 +2589,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: single door, modular and combinable",
-          "Sizes: 1800 to 2000 mm H, 400 to 1200 mm W, 400 to 800 mm D"
+          "Sizes: 1800 to 2200 mm H, 600 to 800 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
@@ -2479,7 +2602,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: double door, modular and combinable",
-          "Sizes: 1800 to 2000 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
+          "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       },
@@ -2492,7 +2615,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: single door, four hinges, modular and combinable",
-          "Sizes: 1800 to 2000 mm H, 400 to 1200 mm W, 400 to 800 mm D"
+          "Sizes: 1800 to 2200 mm H, 600 to 800 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
       },
@@ -2505,7 +2628,7 @@ export const PRODUCT_PAGES = {
           "Finish: RAL 7035",
           "Rating: IP55 / Type 12",
           "Type: double door, three hinges, modular and combinable",
-          "Sizes: 1800 to 2000 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
+          "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
         "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
       }
@@ -2553,9 +2676,9 @@ export const PRODUCT_PAGES = {
           "Rating: IP66 / Type 4X / IK10",
           "Door: single, 130 degree opening, concealed SS hinges",
           "Mount: wall",
-          "Sizes: 300x300 up to 1200x1000 mm, depth 150 to 300 mm"
+          "Sizes: 180x240x150 up to 1400x800x400 mm"
         ],
-        "image": "/products/nvent/ss-wall-mount-asr-single-door.webp"
+        "image": "/products/nvent/parts/asr.webp"
       },
       {
         "name": "ADR Double Door",
@@ -2614,7 +2737,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP66 / Type 4X / IK10",
           "Door: single, concealed SS hinges, multi-point locking",
           "Mount: floor, compact one-piece",
-          "Sizes: 1400x600 up to 2000x800 mm, depth 300 to 500 mm"
+          "Sizes: 1400x600 up to 2000x1000 mm, depth 300 to 500 mm"
         ],
         "image": "/products/nvent/ss-floor-standing-ekss-single-door.webp"
       },
@@ -2627,7 +2750,7 @@ export const PRODUCT_PAGES = {
           "Rating: IP55 / Type 12 / IK10",
           "Door: double, three-point espagnolette locking",
           "Mount: floor, compact one-piece",
-          "Sizes: 1400x1000 up to 2000x1200 mm, depth 400 to 500 mm"
+          "Sizes: 1200x1200 up to 2000x1600 mm, depth 400 to 500 mm"
         ],
         "image": "/products/nvent/ss-floor-standing-ekds-double-door.webp"
       },
@@ -2700,9 +2823,9 @@ export const PRODUCT_PAGES = {
           "Material: 1.2 mm mild steel, light gray powder coat",
           "Rating: IP66 / Type 4, 12 / IK08, cUL Listed",
           "Mounting: wall, plain sides for glands and knockouts",
-          "Sizes: 150x150x80 up to 400x400x120 mm and above"
+          "Sizes: 150x150x80 up to 400x800x120 mm"
         ],
-        "image": "/products/nvent/junction-boxes-stb-steel-terminal-box.webp"
+        "image": "/products/nvent/parts/stb.webp"
       },
       {
         "name": "SSTB Stainless Terminal Box",
@@ -2712,7 +2835,7 @@ export const PRODUCT_PAGES = {
           "Material: AISI 304L (1 mm body, 1.5 mm cover), 316L on request",
           "Rating: IP66 / Type 4X, 12 / IK08",
           "Mounting: wall, brushed finish, M8 earth studs",
-          "Sizes: 150x150x80 up to 400x400x120 mm and above"
+          "Sizes: 150x150x80 up to 400x800x120 mm"
         ],
         "image": "/products/nvent/junction-boxes-sstb-stainless-terminal-box.webp"
       }
@@ -2760,7 +2883,7 @@ export const PRODUCT_PAGES = {
           "Material: 1.5 mm mild steel body, 2.5 mm galvanised mounting plate",
           "Finish: RAL 7035",
           "Rating: IP66 single door, IP55 double door",
-          "Sizes: 985 mm high, 400 mm deep, widths 800 to 1600 mm"
+          "Sizes: 985 mm high, 400 mm deep, widths 600 to 1600 mm"
         ],
         "image": "/products/nvent/desk-panels-mpg.webp"
       },

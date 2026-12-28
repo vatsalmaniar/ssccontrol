@@ -1,0 +1,124 @@
+// Pages for individual part numbers: /partners/<brand>/<part number>/.
+//
+// The address uses only the brand and the maker's part number. It never contains a category
+// or series, so those can be renamed or moved without breaking a link. `page` and `series`
+// below only decide where a part is listed.
+//
+// The JSON files are reviewed exports: values come from the maker's datasheets and price book.
+// Never add prices, discounts, stock or customer data. A part without verified values is left out.
+import nventItems from './nvent.json';
+import nventCodes from './nvent-codes.json';
+import { NVENT_SERIES } from './nvent-series';
+import mitsubishiItems from './mitsubishi.json';
+import mitsubishiCodes from './mitsubishi-codes.json';
+import { MITSUBISHI_SERIES } from './mitsubishi-series';
+import { NVENT_ACCESSORIES, NVENT_ACCESSORY_SERIES } from './nvent-accessories';
+import { PRODUCT_PAGES } from '@/data/products';
+
+const SOURCES = [
+  { brandSlug: 'nvent', items: [...nventItems, ...NVENT_ACCESSORIES], series: { ...NVENT_SERIES, ...NVENT_ACCESSORY_SERIES } },
+  { brandSlug: 'mitsubishi', items: mitsubishiItems, series: MITSUBISHI_SERIES },
+];
+
+export const ITEMS = SOURCES.flatMap(({ brandSlug, items, series }) =>
+  items.map((i) => ({ ...i, brandSlug, range: series[i.series] })));
+
+export const itemPath = (i) => `/partners/${i.brandSlug}/${i.slug}`;
+export const itemSize = (i) => (i.h ? `${i.h} x ${i.w} x ${i.d} mm` : '');
+
+const BY_KEY = new Map();
+for (const i of ITEMS) {
+  const key = `${i.brandSlug}/${i.slug}`;
+  // A clash or a missing parent page would publish the wrong page, so stop the build.
+  if (BY_KEY.has(key) || PRODUCT_PAGES[key]) throw new Error(`Duplicate product address: ${key}`);
+  if (!i.range || !PRODUCT_PAGES[`${i.brandSlug}/${i.page}`]) throw new Error(`No range or series page for ${key}`);
+  BY_KEY.set(key, i);
+}
+
+export const getItem = (brand, slug) => BY_KEY.get(`${brand}/${slug}`);
+// A shared page covers one product with several part codes (coil, contacts, poles), listed in item.codes.
+export const itemCodes = (i) => (i.codes ? i.codes.rows.map((r) => r[0]) : [i.mpn]);
+const BY_MPN = new Map(ITEMS.map((i) => [`${i.brandSlug}/${i.mpn}`, i]));
+const BY_CODE = new Map(ITEMS.flatMap((i) => itemCodes(i).map((c) => [`${i.brandSlug}/${c}`, `${itemPath(i)}/${i.codes ? '#part-codes' : ''}`])));
+export const itemByMpn = (brand, mpn) => BY_MPN.get(`${brand}/${mpn}`);
+export const itemType = (i) => i.type || i.range.type;
+
+// Every part number the maker lists for a series page: [part number, description, height, width, depth, page address].
+// Only parts with verified ratings have a page of their own; the rest are listed by size.
+const CODES = { nvent: nventCodes, mitsubishi: mitsubishiCodes };
+export const codesOnPage = (brand, page) => (CODES[brand]?.[page] || []).map((f) => ({
+  id: f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  name: f.name,
+  rows: f.rows.map((r) => {
+    const href = BY_CODE.get(`${brand}/${r[0]}`);
+    return href ? [r[0], r[1], r[2] || 0, r[3] || 0, r[4] || 0, href] : r;
+  }),
+}));
+for (const i of ITEMS) {
+  // A page that its series page does not link to would be hard to find, so stop the build.
+  const listed = new Set(CODES[i.brandSlug][i.page]?.flatMap((f) => f.rows.map((r) => r[0])));
+  const missing = itemCodes(i).find((c) => !listed.has(c));
+  if (missing) throw new Error(`${missing} is not on its series list`);
+}
+
+// Models that are compared with each other, in catalogue order.
+const groupOf = (i) => i.range.group || i.series;
+const inGroup = (item) => ITEMS.filter((o) => o.brandSlug === item.brandSlug && o.page === item.page && groupOf(o) === groupOf(item));
+
+// A part with `options` (rating, poles, curve) has a page per rating. The closest match to a part is the one
+// that shares most options with it, then the one nearest in current.
+const closest = (item, list) => {
+  const same = (o) => o.options.filter(([, v], n) => v === item.options[n]?.[1]).length;
+  return [...list].sort((a, b) => same(b) - same(a) || Math.abs(a.amps - item.amps) - Math.abs(b.amps - item.amps))[0];
+};
+const splitBy = (list, key) => {
+  const groups = new Map();
+  for (const o of list) groups.set(key(o), [...(groups.get(key(o)) || []), o]);
+  return [...groups.values()];
+};
+
+// The choices beside the photo: for each option, every value and the part it leads to.
+export function itemChoices(item) {
+  if (!item.options) return [];
+  const family = ITEMS.filter((o) => o.brandSlug === item.brandSlug && o.family === item.family);
+  return item.options.map(([label, on], n) => ({
+    label,
+    values: splitBy(family, (o) => o.options[n][1]).map((list) => (list.includes(item) ? item : closest(item, list)))
+      .sort((a, b) => (n ? 0 : a.amps - b.amps)).map((o) => ({ value: o.options[n][1], on: o.options[n][1] === on, item: o })),
+  })).filter((c) => c.values.length > 1);
+}
+
+// The comparison table: other models at the nearest rating, or other ratings of the same type.
+export function itemModels(item) {
+  if (!item.range.compare) return [];
+  if (!item.options) return inGroup(item);
+  if (item.range.compareBy === 'model') return splitBy(inGroup(item), (o) => o.model).map((list) => (list.includes(item) ? item : closest(item, list)));
+  return ITEMS.filter((o) => o.brandSlug === item.brandSlug && o.family === item.family && o.options.slice(1).every(([, v], n) => v === item.options[n + 1][1]))
+    .sort((a, b) => a.amps - b.amps);
+}
+
+// Other products on the same series page that are not in the comparison table, one for each model.
+export function itemSiblings(item) {
+  const list = ITEMS.filter((i) => !i.h && i.brandSlug === item.brandSlug && i.page === item.page && i.slug !== item.slug);
+  if (!item.options) return list.filter((i) => !item.range.compare || groupOf(i) !== groupOf(item));
+  const shown = new Set(itemModels(item).map((i) => i.model));
+  return splitBy(list.filter((i) => !shown.has(i.model)), (i) => i.model).map((l) => closest(item, l));
+}
+
+// Other sizes in the same range, closest first (by height, width and depth).
+export function nearbyItems(item, n = 6) {
+  if (!item.h) return [];
+  const gap = (o) => Math.abs(o.h - item.h) + Math.abs(o.w - item.w) + Math.abs(o.d - item.d);
+  return ITEMS.filter((o) => o.series === item.series && o.brandSlug === item.brandSlug && o.slug !== item.slug)
+    .sort((a, b) => gap(a) - gap(b)).slice(0, n)
+    .sort((a, b) => a.h - b.h || a.w - b.w || a.d - b.d);
+}
+
+// Heat a closed enclosure gives off through its walls: k x area x temperature difference.
+// Same method and k values as the Panel AC tool; the back face is against the wall.
+export function wallHeat(item, rise = 10) {
+  if (!item.h || !item.range.k) return null;
+  const [h, w, d] = [item.h, item.w, item.d].map((v) => v / 1000);
+  const area = 2 * h * d + 2 * w * d + h * w;
+  return { area, watts: Math.round(item.range.k * area * rise), rise };
+}

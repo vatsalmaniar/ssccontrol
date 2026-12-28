@@ -3,9 +3,13 @@ import { notFound } from 'next/navigation';
 import { getBrand } from '@/data/brands';
 import { PRODUCT_PAGES, getProductPage } from '@/data/products';
 import ProductDetail from '@/components/ProductDetail';
+import SeriesDetail from '@/components/SeriesDetail';
 import JsonLd from '@/components/JsonLd';
 import { graph, breadcrumbNode, webPageNode } from '@/lib/schema';
 import { productFaqs } from '@/data/product-faqs';
+import ItemDetail from '@/components/ItemDetail';
+import { ITEMS, getItem, itemPath, codesOnPage } from '@/data/items';
+import { itemNode, itemTitle, itemDescription } from '@/lib/items';
 
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
@@ -26,13 +30,54 @@ function metaDescription(base, names, max = 155) {
 }
 
 export function generateStaticParams() {
-  return Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug }));
+  return [
+    ...Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug })),
+    ...ITEMS.map((i) => ({ brand: i.brandSlug, product: i.slug })),
+  ];
+}
+
+function itemMetadata(item, brand) {
+  const title = itemTitle(item, brand);
+  const description = itemDescription(item, brand);
+  const url = itemPath(item);
+  return withOg({
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'website', siteName: 'SSC Control Pvt Ltd' },
+    twitter: { card: 'summary_large_image', title, description },
+  }, { ownImage: true });
+}
+
+function ItemPage({ item, brand }) {
+  const parent = getProductPage(item.brandSlug, item.page);
+  const path = itemPath(item);
+  const description = itemDescription(item, brand);
+  const ld = graph(
+    breadcrumbNode([
+      ['Home', '/'],
+      ['Partners', '/partners'],
+      [brand.name, `/partners/${brand.slug}`],
+      [parent.category, `/partners/${brand.slug}/${item.page}`],
+      [item.mpn, path],
+    ]),
+    webPageNode({ type: 'ItemPage', path, name: itemTitle(item, brand), description, extra: { mainEntity: { '@id': `${BASE}${path}/#product` } } }),
+    itemNode(item, brand, description),
+  );
+  return (
+    <>
+      <JsonLd data={ld} />
+      <ItemDetail item={item} brand={brand} />
+    </>
+  );
 }
 
 export async function generateMetadata(props) {
   const params = await props.params;
   const product = getProductPage(params.brand, params.product);
   const brand = getBrand(params.brand);
+  const item = getItem(params.brand, params.product);
+  if (item && brand) return itemMetadata(item, brand);
   if (!product || !brand) return {};
   // Search results show about 60 characters of title (with " | SSC Control") and 155 of description.
   const base = `${brand.name} ${product.category}`;
@@ -62,6 +107,8 @@ export default async function Page(props) {
   const params = await props.params;
   const product = getProductPage(params.brand, params.product);
   const brand = getBrand(params.brand);
+  const item = getItem(params.brand, params.product);
+  if (item && brand) return <ItemPage item={item} brand={brand} />;
   if (!product || !brand) notFound();
 
   const url = `${BASE}/partners/${params.brand}/${params.product}/`;
@@ -111,7 +158,9 @@ export default async function Page(props) {
   return (
     <>
       <JsonLd data={ld} />
-      <ProductDetail product={product} brand={brand} />
+      {codesOnPage(params.brand, params.product).length
+        ? <SeriesDetail product={product} brand={brand} />
+        : <ProductDetail product={product} brand={brand} />}
     </>
   );
 }
