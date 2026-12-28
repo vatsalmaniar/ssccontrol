@@ -2,15 +2,16 @@
 title: 'How to Use a Ratchet Crimping Tool, and Why Crimps Fail'
 metaTitle: 'How to Use a Ratchet Crimping Tool (and Fix Bad Crimps)'
 date: 2026-12-26
+updated: 2026-12-28
 category: Technical Guides
 author: Jay
 authorRole: Engineer
 excerpt: 'Use a ratchet crimping tool the right way, step by step, and find out why crimps pull out, crack or overheat, with a fix for each cause.'
 cover: /insights/how-to-use-ratchet-crimping-tool/ratchet-crimp-steps.svg
-coverAlt: 'Four steps to a ratchet crimp: match the die to the connector type and cross section, strip to the barrel length with all strands inside, press until the ratchet releases by itself, then check by eye and with a pull test.'
+coverAlt: 'Four steps to a ratchet crimp: match the die to the connector type and cross section, strip to the right length with all strands inside, press until the ratchet releases by itself, then check by eye and with a pull test.'
 coverCaption: 'The ratchet only releases at full press, so every crimp gets the same force.'
 summary:
-  - 'Match the die to the connector type and cross section, strip to the barrel length, press until the ratchet releases by itself, then check the crimp.'
+  - 'Match the die to the connector type and cross section, strip to the right length, press until the ratchet releases by itself, then check the crimp.'
   - 'The ratchet locks the handles until the crimp is complete, so the tool cannot be opened halfway and every crimp gets the same force.'
   - 'Most failed crimps come from the wrong die or size, the wrong strip length, or strands left outside the barrel, not from the tool.'
   - 'Never crimp the same connector twice. If a crimp is wrong, cut it off and start again.'
@@ -43,7 +44,7 @@ related:
     href: /partners/klauke/cable-cutters
 ---
 
-To use a ratchet crimping tool, pick the die that matches the connector type and cross section, strip the wire to the length of the barrel, seat the connector in the matching die position and squeeze until the ratchet releases by itself. Then check the crimp by eye and with a firm pull.
+To use a ratchet crimping tool, pick the die that matches the connector type and cross section, strip the wire to the right length for the barrel, seat the connector in the matching die position and squeeze until the ratchet releases by itself. Then check the crimp by eye and with a firm pull.
 
 When a crimp fails, the tool is rarely the cause. It is almost always the wrong die or size, the wrong strip length, or strands left outside the barrel. This guide walks through each step, then lists the failures we see most often in panels and how to fix them.
 
@@ -67,9 +68,11 @@ Each connector needs its own crimp profile. The profile is the shape the die pre
 | Ferrules (end sleeves), 0.5 to 50 mm² | Square | AE507 dies, K507WF, K30/3, K32 TWIST-it |
 | Insulated terminals and connectors, 0.5 to 16 mm² | Oval | IS50 dies (IS504, IS505, IS5072, IS5071) |
 | Tubular copper lugs, 0.75 to 10 mm² | Indent | R501, R502 |
-| Tubular copper lugs, 6 to 25 mm² | Hexagon | R504, R505 |
+| Tubular copper lugs on stranded (class 2) cable, 6 to 25 mm² | Hexagon | R504, R505 |
 | DIN 46235 compression lugs, 6 to 25 mm² | Hexagon | D504, D505 |
 | Non-insulated receptacles, 0.25 to 6 mm² | Receptacle profile | CR50 dies |
+
+On a standard tubular lug, use a hexagon die only with stranded (class 2) cable. Flexible cable, which is common in panels, needs an indent crimp or a DIN 46235 lug. Our guide on [which crimping die to use](/insights/which-crimping-die-to-use/) explains why and lists the die for each size.
 
 The Series 50 dies fit the K50 hand tool. The AE dies also fit the K507 and K507WF. See the full list on our [Klauke crimping dies page](/partners/klauke/crimping-dies).
 
@@ -79,12 +82,13 @@ The Series 50 dies fit the K50 hand tool. The AE dies also fit the K507 and K507
 
 Use a cable cutter, not side cutters. Side cutters crush the end, and a flattened conductor will not go fully into the barrel. For fine-stranded copper, use a cutter made for it, such as the Klauke K102, which cuts class 5 and 6 conductors up to 20 mm diameter.
 
-### 2. Strip to the barrel length
+### 2. Strip to the right length
 
-Strip exactly the length of the metal barrel or sleeve:
+The right length depends on the connector:
 
 - **Ferrules:** the strands should end flush with the end of the metal sleeve, and the insulation should reach the plastic collar.
-- **Lugs and terminals:** the conductor should fill the barrel without the insulation going inside it.
+- **Cable lugs:** strip about 10% more than the depth of the barrel. The barrel gets longer as it is pressed, so the extra length keeps it full of copper.
+- **Insulated terminals:** the conductor should fill the metal barrel without the insulation going inside it.
 
 Use a stripper that does not nick the strands. Self-adjusting strippers such as the Klauke K43/2 set themselves to the insulation, which helps when you strip many different sizes.
 
@@ -124,7 +128,7 @@ Look at it, then pull on the wire. The next section shows what to look for.
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| Wire pulls out of the crimp | Die position too large, ferrule or lug too big for the conductor, or strip too short | Use the die position marked with the connector size. Match the connector to the conductor. Strip to the barrel length |
+| Wire pulls out of the crimp | Die position too large, ferrule or lug too big for the conductor, or strip too short | Use the die position marked with the connector size. Match the connector to the conductor. Strip to the right length (step 2) |
 | Bare strands stick out of the ferrule | Strip too long | Cut and strip again to the sleeve length |
 | Insulation trapped in the barrel | Strip too short | Cut and strip again |
 | Barrel cracked or insulation split | Die too small, or the wrong profile (for example a lug die on an insulated terminal) | Use the profile made for that connector |
