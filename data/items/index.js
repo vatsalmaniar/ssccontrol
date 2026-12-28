@@ -97,12 +97,22 @@ export function itemModels(item) {
     .sort((a, b) => a.amps - b.amps);
 }
 
-// Other products on the same series page that are not in the comparison table, one for each model.
+// A short list of other products on the same series page: the closest match from each other model or range.
+// The full list is on the series page, which every part links to.
+const MAX_SIBLINGS = 6;
+const size1 = (i) => parseFloat(i.compare?.[0]) || 0;
+const alike = (item, o) => (o.compare || []).filter((v) => item.compare?.includes(v)).length;
+const nearest = (item, list) => [...list].sort((a, b) => Math.abs(size1(a) - size1(item)) - Math.abs(size1(b) - size1(item)) || alike(item, b) - alike(item, a))[0];
 export function itemSiblings(item) {
   const list = ITEMS.filter((i) => !i.h && i.brandSlug === item.brandSlug && i.page === item.page && i.slug !== item.slug);
-  if (!item.options) return list.filter((i) => !item.range.compare || groupOf(i) !== groupOf(item));
+  if (!item.options) {
+    if (!item.range.compare) return list.slice(0, MAX_SIBLINGS);
+    return splitBy(list.filter((i) => groupOf(i) !== groupOf(item)), (i) => i.series).map((l) => nearest(item, l)).slice(0, MAX_SIBLINGS);
+  }
   const shown = new Set(itemModels(item).map((i) => i.model));
-  return splitBy(list.filter((i) => !shown.has(i.model)), (i) => i.model).map((l) => closest(item, l));
+  const all = splitBy(list.filter((i) => !shown.has(i.model)), (i) => i.model).map((l) => closest(item, l));
+  const best = [...all].sort((a, b) => Math.abs(a.amps - item.amps) - Math.abs(b.amps - item.amps)).slice(0, MAX_SIBLINGS);
+  return all.filter((i) => best.includes(i));
 }
 
 // Other sizes in the same range, closest first (by height, width and depth).

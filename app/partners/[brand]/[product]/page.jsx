@@ -46,7 +46,7 @@ function itemMetadata(item, brand) {
     alternates: { canonical: url },
     openGraph: { title, description, url, type: 'website', siteName: 'SSC Control Pvt Ltd' },
     twitter: { card: 'summary_large_image', title, description },
-  }, { ownImage: true });
+  }, { image: `/partners/${brand.slug}/opengraph-image/` });
 }
 
 function ItemPage({ item, brand }) {
@@ -98,7 +98,7 @@ export async function generateMetadata(props) {
       `${brand.name} ${product.category} Baroda`,
       `${brand.name} ${product.category} Gujarat`,
     ],
-  }, { ownImage: true });
+  }, { image: `${url}/share.png` });
 }
 
 const BASE = 'https://www.ssccontrol.com';

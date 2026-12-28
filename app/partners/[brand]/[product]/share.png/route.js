@@ -1,33 +1,27 @@
 import { ImageResponse } from 'next/og';
 import { getBrand } from '@/data/brands';
 import { PRODUCT_PAGES, getProductPage } from '@/data/products';
-import { ITEMS, getItem, itemSize, itemType } from '@/data/items';
 
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
-export const alt = 'SSC Control — Authorised Channel Partner';
+// Share image for the category pages. Part number pages use their brand's image instead: one image for
+// each of them would add hundreds of megabytes to every deployment.
+const size = { width: 1200, height: 630 };
 
+export const dynamic = 'force-static';
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [
-    ...Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug })),
-    ...ITEMS.map((i) => ({ brand: i.brandSlug, product: i.slug })),
-  ];
+  return Object.values(PRODUCT_PAGES).map((p) => ({ brand: p.brandSlug, product: p.slug }));
 }
 
-export default async function Image(props) {
+export async function GET(_request, props) {
   const params = await props.params;
   const product = getProductPage(params.brand, params.product);
   const b = getBrand(params.brand);
   const brandName = b?.name || 'SSC Control';
-  const item = getItem(params.brand, params.product);
-  const category = item?.mpn || product?.category || 'Industrial Products';
+  const category = product?.category || 'Industrial Products';
   const accent = b?.accent || '#4d9be6';
-  const series = item
-    ? [itemType(item), itemSize(item)].filter(Boolean).join(' · ')
-    : product?.series?.map((s) => s.name).join(' · ') || '';
+  const series = product?.series?.map((s) => s.name).join(' · ') || '';
   const seriesShort = series.length > 80 ? series.slice(0, 77) + '…' : series;
 
   return new ImageResponse(
