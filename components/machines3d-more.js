@@ -4,10 +4,10 @@
 import { openCabinet, hmiOnArm } from './machines3d';
 import { timeline, mover, conveyor, robotArm, polar } from './machine-motion';
 
-const row = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+export const row = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 // materials and small helpers every machine uses
-function kit(THREE, h) {
+export function kit(THREE, h) {
   const { std, add, boxMesh, cyl, scene, tag } = h;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const put = (m, x, y, z) => { m.position.set(x, y, z); add(m); return m; };

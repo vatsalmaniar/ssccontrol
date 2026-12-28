@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import PartsGuide from './PartsGuide';
+import MachinePicker from './MachinePicker';
 import dynamic from 'next/dynamic';
 import './panel-explorer.css';
 import { OPEN_SPECS, doorPoint } from './panel-specs';
@@ -732,8 +733,9 @@ export default function PanelExplorer({ set = 'panels' }) {
 
   return (
     <div className="pe">
+      {set === 'machines' ? <MachinePicker items={ALL} selected={panelKey} onSelect={switchPanel} /> : (
       <div className="pe-tabs">
-      <div className="pe-switch" role="tablist" aria-label={set === 'machines' ? 'Machine' : 'Panel type'}>
+      <div className="pe-switch" role="tablist" aria-label="Panel type">
         {Object.entries(ALL).filter(([, v]) => !v.hidden).map(([k, v]) => (
           <button key={k} type="button" role="tab" aria-selected={panelKey === k}
             className={`pe-switch-btn${panelKey === k ? ' active' : ''}`} onClick={(e) => { switchPanel(k); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }}>
@@ -742,6 +744,7 @@ export default function PanelExplorer({ set = 'panels' }) {
         ))}
       </div>
       </div>
+      )}
 
       <div className="pe-layout">
       <div ref={stageRef} className={`pe-stage${show3d ? ' is-3d' : use3d ? ' is-loading' : ''}`}>

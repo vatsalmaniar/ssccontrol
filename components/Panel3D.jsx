@@ -6,9 +6,10 @@ import { OPEN_SPECS } from './panel-specs';
 import { buildImm, buildExtrusion, buildPharma, buildRmc, buildEv, buildElevator } from './machines3d';
 import { mix } from './machine-motion';
 import { buildPress, buildPallet, buildTextile, buildFurnace, buildCrane } from './machines3d-more';
+import { buildCnc } from './machines3d-cnc';
 
 const MACHINE_BUILDERS = { imm: buildImm, extrusion: buildExtrusion, pharma: buildPharma, rmc: buildRmc, ev: buildEv, elevator: buildElevator,
-  press: buildPress, pallet: buildPallet, textile: buildTextile, furnace: buildFurnace, crane: buildCrane };
+  cnc: buildCnc, press: buildPress, pallet: buildPallet, textile: buildTextile, furnace: buildFurnace, crane: buildCrane };
 
 // Real-time 3D panels (three.js; loaded only on this page, only when the panel
 // scrolls into view). kind="control": an open double-door PLC panel. kind="power":
@@ -36,6 +37,7 @@ const MODELS = {
   rmc: { atlas: null, floorY: 622, azimuth: 0.5, polar: 0.22, turn: 0.7, zoom: 0.34 },
   ev: { atlas: null, floorY: 622, azimuth: 0.2, polar: 0.2, turn: 0.7, zoom: 0.36 },
   elevator: { atlas: null, floorY: 622, azimuth: 0.36, polar: 0.14, turn: 0.6, zoom: 0.32 },
+  cnc: { atlas: null, floorY: 622, azimuth: 0.22, polar: 0.16, turn: 0.7, zoom: 0.34 },
   press: { atlas: null, floorY: 622, azimuth: 0.42, polar: 0.2, turn: 0.7, zoom: 0.36 },
   pallet: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.3, turn: 0.7, zoom: 0.34 },
   textile: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.46, turn: 0.7, zoom: 0.34 },
@@ -935,6 +937,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
       const onVis = () => { if (!document.hidden) { dirty = true; loop(); } };
       document.addEventListener('visibilitychange', onVis);
 
+      let compiling = Promise.resolve();
       cleanup = () => {
         if (snapRef) snapRef.current = null;
         cancelAnimationFrame(raf);
@@ -944,13 +947,16 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         canvas.removeEventListener('pointerdown', onDown);
         canvas.removeEventListener('pointerup', onUp);
         controls.dispose();
-        scene.traverse((o) => { o.geometry?.dispose?.(); [].concat(o.material || []).forEach((m) => { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); }); });
-        scene.background?.dispose(); env.dispose(); contact.dispose(); outline.dispose(); ao?.dispose();
-        renderer.dispose();
+        // leaving while the materials are still being compiled: let that finish before releasing them
+        compiling.finally(() => {
+          scene.traverse((o) => { o.geometry?.dispose?.(); [].concat(o.material || []).forEach((m) => { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); }); });
+          scene.background?.dispose(); env.dispose(); contact.dispose(); outline.dispose(); ao?.dispose();
+          renderer.dispose();
+        });
       };
 
       // compile the materials before the first frame, off the main thread where the browser can
-      try { if (ao) renderer.setRenderTarget(ao.target); const done = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); await Promise.race([done, new Promise((r) => { setTimeout(r, 1500); })]); } catch { renderer.setRenderTarget(null); }
+      try { if (ao) renderer.setRenderTarget(ao.target); compiling = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); await Promise.race([compiling, new Promise((r) => { setTimeout(r, 1500); })]); } catch { renderer.setRenderTarget(null); }
       built = true;
       if (!disposed) loop();
     })();
