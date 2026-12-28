@@ -1,6 +1,6 @@
 ---
 title: "Mitsubishi VFD Fault Codes (E.OC1, E.OV2, E.THM and More): Causes and Fixes"
-metaTitle: 'Mitsubishi Inverter Fault Codes: E.OC, E.OV, E.THM Fixes'
+metaTitle: 'Mitsubishi VFD Fault Codes: E.OC, E.OV, E.THM'
 date: 2026-12-26
 category: Technical Guides
 author: Ashish

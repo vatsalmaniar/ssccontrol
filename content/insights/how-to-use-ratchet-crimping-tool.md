@@ -1,6 +1,6 @@
 ---
 title: 'How to Use a Ratchet Crimping Tool, and Why Crimps Fail'
-metaTitle: 'How to Use a Ratchet Crimping Tool (and Fix Bad Crimps)'
+metaTitle: 'How to Use a Ratchet Crimping Tool Correctly'
 date: 2026-12-26
 updated: 2026-12-28
 category: Technical Guides

@@ -826,7 +826,7 @@ export const PRODUCT_PAGES = {
           "Heavy-duty switching",
           "Proven reliability"
         ],
-        "image": "https://cdn.kyklo.co/assets/W1siZiIsIjIwMjYvMDUvMjgvMDkvNTAvMTUvMTM4OWRmYmQtYjVmMS00Y2Y2LWI2ZTMtMzA3MGQ3NDZlNGNiL1NOMTUwLmpwZyJdXQ?sha=acfcd0ea18b512bc"
+        "image": "/products/mitsubishi/contactor-s-n400.webp"
       }
     ],
     "highlights": [

@@ -1,6 +1,6 @@
 ---
 title: 'Tube Extrusion Line Automation: A 400 m/min Winder with Automatic Spool Transfer'
-metaTitle: 'Extrusion Line Automation: 400 m/min Automatic Winder'
+metaTitle: 'Extrusion Line Automation: 400 m/min Winder'
 date: 2026-12-27
 category: Project Stories
 author: SSC Control

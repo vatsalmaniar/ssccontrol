@@ -122,7 +122,7 @@ export const PANELS = [
     options: ['Mains to DG and DG to DG transfer', 'Breaker-based or switch-based transfer', 'Adjustable transfer and return delays', 'Interlocks against parallel connection', 'Indication and alarms'],
     uses: ['Hospitals', 'Data and control rooms', 'Hotels and commercial complexes', 'Process plants with critical loads'],
     specs: 'lt',
-    related: ['pcc-panel', 'apfc-panel', 'mcc-panel'],
+    related: ['pcc-panel', 'apfc-panel', 'ddc-panel'],
   },
   {
     slug: 'ddc-panel',
@@ -190,7 +190,7 @@ export const PANELS = [
     options: ['Single or multi-drive panels', 'Bypass starter', 'Panel AC or forced-air cooling', 'PLC or SCADA control', 'Harmonic filters'],
     uses: ['Pumps and fans', 'Conveyors', 'Extruders and process motors', 'Cooling towers', 'Cranes and hoists'],
     specs: 'auto',
-    related: ['plc-panel', 'mcc-panel', 'starter-panel'],
+    related: ['plc-panel', 'mcc-panel', 'ddc-panel'],
   },
   {
     slug: 'servo-panel',

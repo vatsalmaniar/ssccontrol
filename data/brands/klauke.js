@@ -41,7 +41,7 @@ const klauke = {
       color: '#104090',
       label: 'Insulated Terminals',
       name: 'Heat Shrink Terminals',
-      image: 'https://www.buerklin.com/en/images/993/8899612344350/500x500/insulated-ring-cable-lug-4-0-6-0-mm-awg-12-to-10-6-5-mm-m6-yellow-6506.webp',
+      image: '/products/klauke/card-insulated-ring-terminal.webp',
       desc: 'Heat shrink insulated cable lugs, ring terminals, fork terminals and butt connectors for weatherproof terminations.',
       tags: ['Heat Shrink', 'Weatherproof', 'Ring / Fork', 'Butt Connectors'],
     },

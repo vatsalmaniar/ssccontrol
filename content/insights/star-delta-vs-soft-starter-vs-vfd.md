@@ -42,6 +42,8 @@ related:
     href: /partners/mitsubishi/inverter
   - label: 'Guide: VFD Sizing'
     href: /insights/vfd-sizing-guide
+  - label: 'Guide: Why an Overload Relay Keeps Tripping'
+    href: /insights/overload-relay-keeps-tripping
 ---
 
 Use a VFD if the motor speed must change or the load starts at full torque. Use a soft starter if the motor runs at one speed but needs a smooth start or stop. Use star-delta only if the motor starts with a light load and nothing suffers from a jolt at changeover.

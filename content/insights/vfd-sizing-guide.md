@@ -37,6 +37,8 @@ related:
     href: /partners/mitsubishi/inverter
   - label: Panel AC Sizing Calculator
     href: /tools/panel-ac
+  - label: 'Guide: Mitsubishi VFD Fault Codes'
+    href: /insights/mitsubishi-vfd-fault-codes
 ---
 
 The quickest way to choose a VFD (variable frequency drive, also called an inverter) is to match its kW rating to the motor's kW. For a simple fan or pump that often works. For anything with a heavy load, frequent starts, or an unusual motor, it is how drives end up tripping on overcurrent within the first week.

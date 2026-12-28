@@ -1,6 +1,6 @@
 ---
 title: 'Which Crimping Die Should You Use? Indent, Hexagon, Square or Oval'
-metaTitle: 'Which Crimping Die to Use? Indent, Hex, Square or Oval'
+metaTitle: 'Which Crimping Die? Indent, Hex, Square or Oval'
 date: 2026-12-28
 category: Technical Guides
 author: Jaypal Jadeja
