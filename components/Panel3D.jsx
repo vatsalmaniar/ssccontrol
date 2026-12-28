@@ -7,9 +7,11 @@ import { buildImm, buildExtrusion, buildPharma, buildRmc, buildEv, buildElevator
 import { mix } from './machine-motion';
 import { buildPress, buildPallet, buildTextile, buildFurnace, buildCrane } from './machines3d-more';
 import { buildCnc } from './machines3d-cnc';
+import { buildChiller } from './machines3d-chiller';
+import { buildScada } from './panels3d-scada';
 
 const MACHINE_BUILDERS = { imm: buildImm, extrusion: buildExtrusion, pharma: buildPharma, rmc: buildRmc, ev: buildEv, elevator: buildElevator,
-  cnc: buildCnc, press: buildPress, pallet: buildPallet, textile: buildTextile, furnace: buildFurnace, crane: buildCrane };
+  scada: buildScada, cnc: buildCnc, press: buildPress, pallet: buildPallet, textile: buildTextile, furnace: buildFurnace, chiller: buildChiller, crane: buildCrane };
 
 // Real-time 3D panels (three.js; loaded only on this page, only when the panel
 // scrolls into view). kind="control": an open double-door PLC panel. kind="power":
@@ -31,6 +33,7 @@ const MODELS = {
   water: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
   ats: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
   safety: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
+  scada: { atlas: null, floorY: 622, azimuth: 0.1, polar: 0.24, turn: 0.6, zoom: 0.34 },
   apfc: { atlas: null, floorY: 622, azimuth: -0.08, polar: 0.1, turn: 0.5, zoom: 0.42 },
   extrusion: { atlas: null, floorY: 622, azimuth: 0.52, polar: 0.26, turn: 0.7, zoom: 0.34 },
   pharma: { atlas: null, floorY: 622, azimuth: 0.46, polar: 0.26, turn: 0.7, zoom: 0.34 },
@@ -38,6 +41,7 @@ const MODELS = {
   ev: { atlas: null, floorY: 622, azimuth: 0.2, polar: 0.2, turn: 0.7, zoom: 0.36 },
   elevator: { atlas: null, floorY: 622, azimuth: 0.36, polar: 0.14, turn: 0.6, zoom: 0.32 },
   cnc: { atlas: null, floorY: 622, azimuth: 0.22, polar: 0.16, turn: 0.7, zoom: 0.34 },
+  chiller: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.34, turn: 0.7, zoom: 0.34 },
   press: { atlas: null, floorY: 622, azimuth: 0.42, polar: 0.2, turn: 0.7, zoom: 0.36 },
   pallet: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.3, turn: 0.7, zoom: 0.34 },
   textile: { atlas: null, floorY: 622, azimuth: 0.3, polar: 0.46, turn: 0.7, zoom: 0.34 },
@@ -81,8 +85,8 @@ const CONTROL_PARTS = [
 const FRONT_Z = 2.6;
 const SECTIONS = [[380, 500], [500, 540], [540, 660], [660, 700], [700, 820]];
 const MCC_MODULES = [
-  ...[[384, 112], [504, 32], [544, 112], [664, 32], [704, 112]].map(([x, w]) => ({ r: [x, 70, w, 46], id: 'p-encl' })),
-  { r: [384, 120, 112, 462] },
+  ...[[384, 112], [504, 32], [544, 112], [664, 32], [704, 112]].map(([x, w]) => ({ r: [x, 70, w, 46], id: 'p-fan' })),
+  { r: [384, 120, 112, 462], id: 'p-encl' },
   { r: [400, 190, 80, 112], id: 'p-acb', d: 0.2 },
   { r: [504, 120, 32, 462], id: 'p-terms' },
   { r: [664, 120, 32, 462], id: 'p-terms' },
@@ -263,11 +267,27 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         add(boxMesh(0.14, 22.72, 4.84, ralInner)).position.set(8.01, Y(320), 0);
         add(boxMesh(16.16, 0.16, 4.84, ralInner)).position.set(0, Y(36), 0);
         add(boxMesh(16.0, 0.14, 4.7, std('#bcc2c9', { metalness: 0.25 }))).position.set(0, 1.02, 0);
-        const glandMat = std('#9aa5b2', { metalness: 0.4, roughness: 0.4 });
+        const pre = layoutRef.current[0].id.split('-')[0]; // every part id starts with the panel's own letter
+        const glandMat = std('#aeb7c1', { metalness: 0.55, roughness: 0.32 });
+        const domeMat = std('#c3cad2', { metalness: 0.55, roughness: 0.28 });
         [452, 506, 560, 640, 694, 748].forEach((x) => {
-          add(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.3, 6), glandMat)).position.set(X(x), 1.24, 0.6);
+          [[new THREE.CylinderGeometry(0.34, 0.34, 0.26, 6), glandMat, 1.22], [new THREE.CylinderGeometry(0.2, 0.3, 0.26, 24), domeMat, 1.48]].forEach(([geo, mat, y], k) => {
+            const m = add(new THREE.Mesh(geo, mat)); m.position.set(X(x), y, 0.6); tag(m, `${pre}-glands`, x === 452 ? [k ? domeMat : glandMat] : []);
+          });
           add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.0, 12), std('#22272d', { roughness: 0.7 }))).position.set(X(x), 0.6, 0.6);
         });
+        // cables from the glands up into the lowest wire duct above them; a gland with no duct above stays spare
+        const lowDucts = kind === 'control' ? [[420, 530, 172, 12]] : spec.ducts.filter(([, , w, h]) => w > h);
+        const fixed = kind === 'control' ? CONTROL_PARTS : spec.parts;
+        [452, 506, 560, 640, 694, 748].forEach((x) => {
+          const over = ([rx, , rw]) => x >= rx && x <= rx + rw;
+          const y1 = Math.max(0, ...lowDucts.filter(over).map((r) => r[1] + r[3]));
+          if (!y1 || fixed.some(({ r }) => over(r) && r[1] + r[3] > y1 + 2)) return;
+          const top = Math.max(Y(y1) + 0.1, 2.6);
+          const path = new THREE.CatmullRomCurve3([[1.5, 0.6], [1.95, 0.58], [Math.min(top - 0.3, 2.9), PLATE_Z + 0.9], [top, PLATE_Z + 0.32]].map(([y, z]) => new THREE.Vector3(X(x), y, z)));
+          add(new THREE.Mesh(new THREE.TubeGeometry(path, 28, 0.13, 10), std('#1d2024', { roughness: 0.6 })));
+        });
+        anchors[`${pre}-glands`] = { pos: new THREE.Vector3(X(506), 1.5, 1.0) };
         const frameMat = std('#eef0ed', { roughness: 0.45 });
         add(boxMesh(16.16, 0.42, 0.3, frameMat)).position.set(0, Y(40), 2.3);
         add(boxMesh(0.32, 22.4, 0.3, frameMat)).position.set(-7.95, Y(320), 2.3);
@@ -378,6 +398,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
           const dw = 8.06;
           const door = add(boxMesh(dw, 22.4, 0.3, doorMat), {}, g);
           door.position.set(-sign * dw / 2, Y(320), 0);
+          tag(door, `${pre}-encl`, sign === 1 ? [doorMat] : []);
           [[dw - 0.8, 0.1, 0, 10.8], [dw - 0.8, 0.1, 0, -10.8], [0.1, 21.6, (dw - 0.8) / 2, 0], [0.1, 21.6, -(dw - 0.8) / 2, 0]].forEach(([w, h, ox, oy]) => {
             const gk = boxMesh(w, h, 0.08, gasketMat);
             gk.position.set(-sign * dw / 2 + ox, Y(320) + oy, -0.19);
@@ -391,6 +412,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         };
         const left = makeDoor(-1);
         const right = makeDoor(1);
+        if (kind === 'control' || kind === 'vfd') anchors[`${pre}-encl`] = { obj: right.g, off: new THREE.Vector3(-right.dw / 2, 8.2, -0.25) }; // bare door between AC and fan
         if (kind === 'control') {
         // left door: Mitsubishi GOT HMI + Secure Meters energy meter
         const hmiMat = std('#262c34', { roughness: 0.5 });
@@ -418,8 +440,8 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         fanDisc.rotation.y = Math.PI; fanDisc.position.set(-right.dw / 2, 18.6, -1.655); right.g.add(fanDisc);
         const vent = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.4), std('#3d444c'));
         vent.rotation.y = Math.PI; vent.position.set(-right.dw / 2, 12.4, -1.655); right.g.add(vent);
-        tag(ac, 'c-encl', [acMat]);
-        anchors['c-encl'] = { obj: ac, off: new THREE.Vector3(0, 0, -0.8) };
+        tag(ac, 'c-ac', [acMat]);
+        anchors['c-ac'] = { obj: ac, off: new THREE.Vector3(0, 0, -0.8) };
         const fanMat = std('#e3e7eb', { metalness: 0.2, roughness: 0.45 });
         const ff = add(boxMesh(2.6, 2.6, 0.5, fanMat), {}, right.g);
         ff.position.set(-right.dw / 2, 4.6, -0.42);
@@ -521,6 +543,22 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         SECTIONS.forEach(([x0, x1]) => { texturedBox([x0 + 0.6, 56, x1 - x0 - 1.2, 530], depth, '#d8d9d4', FRONT_Z - depth); });
         add(boxMesh(18.4, 0.36, 6.5, std('#cfd0cb'))).position.set(0, Y(56) + 0.18, FRONT_Z - 3);
         add(boxMesh(18.1, Y(586), 6.2, std('#1d242c', { roughness: 0.8 }))).position.set(0, Y(586) / 2, FRONT_Z - 3.1);
+
+        // top cable entry: a gland plate on the roof over each cable alley, cables leaving to the back
+        const nutMat = std('#aeb7c1', { metalness: 0.55, roughness: 0.32 });
+        const sheath = std('#1d2024', { roughness: 0.6 });
+        const roofY = Y(56) + 0.36;
+        [520, 680].forEach((cx, side) => {
+          const gp = add(boxMesh(1.5, 0.08, 2.4, nutMat)); gp.position.set(X(cx), roofY + 0.04, FRONT_Z - 1.7); tag(gp, 'p-glands', side ? [] : [nutMat]);
+          [-0.36, 0.36].forEach((dx) => [-1.0, -1.75, -2.4].forEach((dz) => {
+            const px = X(cx) + dx, pz = FRONT_Z + dz;
+            const nut = add(new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.22, 6), nutMat)); nut.position.set(px, roofY + 0.19, pz); tag(nut, 'p-glands', []);
+            const dome = add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 0.2, 20), nutMat)); dome.position.set(px, roofY + 0.4, pz); tag(dome, 'p-glands', []);
+            const back = FRONT_Z - depth - 0.35;
+            const path = new THREE.CatmullRomCurve3([[pz, 0.45], [pz, 0.8], [pz - 0.45, 1.15], [back + 0.5, 1.15], [back, 0.7], [back, -1.5]].map(([z, y]) => new THREE.Vector3(px, roofY + y + (dz + 1.7) * 0.18 * (y > 0.7 ? 1 : 0), z)));
+            add(new THREE.Mesh(new THREE.TubeGeometry(path, 36, 0.11, 10), sheath));
+          }));
+        });
 
         // module doors stand slightly proud of the frame
         MCC_MODULES.forEach(({ r, id, d = 0.13 }) => { const { mesh, mats } = texturedBox(r, d, '#d3d4cf', FRONT_Z); tag(mesh, id, mats); });
@@ -644,7 +682,7 @@ export default function Panel3D({ kind = 'control', layout, active, onActive, fo
         at(cyl(0.24, 0.22, black), 738, 530, zf + 0.11);
         at(cyl(0.24, 0.22, red), 756, 530, zf + 0.11);
 
-        layoutRef.current.forEach((p) => { anchors[p.id] = { pos: new THREE.Vector3(X(p.hx), Y(p.hy), FRONT_Z + 0.3) }; });
+        layoutRef.current.forEach((p) => { anchors[p.id] = { pos: p.id === 'p-glands' ? new THREE.Vector3(X(680), roofY + 0.45, FRONT_Z - 0.7) : new THREE.Vector3(X(p.hx), Y(p.hy), FRONT_Z + 0.3) }; });
       }
 
       await breathe();

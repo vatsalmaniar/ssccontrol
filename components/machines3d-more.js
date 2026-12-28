@@ -43,6 +43,18 @@ export function kit(THREE, h) {
     tag(put(cyl(0.21 * s, 0.14 * s, M.red), x, y, z + 0.34 * s), id, []);
     return V(x, y, z + 0.45 * s);
   };
+  // two-hand control on a pedestal, y = height of the panel: a shrouded button at each end, stop in the middle
+  const twoHand = (x, z, y, id, stopId) => {
+    box(1.8, 0.14, 1.4, M.dark, x, 0.07, z); box(0.42, y - 0.4, 0.42, M.steel, x, y / 2 - 0.1, z);
+    tag(box(4.0, 0.8, 1.1, M.yellow, x, y, z), id, []);
+    [-1, 1].forEach((s) => {
+      const bx = x + s * 1.5;
+      tag(rod(0.3, 0.2, M.green, bx, y + 0.48, z + 0.05), id, []);
+      [-1, 1].forEach((k) => tag(box(0.1, 0.7, 1.1, M.dark, bx + k * 0.45, y + 0.65, z), id, []));
+      tag(box(1.0, 0.1, 1.1, M.dark, bx, y + 1.02, z - 0.1), id, []);
+    });
+    tag(rod(0.16, 0.16, M.black, x, y + 0.46, z + 0.05), stopId, []); tag(rod(0.32, 0.2, M.red, x, y + 0.62, z + 0.05), stopId, []);
+  };
   // a pair of light-curtain columns: beams run along x between them
   const curtain = (x0, x1, y0, y1, z, id) => {
     [[x0, 1], [x1, -1]].forEach(([x, s]) => {
@@ -59,14 +71,14 @@ export function kit(THREE, h) {
     rod(0.05, 0.5, M.steel, x, y + 0.25, z);
     ['#22c55e', '#f59e0b', '#ef4444'].forEach((c, i) => rod(0.15, 0.26, i ? std(c, { roughness: 0.35 }) : lit(c), x, y + 0.63 + i * 0.28, z));
   };
-  return { ...h, V, put, box, rod, tube, canvas, M, lit, estop, curtain, tower, scene };
+  return { ...h, V, put, box, rod, tube, canvas, M, lit, estop, twoHand, curtain, tower, scene };
 }
 
 const ACC = {}; // openCabinet adds the common accessories itself
 
 // ── Power press: frame, slide and die, flywheel, light curtain, two-hand control ──
 export function buildPress(THREE, h) {
-  const { std, tag, V, put, cyl, box, rod, tube, M, estop, curtain, tower, scene } = kit(THREE, h);
+  const { std, tag, V, put, cyl, box, rod, tube, M, estop, twoHand, curtain, tower, scene } = kit(THREE, h);
   const A = { ...ACC };
   const CX = -4;
   const frame = std('#e2e5e8', { roughness: 0.45 });
@@ -143,16 +155,7 @@ export function buildPress(THREE, h) {
 
   // Schmersal two-hand control on a pedestal: shrouded buttons, stop in the middle
   const tz = 6.4; const tx = CX - 0.7;
-  box(1.8, 0.14, 1.4, M.dark, tx, 0.07, tz); box(0.42, 3.4, 0.42, M.steel, tx, 1.8, tz);
-  tag(box(4.0, 0.8, 1.1, M.yellow, tx, 3.8, tz), 'pr-twohand', []);
-  [-1, 1].forEach((s) => {
-    const bx = tx + s * 1.5;
-    tag(rod(0.3, 0.2, M.green, bx, 4.28, tz + 0.05), 'pr-twohand', []);
-    tag(box(0.1, 0.7, 1.1, M.dark, bx + s * 0.45, 4.45, tz), 'pr-twohand', []);
-    tag(box(0.1, 0.7, 1.1, M.dark, bx - s * 0.45, 4.45, tz), 'pr-twohand', []);
-    tag(box(1.0, 0.1, 1.1, M.dark, bx, 4.82, tz - 0.1), 'pr-twohand', []);
-  });
-  tag(rod(0.16, 0.16, M.black, tx, 4.26, tz + 0.05), 'pr-estop', []); tag(rod(0.32, 0.2, M.red, tx, 4.42, tz + 0.05), 'pr-estop', []);
+  twoHand(tx, tz, 3.8, 'pr-twohand', 'pr-estop');
   A['pr-twohand'] = V(tx - 1.5, 4.4, tz + 0.6);
   A['pr-estop'] = V(tx, 4.6, tz + 0.2);
 

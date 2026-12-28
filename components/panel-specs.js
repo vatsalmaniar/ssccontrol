@@ -36,7 +36,7 @@ export const OPEN_SPECS = {
     door: [
       { door: 'L', t: 'meter', y: 15.4, id: 'v-door' },
       { door: 'L', t: 'lamps', y: 12.6, id: 'v-door' },
-      { door: 'R', t: 'ac', y: 15.6, id: 'v-encl' },
+      { door: 'R', t: 'ac', y: 15.6, id: 'v-ac' },
       { door: 'R', t: 'fan', y: 4.6, id: 'v-fan' },
     ],
   },

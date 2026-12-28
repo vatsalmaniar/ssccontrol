@@ -5,7 +5,7 @@ import { kit, row } from './machines3d-more';
 import { timeline, mover, many } from './machine-motion';
 
 export function buildCnc(THREE, h) {
-  const { std, tag, V, put, cyl, box, boxMesh, rod, tube, canvas, M, lit, estop, tower, scene } = kit(THREE, h);
+  const { std, tag, V, put, cyl, box, boxMesh, rod, tube, canvas, M, lit, estop, twoHand, tower, scene } = kit(THREE, h);
   const A = {};
   const skin = std('#e6e9ec', { roughness: 0.4 });
   const inner = std('#c3c9cf', { roughness: 0.5, metalness: 0.15 });
@@ -151,6 +151,11 @@ export function buildCnc(THREE, h) {
   const pd = box(0.95, 0.14, 1.2, M.black, fx, 0.42, fz + 0.05); pd.rotation.x = 0.22; tag(pd, 'cn-foot', []);
   tube([V(fx, 0.12, fz - 0.8), V(fx + 0.2, 0.07, fz - 1.7), V(fx, 0.07, FZ)], 0.07, M.black);
   A['cn-foot'] = V(fx, 0.7, fz + 0.75);
+  // Schmersal two-hand control: both hands outside while the door closes
+  const hx = 0.6; const hz = 6.5; const hy = 2.6;
+  twoHand(hx, hz, hy, 'cn-twohand', 'cn-estop');
+  tube([V(hx, 0.12, hz - 0.7), V(hx + 0.2, 0.07, hz - 1.8), V(hx, 0.07, FZ)], 0.07, M.black);
+  A['cn-twohand'] = V(hx - 0.75, hy + 0.05, hz + 0.6);
   // finished parts, out on the tray in front
   box(2.6, 0.12, 1.4, M.steel, -7.0, 1.5, FZ + 0.7); [[-7.0, FZ + 1.38, 2.6, 0.1], [-8.28, FZ + 0.7, 0.1, 1.4], [-5.72, FZ + 0.7, 0.1, 1.4]].forEach(([x, z, w, d]) => box(w, 0.4, d, M.steel, x, 1.7, z)); box(2.3, 1.0, 0.06, M.black, -7.0, 2.1, FZ + 0.01);
   [[-7.55, 0.3], [-6.45, 0.3], [-7.05, 0.85]].forEach(([x, dz]) => [[0.3, -0.36, 0.2], [0.28, -0.07, 0.145], [0.28, 0.21, 0.1]].forEach(([len, off, r]) => rod(r, len, fresh, x + off, 1.56 + r, FZ + dz, 'x', 24)));

@@ -147,11 +147,9 @@ export function buildImm(THREE, h) {
   const [wx, wy] = ctr([100, 82, 120, 54]); A['m-switchgear'] = V(wx, wy, 1.44 + tops['m-switchgear'] + 0.02);
   const [hx, hy] = ctr([232, 82, 64, 52]); A['m-heat'] = V(hx, hy, 1.44 + tops['m-heat'] + 0.02);
   const [tx, ty] = ctr([8, 160, 284, 22]); A['m-terms'] = V(tx, ty, 1.44 + (tops['m-terms'] || 0.2) + 0.02);
-  // door, hinged at the right edge, swung open
-  const doorG = new THREE.Group(); doorG.position.set(7.4, 1.33, 2.0);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.05, 0.08), body);
-  door.position.set(-1.5, 0, 0); door.castShadow = true; doorG.add(door);
-  doorG.rotation.y = -1.9; scene.add(doorG);
+  // enclosure frame and its door, hinged at the right edge
+  const mSkin = std('#e4e7e6', { roughness: 0.5 }); [[3.04, 0.07, 5.9, 2.37], [3.04, 0.07, 5.9, 0.29], [0.07, 2.1, 4.42, 1.33], [0.07, 2.1, 7.38, 1.33]].forEach(([w, hh, x, y]) => tag(at(boxMesh(w, hh, 0.1, mSkin), x, y, 2.0), 'm-encl', []));
+  A['m-encl'] = enclosureDoor(THREE, h, { x: 7.4, y: 1.33, z: 2.06, w: 3.0, ht: 2.05, side: 'R', open: 2.2, skin: mSkin, id: 'm-encl' }).at;
 
   // ── Secure Meters energy meter on the operator panel (left of the cabinet) ──
   const lcd = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const q = c.getContext('2d'); q.fillStyle = '#c8f0d4'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#14361f'; q.font = 'bold 50px monospace'; q.textAlign = 'center'; q.fillText('38.6kW', 128, 82); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
@@ -251,21 +249,43 @@ export function buildImm(THREE, h) {
   return { ...A, motion: { ...run, apply, movers: [platen, ...links.map((l) => l.g), part] } };
 }
 
+// An enclosure door standing open, after the nVent Hoffman floor-standing range: sheet door with
+// gasket, perforated door frame, hinges and the lock rod. x = hinge edge, y = middle, side = the
+// side it is hinged on. Returns the point for its marker, on the inside of the door.
+export function enclosureDoor(THREE, h, { x, y, z, w, ht, side, open = 2.25, skin, id }) {
+  const { std, boxMesh, scene, tag } = h; const s = side === 'R' ? 1 : -1;
+  const holes = document.createElement('canvas'); holes.width = 32; holes.height = 256; const q = holes.getContext('2d');
+  q.fillStyle = '#e6e9e7'; q.fillRect(0, 0, 32, 256); q.fillStyle = '#5a6168'; for (let i = 0; i < 8; i++) { q.fillRect(5, 8 + i * 32, 8, 14); q.beginPath(); q.arc(23, 15 + i * 32, 5, 0, 7); q.fill(); }
+  const t = new THREE.CanvasTexture(holes); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, Math.max(1, Math.round(ht * 0.8)));
+  const holed = std('#ffffff', { map: t, roughness: 0.5 }); const rubber = std('#2c3035', { roughness: 0.9 }); const steel = std('#c3c9ce', { metalness: 0.7, roughness: 0.3 }); const black = std('#1d2024', { roughness: 0.6 });
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = s * open; scene.add(g);
+  const on = (m, dx, dy, dz) => { m.position.set(-s * dx, dy, dz); m.castShadow = m.receiveShadow = true; g.add(m); tag(m, id, []); };
+  const k = Math.min(1, ht / 6); // small doors get finer details
+  on(boxMesh(w, ht, 0.08, skin), w / 2, 0, 0);
+  [[w - 0.16 * k, 0.08 * k, w / 2, ht / 2 - 0.1 * k], [w - 0.16 * k, 0.08 * k, w / 2, 0.1 * k - ht / 2], [0.08 * k, ht - 0.2 * k, 0.1 * k, 0], [0.08 * k, ht - 0.2 * k, w - 0.1 * k, 0]].forEach(([a, b, dx, dy]) => on(boxMesh(a, b, 0.05, rubber), dx, dy, -0.06));
+  [0.3 * k, w - 0.32 * k].forEach((dx) => on(boxMesh(0.17 * k, ht - 0.55 * k, 0.07, holed), dx, 0, -0.08));
+  [-1, 1].forEach((e) => on(boxMesh(w - 0.6 * k, 0.12 * k, 0.07, skin), w / 2, e * (ht / 2 - 0.28 * k), -0.08));
+  [-0.39, 0, 0.39].forEach((e) => on(boxMesh(0.18 * k, 0.55 * k, 0.14, steel), 0.02, e * ht, -0.1));
+  on(boxMesh(0.05 * k, ht - 0.45 * k, 0.05, steel), w - 0.08 * k, 0, -0.12); [-0.45, -0.14, 0, 0.14, 0.45].forEach((e) => on(boxMesh(0.15 * k, 0.17 * k, 0.1, black), w - 0.08 * k, e * ht, -0.13));
+  g.updateMatrixWorld();
+  return { at: g.localToWorld(new THREE.Vector3(-s * w / 2, ht * 0.2, -0.18)), local: (dx, dy, dz) => g.localToWorld(new THREE.Vector3(-s * dx, dy, dz)), on, holed };
+}
+
 // ── shared: a freestanding enclosure, door open, components on the plate ─────
 // Every cabinet also gets the common panel accessories (Connectwell SMPS, relays
-// and terminals, Hummel glands, Hicool filter fan) tagged as `${prefix}-acc`.
+// and terminals, Hicool filter fan) tagged as `${prefix}-acc`; glands as `${prefix}-glands`.
 export function openCabinet(THREE, h, o) {
   const { std, add, boxMesh, scene, tag, makeParts } = h;
-  const { x, z, w, ht, d = 1.6, color = '#d8d9d4', metal = false, plateW = 300, parts, prefix, doorSide = 'R', y0 = 0.25, scaleZ = 0.45 } = o;
+  const { x, z, w, ht, d = 1.6, color = '#d8d9d4', metal = false, plateW = 300, parts, prefix, doorSide = 'R', y0 = 0.25, scaleZ = 0.45, encl = `${prefix}-encl` } = o;
   const V = (a, b, c) => new THREE.Vector3(a, b, c);
   const shell = std(color, metal ? { metalness: 0.75, roughness: 0.28 } : { roughness: 0.5 });
   const put = (m, px, py, pz) => { m.position.set(px, py, pz); add(m); return m; };
   put(boxMesh(w + 0.1, y0, d + 0.1, std('#1d242c', { roughness: 0.8 })), x, y0 / 2, z);
-  put(boxMesh(w, ht, 0.06, shell), x, y0 + ht / 2, z - d / 2 + 0.03);
-  put(boxMesh(0.06, ht, d, shell), x - w / 2 + 0.03, y0 + ht / 2, z);
-  put(boxMesh(0.06, ht, d, shell), x + w / 2 - 0.03, y0 + ht / 2, z);
-  put(boxMesh(w, 0.06, d, shell), x, y0 + ht - 0.03, z);
-  put(boxMesh(w, 0.06, d, shell), x, y0 + 0.03, z);
+  tag(put(boxMesh(w, ht, 0.06, shell), x, y0 + ht / 2, z - d / 2 + 0.03), encl, []);
+  tag(put(boxMesh(0.06, ht, d, shell), x - w / 2 + 0.03, y0 + ht / 2, z), encl, []);
+  tag(put(boxMesh(0.06, ht, d, shell), x + w / 2 - 0.03, y0 + ht / 2, z), encl, []);
+  tag(put(boxMesh(w, 0.06, d, shell), x, y0 + ht - 0.03, z), encl, []);
+  tag(put(boxMesh(w, 0.06, d, shell), x, y0 + 0.03, z), encl, []);
   put(boxMesh(w - 0.3, ht - 0.3, 0.03, std('#dfe3e7', { metalness: 0.3, roughness: 0.42 })), x, y0 + ht / 2, z - d / 2 + 0.08);
   // plate coordinates
   const pw = w - 0.5;
@@ -318,33 +338,38 @@ export function openCabinet(THREE, h, o) {
   });
   const wires = new THREE.Group(); wires.position.z = plateZ; wires.scale.z = scaleZ; scene.add(wires);
   h.studio.addWiring(wires, all, ducts, { S, X, Y, plateZ: 0 });
-  // Hummel glands + cables under the cabinet, Hicool filter fan on the side
-  const glandMat = std('#9aa5b2', { metalness: 0.45, roughness: 0.35 });
-  for (let i = 0; i < 4; i++) {
-    const gx = x - w * 0.3 + i * w * 0.2;
-    const gl = put(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.16, 6), glandMat), gx, y0 + 0.02, z);
-    tag(gl, acc, []);
-    const c = put(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, y0 + 0.4, 8), std('#1d2024', { roughness: 0.6 })), gx, 0, z);
-    c.castShadow = false;
+  // gland plate in the cabinet floor: Hummel glands, cables rising to the bottom terminals
+  const glandId = `${prefix}-glands`;
+  const glandMat = std('#aeb7c1', { metalness: 0.55, roughness: 0.32 });
+  const sheath = std('#1d2024', { roughness: 0.6 });
+  const fl = y0 + 0.06; const gz = z + d * 0.16; const gr = Math.min(0.15, w * 0.036);
+  tag(put(boxMesh(w * 0.8, 0.04, gr * 4, glandMat), x, fl + 0.02, gz), glandId, [glandMat]);
+  for (let i = 0; i < 5; i++) {
+    const gx = x + (i - 2) * w * 0.155;
+    tag(put(new THREE.Mesh(new THREE.CylinderGeometry(gr, gr, gr * 0.9, 6), glandMat), gx, fl + 0.04 + gr * 0.45, gz), glandId, []);
+    tag(put(new THREE.Mesh(new THREE.CylinderGeometry(gr * 0.55, gr * 0.85, gr * 0.8, 18), glandMat), gx, fl + 0.04 + gr * 1.3, gz), glandId, []);
+    const top = Y(plateH - 24); const g0 = fl + gr * 1.6;
+    const path = new THREE.CatmullRomCurve3([V(gx, g0, gz), V(gx, g0 + gr * 1.2, gz - 0.02), V(gx, Math.max(top, g0 + gr * 1.8), (gz + plateZ) / 2), V(gx, top, plateZ + 0.12)]);
+    put(new THREE.Mesh(new THREE.TubeGeometry(path, 18, gr * 0.42, 8), sheath), 0, 0, 0);
   }
   const fanMat = std('#e3e7eb', { metalness: 0.25, roughness: 0.4 });
   const sideX = doorSide === 'R' ? x - w / 2 - 0.05 : x + w / 2 + 0.05;
+  if (!o.noFan) {
   const fan = put(boxMesh(0.12, 1.1, 1.1, fanMat), sideX, y0 + ht * 0.3, z);
   for (let k = 0; k < 4; k++) put(boxMesh(0.04, 0.08, 0.9, std('#8f9aa8')), sideX + (doorSide === 'R' ? -0.06 : 0.06), y0 + ht * 0.3 - 0.36 + k * 0.24, z);
   tag(fan, acc, [fanMat]);
-  // door, hinged on one side, swung open
-  const doorG = new THREE.Group();
-  const hx = doorSide === 'R' ? x + w / 2 : x - w / 2;
-  doorG.position.set(hx, y0 + ht / 2, z + d / 2);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(w, ht, 0.06), shell);
-  door.position.set(doorSide === 'R' ? -w / 2 : w / 2, 0, 0); door.castShadow = true; doorG.add(door);
-  doorG.rotation.y = doorSide === 'R' ? -1.95 : 1.95;
-  scene.add(doorG);
+  }
+  const A = { [glandId]: V(x, fl + gr * 1.5, gz + gr) };
+  if (!o.noDoor) {
+    const door = enclosureDoor(THREE, h, { x: doorSide === 'R' ? x + w / 2 : x - w / 2, y: y0 + ht / 2, z: z + d / 2 + 0.05, w: w - 0.02, ht: ht - 0.04, side: doorSide, skin: shell, id: encl });
+    A[encl] = door.at;
+    // the frame around the opening shows the same hole pattern
+    [-1, 1].forEach((s) => tag(put(boxMesh(0.14, ht - 0.12, 0.08, door.holed), x + s * (w / 2 - 0.1), y0 + ht / 2, z + d / 2 - 0.05), encl, []));
+  }
   // anchors: centre of each callout's components, on their front face
-  const A = {};
   Object.entries(rects).forEach(([id, list]) => {
     let rs = list;
-    if (id === acc) rs = [[8, plateH - 46, plateW - 16, 26]]; // point at the bottom terminal row
+    if (id === acc) rs = [[plateW - 64, plateH - 118, 62, 50]]; // point at the power supplies, clear of the gland marker
     const x0 = Math.min(...rs.map((r) => r[0])), x1 = Math.max(...rs.map((r) => r[0] + r[2]));
     const yA = Math.min(...rs.map((r) => r[1])), yB = Math.max(...rs.map((r) => r[1] + r[3]));
     // keep the marker on one of the part's own devices, not on a neighbour in between
@@ -568,7 +593,7 @@ export function buildPharma(THREE, h) {
   A['p-hmi'] = hmiOnArm(THREE, h, -4.0, 5.6, 1.9, 'p-hmi', 'Bottle line', ['120 /min', '99.8 %', '10 ml']);
   // nVent Hoffman stainless-steel cabinet
   const cab = openCabinet(THREE, h, {
-    x: 13.6, z: 0.3, w: 3.4, ht: 6.2, prefix: 'p', doorSide: 'L', color: '#cfd5da', metal: true,
+    x: 13.6, z: 0.3, w: 3.4, ht: 6.2, prefix: 'p', doorSide: 'R', color: '#cfd5da', metal: true, encl: 'p-cabinet',
     parts: [
       { t: 'iqr', r: [8, 8, 173, 60], id: 'p-plc' },
       ...[0, 1, 2, 3].map((i) => ({ t: 'servoamp', r: [8 + i * 30, 86, 26, 130], id: 'p-servo' })),
@@ -577,7 +602,22 @@ export function buildPharma(THREE, h) {
     ],
   });
   Object.assign(A, cab.A);
-  A['p-cabinet'] = V(13.6, 6.4, 1.2);
+  // nVent Hoffman ZonEx boxes in 316 stainless steel on a post by the filler, for areas with solvents
+  const exSkin = std('#c9cfd4', { metalness: 0.8, roughness: 0.3 }); const bolt = std('#8b949c', { metalness: 0.7, roughness: 0.3 });
+  const exC = document.createElement('canvas'); exC.width = exC.height = 128; const eq = exC.getContext('2d');
+  eq.fillStyle = '#f5c518'; eq.fillRect(0, 0, 128, 128); eq.strokeStyle = '#1d2024'; eq.lineWidth = 7; eq.beginPath(); for (let k = 0; k < 6; k++) eq[k ? 'lineTo' : 'moveTo'](64 + Math.cos(k * Math.PI / 3) * 54, 64 + Math.sin(k * Math.PI / 3) * 54); eq.closePath(); eq.stroke();
+  eq.fillStyle = '#1d2024'; eq.font = '700 52px sans-serif'; eq.textAlign = 'center'; eq.fillText('Ex', 64, 82); const exT = new THREE.CanvasTexture(exC); exT.colorSpace = THREE.SRGBColorSpace;
+  const EX = -11.2; const EZ = 2.3; const ex = (m, x, y, z) => { tag(put(m, x, y, z), 'p-ex', []); return m; };
+  put(boxMesh(1.3, 0.1, 1.0, ss), EX, 0.05, EZ); put(boxMesh(0.2, 5.0, 0.2, ss), EX, 2.55, EZ);
+  [[4.05, 1.9], [2.1, 1.3]].forEach(([y, hh], k) => {
+    ex(boxMesh(1.7, hh, 0.8, exSkin), EX, y, EZ + 0.5); ex(boxMesh(1.76, hh + 0.06, 0.12, exSkin), EX, y, EZ + 0.94);
+    [-0.55, 0.55].forEach((dx) => ex(boxMesh(0.3, 0.3, 0.05, bolt), EX + dx, y + hh / 2 + 0.12, EZ + 0.14));
+    ex(cyl(0.11, 0.06, bolt, 24), EX + 0.62, y, EZ + 1.02); ex(boxMesh(0.13, 0.025, 0.02, std('#2b2f35')), EX + 0.62, y, EZ + 1.06); [-0.3, 0.3].forEach((e) => ex(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.32, 14), bolt), EX - 0.9, y + e * hh, EZ + 0.9));
+    const lab = ex(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), std('#ffffff', { map: exT, roughness: 0.5 })), EX - 0.35, y + (k ? 0.1 : 0.4), EZ + 1.005); lab.castShadow = false;
+    [-0.45, 0, 0.45].forEach((dx) => ex(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.18, 6), bolt), EX + dx, y - hh / 2 - 0.08, EZ + 0.5));
+  });
+  [-0.45, 0, 0.45].forEach((dx) => put(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(EX + dx, 1.4, EZ + 0.5), V(EX + dx, 0.5, EZ + 0.45), V(EX + dx * 0.6 + 0.4, 0.08, EZ - 0.2), V(-9.6, 0.08, 0.5)]), 24, 0.05, 8, false), std('#1d2024', { roughness: 0.6 })), 0, 0, 0));
+  A['p-ex'] = V(EX + 0.6, 2.93, EZ + 1.0);
   // one beat of the line: fill, cap and pick while the bottles stand; then everything moves up a place
   const pickAt = polar(BASE, PICK, 0); const box = polar(BASE, 6.9, -1.52); const GRIP = 1.5; // wrist to middle of a held bottle
   const DOWN = 3.1 + GRIP; const HIGH = 6.35;
@@ -805,7 +845,7 @@ export function buildEv(THREE, h) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const white = std('#eef0f1', { roughness: 0.4 });
   const cab = openCabinet(THREE, h, {
-    x: 0, z: 0, w: 4.4, ht: 8.4, d: 1.8, prefix: 'ev', doorSide: 'R', color: '#eef0f1',
+    x: 0, z: 0, w: 4.4, ht: 8.4, d: 1.8, prefix: 'ev', doorSide: 'R', color: '#eef0f1', noDoor: true,
     parts: [
       { t: 'mccb', r: [8, 8, 86, 120], id: 'ev-mccb' },
       { t: 'dinmeter', r: [110, 12, 66, 70], id: 'ev-meter' },

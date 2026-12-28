@@ -94,7 +94,7 @@ const Defs = () => (
 
 // cabinet shell (RAL 7035 grey), doors with thickness, gasket and hinges,
 // recessed galvanised mounting plates, gland plate, plinth and floor shadow
-function Cabinet({ door }) {
+function Cabinet({ door, glands = '' }) {
   return (
     <g className="pd-cab" aria-hidden="true">
       <Defs />
@@ -129,6 +129,7 @@ function Cabinet({ door }) {
         ))}
       </g>
       {/* gland plate + glands */}
+      <g className={glands}>
       <rect className="pd-gland-plate" x="416" y="556" width="368" height="38" rx="2" />
       {[452, 506, 560, 640, 694, 748].map((x) => (
         <g key={x} className="pd-gland">
@@ -137,6 +138,7 @@ function Cabinet({ door }) {
           <path className="pd-cable" d={`M${x} 575 V604`} />
         </g>
       ))}
+      </g>
       <rect className="pd-plinth" x="394" y="604" width="412" height="18" rx="2" />
     </g>
   );
@@ -299,6 +301,7 @@ export function ControlDrawing({ hl, layer }) {
         </>
       )}
       {!plate && <Cabinet
+        glands={g('c-glands')}
         door={
           <>
             {/* left door: HMI */}
@@ -309,7 +312,7 @@ export function ControlDrawing({ hl, layer }) {
               <path className="pd-meter-lcd" d="M356 309 L378 303 V318 L356 324 Z" />
             </g>
             {/* right door: nVent Hoffman panel AC unit + Hicool filter fan */}
-            <g className={g('c-encl')}>
+            <g className={g('c-ac')}>
               <path className="pd-ac" d="M810 110 L862 128 V352 L810 338 Z" />
               <circle className="pd-ac-fan" cx="836" cy="168" r="17" />
               {[0, 1, 2, 3].map((i) => <circle key={i} className="pd-ac-ring" cx="836" cy="168" r={4 + i * 4} />)}
@@ -510,6 +513,12 @@ export function PowerDrawing({ hl, layer }) {
     <>
       <Defs />
       {!front && <ellipse cx="600" cy="606" rx="320" ry="16" fill="url(#pdgFloor)" />}
+      {/* top cable entry: glands on the roof over the two cable alleys */}
+      {!front && (
+        <g className={g('p-glands')}>
+          {[510, 520, 530, 670, 680, 690].map((x) => <g key={x} className="pd-gland"><path className="pd-cable" d={`M${x} 50 V34`} /><path d={`M${x - 4} 56 v-7 h8 v7 z`} /></g>)}
+        </g>
+      )}
       {/* lineup body, roof and plinth */}
       <rect className="pd-frame" x="378" y="56" width="444" height="532" rx="3" />
       <rect fill="url(#pdgTop)" x="378" y="56" width="444" height="10" />
@@ -518,7 +527,7 @@ export function PowerDrawing({ hl, layer }) {
       {S.slice(1, 5).map((x) => <rect key={x} className="pd-joint" x={x - 1.5} y="66" width="3" height="520" />)}
 
       {/* busbar chamber band across every section (top) */}
-      <g className={g('p-encl')}>
+      <g className={g('p-fan')}>
         {[[384, 112], [504, 32], [544, 112], [664, 32], [704, 112]].map(([x, w]) => (
           <g key={x}>
             <rect className="pd-mod" x={x} y="70" width={w} height="46" rx="2" />
@@ -636,7 +645,7 @@ function SpecDrawing({ kind, hl }) {
   const g = (id) => `pd-part${hl === id ? ' is-hl' : ''}`;
   return (
     <>
-      <Cabinet door={sp.door.map((d, i) => { const p = doorPoint(d); return (
+      <Cabinet glands={g(`${sp.door[0].id.split('-')[0]}-glands`)} door={sp.door.map((d, i) => { const p = doorPoint(d); return (
         <g key={i} className={g(d.id)}><rect className={d.t === 'fan' || d.t === 'ac' ? 'pd-fan' : 'pd-hmi'} x={p.x - 16} y={p.y - (d.t === 'ac' ? 60 : 16)} width="32" height={d.t === 'ac' ? 120 : 32} rx="3" /></g>
       ); })} />
       {sp.ducts.map(([x, y, w, h], i) => (w >= h ? <Duct key={i} x={x} y={y} w={w} h={h} v="lav" /> : <VDuct key={i} x={x} y={y} h={h} w={w} v="lav" />))}
@@ -726,7 +735,7 @@ export default function PanelExplorer({ set = 'panels' }) {
     onClick: () => pick(id),
   });
 
-  const Drawing = set === 'machines' ? MachinePlaceholder : panelKey === 'control' ? ControlDrawing : panelKey === 'power' ? PowerDrawing : (props) => <SpecDrawing kind={panelKey} {...props} />;
+  const Drawing = set === 'machines' || panel.only3d ? MachinePlaceholder : panelKey === 'control' ? ControlDrawing : panelKey === 'power' ? PowerDrawing : (props) => <SpecDrawing kind={panelKey} {...props} />;
   const use3d = near && !failed3d;
   const show3d = use3d && ready3d;
   const layout3d = parts.map((p) => ({ id: p.id, n: p.n, hx: p.hx, hy: p.hy }));
@@ -751,7 +760,7 @@ export default function PanelExplorer({ set = 'panels' }) {
         {use3d && (
           <>
             {/* hidden: the 2D layer serialised into the 3D texture atlas */}
-            {set === 'machines' || OPEN_SPECS[panelKey] ? null : panelKey === 'control' ? (
+            {set === 'machines' || panel.only3d || OPEN_SPECS[panelKey] ? null : panelKey === 'control' ? (
               <svg key="atlas-c" ref={atlasRef} className="pe-atlas" viewBox="410 50 380 510" width="380" height="510" aria-hidden="true">
                 <ControlDrawing hl={null} layer="plate" />
               </svg>
