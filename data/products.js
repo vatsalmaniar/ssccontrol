@@ -2565,7 +2565,7 @@ export const PRODUCT_PAGES = {
           "Type: single door, combinable and bayable",
           "Sizes: 1600 to 2200 mm H, 600 to 1000 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
+        "image": "/products/nvent/parts/mcs.webp"
       },
       {
         "name": "MCD Double Door",
@@ -2578,33 +2578,33 @@ export const PRODUCT_PAGES = {
           "Type: double door, combinable and bayable",
           "Sizes: 1600 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
+        "image": "/products/nvent/parts/mcd.webp"
       },
       {
         "name": "NCS Single Door",
         "tag": "Mild steel, IP55",
         "desc": "Modular single door combinable floor-standing steel enclosure supplied ready for bayed installation.",
         "features": [
-          "Material: steel frame 1.5 mm, door 2 mm, galvanised mounting plate 2.5 mm",
+          "Material: steel frame 1.5 mm, door 1.5 mm, panels 1.2 mm, galvanised mounting plate 2.5 mm",
           "Finish: RAL 7035",
-          "Rating: IP55 / Type 12",
+          "Rating: IP55, tested by CPRI",
           "Type: single door, modular and combinable",
           "Sizes: 1800 to 2200 mm H, 600 to 800 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
+        "image": "/products/nvent/parts/ncs.webp"
       },
       {
         "name": "NCD Double Door",
         "tag": "Mild steel, IP55",
         "desc": "Modular double door combinable floor-standing steel enclosure for reduced front swing clearance.",
         "features": [
-          "Material: steel frame 1.5 mm, doors 2 mm, galvanised mounting plate 2.5 mm",
+          "Material: steel frame 1.5 mm, doors 1.5 mm, panels 1.2 mm, galvanised mounting plate 2.5 mm",
           "Finish: RAL 7035",
-          "Rating: IP55 / Type 12",
+          "Rating: IP55, tested by CPRI",
           "Type: double door, modular and combinable",
           "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
+        "image": "/products/nvent/parts/ncd.webp"
       },
       {
         "name": "NCS HT Single Door",
@@ -2613,11 +2613,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Material: steel frame 1.5 mm, door 2 mm, galvanised mounting plate 2.5 mm",
           "Finish: RAL 7035",
-          "Rating: IP55 / Type 12",
+          "Rating: IP55, tested by CPRI",
           "Type: single door, four hinges, modular and combinable",
           "Sizes: 1800 to 2200 mm H, 600 to 800 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcs-single-door.webp"
+        "image": "/products/nvent/parts/ncsht.webp"
       },
       {
         "name": "NCD HT Double Door",
@@ -2626,11 +2626,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Material: steel frame 1.5 mm, doors 2 mm, galvanised mounting plate 2.5 mm",
           "Finish: RAL 7035",
-          "Rating: IP55 / Type 12",
+          "Rating: IP55, tested by CPRI",
           "Type: double door, three hinges, modular and combinable",
           "Sizes: 1800 to 2200 mm H, 1000 to 1200 mm W, 400 to 800 mm D"
         ],
-        "image": "/products/nvent/ms-floor-standing-mcd-double-door.webp"
+        "image": "/products/nvent/parts/ncdht.webp"
       }
     ],
     "highlights": [

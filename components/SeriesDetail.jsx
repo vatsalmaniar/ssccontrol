@@ -57,7 +57,7 @@ export default function SeriesDetail({ product, brand }) {
             const src = s.image || brand.logo;
             return (
               <article className="sr-tile" key={s.name}>
-                <div className={`sr-photo${s.image ? (s.image.includes('/parts/') ? ' is-scene' : '') : ' is-logo'}`}>
+                <div className={`sr-photo${s.image ? (/\/parts\/(mas|mad|asr|stb)\./.test(s.image) ? ' is-scene' : '') : ' is-logo'}`}>
                   <img src={src} alt={s.image ? `${brand.name} ${s.name}` : `${brand.name} logo`} loading="lazy" decoding="async" />
                 </div>
                 <div className="sr-body">

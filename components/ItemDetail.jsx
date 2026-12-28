@@ -8,7 +8,7 @@ import ItemDrawing from '@/components/ItemDrawing';
 import { COMPANY } from '@/data/site';
 import { PRODUCT_PAGES } from '@/data/products';
 import { productGuides } from '@/data/product-faqs';
-import { itemByMpn, itemChoices, itemModels, itemSiblings, itemPath, itemSize, itemType, nearbyItems, wallHeat } from '@/data/items';
+import { itemByMpn, itemChoices, itemModels, itemSiblings, itemPath, itemSize, itemType, itemVersions, nearbyItems, wallHeat } from '@/data/items';
 import { itemIntro, itemSpecGroups, itemFacts, itemNotes } from '@/lib/items';
 
 const WA = (COMPANY.phoneHref || '').replace(/[^0-9]/g, '');
@@ -30,6 +30,7 @@ export default function ItemDetail({ item, brand }) {
   const at = Math.max(0, Math.min(models.indexOf(item) - 3, models.length - 9));
   const picks = item.options ? [] : models.length > 9 ? models.slice(at, at + 9) : models;
   const choose = itemChoices(item);
+  const versions = itemVersions(item);
   const codes = item.codes;
   const guides = productGuides(item.brandSlug, item.page);
   const showPlate = nearby.some((n) => n.plateH);
@@ -71,6 +72,21 @@ export default function ItemDetail({ item, brand }) {
             <dl className="it-facts">
               {itemFacts(item).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
+
+            {versions.length > 1 && (
+              <div className="it-choose">
+                <div className="it-choose-head"><h2>{range.versions}</h2></div>
+                <ul className="is-wide">
+                  {versions.map((i) => (
+                    <li key={i.slug}>
+                      {i.slug === item.slug
+                        ? <span className="it-size is-on" aria-current="page">{i.version}</span>
+                        : <Link prefetch={false} className="it-size" href={itemPath(i)} aria-label={`${i.version}, ${i.mpn}`}>{i.version}</Link>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {nearby.length > 0 && (
               <div className="it-choose">
@@ -241,8 +257,8 @@ export default function ItemDetail({ item, brand }) {
                     <tr key={i.slug} className={i.slug === item.slug ? 'it-current' : undefined}>
                       <th scope="row">{i.slug === item.slug ? <>{i.mpn} <span className="it-this">This page</span></> : <Link href={itemPath(i)}>{i.mpn}</Link>}</th>
                       <td>{itemSize(i)}</td>
-                      {showPlate && <td>{i.plateH} x {i.plateW} mm</td>}
-                      {showWeight && <td>{i.weight} kg</td>}
+                      {showPlate && <td>{i.plateH ? `${i.plateH} x ${i.plateW} mm` : 'None'}</td>}
+                      {showWeight && <td>{i.weight ? `${i.weight} kg` : ''}</td>}
                     </tr>
                   ))}
                 </tbody>

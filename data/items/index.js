@@ -109,10 +109,14 @@ export function itemSiblings(item) {
 export function nearbyItems(item, n = 6) {
   if (!item.h) return [];
   const gap = (o) => Math.abs(o.h - item.h) + Math.abs(o.w - item.w) + Math.abs(o.d - item.d);
-  return ITEMS.filter((o) => o.series === item.series && o.brandSlug === item.brandSlug && o.slug !== item.slug)
+  return ITEMS.filter((o) => o.series === item.series && o.brandSlug === item.brandSlug && o.slug !== item.slug && (!o.range.floor || o.version === item.version))
     .sort((a, b) => gap(a) - gap(b)).slice(0, n)
     .sort((a, b) => a.h - b.h || a.w - b.w || a.d - b.d);
 }
+
+// The same size in another version: with or without mounting plate, rear door, steel grade or console section.
+export const itemVersions = (item) => (item.vgroup ? ITEMS.filter((o) => o.brandSlug === item.brandSlug && o.vgroup === item.vgroup)
+  .sort((a, b) => (item.range.versions === 'Section' ? a.mpn.localeCompare(b.mpn) : 0)) : []);
 
 // Heat a closed enclosure gives off through its walls: k x area x temperature difference.
 // Same method and k values as the Panel AC tool; the back face is against the wall.
