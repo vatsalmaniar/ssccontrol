@@ -148,7 +148,7 @@ export default function PrivacyPage() {
             <li>
               <strong>Analytics:</strong> Google Analytics cookies that help us understand how
               the Site is used (pages visited, time on site, and clicks on enquiry, phone, email
-              and WhatsApp links). We do not send your name, phone number, email address or
+              and WhatsApp links, and products opened from the search). We do not send your name, phone number, email address or
               message to Google Analytics. These cookies are on unless you decline them in the
               cookie notice. If your browser&rsquo;s time zone is in Europe or the United
               Kingdom, they stay off until you accept. From 1 May 2027, when the consent rules of

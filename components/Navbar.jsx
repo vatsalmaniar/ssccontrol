@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from '@/components/SiteLink';
+import ProductSearch from '@/components/ProductSearch';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS, AUDIENCE_LINKS } from '@/lib/routes';
 import { COMPANY } from '@/data/site';
@@ -209,20 +210,22 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link href={ROUTES.enquiry} className="nav-cta" onMouseEnter={() => setMega(null)}>
-            Get in Touch
-          </Link>
-
-          <button
-            className={`hamburger${open ? ' open' : ''}`}
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          <div className="nav-side" onMouseEnter={() => setMega(null)}>
+            <ProductSearch onOpen={() => { setMega(null); setOpen(false); }} />
+            <Link href={ROUTES.enquiry} className="nav-cta">
+              Get in Touch
+            </Link>
+            <button
+              className={`hamburger${open ? ' open' : ''}`}
+              aria-label="Toggle navigation"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </nav>
 
         <div className={`mega-panel${mega ? ' open' : ''}`} aria-hidden={!mega}>
