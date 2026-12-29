@@ -51,7 +51,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-hicool-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '2.7 MB',
+    size: '1.5 MB',
     type: 'PDF',
   },
   {
@@ -171,16 +171,6 @@ export const DOWNLOADS = [
     file: '/downloads/abb-pricelist-may-2026.pdf',
     effective: 'Effective 11 May 2026',
     size: '20 MB',
-    type: 'PDF',
-  },
-  {
-    title: 'Connectwell, Terminal Blocks Price List',
-    brand: 'Connectwell',
-    brandSlug: 'connectwell',
-    category: 'Price Lists',
-    file: '/downloads/connectwell-terminal-pricelist-apr-2026.pdf',
-    effective: 'Effective 10 April 2026',
-    size: '0.8 MB',
     type: 'PDF',
   },
   {

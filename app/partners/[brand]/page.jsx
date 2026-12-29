@@ -17,10 +17,10 @@ export async function generateMetadata(props) {
   const params = await props.params;
   const b = getBrand(params.brand);
   if (!b) return {};
-  const title = `${b.name} Authorised Channel Partner & Distributor`;
+  const title = b.metaTitle || `${b.name} Authorised Channel Partner & Distributor`;
   // about 155 characters, so search results show it whole
   const long = `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat: ${b.titleEm}. Genuine products, warranty and selection help.`;
-  const description = long.length <= 158 ? long : `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat. Genuine products, warranty and selection help.`;
+  const description = b.metaDescription || (long.length <= 158 ? long : `Authorised ${b.name} channel partner and distributor in Ahmedabad and Vadodara, Gujarat. Genuine products, warranty and selection help.`);
   const url = `/partners/${params.brand}`;
   return withOg({
     title,

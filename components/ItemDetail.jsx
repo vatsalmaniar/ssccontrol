@@ -44,7 +44,7 @@ export default function ItemDetail({ item, brand }) {
   const hasAccessoryPage = PRODUCT_PAGES[`${item.brandSlug}/panel-accessories`] && item.page !== 'panel-accessories';
 
   const views = [
-    { label: 'Photo', src: photo, alt: `${brand.name} ${item.h ? range.name : item.mpn} ${itemType(item).toLowerCase()}`, caption: item.h ? `${range.name} range photo. Proportions vary with size.` : item.photoNote || 'Manufacturer photo, shown fitted to an enclosure.' },
+    { label: 'Photo', src: photo, alt: `${brand.name} ${item.h ? range.name : item.mpn} ${itemType(item).toLowerCase()}`, caption: item.h ? `${range.name} range photo. Proportions vary with size.` : item.photoNote || (brand.name.startsWith('nVent') ? 'Manufacturer photo, shown fitted to an enclosure.' : 'Manufacturer photo.') },
     ...(item.h ? [{ label: 'Dimensions', node: <ItemDrawing item={item} />, caption: `${item.mpn} outline, drawn to scale.${item.plateH ? ' The dashed line is the mounting plate.' : ''}` }] : []),
     ...(item.box ? [{ label: 'Dimensions', node: <ItemDrawing item={{ ...item.box, mpn: item.mpn }} />, caption: `${item.box.note} Drawn to scale.` }] : []),
   ];
@@ -148,7 +148,9 @@ export default function ItemDetail({ item, brand }) {
               <li>Available from SSC Control, authorised {brand.name} channel partner and distributor in Ahmedabad and Vadodara, supplying across India</li>
               <li>Genuine {brand.name}, with manufacturer warranty</li>
               <li>Selection help from our engineers</li>
-              {item.datasheet && <li><a href={item.datasheet} target="_blank" rel="noopener noreferrer">Manufacturer datasheet (PDF)</a></li>}
+              {item.datasheet && <li><a href={item.datasheet} target="_blank" rel="noopener noreferrer">Manufacturer datasheet{item.datasheetFor ? ` for ${item.datasheetFor}` : ''} (PDF)</a></li>}
+              {/* For a product with no datasheet of its own: the official catalogue, opened at its page. */}
+              {item.catalogue && <li><a href={item.catalogue.href} target="_blank" rel="noopener noreferrer">Technical data in the {brand.name} catalogue, PDF page {item.catalogue.page} ({item.catalogue.size})</a></li>}
             </ul>
           </div>
         </div>

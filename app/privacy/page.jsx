@@ -1,3 +1,4 @@
+import CookieChoice from '@/components/CookieChoice';
 import { withOg } from '@/lib/og';
 import './privacy.css';
 import CadBackdrop from '@/components/CadBackdrop';
@@ -16,7 +17,7 @@ export default function PrivacyPage() {
         <div className="page-hero-inner">
           <div className="hero-tag">Legal</div>
           <h1>Privacy Policy</h1>
-          <p className="hero-updated">Last updated: April 2025</p>
+          <p className="hero-updated">Last updated: December 2026</p>
         </div>
       </div>
 
@@ -121,9 +122,9 @@ export default function PrivacyPage() {
               with Google&rsquo;s Privacy Policy.
             </li>
             <li>
-              <strong>Analytics</strong>, we may use privacy-respecting analytics tools to
-              understand aggregate Site traffic. Where used, such tools process data in
-              accordance with their own privacy policies.
+              <strong>Google Analytics</strong>, we use Google Analytics to understand Site
+              traffic, unless you decline its cookies. Google processes this data in accordance
+              with Google&rsquo;s Privacy Policy.
             </li>
           </ul>
           <p>
@@ -145,9 +146,14 @@ export default function PrivacyPage() {
               function correctly (e.g., security tokens for the contact form).
             </li>
             <li>
-              <strong>Analytics:</strong> first- or third-party cookies that help us understand
-              aggregate usage patterns (pages visited, time on site). These do not identify you
-              personally.
+              <strong>Analytics:</strong> Google Analytics cookies that help us understand how
+              the Site is used (pages visited, time on site, and clicks on enquiry, phone, email
+              and WhatsApp links). We do not send your name, phone number, email address or
+              message to Google Analytics. These cookies are on unless you decline them in the
+              cookie notice. If your browser&rsquo;s time zone is in Europe or the United
+              Kingdom, they stay off until you accept. From 1 May 2027, when the consent rules of
+              India&rsquo;s Digital Personal Data Protection Act are due to apply, they stay off
+              for every visitor until accepted.
             </li>
             <li>
               <strong>Third-party embeds:</strong> Cloudflare and Google Maps may set their own
@@ -155,7 +161,10 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            You can control cookies through your browser settings. Disabling cookies may affect
+            <CookieChoice />
+          </p>
+          <p>
+            You can also control cookies through your browser settings. Disabling cookies may affect
             certain Site features such as the contact form.
           </p>
         </section>

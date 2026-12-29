@@ -81,8 +81,8 @@ export async function generateMetadata(props) {
   if (!product || !brand) return {};
   // Search results show about 60 characters of title (with " | SSC Control") and 155 of description.
   const base = `${brand.name} ${product.category}`;
-  const title = base.length <= 26 ? `${base}: Models and Selection` : base;
-  const description = metaDescription(base, product.series.map((s) => s.name));
+  const title = product.metaTitle || (base.length <= 26 ? `${base}: Models and Selection` : base);
+  const description = product.metaDescription || metaDescription(base, product.series.map((s) => s.name));
   const url = `/partners/${params.brand}/${params.product}`;
   return withOg({
     title,

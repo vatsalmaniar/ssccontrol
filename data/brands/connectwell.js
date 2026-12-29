@@ -5,7 +5,9 @@ const connectwell = {
   heroTag: 'Authorised Connectwell Partner',
   title: 'Connectwell',
   titleEm: 'Terminals, Relays & SMPS',
-  heroSub: `India's leading manufacturer of terminal blocks, relay modules, glass relays, relay cards, fan failure modules and SMPS, Made in India, trusted by panel builders worldwide.`,
+  metaTitle: 'Connectwell Authorised Partner: Terminals, Relays, SMPS',
+  metaDescription: 'Connectwell terminal blocks, relays, interface modules, DIN rail products and SMPS from an authorised partner in Ahmedabad and Vadodara, for all India.',
+  heroSub: `Terminal blocks, relay modules, glass relays, relay cards, fan failure modules and SMPS, made in India and supplied to more than 80 countries.`,
   badges: [
     'Spring Terminals',
     'Screw Terminals',
@@ -18,9 +20,9 @@ const connectwell = {
   logo: '/logos/connectwell-brand.svg',
   logoMaxH: 38,
   stats: [
-    { num: '10000+', label: 'Products' },
+    { num: '80+', label: 'Countries Supplied' },
     { num: 'Made in', label: 'India' },
-    { num: 'IEC 60947', label: 'Certified' },
+    { num: '15+', label: 'Product Approvals' },
   ],
   catsLabel: 'Product Range',
   catsTitle: 'Connectwell, Product Categories',
@@ -34,7 +36,7 @@ const connectwell = {
       slug: 'terminal-blocks',
       image: '/products/connectwell/terminal-blocks-feed-through.webp',
       desc: 'Feed through, multi level, ground, fuse, disconnect, distribution and high current terminal blocks in screw, spring and push in styles.',
-      tags: ['14 Types', '0.2 to 240 sq mm', 'Screw / Spring / Push-in', 'DIN Rail'],
+      tags: ['14 Types', '0.2 to 300 sq mm', 'Screw / Spring / Push-in', 'DIN Rail'],
     },
     {
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>`,
@@ -69,7 +71,7 @@ const connectwell = {
   ],
   certsLabel: 'Quality & Compliance',
   certsTitle: 'Certified to Global Standards',
-  certsSub: 'Connectwell products comply with IEC, CE, UL, CSA and a wide range of international and marine standards.',
+  certsSub: 'Approvals held across the Connectwell range. They differ by product, so check the part you need.',
   certifications: [
     { mark: 'IEC', name: 'IEC 60947', desc: 'International standard' },
     { img: '/certs/ce2.png', name: 'CE Marked', desc: 'European conformity' },

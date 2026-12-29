@@ -7,6 +7,7 @@ const mitsubishi = {
   partnerNote: 'SSC Control is the No.1 channel partner for Mitsubishi Electric, supplying the complete factory-automation range with genuine products, competitive pricing and expert technical support.',
   title: 'Mitsubishi',
   titleEm: 'Electric',
+  metaDescription: 'Mitsubishi Electric PLCs, HMIs, VFDs, servos and switchgear from an authorised channel partner in Ahmedabad and Vadodara, supplying across India.',
   heroSub: 'Factory Automation solutions from Japan\'s leading electrical manufacturer, PLCs, HMIs, Servo Systems, Inverters, Switchgear, Robots and more. Genuine products, full warranty, technical support through SSC Control.',
   badges: ['iQ-R Platform', 'MELSEC PLC', 'GOT HMI', 'FR-A840 VFD', 'MELFA Robot', 'CC-Link IE'],
   logo: '/logos/mitsubishi-brand.svg',

@@ -12,12 +12,20 @@ import { NVENT_SERIES } from './nvent-series';
 import mitsubishiItems from './mitsubishi.json';
 import mitsubishiCodes from './mitsubishi-codes.json';
 import { MITSUBISHI_SERIES } from './mitsubishi-series';
+import hicoolItems from './hicool.json';
+import hicoolCodes from './hicool-codes.json';
+import { HICOOL_SERIES } from './hicool-series';
+import connectwellItems from './connectwell.json';
+import connectwellCodes from './connectwell-codes.json';
+import { CONNECTWELL_SERIES } from './connectwell-series';
 import { NVENT_ACCESSORIES, NVENT_ACCESSORY_SERIES } from './nvent-accessories';
 import { PRODUCT_PAGES } from '@/data/products';
 
 const SOURCES = [
   { brandSlug: 'nvent', items: [...nventItems, ...NVENT_ACCESSORIES], series: { ...NVENT_SERIES, ...NVENT_ACCESSORY_SERIES } },
   { brandSlug: 'mitsubishi', items: mitsubishiItems, series: MITSUBISHI_SERIES },
+  { brandSlug: 'hicool', items: hicoolItems, series: HICOOL_SERIES },
+  { brandSlug: 'connectwell', items: connectwellItems, series: CONNECTWELL_SERIES },
 ];
 
 export const ITEMS = SOURCES.flatMap(({ brandSlug, items, series }) =>
@@ -38,14 +46,15 @@ for (const i of ITEMS) {
 export const getItem = (brand, slug) => BY_KEY.get(`${brand}/${slug}`);
 // A shared page covers one product with several part codes (coil, contacts, poles), listed in item.codes.
 export const itemCodes = (i) => (i.codes ? i.codes.rows.map((r) => r[0]) : [i.mpn]);
-const BY_MPN = new Map(ITEMS.map((i) => [`${i.brandSlug}/${i.mpn}`, i]));
+// Looks up a part by its number, or by any part code listed on a shared page.
+const BY_MPN = new Map([...ITEMS.flatMap((i) => itemCodes(i).map((c) => [`${i.brandSlug}/${c}`, i])), ...ITEMS.map((i) => [`${i.brandSlug}/${i.mpn}`, i])]);
 const BY_CODE = new Map(ITEMS.flatMap((i) => itemCodes(i).map((c) => [`${i.brandSlug}/${c}`, `${itemPath(i)}/${i.codes ? '#part-codes' : ''}`])));
 export const itemByMpn = (brand, mpn) => BY_MPN.get(`${brand}/${mpn}`);
 export const itemType = (i) => i.type || i.range.type;
 
 // Every part number the maker lists for a series page: [part number, description, height, width, depth, page address].
 // Only parts with verified ratings have a page of their own; the rest are listed by size.
-const CODES = { nvent: nventCodes, mitsubishi: mitsubishiCodes };
+const CODES = { nvent: nventCodes, mitsubishi: mitsubishiCodes, hicool: hicoolCodes, connectwell: connectwellCodes };
 export const codesOnPage = (brand, page) => (CODES[brand]?.[page] || []).map((f) => ({
   id: f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
   name: f.name,

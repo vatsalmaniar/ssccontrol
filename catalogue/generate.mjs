@@ -78,7 +78,8 @@ try {
 } catch {
   console.warn('No image manifest found — run `node catalogue/fetch-images.mjs` first for fast offline rendering.');
 }
-const img = (url) => IMG_MAP[url] || url || '';
+// Photos hosted on the site (/products/...) are read from public/.
+const img = (url) => IMG_MAP[url] || (url?.startsWith('/') ? `../public${url}` : url) || '';
 
 // SSC 60th-anniversary logo (downscaled copies in catalogue/assets), inlined ONCE
 // in the stylesheet as background-images so they aren't repeated per page.

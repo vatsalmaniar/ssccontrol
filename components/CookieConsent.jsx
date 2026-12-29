@@ -2,20 +2,22 @@
 
 import { useState, useEffect } from 'react';
 import Link from '@/components/SiteLink';
-
-export const CONSENT_KEY = 'ssc-cookie-consent';
-// Fired on window when the visitor chooses, so Analytics can load right away.
-export const CONSENT_EVENT = 'ssc-cookie-consent';
+import { CONSENT_EVENT, CONSENT_KEY, CONSENT_OPEN_EVENT, mustAskFirst } from '@/lib/consent';
 
 export default function CookieConsent() {
   const [show, setShow] = useState(false);
+  const [ask, setAsk] = useState(false);
 
   useEffect(() => {
+    setAsk(mustAskFirst());
+    const open = () => setShow(true);
+    window.addEventListener(CONSENT_OPEN_EVENT, open);
     try {
       if (!localStorage.getItem(CONSENT_KEY)) setShow(true);
     } catch {
       /* localStorage unavailable */
     }
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
   }, []);
 
   const choose = (value) => {
@@ -31,8 +33,10 @@ export default function CookieConsent() {
   return (
     <div className="cookie-bar" role="dialog" aria-label="Cookie notice">
       <p>
-        We use analytics cookies to understand how the site is used, and embedded services such as
-        maps. See our{' '}
+        {ask
+          ? 'We would like to use Google Analytics cookies to see how the site is used. They stay off unless you accept.'
+          : 'We use Google Analytics cookies to see how the site is used. They are on unless you decline.'}{' '}
+        See our{' '}
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <div className="cookie-actions">

@@ -24,7 +24,9 @@ const G = {
   vfd: [{ label: 'Guide: how to size a VFD', href: '/insights/vfd-sizing-guide' }, { label: 'VFD selection tool', href: '/tools/vfd' }],
   starter: [{ label: 'Guide: Type 2 coordination', href: '/insights/type-2-coordination-motor-starter-selection' }, { label: 'Motor starter selection tool', href: '/tools/motor-starter' }],
   cooling: [{ label: 'Guide: panel AC heat load', href: '/insights/panel-ac-heat-load-calculation' }, { label: 'Panel AC selection tool', href: '/tools/panel-ac' }],
+  fan: [{ label: 'Guide: panel fan or panel AC', href: '/insights/panel-fan-or-panel-ac' }, { label: 'Panel cooling selection tool', href: '/tools/panel-ac' }],
+  terminal: [{ label: 'Guide: which crimping die to use', href: '/insights/which-crimping-die-to-use' }, { label: 'Guide: how to use a ratchet crimping tool', href: '/insights/how-to-use-ratchet-crimping-tool' }],
   goc: [{ label: 'Guide: convert an LT panel to a smart IoT panel', href: '/insights/convert-lt-panel-to-smart-iot-panel-goc' }],
 };
-const GUIDES = { vfd: G.vfd, softstart: G.vfd, contactor: G.starter, mms: G.starter, olr: G.starter, mccb: G.starter, enclosure: G.cooling, ss: G.cooling, accessories: G.cooling, desk: G.cooling, fan: G.cooling, goc: G.goc, hmi: G.goc, meter: G.goc };
+const GUIDES = { vfd: G.vfd, softstart: G.vfd, contactor: G.starter, mms: G.starter, olr: G.starter, mccb: G.starter, enclosure: G.cooling, ss: G.cooling, accessories: G.cooling, desk: G.cooling, terminal: G.terminal, fan: G.fan, ecfan: G.fan, blower: G.fan, goc: G.goc, hmi: G.goc, meter: G.goc };
 export const productGuides = (brandSlug, slug) => GUIDES[MAP[brandSlug]?.[slug]] || [];

@@ -3,6 +3,8 @@
 
 export const PRODUCT_PAGES = {
   'mitsubishi/plc': {
+    metaTitle: 'Mitsubishi Electric PLCs: iQ-R, FX5, MX, Q and FX3',
+    metaDescription: 'Mitsubishi Electric PLCs: iQ-R, MX-R, MX-F, FX5U, FX5UJ, FX5S, Q series and FX3. Part numbers, ratings and selection help from SSC Control.',
     brandSlug: 'mitsubishi',
     slug: 'plc',
     category: 'Programmable Logic Controllers',
@@ -22,6 +24,13 @@ export const PRODUCT_PAGES = {
         desc: 'The next-generation flagship platform, bringing sequence, motion, safety, process and information control together on a single high-performance base for large and complex systems.',
         features: ['High-speed multi-CPU base', 'Built-in security & CC-Link IE TSN', 'Motion, safety & process integrated'],
         image: '/products/mitsubishi/plc-melsec-iq-r-series.webp',
+      },
+      {
+        name: 'MX-R (MELSEC MX)',
+        tag: 'Newest Range',
+        desc: 'The newest large controller. PLC program and up to 256 servo axes run in one unit with CC-Link IE TSN built in.',
+        features: ['16 to 256 servo axes', '100 or 150 MB program memory', 'CC-Link IE TSN built in'],
+        image: '/products/mitsubishi/models/mxr300-16.webp',
       },
       {
         name: 'FX5U (MELSEC iQ-F)',
@@ -80,11 +89,25 @@ export const PRODUCT_PAGES = {
         image: '/products/mitsubishi/plc-melsec-l-series.webp',
       },
       {
-        name: 'MELSEC-F (FX) Series',
-        tag: 'Micro / Cost-Effective',
-        desc: 'A cost-effective compact micro-PLC for machine and standalone control, proven, reliable and quick to deploy across a wide range of I/O.',
-        features: ['Compact micro-PLC', 'Wide I/O range', 'Cost-effective & reliable'],
-        image: '/products/mitsubishi/plc-melsec-f-fx-series.webp',
+        name: 'FX3U (MELSEC-F)',
+        tag: 'For Existing Machines',
+        desc: 'The well known compact PLC of many running machines, with 16 to 128 points on the base unit. For a new machine look at the FX5 range.',
+        features: ['16 to 128 points', 'AC or 24 V DC supply', 'Relay or transistor outputs'],
+        image: '/products/mitsubishi/models/fx3u-64mr-es.webp',
+      },
+      {
+        name: 'FX3S (MELSEC-F)',
+        tag: 'Small Machines',
+        desc: 'A small PLC with 10 to 30 points for machines with a fixed number of signals.',
+        features: ['10, 14, 20 or 30 points', 'AC or 24 V DC supply', '4K steps of program'],
+        image: '/products/mitsubishi/models/fx3s-30mt-ess.webp',
+      },
+      {
+        name: 'FX3 Modules',
+        tag: 'Extension Modules',
+        desc: 'Input, output, analog, temperature, positioning and network modules for FX3 PLCs, for spares and extensions.',
+        features: ['FX2N and FX2NC inputs and outputs', 'Analog and temperature', 'Serial and CC-Link'],
+        image: '/products/mitsubishi/models/fx3u-4ad.webp',
       },
       {
         name: 'MELSEC-QS / WS Series',
@@ -104,6 +127,8 @@ export const PRODUCT_PAGES = {
     ctaText: 'Our engineers can help you choose the right series, modules and configuration for your application.',
   },
   'mitsubishi/hmi': {
+    metaTitle: 'Mitsubishi Electric HMI: GOT2000, GOT3000 and GS Series',
+    metaDescription: 'Mitsubishi Electric HMI touch screens: GOT2000, GOT3000 and GOT SIMPLE. Part numbers, screen sizes and selection help from SSC Control, across India.',
     brandSlug: 'mitsubishi',
     slug: 'hmi',
     category: 'Human Machine Interfaces',
@@ -138,6 +163,13 @@ export const PRODUCT_PAGES = {
         features: ['Simple operation, easy setup', 'Powerful performance', 'High reliability, compact body'],
         image: '/products/mitsubishi/hmi-got-simple-gs-series.webp',
       },
+      {
+        name: 'GOT Options',
+        tag: 'Units and Accessories',
+        desc: 'Network, serial, video and I/O units for GOT2000 screens, with cables, sheets and licences.',
+        features: ['CC-Link, Ethernet and Q bus', 'Camera and monitor connection', 'Cables and protection sheets'],
+        image: '/products/mitsubishi/models/gt15-j61bt13.webp',
+      },
     ],
     highlights: [
       { title: 'Genuine & Warranted', text: 'Authentic Mitsubishi Electric GOT HMIs with full manufacturer warranty.' },
@@ -149,6 +181,8 @@ export const PRODUCT_PAGES = {
     ctaText: 'Our engineers can help you choose the right GOT model, size and configuration for your application.',
   },
   "mitsubishi/servo": {
+    "metaTitle": "Mitsubishi Electric Servo Motors and Amplifiers, MR-J5",
+    "metaDescription": "Mitsubishi Electric servo motors and amplifiers: MR-J5, MR-J4, MR-JET and MR-JE with HK and HG motors. Ratings and selection help from SSC Control.",
     "brandSlug": "mitsubishi",
     "slug": "servo",
     "category": "Servo Systems",
@@ -228,6 +262,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our engineers can size the amplifier, motor and configuration for your motion application."
   },
   "mitsubishi/inverter": {
+    "metaTitle": "Mitsubishi Electric VFD Inverters: FR-A800, E800, D800",
+    "metaDescription": "Mitsubishi Electric VFDs and inverters: FR-A800, FR-F800, FR-E800, FR-D800 and drive options. Ratings by part number and selection help from SSC Control.",
     "brandSlug": "mitsubishi",
     "slug": "inverter",
     "category": "Inverters",
@@ -294,6 +330,50 @@ export const PRODUCT_PAGES = {
           "Most cost-effective"
         ],
         "image": "/products/mitsubishi/inverter-fr-cs80-series.webp"
+      },
+      {
+        "name": "FR-XC Converters",
+        "tag": "Energy Back to the Supply",
+        "desc": "Converters that send braking energy back to the supply. One converter can feed several inverters.",
+        "features": [
+          "200 V and 400 V class",
+          "Power regeneration",
+          "Fewer harmonics with the right reactor"
+        ],
+        "image": "/products/mitsubishi/models/fr-xc-37k.webp"
+      },
+      {
+        "name": "Reactors",
+        "tag": "Less Harmonic Current",
+        "desc": "AC and DC reactors that improve the power factor and reduce harmonic current.",
+        "features": [
+          "FR-HAL and FR-HEL",
+          "0.4 to 355 kW",
+          "For FR-XC: FR-XCL, FR-XCG, FR-XCB"
+        ],
+        "image": "/products/mitsubishi/models/fr-hel-h90k.webp"
+      },
+      {
+        "name": "Braking Units and Resistors",
+        "tag": "Fast Stops",
+        "desc": "Brake resistors, brake units and resistor units for loads that must stop fast or move down.",
+        "features": [
+          "FR-ABR resistors",
+          "FR-BU2 brake units",
+          "FR-BR resistor units"
+        ],
+        "image": "/products/mitsubishi/models/fr-bu2-h15k.webp"
+      },
+      {
+        "name": "Drive Options",
+        "tag": "Cards and Panels",
+        "desc": "Network cards, encoder cards, operation panels and mounting parts for FR-A800 and FR-F800.",
+        "features": [
+          "Network and encoder cards",
+          "Panels and parameter units",
+          "Heat sink outside the panel"
+        ],
+        "image": "/products/mitsubishi/models/fr-a8ap.webp"
       }
     ],
     "highlights": [
@@ -397,6 +477,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our engineers can help select the robot, reach, payload and controller for your cell."
   },
   "mitsubishi/motion": {
+    "metaTitle": "Mitsubishi Electric Motion Controllers: iQ-R and Q Series",
+    "metaDescription": "Mitsubishi Electric motion controllers, simple motion and positioning modules for iQ-R and Q series PLCs. Part numbers and selection help from SSC Control.",
     "brandSlug": "mitsubishi",
     "slug": "motion",
     "category": "Motion Controllers",
@@ -441,6 +523,17 @@ export const PRODUCT_PAGES = {
           "Multi-axis synchronised"
         ],
         "image": "/products/mitsubishi/cards/motion-controllers.webp?h=372&w=660&la=en&hash=967FA61DE51CE5032D3426510DC080B8"
+      },
+      {
+        "name": "MELSEC-Q Positioning",
+        "tag": "Pulse Output",
+        "desc": "Positioning modules for Q PLCs that move servo and stepper motors with pulse signals.",
+        "features": [
+          "1 to 8 axes",
+          "Open collector or differential output",
+          "Up to 4 million pulses per second"
+        ],
+        "image": "/products/mitsubishi/models/qd75p2n.webp"
       }
     ],
     "highlights": [
@@ -465,6 +558,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our engineers can architect the right motion controller and servo combination for your machine."
   },
   "mitsubishi/modular-io": {
+    "metaTitle": "Mitsubishi Electric PLC I/O Modules: iQ-R, Q and CC-Link",
+    "metaDescription": "Mitsubishi Electric PLC I/O modules: iQ-R, Q and M series, CC-Link and CC-Link IE remote I/O. Part numbers, ratings and selection help from SSC Control.",
     "brandSlug": "mitsubishi",
     "slug": "modular-io",
     "category": "Modular I/O Modules",
@@ -520,6 +615,61 @@ export const PRODUCT_PAGES = {
           "Open connectivity"
         ],
         "image": "/products/mitsubishi/modular-io-network-modules.webp"
+      },
+      {
+        "name": "M Series Modular I/O",
+        "tag": "Slim Remote I/O",
+        "desc": "Slim remote I/O modules, 13.2 mm wide, for CC-Link IE Field, CC-Link IE Field Basic, MODBUS TCP and EtherNet/IP.",
+        "features": [
+          "Up to 63 modules on one header",
+          "8 and 16 points, analog, serial",
+          "Removable push type terminals"
+        ],
+        "image": "/products/mitsubishi/models/m-ccb-h.webp"
+      },
+      {
+        "name": "iQ-R I/O Modules",
+        "tag": "On the iQ-R Base",
+        "desc": "Input and output modules for the iQ-R PLC with screw terminals, spring clamps or 40 pin connectors.",
+        "features": [
+          "8 to 64 points",
+          "Relay and transistor outputs",
+          "24 V DC and 100 to 240 V AC inputs"
+        ],
+        "image": "/products/mitsubishi/models/rx10.webp"
+      },
+      {
+        "name": "MELSEC-Q I/O Modules",
+        "tag": "On the Q Base",
+        "desc": "Input and output modules for running Q PLC systems.",
+        "features": [
+          "8 to 64 points",
+          "Relay, transistor and triac outputs",
+          "Screw, spring or connector"
+        ],
+        "image": "/products/mitsubishi/models/qx40.webp"
+      },
+      {
+        "name": "CC-Link Remote I/O",
+        "tag": "Near the Machine",
+        "desc": "Remote input, output, analog and temperature modules on one CC-Link cable.",
+        "features": [
+          "8 to 32 points",
+          "DIN rail or screw mounting",
+          "Waterproof types available"
+        ],
+        "image": "/products/mitsubishi/models/aj65sbtb1-32d.webp"
+      },
+      {
+        "name": "CC-Link IE Remote I/O",
+        "tag": "On Ethernet Cable",
+        "desc": "Remote modules for CC-Link IE Field, CC-Link IE Field Basic and CC-Link IE TSN.",
+        "features": [
+          "1 Gbps networks",
+          "Digital and analog",
+          "Extension modules"
+        ],
+        "image": "/products/mitsubishi/models/nz2gn2b1-32d.webp"
       }
     ],
     "highlights": [
@@ -544,6 +694,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our engineers can specify the I/O modules and configuration for your control system."
   },
   "mitsubishi/goc": {
+    "metaTitle": "Mitsubishi Electric GOC35 and GOC43: HMI with Built-in PLC",
+    "metaDescription": "Mitsubishi Electric GOC35 and GOC43 controllers: HMI screen, PLC and I/O in one unit. Part numbers, specifications and selection help from SSC Control.",
     "brandSlug": "mitsubishi",
     "slug": "goc",
     "category": "GOC Controller",
@@ -1123,6 +1275,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our engineers can specify the right EcoMonitor units and metering for your facility."
   },
   "hicool/compact-fans": {
+    "metaTitle": "Hicool Compact Panel Cooling Fans, 80 to 220 mm",
+    "metaDescription": "Hicool compact AC cooling fans for control panels: 8A, 9A, 12A, 17A and 22A. Airflow, noise and size by part number, with selection help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "compact-fans",
     "category": "Compact Axial Fans",
@@ -1148,7 +1302,7 @@ export const PRODUCT_PAGES = {
           "Noise: 29-34 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "/products/hicool/compact-fans-8a-series.webp"
+        "image": "/products/hicool/models/compact-12a.webp"
       },
       {
         "name": "9A Series",
@@ -1163,7 +1317,7 @@ export const PRODUCT_PAGES = {
           "Noise: 36-38 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "/products/hicool/compact-fans-8a-series.webp"
+        "image": "/products/hicool/models/compact-12a.webp"
       },
       {
         "name": "12A Series",
@@ -1178,11 +1332,11 @@ export const PRODUCT_PAGES = {
           "Noise: 43-46 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "/products/hicool/compact-fans-8a-series.webp"
+        "image": "/products/hicool/models/compact-12a.webp"
       },
       {
         "name": "17A Series",
-        "tag": "172 x 172 x 150 mm",
+        "tag": "172 x 151 x 51 mm",
         "desc": "172mm AC axial fan delivering high airflow for densely packed cabinets.",
         "features": [
           "Voltage: 115 / 230 / 415V AC",
@@ -1193,7 +1347,7 @@ export const PRODUCT_PAGES = {
           "Noise: 52-55 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "/products/hicool/compact-fans-17a-series.webp"
+        "image": "/products/hicool/models/compact-17a-round.webp"
       },
       {
         "name": "22A Series",
@@ -1202,13 +1356,13 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 115 / 230 / 415V AC",
           "Frequency: 50 Hz",
-          "Airflow: 360 CFM",
-          "Speed: 2300 RPM",
+          "Airflow: 360 CFM (430 high speed)",
+          "Speed: 2300 RPM (2600 high speed)",
           "Power: 50 W",
           "Noise: 56 dBA",
           "Ball / Sleeve bearing"
         ],
-        "image": "/products/hicool/compact-fans-22a-series.webp"
+        "image": "/products/hicool/models/compact-22a-square.webp"
       }
     ],
     "highlights": [
@@ -1233,6 +1387,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can help you size the fan frame, airflow and voltage for your enclosure."
   },
   "hicool/all-metal-fans": {
+    "metaTitle": "Hicool All Metal Cooling Fans, 17A, 225A and 280A",
+    "metaDescription": "Hicool all metal cooling fans: 17A, 225A and 280A with metal body and blades. Airflow, power and noise by part number, with selection help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "all-metal-fans",
     "category": "All Metal Compact Fans",
@@ -1258,7 +1414,7 @@ export const PRODUCT_PAGES = {
           "Noise: 49-53 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "/products/hicool/all-metal-fans-17a-series.webp"
+        "image": "/products/hicool/models/metal-17a.webp"
       },
       {
         "name": "225A Series",
@@ -1269,11 +1425,11 @@ export const PRODUCT_PAGES = {
           "Frequency: 50 / 60 Hz",
           "Airflow: 530-600 CFM",
           "Speed: 2500-2800 RPM",
-          "Power: 80-85 W",
+          "Power: 65-70 W",
           "Noise: 59-61 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "/products/hicool/all-metal-fans-17a-series.webp"
+        "image": "/products/hicool/models/metal-225a.webp"
       },
       {
         "name": "280A Series",
@@ -1288,7 +1444,7 @@ export const PRODUCT_PAGES = {
           "Noise: 68-70 dBA",
           "Ball bearing, metal blade"
         ],
-        "image": "/products/hicool/all-metal-fans-17a-series.webp"
+        "image": "/products/hicool/models/metal-225a.webp"
       }
     ],
     "highlights": [
@@ -1313,6 +1469,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can help you select the right all-metal fan for your temperature and environment."
   },
   "hicool/dc-compact-fans": {
+    "metaTitle": "Hicool DC Cooling Fans, 12 V, 24 V and 48 V",
+    "metaDescription": "Hicool DC brushless cooling fans, 12, 24 and 48 V, 60 to 172 mm. Airflow, current and noise by part number, with selection help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "dc-compact-fans",
     "category": "DC Compact Fans",
@@ -1337,7 +1495,7 @@ export const PRODUCT_PAGES = {
           "Noise: 30 dBA",
           "Sleeve bearing"
         ],
-        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
+        "image": "/products/hicool/models/dc-8p.webp"
       },
       {
         "name": "8P Series",
@@ -1345,13 +1503,13 @@ export const PRODUCT_PAGES = {
         "desc": "80mm DC brushless fan with ball bearing for reliable, quiet cooling.",
         "features": [
           "Voltage: 12 / 24 / 48V DC",
-          "Airflow: 38 CFM",
-          "Speed: 3000 RPM",
-          "Static pressure: 4.5 mm H2O",
-          "Noise: 34 dBA",
+          "Airflow: 38-52 CFM",
+          "Speed: 3000-4000 RPM",
+          "Static pressure: 3.8-5 mm H2O",
+          "Noise: 32-41 dBA",
           "Ball bearing"
         ],
-        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
+        "image": "/products/hicool/models/dc-8p.webp"
       },
       {
         "name": "9P Series",
@@ -1365,7 +1523,7 @@ export const PRODUCT_PAGES = {
           "Noise: 40 dBA",
           "Ball bearing"
         ],
-        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
+        "image": "/products/hicool/models/dc-8p.webp"
       },
       {
         "name": "12P Series",
@@ -1374,12 +1532,12 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 12 / 24 / 48V DC",
           "Airflow: 105-285 CFM",
-          "Speed: 3000-5500 RPM",
+          "Speed: 2700-5500 RPM",
           "Static pressure: 8-47 mm H2O",
-          "Noise: 48-70 dBA",
+          "Noise: 45-70 dBA",
           "Ball bearing"
         ],
-        "image": "/products/hicool/dc-compact-fans-6p-series.webp"
+        "image": "/products/hicool/models/dc-12p.webp"
       },
       {
         "name": "17A Series",
@@ -1418,6 +1576,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can help you select the right DC fan, voltage and airflow for your application."
   },
   "hicool/axial-fans": {
+    "metaTitle": "Hicool Axial Fans, 200 to 800 mm, 230 V and 415 V",
+    "metaDescription": "Hicool axial fans, 200 to 800 mm, single and three phase, suction or blowing. Airflow, power and noise by part number, with selection help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "axial-fans",
     "category": "AC Axial Fans",
@@ -1442,7 +1602,7 @@ export const PRODUCT_PAGES = {
           "Power: 35-80 W",
           "Noise: 46-55 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-small.webp"
       },
       {
         "name": "250 mm",
@@ -1456,7 +1616,7 @@ export const PRODUCT_PAGES = {
           "Power: 60-115 W",
           "Noise: 53-65 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-small.webp"
       },
       {
         "name": "300 mm",
@@ -1467,10 +1627,10 @@ export const PRODUCT_PAGES = {
           "Frequency: 50 Hz",
           "Airflow: 1089-1354 CFM",
           "Speed: 1380-2300 RPM",
-          "Power: 75-145 W",
+          "Power: 80-145 W",
           "Noise: 54-65 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-medium.webp"
       },
       {
         "name": "350 mm",
@@ -1484,7 +1644,7 @@ export const PRODUCT_PAGES = {
           "Power: 140 W",
           "Noise: 58 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-medium.webp"
       },
       {
         "name": "400 mm",
@@ -1493,12 +1653,12 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230 / 415V AC",
           "Frequency: 50 Hz",
-          "Airflow: 2354 CFM",
-          "Speed: 1380 RPM",
-          "Power: 180 W",
-          "Noise: 65 dBA"
+          "Airflow: 1942-2354 CFM",
+          "Speed: 920-1380 RPM",
+          "Power: 108-180 W",
+          "Noise: 59-65 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-medium.webp"
       },
       {
         "name": "450 mm",
@@ -1507,12 +1667,12 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230 / 415V AC",
           "Frequency: 50 Hz",
-          "Airflow: 3237 CFM",
-          "Speed: 1380 RPM",
-          "Power: 250 W",
-          "Noise: 66 dBA"
+          "Airflow: 2223-3237 CFM",
+          "Speed: 920-1380 RPM",
+          "Power: 120-250 W",
+          "Noise: 61-66 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "500 mm",
@@ -1521,12 +1681,12 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230 / 415V AC",
           "Frequency: 50 Hz",
-          "Airflow: 4211-4353 CFM",
-          "Speed: 1320-1410 RPM",
-          "Power: 350-380 W",
-          "Noise: 71 dBA"
+          "Airflow: 3366-4355 CFM",
+          "Speed: 950-1410 RPM",
+          "Power: 180-450 W",
+          "Noise: 66-71 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "550 mm",
@@ -1535,12 +1695,12 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230 / 415V AC",
           "Frequency: 50 Hz",
-          "Airflow: 5009-5250 CFM",
-          "Speed: 1300-1395 RPM",
-          "Power: 470-550 W",
+          "Airflow: 5002-5238 CFM",
+          "Speed: 1300-1400 RPM",
+          "Power: 500-600 W",
           "Noise: 72 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "600 mm",
@@ -1554,7 +1714,7 @@ export const PRODUCT_PAGES = {
           "Power: 520-765 W",
           "Noise: 70-74 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "630 mm",
@@ -1568,7 +1728,7 @@ export const PRODUCT_PAGES = {
           "Power: 550-815 W",
           "Noise: 71-75 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "710 mm",
@@ -1582,7 +1742,7 @@ export const PRODUCT_PAGES = {
           "Power: 650-900 W",
           "Noise: 72-73 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       },
       {
         "name": "800 mm",
@@ -1596,7 +1756,7 @@ export const PRODUCT_PAGES = {
           "Power: 930-1200 W",
           "Noise: 74-75 dBA"
         ],
-        "image": "/products/hicool/axial-fans-200-mm.webp"
+        "image": "/products/hicool/models/axial-large.webp"
       }
     ],
     "highlights": [
@@ -1621,6 +1781,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can size the frame, airflow and voltage for your ventilation duty."
   },
   "hicool/centrifugal-blowers": {
+    "metaTitle": "Hicool Centrifugal Blowers, Single and Double Inlet",
+    "metaDescription": "Hicool centrifugal blowers with single or double inlet for panels, UPS and ducted cooling. Models, ratings and selection help from SSC Control, India.",
     "brandSlug": "hicool",
     "slug": "centrifugal-blowers",
     "category": "Centrifugal Blowers",
@@ -1635,16 +1797,16 @@ export const PRODUCT_PAGES = {
     "series": [
       {
         "name": "CFB2E-120S",
-        "tag": "Ф120 x 50",
+        "tag": "Ф135 x 66",
         "desc": "Single inlet centrifugal blower with external rotor motor for UPS, panel and railway cooling.",
         "features": [
           "Voltage: 230V AC, 50 Hz",
           "Airflow: 280 m3/hr",
           "Speed: 2180 RPM",
           "Power: 81 W",
-          "Noise: 73 dBA"
+          "Noise: 70 dBA"
         ],
-        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
+        "image": "/products/hicool/models/cfb-single.webp"
       },
       {
         "name": "CFB2E-140S",
@@ -1670,20 +1832,20 @@ export const PRODUCT_PAGES = {
           "Power: 220 W",
           "Noise: 60 dBA"
         ],
-        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
+        "image": "/products/hicool/models/cfb-single.webp"
       },
       {
         "name": "CFB2E-160S",
-        "tag": "Ф160 x 65",
+        "tag": "Ф161 x 61.8",
         "desc": "Single inlet centrifugal blower with external rotor motor for UPS, panel and railway cooling.",
         "features": [
           "Voltage: 230V AC, 50 Hz",
           "Airflow: 600 m3/hr",
           "Speed: 2100 RPM",
-          "Power: 280 W",
+          "Power: 230 W",
           "Noise: 73 dBA"
         ],
-        "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
+        "image": "/products/hicool/models/cfb-single.webp"
       },
       {
         "name": "CFB2E-180S",
@@ -1758,21 +1920,21 @@ export const PRODUCT_PAGES = {
           "Voltage: 230V AC, 50 Hz",
           "Airflow: 680 m3/hr",
           "Speed: 1500 RPM",
-          "Power: 170 W",
+          "Power: 190 W",
           "Noise: 60 dBA"
         ],
         "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
       {
         "name": "CFB2E-146D",
-        "tag": "Ф146 x 180",
+        "tag": "Ф146 x 220",
         "desc": "Dual inlet centrifugal blower with external rotor motor for UPS, panel and railway cooling.",
         "features": [
           "Voltage: 230V AC, 50 Hz",
           "Airflow: 950 m3/hr",
-          "Speed: 1660 RPM",
-          "Power: 420 W",
-          "Noise: 61 dBA"
+          "Speed: 2000 RPM",
+          "Power: 300 W",
+          "Noise: 64 dBA"
         ],
         "image": "/products/hicool/centrifugal-blowers-cfb2e-120s.webp"
       },
@@ -1851,6 +2013,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can select the right single or dual inlet blower for your pressure and airflow."
   },
   "hicool/backward-curved-fans": {
+    "metaTitle": "Hicool Backward Curved Fans, BCF-133 to BCF-400",
+    "metaDescription": "Hicool backward curved fans, BCF-133 to BCF-400, for enclosures, filtration and ducted cooling. Models, ratings and selection help from SSC Control, India.",
     "brandSlug": "hicool",
     "slug": "backward-curved-fans",
     "category": "Backward Curved Fans",
@@ -1865,16 +2029,16 @@ export const PRODUCT_PAGES = {
     "series": [
       {
         "name": "BCF-133",
-        "tag": "Ф130 x 54",
+        "tag": "Ф133 x 53.6",
         "desc": "Backward-curved centrifugal radial fan with high efficiency and non-overloading characteristics.",
         "features": [
           "Voltage: 230V AC, 50/60 Hz",
           "Airflow: 220 m3/h",
           "Speed: 2550 RPM",
-          "Power: 26 W",
-          "Noise: 60/62 dBA"
+          "Power: 23 W",
+          "Noise: 60 dBA"
         ],
-        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
+        "image": "/products/hicool/models/bcf-220.webp"
       },
       {
         "name": "BCF-180",
@@ -1891,16 +2055,16 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "BCF-190",
-        "tag": "Ф192 x 60",
+        "tag": "Ф190 x 63",
         "desc": "Backward-curved centrifugal radial fan with high efficiency and non-overloading characteristics.",
         "features": [
           "Voltage: 230V AC, 50/60 Hz",
           "Airflow: 570/630 m3/h",
-          "Speed: 2400/2600 RPM",
-          "Power: 80/90 W",
+          "Speed: 2400/2800 RPM",
+          "Power: 65/80 W",
           "Noise: 62/65 dBA"
         ],
-        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
+        "image": "/products/hicool/models/bcf-220.webp"
       },
       {
         "name": "BCF-220",
@@ -1909,11 +2073,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230V AC, 50/60 Hz",
           "Airflow: 800/865 m3/h",
-          "Speed: 2400/2600 RPM",
-          "Power: 95/120 W",
+          "Speed: 2500/2600 RPM",
+          "Power: 110/120 W",
           "Noise: 65/68 dBA"
         ],
-        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
+        "image": "/products/hicool/models/bcf-220.webp"
       },
       {
         "name": "BCF-225BB",
@@ -1930,16 +2094,16 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "BCF-250",
-        "tag": "Ф250 x 82",
+        "tag": "Ф252 x 84",
         "desc": "Backward-curved centrifugal radial fan with high efficiency and non-overloading characteristics.",
         "features": [
           "Voltage: 230V AC, 50/60 Hz",
           "Airflow: 1540/1660 m3/h",
-          "Speed: 2700/3030 RPM",
+          "Speed: 2550/2750 RPM",
           "Power: 190/250 W",
           "Noise: 74/76 dBA"
         ],
-        "image": "/products/hicool/backward-curved-fans-bcf-133.webp"
+        "image": "/products/hicool/models/bcf-220.webp"
       },
       {
         "name": "BCF-355",
@@ -1960,7 +2124,7 @@ export const PRODUCT_PAGES = {
         "desc": "Backward-curved centrifugal radial fan with high efficiency and non-overloading characteristics.",
         "features": [
           "Voltage: 230V AC, 50/60 Hz",
-          "Airflow: 3663 m3/h",
+          "Airflow: 3653 m3/h",
           "Speed: 1370 RPM",
           "Power: 370 W",
           "Noise: 77 dBA"
@@ -1990,6 +2154,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can help select the right impeller size and airflow for your duty."
   },
   "hicool/ec-axial-fans": {
+    "metaTitle": "Hicool EC Axial Fans, 250 to 910 mm, Speed Control",
+    "metaDescription": "Hicool AxiEC energy saving EC axial fans, 250 to 910 mm frames, with speed control. Models, ratings and selection help from SSC Control, India.",
     "brandSlug": "hicool",
     "slug": "ec-axial-fans",
     "category": "EC Axial Fans",
@@ -2193,6 +2359,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can size the EC fan, airflow and control for your energy-efficient ventilation."
   },
   "hicool/ec-compact-fans": {
+    "metaTitle": "Hicool EC Compact Fans and Blowers, BLDC",
+    "metaDescription": "Hicool EC compact fans and blowers with BLDC motors and 0-10 V speed control. Models G3HD300, G3HD385 and E3HD097, with selection help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "ec-compact-fans",
     "category": "EC Compact Fans",
@@ -2270,6 +2438,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can select the right BLDC fan or blower and control for your application."
   },
   "hicool/q-motors": {
+    "metaTitle": "Hicool Q Motors, 5 to 34 W Fan Motors, 230 V",
+    "metaDescription": "Hicool Q motors for fans and cooling units, 5 to 34 W output at 230 V AC. Current, blade size and length by part number, with help from SSC Control.",
     "brandSlug": "hicool",
     "slug": "q-motors",
     "category": "Q Motors",
@@ -2293,7 +2463,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "7 Watt",
@@ -2302,11 +2472,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230V AC",
           "Frequency: 50 Hz",
-          "Power: 7W output / 35W input",
+          "Power: 7W output / 32W input",
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "10 Watt",
@@ -2315,11 +2485,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230V AC",
           "Frequency: 50 Hz",
-          "Power: 10W output / 45W input",
+          "Power: 10W output / 38W input",
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "16 Watt",
@@ -2328,11 +2498,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230V AC",
           "Frequency: 50 Hz",
-          "Power: 16W output / 50W input",
+          "Power: 16W output / 65W input",
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "18 Watt",
@@ -2345,7 +2515,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "25 Watt",
@@ -2358,7 +2528,7 @@ export const PRODUCT_PAGES = {
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       },
       {
         "name": "34 Watt",
@@ -2367,11 +2537,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Voltage: 230V AC",
           "Frequency: 50 Hz",
-          "Power: 34W output / 100W input",
+          "Power: 34W output / 110W input",
           "Speed: 1300 RPM",
           "4-pole shaded-pole"
         ],
-        "image": "/products/hicool/q-motors-5-watt.webp"
+        "image": "/products/hicool/models/q-motor.webp"
       }
     ],
     "highlights": [
@@ -2396,6 +2566,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can match the right Q motor wattage to your fan or impeller."
   },
   "hicool/ec-q-motors": {
+    "metaTitle": "Hicool EC Q Motors: K92, K102, J92 Fan Motors",
+    "metaDescription": "Hicool EC Q motors, K92, K102 and J92 / D92, for energy saving fans and cooling units. Models, ratings and selection help from SSC Control, India.",
     "brandSlug": "hicool",
     "slug": "ec-q-motors",
     "category": "EC Q Motors",
@@ -3559,6 +3731,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can match the forward reverse, DOL or relay replacement card to your control scheme."
   },
   "connectwell/terminal-blocks": {
+    "metaTitle": "Connectwell Terminal Blocks: Screw, Spring and Push-in",
+    "metaDescription": "Connectwell DIN rail terminal blocks: feed-through, ground, fuse, disconnect and high current. Ratings by part number, with selection help from SSC Control.",
     "brandSlug": "connectwell",
     "slug": "terminal-blocks",
     "category": "Terminal Blocks",
@@ -3566,7 +3740,7 @@ export const PRODUCT_PAGES = {
     "title": "Terminal",
     "titleEm": "Blocks",
     "tagline": "Feed through, multi level, ground, fuse, disconnect and high current blocks.",
-    "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "intro": "Connectwell terminal blocks join field wiring to the devices inside a control panel. The range covers feed-through, multi-level, ground, fuse, disconnect, distribution and high current types, with screw, spring or push-in connection. Find a part number below for its wire size, current, voltage and width. SSC Control is an authorised Connectwell partner, with selection help from our engineers and supply across India.",
     "heroImage": "/products/connectwell/terminal-blocks-feed-through.webp",
     "seriesLabel": "Terminal Block Range",
     "seriesTitle": "Terminal Block Types",
@@ -3574,9 +3748,9 @@ export const PRODUCT_PAGES = {
       {
         "name": "Feed-through",
         "tag": "CTS / CX / CP",
-        "desc": "Feed through terminal blocks in screw clamp (CTS, CY), spring clamp (CX) and push in (CP) styles, 0.2 to 240 sq mm.",
+        "desc": "Feed through terminal blocks in screw clamp (CTS, CY), spring clamp (CX) and push in (CP) styles, up to 35 sq mm. Stud types take wires with a lug.",
         "features": [
-          "0.2 to 240 sq mm",
+          "Up to 35 sq mm",
           "Screw / Spring / Push-in",
           "DIN Rail"
         ],
@@ -3607,7 +3781,7 @@ export const PRODUCT_PAGES = {
       {
         "name": "Ground",
         "tag": "CGT / CYG / CTSG",
-        "desc": "Yellow green earth blocks with direct DIN rail grounding foot, 0.2 to 10 sq mm.",
+        "desc": "Yellow green earth blocks with direct DIN rail grounding foot, 0.2 to 70 sq mm.",
         "features": [
           "Earth / Ground",
           "Rail Contact",
@@ -3618,10 +3792,10 @@ export const PRODUCT_PAGES = {
       {
         "name": "Fuse",
         "tag": "CF / CYF / CAFL",
-        "desc": "Fuse carrier blocks for 5x20 and 5x25 mm cartridge fuses, with optional blown fuse LED.",
+        "desc": "Fuse carrier blocks for cartridge and automotive fuses, with optional blown fuse LED.",
         "features": [
           "Fuse Carrier",
-          "5x20 / 5x25 mm",
+          "5x20 / 6.3x32 mm",
           "Blown Fuse LED"
         ],
         "image": "/products/connectwell/terminal-blocks-fuse.webp"
@@ -3639,7 +3813,7 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "Distribution",
-        "tag": "CMDB / CPDB",
+        "tag": "CDB / CMDB / CLP",
         "desc": "Power distribution blocks splitting one incoming feed into many outgoing ways.",
         "features": [
           "Power Distribution",
@@ -3650,7 +3824,7 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "Sensor & Actuator",
-        "tag": "CPPT / CP",
+        "tag": "CPST / CPPT",
         "desc": "Slim push in sensor and actuator blocks for two, three and four wire sensor cabling.",
         "features": [
           "Sensor Wiring",
@@ -3672,11 +3846,11 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "High Current",
-        "tag": "CBB",
-        "desc": "Stud and bolt busbar blocks for ring and fork lug connection up to 185 sq mm, 1000V.",
+        "tag": "CBB / PTB / CTS",
+        "desc": "Stud and bolt busbar blocks for ring and fork lug connection up to 300 sq mm.",
         "features": [
           "Stud / Bolt",
-          "Up to 185 sq mm",
+          "Up to 300 sq mm",
           "Lug Connection"
         ],
         "image": "/products/connectwell/terminal-blocks-high-current.webp"
@@ -3706,11 +3880,11 @@ export const PRODUCT_PAGES = {
       {
         "name": "Thermocouple",
         "tag": "CTT",
-        "desc": "Thermocouple blocks with matched alloy elements per DIN 43713 for J, K and T types.",
+        "desc": "Thermocouple blocks with matched alloy elements per DIN 43713 for E, J, K and T types.",
         "features": [
           "Thermocouple",
           "Matched Alloy",
-          "J / K / T Type"
+          "E / J / K / T Type"
         ],
         "image": "/products/connectwell/terminal-blocks-thermocouple.webp"
       },
@@ -3748,6 +3922,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can size the terminal type, wire range and accessories for your panel."
   },
   "connectwell/interfacing-solutions": {
+    "metaTitle": "Connectwell Relays and PLC Interface Modules",
+    "metaDescription": "Connectwell plug-in relays, 6 mm slim relays, relay boards and D-sub or RJ45 interface modules. Ratings by part number, with help from SSC Control, India.",
     "brandSlug": "connectwell",
     "slug": "interfacing-solutions",
     "category": "Interfacing Solutions",
@@ -3755,15 +3931,15 @@ export const PRODUCT_PAGES = {
     "title": "Interfacing",
     "titleEm": "Solutions",
     "tagline": "Modular and slim relays, relay interface boards and connector modules.",
-    "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "intro": "Connectwell relays and interface modules sit between a PLC and the field. Slim relays are 6 mm wide for one changeover contact, plug-in relays switch 5 to 12 A, and relay boards carry up to 16 channels on one module. Connector modules bring flat cable, D-sub and RJ45 plugs out to terminals. SSC Control is an authorised Connectwell partner, with selection help from our engineers and supply across India.",
     "heroImage": "/products/connectwell/interfacing-solutions-relay-interface-boards.webp",
     "seriesLabel": "Interfacing Range",
     "seriesTitle": "Interfacing Solutions",
     "series": [
       {
         "name": "Modular Relays",
-        "tag": "IMMR / IMRE / IMERS",
-        "desc": "DIN rail electromechanical and solid state modular relay modules, 1 to 16 channels.",
+        "tag": "IMRE / IMERS",
+        "desc": "DIN rail relay and solid state relay modules, 1 to 16 channels.",
         "features": [
           "EMR / SSR",
           "1 to 16 Channel",
@@ -3773,20 +3949,20 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "Slim Relays",
-        "tag": "CSR / CSER / IMSR",
-        "desc": "6 mm slim relays with push in or screw connection, 1CO and 2CO.",
+        "tag": "CSR / CSER",
+        "desc": "Slim relays for PLC inputs and outputs, 6 mm wide with 1CO and 14 mm wide with 2CO, with spring or screw clamp terminals.",
         "features": [
           "6 mm Slim",
-          "1CO / 2CO",
-          "Push-in / Screw"
+          "1CO 6 A / 2CO 8 A",
+          "Spring / Screw"
         ],
         "image": "/products/connectwell/interfacing-solutions-slim-relays.webp"
       },
-      {"name": "Glass Relays", "tag": "CRLA / CRMA", "desc": "Glass encapsulated PCB relays with transparent housing for visual coil status, in single and double pole versions.", "features": ["Glass encapsulated, transparent body", "Type: SPDT / DPDT", "Mount: PCB or socket", "Coil: 6 to 230V"], "image": "/products/connectwell/interfacing-solutions-glass-relays.webp"},
+      {"name": "Glass Relays", "tag": "CRLA / CRMA", "desc": "Plug-in relays with a clear cover, with 1, 2 or 4 changeover contacts. CRLA is the relay alone and CRMA includes the DIN rail socket.", "features": ["Clear cover, plug-in", "1CO, 2CO or 4CO, 5 to 12 A", "Coil: 12 to 230 V", "Sockets and accessories"], "image": "/products/connectwell/interfacing-solutions-glass-relays.webp"},
       {
         "name": "Relay Interface Boards",
-        "tag": "CIMRE / IMRE / IMERF",
-        "desc": "Relay interface boards with PLC ready wiring and optional fuse protection.",
+        "tag": "CIMRE / IMRE / IMERSF",
+        "desc": "Relay interface boards with 1 to 16 channels, PLC ready wiring and optional fuse protection.",
         "features": [
           "PLC Interface",
           "Multi Channel",
@@ -3796,8 +3972,8 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "Connector to Connector Modules",
-        "tag": "IDC / FRC",
-        "desc": "IDC and FRC ribbon cable connector modules linking PLC connectors to field wiring.",
+        "tag": "IMIDC / IMDSUB / IMRJ45",
+        "desc": "Flat cable (IDC, FRC), D-sub and RJ45 connector modules linking PLC connectors to field wiring.",
         "features": [
           "IDC / FRC",
           "Ribbon Cable",
@@ -3807,19 +3983,19 @@ export const PRODUCT_PAGES = {
       },
       {
         "name": "Passive & Protection Modules",
-        "tag": "RC / IMCC",
-        "desc": "Passive and protection modules such as RC snubbers and component carriers for surge and signal conditioning.",
+        "tag": "IMD / IMDLT / IMCC",
+        "desc": "Diode modules, lamp test modules and component carriers for DIN rail.",
         "features": [
-          "RC Snubber",
-          "Protection",
-          "Signal Conditioning"
+          "Diode Modules",
+          "Lamp Test",
+          "Component Carriers"
         ],
         "image": "/products/connectwell/interfacing-solutions-passive-protection-modules.webp"
       },
       {
         "name": "Custom Interface Modules",
         "tag": "Built to Order",
-        "desc": "Built to order interface modules configured to the customer wiring and control requirement.",
+        "desc": "Built to order interface modules configured to your wiring and control requirement.",
         "features": [
           "Built to Order",
           "Custom Wiring",
@@ -3850,6 +4026,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can match the relay, interface board or connector module to your control scheme."
   },
   "connectwell/installation-products": {
+    "metaTitle": "Connectwell DIN Rails, End Clamps, Markers and Sockets",
+    "metaDescription": "Connectwell panel accessories: DIN rails, end clamps, markers, covers, tools and DIN rail power sockets. Part numbers and selection help from SSC Control.",
     "brandSlug": "connectwell",
     "slug": "installation-products",
     "category": "Installation Products",
@@ -3857,7 +4035,7 @@ export const PRODUCT_PAGES = {
     "title": "Installation",
     "titleEm": "Products",
     "tagline": "DIN rails, end clamps, markers, covers, sockets and assembly tools.",
-    "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "intro": "Connectwell installation products finish a terminal assembly: DIN 15, 32 and 35 rails, end clamps that stop the terminals sliding, markers, covers and tools. DIN rail power sockets come in Indian, Schuko and UK types for a laptop or service light inside the panel. SSC Control is an authorised Connectwell partner, with selection help from our engineers and supply across India.",
     "heroImage": "/products/connectwell/installation-products-group-carriers-markers.webp",
     "seriesLabel": "Installation Range",
     "seriesTitle": "Installation Products",
@@ -3931,7 +4109,7 @@ export const PRODUCT_PAGES = {
       {
         "name": "DIN Rail Sockets",
         "tag": "CDS Series",
-        "desc": "Connectwell CDS series DIN rail mounted utility power outlets for control panels, in India, Schuko and UK socket versions with built in switch.",
+        "desc": "Connectwell CDS series DIN rail mounted utility power outlets for control panels, in Indian, Schuko and UK versions. The Indian and UK versions have a switch.",
         "features": [
         "Series: CDS, CDSIN India, CDSSH Schuko, CDSUK UK",
         "Built in switch for on or off disconnection",
@@ -3963,6 +4141,8 @@ export const PRODUCT_PAGES = {
     "ctaText": "Our team can specify rails, clamps, markers and tools for your assembly."
   },
   "connectwell/power-control": {
+    "metaTitle": "Connectwell SMPS and Panel Fan Monitors, 24 V DC",
+    "metaDescription": "Connectwell DIN rail SMPS, 24 V DC, 60 to 480 W, with redundancy modules and panel fan monitors. Ratings by part number and help from SSC Control, India.",
     "brandSlug": "connectwell",
     "slug": "power-control",
     "category": "Power & Control Solutions",
@@ -3970,29 +4150,29 @@ export const PRODUCT_PAGES = {
     "title": "Power &",
     "titleEm": "Control Solutions",
     "tagline": "DIN rail SMPS power supplies and fan monitoring and control devices.",
-    "intro": "Connectwell is one of India's leading manufacturers of terminal blocks, relays, interface modules, installation accessories and power supplies for control panels. SSC Control is an authorised Connectwell partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "intro": "Connectwell CSS power supplies give 24 V DC at 2.5 to 20 A (60 to 480 W) from a 90 to 264 V AC input, and mount on a DIN rail. CDR modules join two supplies for redundancy, and CFTD monitors raise an alarm when one of two or four panel fans stops. SSC Control is an authorised Connectwell partner, with selection help from our engineers and supply across India.",
     "heroImage": "/products/connectwell/power-control-switch-mode-power-supply-smps.webp",
     "seriesLabel": "Power & Control Range",
     "seriesTitle": "Power & Control Solutions",
     "series": [
       {
         "name": "Switch Mode Power Supply (SMPS)",
-        "tag": "CPSS / CSS / PSS",
-        "desc": "DIN rail SMPS and redundancy modules, 24V DC output, 2.5 to 40A.",
+        "tag": "CSS / CDR",
+        "desc": "DIN rail SMPS from 60 to 480 W with 24V DC output, and redundancy modules of 10 to 40A.",
         "features": [
           "24V DC",
-          "2.5 to 40A",
+          "2.5 to 20A",
           "Redundancy"
         ],
         "image": "/products/connectwell/power-control-switch-mode-power-supply-smps.webp"
       },
       {
         "name": "Fan Monitoring & Control Devices",
-        "tag": "CFMCD / CFTDPR4",
-        "desc": "Microprocessor fan monitoring and control devices with temperature and airflow sensing and alarm.",
+        "tag": "CFTD2 / CFTD4 / CFTDPR4",
+        "desc": "Fan monitors for 2 or 4 panel fans, with PT100 temperature sensing and relay alarms.",
         "features": [
           "Fan Monitor",
-          "Temp / Airflow",
+          "PT100 Temperature",
           "Alarm Output"
         ],
         "image": "/products/connectwell/power-control-fan-monitoring-control-devices.webp"

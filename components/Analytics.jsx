@@ -3,20 +3,31 @@
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { GA_MEASUREMENT_ID } from '@/lib/analyticsConfig';
-import { CONSENT_EVENT, CONSENT_KEY } from '@/components/CookieConsent';
+import { CONSENT_EVENT, analyticsAllowed } from '@/lib/consent';
 import { track, leadEventForLink } from '@/lib/track';
 
-// Loads Google Analytics only after the visitor accepts cookies in the banner.
+// Turns Google Analytics off on this page and removes its cookies.
+function stopAnalytics() {
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  const host = window.location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+    ['', `; domain=.${host}`].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/${d}`; });
+  });
+}
+
+// Loads Google Analytics unless the visitor declined. Europe and the UK must accept first (lib/consent.js).
 export default function Analytics() {
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(CONSENT_KEY) === 'accepted') setAllowed(true);
-    } catch {
-      /* localStorage unavailable: stay off */
-    }
-    const onConsent = (e) => setAllowed(e.detail === 'accepted');
+    if (!GA_MEASUREMENT_ID) return undefined;
+    setAllowed(analyticsAllowed());
+    const onConsent = (e) => {
+      const ok = e.detail === 'accepted';
+      if (ok) window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+      else stopAnalytics();
+      setAllowed(ok);
+    };
     window.addEventListener(CONSENT_EVENT, onConsent);
     return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, []);

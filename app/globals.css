@@ -263,6 +263,8 @@ main[class*="page-"] .hero-tag::before{display:none;}
 .cookie-bar p{font-size:13px;line-height:1.5;margin:0;flex:1;color:var(--ink-2);}
 .cookie-bar a{color:var(--link);text-decoration:none;}
 .cookie-bar a:hover{text-decoration:underline;}
+.cookie-change{background:none;border:0;padding:0;font:inherit;color:var(--link);cursor:pointer;}
+.cookie-change:hover{text-decoration:underline;}
 .cookie-accept{background:var(--action);color:#fff;border:none;border-radius:980px;padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);white-space:nowrap;transition:background-color .2s ease;}
 .cookie-accept:hover{background:var(--action-hover);}
 .cookie-actions{display:flex;gap:8px;}

@@ -88,7 +88,7 @@ export default function BrandPage({ brand }) {
 
       <div className="cats-wrap">
         <div className="slabel">{brand.catsLabel}</div>
-        <div className="stitle">{brand.catsTitle}</div>
+        <h2 className="stitle">{brand.catsTitle}</h2>
         <div className="ssub">{brand.catsSub}</div>
         {(() => {
           const renderCard = (c) => {
@@ -119,7 +119,7 @@ export default function BrandPage({ brand }) {
                     {c.label}
                   </div>
                 </div>
-                <div className="cat-name">{c.name}</div>
+                <h3 className="cat-name">{c.name}</h3>
                 <div className="cat-desc">{c.desc}</div>
                 <div className="cat-foot">
                   <div className="cat-tags">
@@ -151,7 +151,7 @@ export default function BrandPage({ brand }) {
       {brand.certifications && (
         <div className="cats-wrap" style={{ paddingTop: 0 }}>
           <div className="slabel">{brand.certsLabel || 'Quality & Compliance'}</div>
-          <div className="stitle">{brand.certsTitle}</div>
+          <h2 className="stitle">{brand.certsTitle}</h2>
           {brand.certsSub && <div className="ssub">{brand.certsSub}</div>}
           <div className="cert-strip">
             {brand.certifications.map((c) => (

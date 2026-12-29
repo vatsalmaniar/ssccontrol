@@ -1,0 +1,484 @@
+{
+ "axial-fans": [
+  {
+   "name": "200 mm",
+   "rows": [
+    [
+     "2E-200B",
+     "Axial fan, 200 mm, blowing, 230 V AC single phase, 850 m³/h"
+    ],
+    [
+     "2E-200S",
+     "Axial fan, 200 mm, suction, 230 V AC single phase, 850 m³/h"
+    ],
+    [
+     "4E-200B",
+     "Axial fan, 200 mm, blowing, 230 V AC single phase, 450 m³/h"
+    ],
+    [
+     "4E-200S",
+     "Axial fan, 200 mm, suction, 230 V AC single phase, 450 m³/h"
+    ],
+    [
+     "2D-200B",
+     "Axial fan, 200 mm, blowing, 415 V AC three phase, 850 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "250 mm",
+   "rows": [
+    [
+     "2E-250B",
+     "Axial fan, 250 mm, blowing, 230 V AC single phase, 1,730 m³/h"
+    ],
+    [
+     "2E-250S",
+     "Axial fan, 250 mm, suction, 230 V AC single phase, 1,730 m³/h"
+    ],
+    [
+     "4E-250B",
+     "Axial fan, 250 mm, blowing, 230 V AC single phase, 950 m³/h"
+    ],
+    [
+     "4E-250S",
+     "Axial fan, 250 mm, suction, 230 V AC single phase, 950 m³/h"
+    ],
+    [
+     "2D-250B",
+     "Axial fan, 250 mm, blowing, 415 V AC three phase, 1,730 m³/h"
+    ],
+    [
+     "2D-250S",
+     "Axial fan, 250 mm, suction, 415 V AC three phase, 1,730 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "300 mm",
+   "rows": [
+    [
+     "2E-300B",
+     "Axial fan, 300 mm, blowing, 230 V AC single phase, 2,300 m³/h"
+    ],
+    [
+     "2E-300S",
+     "Axial fan, 300 mm, suction, 230 V AC single phase, 2,300 m³/h"
+    ],
+    [
+     "4E-300B",
+     "Axial fan, 300 mm, blowing, 230 V AC single phase, 1,850 m³/h"
+    ],
+    [
+     "4E-300S",
+     "Axial fan, 300 mm, suction, 230 V AC single phase, 1,850 m³/h"
+    ],
+    [
+     "2D-300B",
+     "Axial fan, 300 mm, blowing, 415 V AC three phase, 2,300 m³/h"
+    ],
+    [
+     "4D-300B",
+     "Axial fan, 300 mm, blowing, 415 V AC three phase, 1,850 m³/h"
+    ],
+    [
+     "4D-300S",
+     "Axial fan, 300 mm, suction, 415 V AC three phase, 1,850 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "350 mm",
+   "rows": [
+    [
+     "4E-350B",
+     "Axial fan, 350 mm, blowing, 230 V AC single phase, 2,600 m³/h"
+    ],
+    [
+     "4E-350S",
+     "Axial fan, 350 mm, suction, 230 V AC single phase, 2,600 m³/h"
+    ],
+    [
+     "4D-350B",
+     "Axial fan, 350 mm, blowing, 415 V AC three phase, 2,600 m³/h"
+    ],
+    [
+     "4D-350S",
+     "Axial fan, 350 mm, suction, 415 V AC three phase, 2,600 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "400 mm",
+   "rows": [
+    [
+     "4E-400B",
+     "Axial fan, 400 mm, blowing, 230 V AC single phase, 4,000 m³/h"
+    ],
+    [
+     "4E-400S",
+     "Axial fan, 400 mm, suction, 230 V AC single phase, 4,000 m³/h"
+    ],
+    [
+     "4D-400B",
+     "Axial fan, 400 mm, blowing, 415 V AC three phase, 4,000 m³/h"
+    ],
+    [
+     "4D-400S",
+     "Axial fan, 400 mm, suction, 415 V AC three phase, 4,000 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "450 mm",
+   "rows": [
+    [
+     "4E-450B",
+     "Axial fan, 450 mm, blowing, 230 V AC single phase, 5,500 m³/h"
+    ],
+    [
+     "4E-450S",
+     "Axial fan, 450 mm, suction, 230 V AC single phase, 5,500 m³/h"
+    ],
+    [
+     "4D-450B",
+     "Axial fan, 450 mm, blowing, 415 V AC three phase, 5,500 m³/h"
+    ],
+    [
+     "4D-450S",
+     "Axial fan, 450 mm, suction, 415 V AC three phase, 5,500 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "500 mm",
+   "rows": [
+    [
+     "4E-500S",
+     "Axial fan, 500 mm, suction, 230 V AC single phase, 7,200 m³/h"
+    ],
+    [
+     "4D-500B",
+     "Axial fan, 500 mm, blowing, 415 V AC three phase, 7,400 m³/h"
+    ],
+    [
+     "4D-500S",
+     "Axial fan, 500 mm, suction, 415 V AC three phase, 7,400 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "550 mm",
+   "rows": [
+    [
+     "4E-550S",
+     "Axial fan, 550 mm, suction, 230 V AC single phase, 8,500 m³/h"
+    ],
+    [
+     "4D-550B",
+     "Axial fan, 550 mm, blowing, 415 V AC three phase, 8,900 m³/h"
+    ],
+    [
+     "4D-550S",
+     "Axial fan, 550 mm, suction, 415 V AC three phase, 8,900 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "600 mm",
+   "rows": [
+    [
+     "4D-600B",
+     "Axial fan, 600 mm, blowing, 415 V AC three phase, 11,000 m³/h"
+    ],
+    [
+     "4D-600S",
+     "Axial fan, 600 mm, suction, 415 V AC three phase, 11,000 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "630 mm",
+   "rows": [
+    [
+     "4D-630B",
+     "Axial fan, 630 mm, blowing, 415 V AC three phase, 12,420 m³/h"
+    ],
+    [
+     "4D-630S",
+     "Axial fan, 630 mm, suction, 415 V AC three phase, 12,420 m³/h"
+    ]
+   ]
+  }
+ ],
+ "compact-fans": [
+  {
+   "name": "8A Series",
+   "rows": [
+    [
+     "8A230HBAC",
+     "Compact fan, 80 x 80 x 25 mm, 230 V AC, ball bearing, 21 to 25 CFM"
+    ],
+    [
+     "8A230HSAC",
+     "Compact fan, 80 x 80 x 25 mm, 230 V AC, sleeve bearing, 21 to 25 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "9A Series",
+   "rows": [
+    [
+     "9A230HBAC",
+     "Compact fan, 92 x 92 x 25 mm, 230 V AC, ball bearing, 36 to 42 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "12A Series",
+   "rows": [
+    [
+     "12A230HBAC",
+     "Compact fan, 120 x 120 x 38 mm, 230 V AC, ball bearing, 95 to 102 CFM"
+    ],
+    [
+     "12A230HSAC",
+     "Compact fan, 120 x 120 x 38 mm, 230 V AC, sleeve bearing, 95 to 102 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "17A Series",
+   "rows": [
+    [
+     "17A230HBAC Round",
+     "Compact fan, 172 x 151 x 51 mm, round casing, 230 V AC, ball bearing, 190 to 235 CFM"
+    ],
+    [
+     "17A230HBAC Round 24 inch LW",
+     "Compact fan, 172 x 151 x 51 mm, round casing, 230 V AC, ball bearing, 190 to 235 CFM, 24 inch lead wire"
+    ],
+    [
+     "17A230HBAC Square",
+     "Compact fan, 172 x 172 x 55 mm, square casing, 230 V AC, ball bearing, 190 to 235 CFM"
+    ],
+    [
+     "17A230HSAC Round",
+     "Compact fan, 172 x 151 x 51 mm, round casing, 230 V AC, sleeve bearing, 190 to 235 CFM"
+    ],
+    [
+     "17A230HSAC Square",
+     "Compact fan, 172 x 172 x 55 mm, square casing, 230 V AC, sleeve bearing, 190 to 235 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "22A Series",
+   "rows": [
+    [
+     "22A230HBAC Round",
+     "Compact fan, 220 x 220 x 60 mm, round casing, 230 V AC, ball bearing, 360 CFM"
+    ],
+    [
+     "22A230HBAC Round 24 inch LW",
+     "Compact fan, 220 x 220 x 60 mm, round casing, 230 V AC, ball bearing, 360 CFM, 24 inch lead wire"
+    ],
+    [
+     "22A230HBAC Square",
+     "Compact fan, 220 x 220 x 60 mm, square casing, 230 V AC, ball bearing, 360 CFM"
+    ],
+    [
+     "22A230HSAC Round",
+     "Compact fan, 220 x 220 x 60 mm, round casing, 230 V AC, sleeve bearing, 360 CFM"
+    ],
+    [
+     "22A230HSAC Square",
+     "Compact fan, 220 x 220 x 60 mm, square casing, 230 V AC, sleeve bearing, 360 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "Fan Grills",
+   "rows": [
+    [
+     "4\" Fan Grill",
+     "Fan grill for 120 mm (4 inch) compact fans"
+    ],
+    [
+     "6\" Fan Grill Round",
+     "Round fan grill for 172 mm (6 inch) compact fans"
+    ],
+    [
+     "8\" Fan Grill Round",
+     "Round fan grill for 220 mm (8 inch) compact fans"
+    ]
+   ]
+  }
+ ],
+ "all-metal-fans": [
+  {
+   "name": "17A Series",
+   "rows": [
+    [
+     "17A230HBAC-M",
+     "All metal compact fan, 172 x 150 x 55 mm, 230 V AC, ball bearing, 195 to 230 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "225A Series",
+   "rows": [
+    [
+     "225A230HBAC-M",
+     "All metal compact fan, 225 x 225 x 80 mm, 230 V AC, ball bearing, 530 to 600 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "280A Series",
+   "rows": [
+    [
+     "280A230HBAC-M",
+     "All metal compact fan, 280 x 280 x 80 mm, 230 V AC, ball bearing, 1090 to 1130 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "Finger Guards",
+   "rows": [
+    [
+     "FG225CP",
+     "Finger guard, chrome plated, for 225 mm fans"
+    ]
+   ]
+  }
+ ],
+ "dc-compact-fans": [
+  {
+   "name": "8P Series",
+   "rows": [
+    [
+     "8P12HSDC-L",
+     "DC brushless fan, 80 x 80 x 25 mm, 12 V DC, sleeve bearing, 39 CFM"
+    ],
+    [
+     "8P12HBDC",
+     "DC brushless fan, 80 x 80 x 25 mm, 12 V DC, ball bearing, 38 CFM"
+    ]
+   ]
+  },
+  {
+   "name": "12P Series",
+   "rows": [
+    [
+     "12P24HBDC",
+     "DC brushless fan, 120 x 120 x 38 mm, 24 V DC, ball bearing, 105 CFM"
+    ]
+   ]
+  }
+ ],
+ "backward-curved-fans": [
+  {
+   "name": "BCF-220",
+   "rows": [
+    [
+     "BCF-220",
+     "Backward curved fan, 220 mm, 230 V AC, 800 m³/h at 50 Hz"
+    ]
+   ]
+  },
+  {
+   "name": "Other Backward Curved Fans",
+   "rows": [
+    [
+     "BCF-ERM 133K",
+     "Backward curved fan, 133 mm, 230 V AC"
+    ],
+    [
+     "BCF-175M",
+     "Backward curved fan, 175 mm, 230 V AC"
+    ],
+    [
+     "BCF-190",
+     "Backward curved fan, 190 mm, 230 V AC"
+    ],
+    [
+     "BCF-225",
+     "Backward curved fan, 225 mm, 230 V AC"
+    ],
+    [
+     "BCF-250",
+     "Backward curved fan, 250 mm, 230 V AC"
+    ]
+   ]
+  }
+ ],
+ "centrifugal-blowers": [
+  {
+   "name": "CFB2E-150S",
+   "rows": [
+    [
+     "CFB2E-150S",
+     "Centrifugal blower, single inlet, 150 mm impeller, 230 V AC, 475 m³/h"
+    ]
+   ]
+  },
+  {
+   "name": "Other Blowers",
+   "rows": [
+    [
+     "CFB2E-120S",
+     "Centrifugal blower, single inlet, 120 mm, 230 V AC, 2 pole"
+    ],
+    [
+     "CFB2E-160S",
+     "Centrifugal blower, single inlet, 160 mm, 230 V AC, 2 pole"
+    ],
+    [
+     "CFB2E-133D",
+     "Centrifugal blower, dual inlet, 133 mm, 230 V AC, 2 pole"
+    ],
+    [
+     "CFB2E-146D",
+     "Centrifugal blower, dual inlet, 146 mm, 230 V AC, 2 pole"
+    ]
+   ]
+  }
+ ],
+ "q-motors": [
+  {
+   "name": "Q Motors",
+   "rows": [
+    [
+     "83A230SAC-05",
+     "Q motor, 5 W output, 230 V AC, 4 pole, for 200 mm blades"
+    ],
+    [
+     "83A230SAC-10",
+     "Q motor, 10 W output, 230 V AC, 4 pole, for 230 mm blades"
+    ],
+    [
+     "83A230SAC-16",
+     "Q motor, 16 W output, 230 V AC, 4 pole, for 254 mm blades"
+    ],
+    [
+     "83A230SAC-25",
+     "Q motor, 25 W output, 230 V AC, 4 pole, for 300 mm blades"
+    ],
+    [
+     "83A230SAC-34",
+     "Q motor, 34 W output, 230 V AC, 4 pole, for 300 mm blades"
+    ]
+   ]
+  },
+  {
+   "name": "Fan Blades",
+   "rows": [
+    [
+     "AI23028S",
+     "Aluminium fan blade, 230 mm, 28°, suction"
+    ]
+   ]
+  }
+ ]
+}

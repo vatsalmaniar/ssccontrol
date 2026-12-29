@@ -1,0 +1,9358 @@
+{
+"interfacing-solutions": [
+{
+"name": "Glass Relays",
+"rows": [
+[
+"CRLA1S012D",
+"Plug-in relay, 1CO, 10 A, 12 V DC coil"
+],
+[
+"CRLA1S024D",
+"Plug-in relay, 1CO, 10 A, 24 V DC coil"
+],
+[
+"CRLA1S048D",
+"Plug-in relay, 1CO, 10 A, 48 V DC coil"
+],
+[
+"CRLA1S110D",
+"Plug-in relay, 1CO, 10 A, 110 V DC coil"
+],
+[
+"CRLA1S024A",
+"Plug-in relay, 1CO, 10 A, 24 V AC coil"
+],
+[
+"CRLA1S115A",
+"Plug-in relay, 1CO, 10 A, 115 V AC coil"
+],
+[
+"CRLA1S230A",
+"Plug-in relay, 1CO, 10 A, 230 V AC coil"
+],
+[
+"CRLA2S012D",
+"Plug-in relay, 2CO, 5 A, 12 V DC coil"
+],
+[
+"CRLA2S024D",
+"Plug-in relay, 2CO, 5 A, 24 V DC coil"
+],
+[
+"CRLA2S048D",
+"Plug-in relay, 2CO, 5 A, 48 V DC coil"
+],
+[
+"CRLA2S110D",
+"Plug-in relay, 2CO, 5 A, 110 V DC coil"
+],
+[
+"CRLA2S024A",
+"Plug-in relay, 2CO, 5 A, 24 V AC coil"
+],
+[
+"CRLA2S115A",
+"Plug-in relay, 2CO, 5 A, 115 V AC coil"
+],
+[
+"CRLA2S230A",
+"Plug-in relay, 2CO, 5 A, 230 V AC coil"
+],
+[
+"CRLA2PS012DL",
+"Plug-in relay, 2CO, 7 A, 12 V DC coil, LED"
+],
+[
+"CRLA2PS024DL",
+"Plug-in relay, 2CO, 7 A, 24 V DC coil, LED"
+],
+[
+"CRLA2PS048DL",
+"Plug-in relay, 2CO, 7 A, 48 V DC coil, LED"
+],
+[
+"CRLA2PS110DL",
+"Plug-in relay, 2CO, 7 A, 110 V DC coil, LED"
+],
+[
+"CRLA2PS220DL",
+"Plug-in relay, 2CO, 7 A, 220 V DC coil, LED"
+],
+[
+"CRLA2PS024AL",
+"Plug-in relay, 2CO, 7 A, 24 V AC coil, LED"
+],
+[
+"CRLA2PS115AL",
+"Plug-in relay, 2CO, 7 A, 115 V AC coil, LED"
+],
+[
+"CRLA2PS230AL",
+"Plug-in relay, 2CO, 7 A, 230 V AC coil, LED"
+],
+[
+"CRLA2PP012DLT",
+"Plug-in relay, 2CO, 12 A, 12 V DC coil, LED, test button"
+],
+[
+"CRLA2PP024DLT",
+"Plug-in relay, 2CO, 12 A, 24 V DC coil, LED, test button"
+],
+[
+"CRLA2PP048DLT",
+"Plug-in relay, 2CO, 12 A, 48 V DC coil, LED, test button"
+],
+[
+"CRLA2PP110DLT",
+"Plug-in relay, 2CO, 12 A, 110 V DC coil, LED, test button"
+],
+[
+"CRLA2PP220DLT",
+"Plug-in relay, 2CO, 12 A, 220 V DC coil, LED, test button"
+],
+[
+"CRLA2PP024ALT",
+"Plug-in relay, 2CO, 12 A, 24 V AC coil, LED, test button"
+],
+[
+"CRLA2PP115ALT",
+"Plug-in relay, 2CO, 12 A, 115 V AC coil, LED, test button"
+],
+[
+"CRLA2PP230ALT",
+"Plug-in relay, 2CO, 12 A, 230 V AC coil, LED, test button"
+],
+[
+"CRLA4S012DL",
+"Plug-in relay, 4CO, 5 A, 12 V DC coil, LED"
+],
+[
+"CRLA4S024DL",
+"Plug-in relay, 4CO, 5 A, 24 V DC coil, LED"
+],
+[
+"CRLA4S048DL",
+"Plug-in relay, 4CO, 5 A, 48 V DC coil, LED"
+],
+[
+"CRLA4S110DL",
+"Plug-in relay, 4CO, 5 A, 110 V DC coil, LED"
+],
+[
+"CRLA4S220DL",
+"Plug-in relay, 4CO, 5 A, 220 V DC coil, LED"
+],
+[
+"CRLA4S024AL",
+"Plug-in relay, 4CO, 5 A, 24 V AC coil, LED"
+],
+[
+"CRLA4S115AL",
+"Plug-in relay, 4CO, 5 A, 115 V AC coil, LED"
+],
+[
+"CRLA4S230AL",
+"Plug-in relay, 4CO, 5 A, 230 V AC coil, LED"
+],
+[
+"CRLA4P012DLT",
+"Plug-in relay, 4CO, 6 A, 12 V DC coil, LED, test button"
+],
+[
+"CRLA4P024DLT",
+"Plug-in relay, 4CO, 6 A, 24 V DC coil, LED, test button"
+],
+[
+"CRLA4P048DLT",
+"Plug-in relay, 4CO, 6 A, 48 V DC coil, LED, test button"
+],
+[
+"CRLA4P110DLT",
+"Plug-in relay, 4CO, 6 A, 110 V DC coil, LED, test button"
+],
+[
+"CRLA4P220DLT",
+"Plug-in relay, 4CO, 6 A, 220 V DC coil, LED, test button"
+],
+[
+"CRLA4P024ALT",
+"Plug-in relay, 4CO, 6 A, 24 V AC coil, LED, test button"
+],
+[
+"CRLA4P115ALT",
+"Plug-in relay, 4CO, 6 A, 115 V AC coil, LED, test button"
+],
+[
+"CRLA4P230ALT",
+"Plug-in relay, 4CO, 6 A, 230 V AC coil, LED, test button"
+],
+[
+"CRMA1S012DYL",
+"Relay with socket, 1CO, 10 A, 12 V DC coil"
+],
+[
+"CRMA1S024DYL",
+"Relay with socket, 1CO, 10 A, 24 V DC coil"
+],
+[
+"CRMA1S048DYL",
+"Relay with socket, 1CO, 10 A, 48 V DC coil"
+],
+[
+"CRMA1S110DYL",
+"Relay with socket, 1CO, 10 A, 110 V DC coil"
+],
+[
+"CRMA1S024AYL",
+"Relay with socket, 1CO, 10 A, 24 V AC coil"
+],
+[
+"CRMA1S115AYL",
+"Relay with socket, 1CO, 10 A, 115 V AC coil"
+],
+[
+"CRMA1S230AYL",
+"Relay with socket, 1CO, 10 A, 230 V AC coil"
+],
+[
+"CRMA2S012DYL",
+"Relay with socket, 2CO, 5 A, 12 V DC coil"
+],
+[
+"CRMA2S024DYL",
+"Relay with socket, 2CO, 5 A, 24 V DC coil"
+],
+[
+"CRMA2S048DYL",
+"Relay with socket, 2CO, 5 A, 48 V DC coil"
+],
+[
+"CRMA2S110DYL",
+"Relay with socket, 2CO, 5 A, 110 V DC coil"
+],
+[
+"CRMA2S024AYL",
+"Relay with socket, 2CO, 5 A, 24 V AC coil"
+],
+[
+"CRMA2S115AYL",
+"Relay with socket, 2CO, 5 A, 115 V AC coil"
+],
+[
+"CRMA2S230AYL",
+"Relay with socket, 2CO, 5 A, 230 V AC coil"
+],
+[
+"CRMA2PS012DYL",
+"Relay with socket, 2CO, 7 A, 12 V DC coil, LED"
+],
+[
+"CRMA2PS024DYL",
+"Relay with socket, 2CO, 7 A, 24 V DC coil, LED"
+],
+[
+"CRMA2PS048DYL",
+"Relay with socket, 2CO, 7 A, 48 V DC coil, LED"
+],
+[
+"CRMA2PS110DYL",
+"Relay with socket, 2CO, 7 A, 110 V DC coil, LED"
+],
+[
+"CRMA2PS220DYL",
+"Relay with socket, 2CO, 7 A, 220 V DC coil, LED"
+],
+[
+"CRMA2PS024AYL",
+"Relay with socket, 2CO, 7 A, 24 V AC coil, LED"
+],
+[
+"CRMA2PS115AYL",
+"Relay with socket, 2CO, 7 A, 115 V AC coil, LED"
+],
+[
+"CRMA2PS230AYL",
+"Relay with socket, 2CO, 7 A, 230 V AC coil, LED"
+],
+[
+"CRMA2PP012DYLT",
+"Relay with socket, 2CO, 12 A, 12 V DC coil, LED, test button"
+],
+[
+"CRMA2PP024DYLT",
+"Relay with socket, 2CO, 12 A, 24 V DC coil, LED, test button"
+],
+[
+"CRMA2PP048DYLT",
+"Relay with socket, 2CO, 12 A, 48 V DC coil, LED, test button"
+],
+[
+"CRMA2PP110DYLT",
+"Relay with socket, 2CO, 12 A, 110 V DC coil, LED, test button"
+],
+[
+"CRMA2PP220DYLT",
+"Relay with socket, 2CO, 12 A, 220 V DC coil, LED, test button"
+],
+[
+"CRMA2PP024AYLT",
+"Relay with socket, 2CO, 12 A, 24 V AC coil, LED, test button"
+],
+[
+"CRMA2PP115AYLT",
+"Relay with socket, 2CO, 12 A, 115 V AC coil, LED, test button"
+],
+[
+"CRMA2PP230AYLT",
+"Relay with socket, 2CO, 12 A, 230 V AC coil, LED, test button"
+],
+[
+"CRMA4S012DYL",
+"Relay with socket, 4CO, 5 A, 12 V DC coil, LED"
+],
+[
+"CRMA4S024DYL",
+"Relay with socket, 4CO, 5 A, 24 V DC coil, LED"
+],
+[
+"CRMA4S048DYL",
+"Relay with socket, 4CO, 5 A, 48 V DC coil, LED"
+],
+[
+"CRMA4S110DYL",
+"Relay with socket, 4CO, 5 A, 110 V DC coil, LED"
+],
+[
+"CRMA4S220DYL",
+"Relay with socket, 4CO, 5 A, 220 V DC coil, LED"
+],
+[
+"CRMA4S024AYL",
+"Relay with socket, 4CO, 5 A, 24 V AC coil, LED"
+],
+[
+"CRMA4S115AYL",
+"Relay with socket, 4CO, 5 A, 115 V AC coil, LED"
+],
+[
+"CRMA4S230AYL",
+"Relay with socket, 4CO, 5 A, 230 V AC coil, LED"
+],
+[
+"CRMA4P012DYLT",
+"Relay with socket, 4CO, 6 A, 12 V DC coil, LED, test button"
+],
+[
+"CRMA4P024DYLT",
+"Relay with socket, 4CO, 6 A, 24 V DC coil, LED, test button"
+],
+[
+"CRMA4P048DYLT",
+"Relay with socket, 4CO, 6 A, 48 V DC coil, LED, test button"
+],
+[
+"CRMA4P110DYLT",
+"Relay with socket, 4CO, 6 A, 110 V DC coil, LED, test button"
+],
+[
+"CRMA4P220DYLT",
+"Relay with socket, 4CO, 6 A, 220 V DC coil, LED, test button"
+],
+[
+"CRMA4P024AYLT",
+"Relay with socket, 4CO, 6 A, 24 V AC coil, LED, test button"
+],
+[
+"CRMA4P115AYLT",
+"Relay with socket, 4CO, 6 A, 115 V AC coil, LED, test button"
+],
+[
+"CRMA4P230AYLT",
+"Relay with socket, 4CO, 6 A, 230 V AC coil, LED, test button"
+]
+]
+},
+{
+"name": "Relay Sockets and Accessories",
+"rows": [
+[
+"CRS1COY",
+"DIN rail relay socket for 1CO relays, screw clamp, 10 A"
+],
+[
+"CRS2COPY",
+"DIN rail relay socket for 2CO power relays, screw clamp, 12 A"
+],
+[
+"CRS4COY",
+"DIN rail relay socket for 4CO relays, screw clamp, 10 A"
+],
+[
+"CRS2COY",
+"DIN rail socket, screw clamp, for 2CO relays"
+],
+[
+"CRLD12-60V",
+"Red LED module, 12 to 60 V AC or DC"
+],
+[
+"CRLD110-230V",
+"Red LED module, 110 to 230 V AC or DC"
+],
+[
+"CRB1",
+"Retainer bracket, moulded, for CRM 1CO and 2CO"
+],
+[
+"CRB1M",
+"Retainer bracket, metal, for CRM 1CO and 2CO"
+],
+[
+"CRB4",
+"Retainer bracket, moulded, for CRM 4CO"
+],
+[
+"CRB4M",
+"Retainer bracket, metal, for CRM 2CO power and 4CO"
+],
+[
+"MT-CRM2CO",
+"Marking tag for CRS1CO and CRS2CO sockets"
+],
+[
+"MT-CRM4CO",
+"Marking tag for CRS4CO and CRS2COP sockets"
+]
+]
+},
+{
+"name": "Slim Relays",
+"rows": [
+[
+"CSR1S-5DYB",
+"Slim Relay, 1CO, 6 A, 5 V DC input, screw clamp"
+],
+[
+"CSR1S-5DXB",
+"Slim Relay, 1CO, 6 A, 5 V DC input, spring clamp"
+],
+[
+"CSR1S-12UYB",
+"Slim Relay, 1CO, 6 A, 12 V AC or DC input, screw clamp"
+],
+[
+"CSR1S-12UXB",
+"Slim Relay, 1CO, 6 A, 12 V AC or DC input, spring clamp"
+],
+[
+"CSR1S-24UYB",
+"Slim Relay, 1CO, 6 A, 24 V AC or DC input, screw clamp"
+],
+[
+"CSR1S-24UXB",
+"Slim Relay, 1CO, 6 A, 24 V AC or DC input, spring clamp"
+],
+[
+"CSR1S-24DYB",
+"Slim Relay, 1CO, 6 A, 24 V DC input, screw clamp"
+],
+[
+"CSR1S-24DXB",
+"Slim Relay, 1CO, 6 A, 24 V DC input, spring clamp"
+],
+[
+"CSR1S-48-60UYB",
+"Slim Relay, 1CO, 6 A, 48 to 60 V AC or DC input, screw clamp"
+],
+[
+"CSR1S-48-60UXB",
+"Slim Relay, 1CO, 6 A, 48 to 60 V AC or DC input, spring clamp"
+],
+[
+"CSR1S-120UYB",
+"Slim Relay, 1CO, 6 A, 120 V AC or DC input, screw clamp"
+],
+[
+"CSR1S-120UYB-SN",
+"Slim Relay, 1CO, 6 A, 120 V AC or DC input, screw clamp, leakage current filter"
+],
+[
+"CSR1S-120UXB",
+"Slim Relay, 1CO, 6 A, 120 V AC or DC input, spring clamp"
+],
+[
+"CSR1S-120UXB-SN",
+"Slim Relay, 1CO, 6 A, 120 V AC or DC input, spring clamp, leakage current filter"
+],
+[
+"CSR1S-230AYB",
+"Slim Relay, 1CO, 6 A, 230 V AC input, screw clamp"
+],
+[
+"CSR1S-230AXB",
+"Slim Relay, 1CO, 6 A, 230 V AC input, spring clamp"
+],
+[
+"CSR1S-230UYB",
+"Slim Relay, 1CO, 6 A, 230 V AC or DC input, screw clamp"
+],
+[
+"CSR1S-230UYB-SN",
+"Slim Relay, 1CO, 6 A, 230 V AC or DC input, screw clamp, leakage current filter"
+],
+[
+"CSR1S-230UXB",
+"Slim Relay, 1CO, 6 A, 230 V AC or DC input, spring clamp"
+],
+[
+"CSR1S-230UXB-SN",
+"Slim Relay, 1CO, 6 A, 230 V AC or DC input, spring clamp, leakage current filter"
+],
+[
+"CSR2S-12UYC",
+"Slim Relay, 2CO, 8 A, 12 V AC or DC input, screw clamp"
+],
+[
+"CSR2S-24UYC",
+"Slim Relay, 2CO, 8 A, 24 V AC or DC input, screw clamp"
+],
+[
+"CSR2S-120UYA",
+"Slim Relay, 2CO, 8 A, 120 V AC or DC input, screw clamp"
+],
+[
+"CSR2S-120UYA-SN",
+"Slim Relay, 2CO, 8 A, 120 V AC or DC input, screw clamp, leakage current filter"
+],
+[
+"CSR2S-230UYA",
+"Slim Relay, 2CO, 8 A, 230 V AC or DC input, screw clamp"
+],
+[
+"CSR2S-230UYA-SN",
+"Slim Relay, 2CO, 8 A, 230 V AC or DC input, screw clamp, leakage current filter"
+],
+[
+"CSER1-24U48D4YC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 24 V AC or DC input, screw clamp"
+],
+[
+"CSER1-24U48D4XC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 24 V AC or DC input, spring clamp"
+],
+[
+"CSER1-24D48D4YC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 24 V DC input, screw clamp"
+],
+[
+"CSER1-24D48D4XC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 24 V DC input, spring clamp"
+],
+[
+"CSER1-4860U48D4YC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 48 to 60 V AC or DC input, screw clamp"
+],
+[
+"CSER1-4860U48D4XC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 48 to 60 V AC or DC input, spring clamp"
+],
+[
+"CSER1-120U48D4YC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 120 V AC or DC input, screw clamp"
+],
+[
+"CSER1-120U48D4XC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 120 V AC or DC input, spring clamp"
+],
+[
+"CSER1-230A48D4YC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 230 V AC input, screw clamp"
+],
+[
+"CSER1-230A48D4XC",
+"Slim Solid State Relay, 1NO, 4 A at 48 V DC, 230 V AC input, spring clamp"
+],
+[
+"CSER1-24U48D100YC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 24 V AC or DC input, screw clamp"
+],
+[
+"CSER1-24U48D100XC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 24 V AC or DC input, spring clamp"
+],
+[
+"CSER1-24D48D100YC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 24 V DC input, screw clamp"
+],
+[
+"CSER1-24D48D100XC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 24 V DC input, spring clamp"
+],
+[
+"CSER14860U48D100YC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 48 to 60 V AC or DC input, screw clamp"
+],
+[
+"CSER14860U48D100XC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 48 to 60 V AC or DC input, spring clamp"
+],
+[
+"CSER1-120U48D100YC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 120 V AC or DC input, screw clamp"
+],
+[
+"CSER1-120U48D100XC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 120 V AC or DC input, spring clamp"
+],
+[
+"CSER1-230A48D100YC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 230 V AC input, screw clamp"
+],
+[
+"CSER1-230A48D100XC",
+"Slim Solid State Relay, 1NO, 0.1 A at 48 V DC, 230 V AC input, spring clamp"
+],
+[
+"CSER1-24U380A2YC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 24 V AC or DC input, screw clamp"
+],
+[
+"CSER1-24U380A2XC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 24 V AC or DC input, spring clamp"
+],
+[
+"CSER1-24D380A2YC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 24 V DC input, screw clamp"
+],
+[
+"CSER1-24D380A2XC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 24 V DC input, spring clamp"
+],
+[
+"CSER1-4860U380A2YC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 48 to 60 V AC or DC input, screw clamp"
+],
+[
+"CSER1-4860U380A2XC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 48 to 60 V AC or DC input, spring clamp"
+],
+[
+"CSER1-120U380A2YC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 120 V AC or DC input, screw clamp"
+],
+[
+"CSER1-120U380A2XC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 120 V AC or DC input, spring clamp"
+],
+[
+"CSER1-230A380A2YC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 230 V AC input, screw clamp"
+],
+[
+"CSER1-230A380A2XC",
+"Slim Solid State Relay, 1NO, 2 A at 380 V AC, 230 V AC input, spring clamp"
+],
+[
+"SRL1-24D",
+"Slim relay, 1 changeover contact, 24 V DC"
+],
+[
+"JX4/2",
+"2 pole jumper for slim relays, 6 mm pitch"
+],
+[
+"JX4/3",
+"3 pole jumper for slim relays, 6 mm pitch"
+]
+]
+},
+{
+"name": "Relay Interface Boards",
+"rows": [
+[
+"CIMRE1SS2/12/OM",
+"2 channel relay module, 1CO, 10 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS2/24/OM",
+"2 channel relay module, 1CO, 10 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS2/24A/OM",
+"2 channel relay module, 1CO, 10 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS2/110A/OM",
+"2 channel relay module, 1CO, 10 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS2/230A/OM",
+"2 channel relay module, 1CO, 10 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS4/12/OM",
+"4 channel relay module, 1CO, 10 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS4/24/OM",
+"4 channel relay module, 1CO, 10 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS4/24A/OM",
+"4 channel relay module, 1CO, 10 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS4/110A/OM",
+"4 channel relay module, 1CO, 10 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS4/230A/OM",
+"4 channel relay module, 1CO, 10 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE1S4/24/OM",
+"4 channel relay module, 1CO, 10 A, 24 V DC coil, soldered relays"
+],
+[
+"CIMRE1SS8/12/OM",
+"8 channel relay module, 1CO, 10 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS8/24/OM",
+"8 channel relay module, 1CO, 10 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE1SS8/24A/OM",
+"8 channel relay module, 1CO, 10 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS8/110A/OM",
+"8 channel relay module, 1CO, 10 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE1SS8/230A/OM",
+"8 channel relay module, 1CO, 10 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE1S8/24/OM",
+"8 channel relay module, 1CO, 10 A, 24 V DC coil, soldered relays"
+],
+[
+"CIMRE2SS2/12/OM",
+"2 channel relay module, 2CO, 5 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS2/24/OM",
+"2 channel relay module, 2CO, 5 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS2/24A/OM",
+"2 channel relay module, 2CO, 5 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS2/110A/OM",
+"2 channel relay module, 2CO, 5 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS2/230A/OM",
+"2 channel relay module, 2CO, 5 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS4/12/OM",
+"4 channel relay module, 2CO, 5 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS4/24/OM",
+"4 channel relay module, 2CO, 5 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS4/24A/OM",
+"4 channel relay module, 2CO, 5 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS4/110A/OM",
+"4 channel relay module, 2CO, 5 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS4/230A/OM",
+"4 channel relay module, 2CO, 5 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS8/12/OM",
+"8 channel relay module, 2CO, 5 A, 12 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS8/24/OM",
+"8 channel relay module, 2CO, 5 A, 24 V DC coil, plug-in relays"
+],
+[
+"CIMRE2SS8/24A/OM",
+"8 channel relay module, 2CO, 5 A, 24 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS8/110A/OM",
+"8 channel relay module, 2CO, 5 A, 110 V AC coil, plug-in relays"
+],
+[
+"CIMRE2SS8/230A/OM",
+"8 channel relay module, 2CO, 5 A, 230 V AC coil, plug-in relays"
+],
+[
+"CIMRE2S8/24/OM",
+"8 channel relay module, 2CO, 5 A, 24 V DC coil, soldered relays"
+],
+[
+"IMRE1SSF4/24/OM",
+"4 channel relay module, 1CO, 10 A, output fuses, 24 V DC coil"
+],
+[
+"IMRE1SSF8/24/OM",
+"8 channel relay module, 1CO, 10 A, output fuses, 24 V DC coil"
+],
+[
+"IMRE2SSF1/24/OM",
+"1 channel relay module, 2CO, 5 A, output fuse, 24 V DC coil"
+],
+[
+"IMRE2SSF2/24/OM",
+"2 channel relay module, 2CO, 5 A, output fuses, 24 V DC coil"
+],
+[
+"IMRE2SSF4/24/OM",
+"4 channel relay module, 2CO, 5 A, output fuses, 24 V DC coil"
+],
+[
+"IMRE2SSF8/230A/OM",
+"8 channel relay module, 2CO, 5 A, output fuses, 230 V AC coil"
+],
+[
+"IMRE2SSF8/24/OM",
+"8 channel relay module, 2CO, 5 A, output fuses, 24 V DC coil"
+],
+[
+"IMREF2SS8/24/OM",
+"8 channel relay module, 2CO, 5 A, input fuses, 24 V DC coil"
+],
+[
+"IMRE/DO16/24/DM37",
+"16 channel relay module, 1CO, 10 A, input fuses, 24 V DC coil"
+],
+[
+"IMRE1SS16/OM/CNC",
+"16 channel relay module, 1CO, 10 A, 24 V DC coil"
+],
+[
+"IMRE1SSF16/OM/CNC",
+"16 channel relay module, 1CO, 10 A, output fuses, 24 V DC coil"
+],
+[
+"IMERSF2/24D125D2",
+"2 channel solid state relay module, 2 A, 3 to 125 V DC, output fuses, 24 V DC input"
+],
+[
+"IMERSF2/24D400A3",
+"2 channel solid state relay module, 3 A, 75 to 400 V AC, output fuses, 24 V DC input"
+],
+[
+"IMERSF4/24D125D2",
+"4 channel solid state relay module, 2 A, 3 to 125 V DC, output fuses, 24 V DC input"
+],
+[
+"IMERSF4/24D400A3",
+"4 channel solid state relay module, 3 A, 75 to 400 V AC, output fuses, 24 V DC input"
+],
+[
+"IMERSF8/24D125D2",
+"8 channel solid state relay module, 2 A, 3 to 125 V DC, output fuses, 24 V DC input"
+],
+[
+"IMRE1SSFI8/24/OM",
+"8 channel relay module, 1CO, 24 V DC coil, plug-in relays, output fuses with failure indication"
+],
+[
+"IMRE2SS16/24/DM37",
+"16 channel relay module, 2CO, 24 V DC, 37 pin D-sub connector"
+],
+[
+"IMRE/DI32/24/DM37",
+"32 channel digital input relay module, main unit, 24 V DC, 37 pin D-sub connector"
+],
+[
+"IMRE/DI32/24/DM37E",
+"32 channel digital input relay module, extension unit, 24 V DC"
+],
+[
+"IMREDI16/24/DM37OM",
+"16 channel digital input relay module, 24 V DC, 37 pin D-sub connector"
+],
+[
+"IMACC/CIMRE/EXT",
+"Extension cable for CIMRE modules, 2 core, 0.1 m"
+]
+]
+},
+{
+"name": "Modular Relays",
+"rows": [
+[
+"IMRE1S1/110A/OM",
+"1 channel relay module, 1CO, 10 A, 110 V AC coil"
+],
+[
+"IMRE1S1/230A/OM",
+"1 channel relay module, 1CO, 10 A, 230 V AC coil"
+],
+[
+"IMRE1S1/24/OM",
+"1 channel relay module, 1CO, 10 A, 24 V DC coil"
+],
+[
+"IMRE1SS1/12/OM",
+"1 channel relay module, 1CO, 10 A, 12 V DC coil"
+],
+[
+"IMRE1SS1/24/OM",
+"1 channel relay module, 1CO, 10 A, 24 V DC coil"
+],
+[
+"IMRE1SS1/24A/OMRE",
+"1 channel relay module, 1CO, 10 A, 24 V AC or DC coil"
+],
+[
+"IMRE1SS16/110A/OM",
+"16 channel relay module, 1CO, 10 A, 110 V AC coil"
+],
+[
+"IMRE1SS16/230A/OM",
+"16 channel relay module, 1CO, 10 A, 230 V AC coil"
+],
+[
+"IMRE1SS16/24/OM",
+"16 channel relay module, 1CO, 10 A, 24 V DC coil"
+],
+[
+"IMRE2SS1/230A/OM",
+"1 channel relay module, 2CO, 5 A, 230 V AC coil"
+],
+[
+"IMRE2SS1/24/OM",
+"1 channel relay module, 2CO, 5 A, 24 V DC coil"
+],
+[
+"IMRE2SS16/110A/OM",
+"16 channel relay module, 2CO, 5 A, 110 V AC coil"
+],
+[
+"IMRE2SS16/24/OM",
+"16 channel relay module, 2CO, 5 A, 24 V DC coil"
+],
+[
+"IMRE4SS1/24/OM",
+"1 channel relay module, 4CO, 3 A, 24 V DC coil"
+],
+[
+"IMRE4SS4/110A/OM",
+"4 channel relay module, 4CO, 3 A, 110 V AC coil"
+],
+[
+"IMRE4SS4/24/OM",
+"4 channel relay module, 4CO, 3 A, 24 V DC coil"
+],
+[
+"IMERS1/24D125D2",
+"1 channel solid state relay module, 2 A, 3 to 125 V DC, 24 V DC input"
+],
+[
+"IMERS1/24D400A3",
+"1 channel solid state relay module, 3 A, 75 to 400 V AC, 24 V DC input"
+],
+[
+"IMERS4/24D125D2",
+"4 channel solid state relay module, 2 A, 3 to 125 V DC, 24 V DC input"
+],
+[
+"IMERS8/24D125D2",
+"8 channel solid state relay module, 2 A, 3 to 125 V DC, 24 V DC input"
+],
+[
+"IMERS8/24D400A3",
+"8 channel solid state relay module, 3 A, 75 to 400 V AC, 24 V DC input"
+],
+[
+"IMRE1S2/110A/OMRE",
+"2 channel relay module, 1CO, 110 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S2/230A/OMRE",
+"2 channel relay module, 1CO, 230 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S2/24/OM",
+"2 channel relay module, 1CO, 24 V DC coil, soldered relays"
+],
+[
+"IMRE1S4/110A/OMRE",
+"4 channel relay module, 1CO, 110 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S4/230A/OM",
+"4 channel relay module, 1CO, 230 V AC coil, soldered relays"
+],
+[
+"IMRE1S4/230A/OMRE",
+"4 channel relay module, 1CO, 230 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S4/24/OM",
+"4 channel relay module, 1CO, 24 V DC coil, soldered relays"
+],
+[
+"IMRE1S8/110A/OMRE",
+"8 channel relay module, 1CO, 110 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S8/230A/OMRE",
+"8 channel relay module, 1CO, 230 V AC coil, soldered relays, with rectifier"
+],
+[
+"IMRE1S8/24/OM",
+"8 channel relay module, 1CO, 24 V DC coil, soldered relays"
+],
+[
+"IMRE2SS2/230A/OM",
+"2 channel relay module, 2CO, 230 V AC coil, plug-in relays"
+],
+[
+"IMRE2SS8/24/OM",
+"8 channel relay module, 2CO, 24 V DC coil, plug-in relays"
+],
+[
+"IMRE4SS8/110A/OM",
+"8 channel relay module, 4CO, 110 V AC coil, plug-in relays"
+],
+[
+"IMRE4SS8/24/OM",
+"8 channel relay module, 4CO, 24 V DC coil, plug-in relays"
+],
+[
+"IMERS1/05D125D2",
+"1 channel solid state relay module, 2 A DC, 5 V DC input"
+],
+[
+"IMACC/G2R1/230AC",
+"Spare Omron G2R relay, 1CO, 230 V AC"
+]
+]
+},
+{
+"name": "Connector to Connector Modules",
+"rows": [
+[
+"IMIDC/14/S/L",
+"Flat cable (IDC) module, 14 pin, standard"
+],
+[
+"IMIDC/20/S/L",
+"Flat cable (IDC) module, 20 pin, standard"
+],
+[
+"IMIDC/26/S/L",
+"Flat cable (IDC) module, 26 pin, standard"
+],
+[
+"IMIDC/34/H/L",
+"Flat cable (IDC) module, 34 pin, with holes for components"
+],
+[
+"IMIDC/40/L1/L",
+"Flat cable (IDC) module, 40 pin, with LED indication"
+],
+[
+"IMIDC/40/S/L",
+"Flat cable (IDC) module, 40 pin, standard"
+],
+[
+"IMIDC/50/S/L",
+"Flat cable (IDC) module, 50 pin, standard"
+],
+[
+"IMIDC/64/S/L",
+"Flat cable (IDC) module, 64 pin, standard"
+],
+[
+"IMDSUBM/9/SC",
+"D-sub male module, 9 pin, spring clamp"
+],
+[
+"IMDSUBM/25/SC",
+"D-sub male module, 25 pin, spring clamp"
+],
+[
+"IMRJ45/1:1/8/HS",
+"RJ45 module, 8 pin, horizontal, two connectors, shielded"
+],
+[
+"IMRJ45/8/H",
+"RJ45 module, 8 pin, horizontal, not shielded"
+],
+[
+"IMRJ45/8/HS",
+"RJ45 module, 8 pin, horizontal, shielded"
+],
+[
+"IMRJ45/8/V",
+"RJ45 module, 8 pin, vertical, not shielded"
+],
+[
+"IMDSUBF/15/S",
+"D-sub female module, 15 pin, screw clamp"
+],
+[
+"IMDSUBF/25/S",
+"D-sub female module, 25 pin, screw clamp"
+],
+[
+"IMDSUBF/37/S",
+"D-sub female module, 37 pin, screw clamp"
+],
+[
+"IMDSUBM/15/S",
+"D-sub male module, 15 pin, screw clamp"
+],
+[
+"IMDSUBM/25/S",
+"D-sub male module, 25 pin, screw clamp"
+],
+[
+"IMDSUBM/37/S",
+"D-sub male module, 37 pin, screw clamp"
+],
+[
+"IMRJ45/8/V/6",
+"RJ45 module, vertical, for DIN rail"
+]
+]
+},
+{
+"name": "Passive & Protection Modules",
+"rows": [
+[
+"IMCC/12",
+"Component carrier module, 12 channel, 10 A"
+],
+[
+"IMCC/16",
+"Component carrier module, 16 channel, 10 A"
+],
+[
+"IMCC/20",
+"Component carrier module, 20 channel, 10 A"
+],
+[
+"IMCC/10",
+"Component carrier module, 10 channel"
+],
+[
+"IMD/CA/6",
+"Common anode diode module, 6 channel, 32 mm wide"
+],
+[
+"IMD/CA/14",
+"Common anode diode module, 14 channel, 53 mm wide"
+],
+[
+"IMD/CA/16",
+"Common anode diode module, 16 channel, 58 mm wide"
+],
+[
+"IMD/CA/22",
+"Common anode diode module, 22 channel, 73 mm wide"
+],
+[
+"IMD/CK/22",
+"Common cathode diode module, 22 channel, 73 mm wide"
+],
+[
+"IMD/S/4",
+"Diode module with separate diodes, 4 channel, 32 mm wide"
+],
+[
+"IMD/S/8",
+"Diode module with separate diodes, 8 channel, 53 mm wide"
+],
+[
+"IMD/S/12",
+"Diode module with separate diodes, 12 channel, 73 mm wide"
+],
+[
+"IMD/S/16",
+"Diode module with separate diodes, 16 channel, 95 mm wide"
+],
+[
+"IMD/S/20",
+"Diode module with separate diodes, 20 channel, 113 mm wide"
+],
+[
+"IMDLT/AC/5",
+"AC lamp test module, 5 channel, 40 mm wide"
+],
+[
+"IMDLT/AC/10",
+"AC lamp test module, 10 channel, 63 mm wide"
+],
+[
+"IMDLT/AC/22",
+"AC lamp test module, 22 channel, 73 mm wide"
+],
+[
+"IMDLT/DC/CA/12",
+"DC lamp test module, common anode, 12 channel, 73 mm wide"
+],
+[
+"IMDLT/DC/CA/16",
+"DC lamp test module, common anode, 16 channel, 90 mm wide"
+],
+[
+"IMDLT/DC/CA/24",
+"DC lamp test module, common anode, 24 channel, 138 mm wide"
+],
+[
+"IMDLT/DC/S/6",
+"DC lamp test module, separate diodes, 6 channel, 76 mm wide"
+]
+]
+},
+{
+"name": "Mounting Track and End Plates",
+"rows": [
+[
+"ESMT108GN",
+"End plate for rail mounting, 108 mm track, green"
+],
+[
+"ESMT73GN",
+"End plate for rail mounting, 73 mm track, green"
+],
+[
+"ESPMT108G",
+"End plate for panel mounting, 108 mm track, grey"
+],
+[
+"ESPMT108GN",
+"End plate for panel mounting, 108 mm track, green"
+],
+[
+"MFMT108GN",
+"Mounting foot for 108 mm track, green"
+],
+[
+"MFMT73GN",
+"Mounting foot for 73 mm track, green"
+],
+[
+"MT108GN/1",
+"Mounting track, 108 mm , green"
+],
+[
+"MT73GN/1",
+"Mounting track, 73 mm , green"
+]
+]
+}
+],
+"power-control": [
+{
+"name": "Switch Mode Power Supply (SMPS)",
+"rows": [
+[
+"CSS60/24/2.5",
+"Single phase SMPS, 60 W, 24 V DC, 2.5 A, 86% efficiency, DIN rail"
+],
+[
+"CSS120/24/5",
+"Single phase SMPS, 120 W, 24 V DC, 5 A, 88% efficiency, DIN rail"
+],
+[
+"CSS240/24/10",
+"Single phase SMPS, 240 W, 24 V DC, 10 A, 92% efficiency, DIN rail"
+],
+[
+"CSS480/24/20",
+"Single phase SMPS, 480 W, 24 V DC, 20 A, 91.5% efficiency, DIN rail"
+]
+]
+},
+{
+"name": "Redundancy Modules",
+"rows": [
+[
+"CDR10",
+"Redundancy module, 24 V DC, 10 A, Diode type, DIN rail"
+],
+[
+"CDR20",
+"Redundancy module, 24 V DC, 20 A, Diode type, DIN rail"
+],
+[
+"CDR40",
+"Redundancy module, 24 V DC, 40 A, MOSFET type, DIN rail"
+]
+]
+},
+{
+"name": "Fan Monitoring & Control Devices",
+"rows": [
+[
+"CFTD2",
+"Fan and temperature monitor for 2 panel fans, PT100 sensor, alarm relays"
+],
+[
+"CFTD4",
+"Fan and temperature monitor for 4 panel fans, PT100 sensor, alarm relays"
+],
+[
+"CFTDPR4",
+"Fan and temperature monitor for 4 panel fans, PT100 sensor, alarm relays, dual supply"
+]
+]
+}
+],
+"terminal-blocks": [
+{
+"name": "Feed-through",
+"rows": [
+[
+"AS2.5",
+"2.5 mm² spring clamp terminal block, grey"
+],
+[
+"AS2.5BK",
+"2.5 mm² spring clamp terminal block, black"
+],
+[
+"AS2.5BU",
+"2.5 mm² spring clamp terminal block, blue"
+],
+[
+"AS2.5R",
+"2.5 mm² spring clamp terminal block, red"
+],
+[
+"AS2.5Y",
+"2.5 mm² spring clamp terminal block, yellow"
+],
+[
+"AS4",
+"4 mm² spring clamp terminal block, grey"
+],
+[
+"AS4BK",
+"4 mm² spring clamp terminal block, black"
+],
+[
+"AS4BU",
+"4 mm² spring clamp terminal block, blue"
+],
+[
+"AS4R",
+"4 mm² spring clamp terminal block, red"
+],
+[
+"AS6",
+"6 mm² spring clamp terminal block, grey"
+],
+[
+"AS6BU",
+"6 mm² spring clamp terminal block, blue"
+],
+[
+"CB16/2H",
+"10 mm² screw clamp terminal block, 2 pole, with mounting hole, white"
+],
+[
+"CB16/3H",
+"10 mm² screw clamp terminal block, 3 pole, with mounting hole, white"
+],
+[
+"CB25/2H",
+"25 mm² screw clamp terminal block, 2 pole, with mounting hole, white"
+],
+[
+"CB25/3H",
+"25 mm² screw clamp terminal block, 3 pole, with mounting hole, white"
+],
+[
+"CB4/1",
+"2.5 mm² screw clamp terminal block, 1 pole, white"
+],
+[
+"CB4/2",
+"2.5 mm² screw clamp terminal block, 2 pole, white"
+],
+[
+"CB4/2H",
+"2.5 mm² screw clamp terminal block, 2 pole, with mounting hole, white"
+],
+[
+"CB4/3",
+"2.5 mm² screw clamp terminal block, 3 pole, white"
+],
+[
+"CB4/3H",
+"2.5 mm² screw clamp terminal block, 3 pole, with mounting hole, white"
+],
+[
+"CB6/1",
+"4 mm² screw clamp terminal block, 1 pole, white"
+],
+[
+"CB6/2H",
+"4 mm² screw clamp terminal block, 2 pole, with mounting hole, white"
+],
+[
+"CB6/3H",
+"4 mm² screw clamp terminal block, 3 pole, with mounting hole, white"
+],
+[
+"CB6/4H",
+"4 mm² screw clamp terminal block, 4 pole, with mounting hole, white"
+],
+[
+"CBB35E",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CBB70E",
+"70 mm² stud type terminal block, grey"
+],
+[
+"CBB70EBK",
+"70 mm² stud type terminal block, black"
+],
+[
+"CBB70EBU",
+"70 mm² stud type terminal block, blue"
+],
+[
+"CBB70ER",
+"70 mm² stud type terminal block, red"
+],
+[
+"CBB70EY",
+"70 mm² stud type terminal block, yellow"
+],
+[
+"CBS3U",
+"6 mm² stud type terminal block, grey"
+],
+[
+"CBS3UBK",
+"6 mm² stud type terminal block, black"
+],
+[
+"CBS3UBU",
+"6 mm² stud type terminal block, blue"
+],
+[
+"CBS3UGN",
+"6 mm² stud type terminal block, green"
+],
+[
+"CBS3UR",
+"6 mm² stud type terminal block, red"
+],
+[
+"CBS3UY",
+"6 mm² stud type terminal block, yellow"
+],
+[
+"CBS4U",
+"10 mm² stud type terminal block, grey"
+],
+[
+"CBS4UBK",
+"10 mm² stud type terminal block, black"
+],
+[
+"CBS4UBU",
+"10 mm² stud type terminal block, blue"
+],
+[
+"CBS4UR",
+"10 mm² stud type terminal block, red"
+],
+[
+"CBS4UY",
+"10 mm² stud type terminal block, yellow"
+],
+[
+"CBS5U",
+"16 mm² stud type terminal block, grey"
+],
+[
+"CBS5UBU",
+"16 mm² stud type terminal block, blue"
+],
+[
+"CBS5UR",
+"16 mm² stud type terminal block, red"
+],
+[
+"CBS5UY",
+"16 mm² stud type terminal block, yellow"
+],
+[
+"CDS6U/FT",
+"6 mm² screw clamp terminal block, grey"
+],
+[
+"CDTTUFT",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CHV10U",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CHV4U",
+"4 mm² screw clamp terminal block, grey"
+],
+[
+"CHV6U",
+"6 mm² screw clamp terminal block, grey"
+],
+[
+"CM4SLF",
+"4 mm² spring clamp terminal block, grey"
+],
+[
+"CMST1",
+"2.5 mm² screw clamp terminal block, 1 pole, beige"
+],
+[
+"CMST110W",
+"2.5 mm² screw clamp terminal block, 10 pole, beige"
+],
+[
+"CMST11W",
+"2.5 mm² screw clamp terminal block, 1 pole"
+],
+[
+"CMST12W",
+"2.5 mm² screw clamp terminal block, 2 pole, beige"
+],
+[
+"CMST13W",
+"2.5 mm² screw clamp terminal block, 3 pole, beige"
+],
+[
+"CMST14W",
+"2.5 mm² screw clamp terminal block, 4 pole, beige"
+],
+[
+"CMST15W",
+"2.5 mm² screw clamp terminal block, 5 pole, beige"
+],
+[
+"CMST16W",
+"2.5 mm² screw clamp terminal block, 6 pole, beige"
+],
+[
+"CMST17W",
+"2.5 mm² screw clamp terminal block, 7 pole, beige"
+],
+[
+"CMST18W",
+"2.5 mm² screw clamp terminal block, 8 pole, beige"
+],
+[
+"CMST19W",
+"2.5 mm² screw clamp terminal block, 9 pole, beige"
+],
+[
+"CMST2",
+"2.5 mm² screw clamp terminal block, beige"
+],
+[
+"CMT10",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CP1.5",
+"1.5 mm² push-in terminal block, grey"
+],
+[
+"CP1.5BK",
+"1.5 mm² push-in terminal block, black"
+],
+[
+"CP1.5BU",
+"1.5 mm² push-in terminal block, blue"
+],
+[
+"CP1.5R",
+"1.5 mm² push-in terminal block, red"
+],
+[
+"CP1.5Y",
+"1.5 mm² push-in terminal block, yellow"
+],
+[
+"CP16",
+"16 mm² push-in terminal block, grey"
+],
+[
+"CP2.5",
+"2.5 mm² push-in terminal block, grey"
+],
+[
+"CP2.5BK",
+"2.5 mm² push-in terminal block, black"
+],
+[
+"CP2.5BU",
+"2.5 mm² push-in terminal block, blue"
+],
+[
+"CP2.5GN",
+"2.5 mm² push-in terminal block, green"
+],
+[
+"CP2.5P",
+"2.5 mm² push-in plug for terminal blocks, grey"
+],
+[
+"CP2.5PDL",
+"2.5 mm² push-in plug for terminal blocks, grey"
+],
+[
+"CP2.5PJ",
+"2.5 mm² push-in plug for terminal blocks, grey"
+],
+[
+"CP2.5PJL",
+"2.5 mm² push-in plug for terminal blocks, Last element, grey"
+],
+[
+"CP2.5PL",
+"2.5 mm² push-in plug for terminal blocks, Last element, grey"
+],
+[
+"CP2.5R",
+"2.5 mm² push-in terminal block, red"
+],
+[
+"CP2.5Y",
+"2.5 mm² push-in terminal block, yellow"
+],
+[
+"CP4",
+"4 mm² push-in terminal block, grey"
+],
+[
+"CP4BK",
+"4 mm² push-in terminal block, black"
+],
+[
+"CP4BU",
+"4 mm² push-in terminal block, blue"
+],
+[
+"CP4R",
+"4 mm² push-in terminal block, red"
+],
+[
+"CP4Y",
+"4 mm² push-in terminal block, yellow"
+],
+[
+"CP6/10",
+"10 mm² push-in terminal block, grey"
+],
+[
+"CP6/10BK",
+"10 mm² push-in terminal block, black"
+],
+[
+"CP6/10BU",
+"10 mm² push-in terminal block, blue"
+],
+[
+"CP6/10R",
+"10 mm² push-in terminal block, red"
+],
+[
+"CP6/10Y",
+"10 mm² push-in terminal block, yellow"
+],
+[
+"CSB3/N3U",
+"6 mm² stud type terminal block, grey"
+],
+[
+"CSB3/N3UBK",
+"6 mm² stud type terminal block, black"
+],
+[
+"CSB3/N3UBU",
+"6 mm² stud type terminal block, blue"
+],
+[
+"CSB3/N3UGN",
+"6 mm² stud type terminal block, green"
+],
+[
+"CSB3/N3UL",
+"6 mm² stud type terminal block, grey"
+],
+[
+"CSB3/N3ULBK",
+"6 mm² stud type terminal block, black"
+],
+[
+"CSB3/N3ULBU",
+"6 mm² stud type terminal block, blue"
+],
+[
+"CSB3/N3ULGN",
+"6 mm² stud type terminal block, green"
+],
+[
+"CSB3/N3ULR",
+"6 mm² stud type terminal block, red"
+],
+[
+"CSB3/N3ULY",
+"6 mm² stud type terminal block, yellow"
+],
+[
+"CSB3/N3UR",
+"6 mm² stud type terminal block, red"
+],
+[
+"CSB3/N3USH",
+"6 mm² stud type terminal block, grey"
+],
+[
+"CSB3/N3UY",
+"6 mm² stud type terminal block, yellow"
+],
+[
+"CSB4/N4UL",
+"10 mm² M4 stud SCREW/NUT driver opertd"
+],
+[
+"CSB4/N4UN",
+"10 mm² stud type terminal block, grey"
+],
+[
+"CSB4/N4USH",
+"10 mm² stud type terminal block, grey"
+],
+[
+"CSB4/N4USHBK",
+"10 mm² stud type terminal block, black"
+],
+[
+"CSB4/N4USHBU",
+"10 mm² stud type terminal block, blue"
+],
+[
+"CSB4/N4USHR",
+"10 mm² stud type terminal block, red"
+],
+[
+"CSB4/N4USHY",
+"10 mm² stud type terminal block, yellow"
+],
+[
+"CSB5/N5U",
+"16 mm² stud type terminal block, grey"
+],
+[
+"CSB5/N5UBK",
+"16 mm² stud type terminal block, black"
+],
+[
+"CSB5/N5UBU",
+"16 mm² stud type terminal block, blue"
+],
+[
+"CSB5/N5UGN",
+"16 mm² stud type terminal block, green"
+],
+[
+"CSB5/N5UR",
+"16 mm² stud type terminal block, red"
+],
+[
+"CSB5/N5USH",
+"16 mm² stud type terminal block, grey"
+],
+[
+"CSB5/N5UY",
+"16 mm² stud type terminal block, yellow"
+],
+[
+"CSC16T",
+"16 mm² spring clamp terminal block, grey"
+],
+[
+"CSC16TBK",
+"16 mm² spring clamp terminal block, black"
+],
+[
+"CSC16TBU",
+"16 mm² spring clamp terminal block, blue"
+],
+[
+"CSC16TGN",
+"16 mm² spring clamp terminal block, green"
+],
+[
+"CSC16TR",
+"16 mm² spring clamp terminal block, red"
+],
+[
+"CSC16TY",
+"16 mm² spring clamp terminal block, yellow"
+],
+[
+"CSN4U",
+"10 mm² M4 stud typ SCREW/NUT driver oprtd"
+],
+[
+"CSN5U",
+"16 mm² M5 stud typ SCREW/NUT driver oprtd"
+],
+[
+"CSN6",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSTSB3",
+"6 mm² screw clamp terminal block, beige"
+],
+[
+"CSTSB4/N4",
+"10 mm² stud type terminal block, beige"
+],
+[
+"CSTSB5",
+"16 mm² stud type terminal block, beige"
+],
+[
+"CSTSN4",
+"10 mm² stud type terminal block, beige"
+],
+[
+"CSTSN415P",
+"10 mm² stud type terminal block, beige"
+],
+[
+"CSTSN4U",
+"10 mm² stud type terminal block, grey"
+],
+[
+"CSTSN4UBK",
+"10 mm² stud type terminal block, black"
+],
+[
+"CSTSN4UBU",
+"10 mm² stud type terminal block, blue"
+],
+[
+"CSTSN4UGN",
+"10 mm² stud type terminal block, green"
+],
+[
+"CSTSN4UR",
+"10 mm² stud type terminal block, red"
+],
+[
+"CSTSN4UY",
+"10 mm² stud type terminal block, yellow"
+],
+[
+"CSTSN5",
+"16 mm² stud type terminal block, beige"
+],
+[
+"CSTSN515P",
+"16 mm² stud type terminal block, beige"
+],
+[
+"CSTSN5U",
+"16 mm² stud type terminal block, grey"
+],
+[
+"CSTSN5UBK",
+"16 mm² stud type terminal block, black"
+],
+[
+"CSTSN5UBU",
+"16 mm² stud type terminal block, blue"
+],
+[
+"CSTSN5UGN",
+"16 mm² stud type terminal block, green"
+],
+[
+"CSTSN5UR",
+"16 mm² stud type terminal block, red"
+],
+[
+"CSTSN5UY",
+"16 mm² stud type terminal block, yellow"
+],
+[
+"CSTSN6",
+"35 mm² stud type terminal block, beige"
+],
+[
+"CSTSN6U",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSTSN6UBK",
+"35 mm² stud type terminal block, black"
+],
+[
+"CSTSN6UBU",
+"35 mm² stud type terminal block, blue"
+],
+[
+"CSTSN6UE",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSTSN6UGN",
+"35 mm² stud type terminal block, green"
+],
+[
+"CSTSN6UR",
+"35 mm² stud type terminal block, red"
+],
+[
+"CSTSN6USH",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSTSN6USHBK",
+"35 mm² stud type terminal block, black"
+],
+[
+"CSTSN6USHBU",
+"35 mm² stud type terminal block, blue"
+],
+[
+"CSTSN6USHR",
+"35 mm² stud type terminal block, red"
+],
+[
+"CSTSN6USHY",
+"35 mm² stud type terminal block, yellow"
+],
+[
+"CSTSN6UY",
+"35 mm² stud type terminal block, yellow"
+],
+[
+"CSTSRN5",
+"16 mm² stud type terminal block, beige"
+],
+[
+"CSTSRN6",
+"35 mm² stud type terminal block, beige"
+],
+[
+"CTS10",
+"10 mm² screw clamp terminal block, beige"
+],
+[
+"CTS10SC",
+"10 mm² screw clamp terminal block, beige"
+],
+[
+"CTS10U",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CTS10UBK",
+"10 mm² screw clamp terminal block, black"
+],
+[
+"CTS10UBR",
+"10 mm² screw clamp terminal block, brown"
+],
+[
+"CTS10UBU",
+"10 mm² screw clamp terminal block, blue"
+],
+[
+"CTS10UGN",
+"10 mm² screw clamp terminal block, green"
+],
+[
+"CTS10UR",
+"10 mm² screw clamp terminal block, red"
+],
+[
+"CTS10UW",
+"10 mm² screw clamp terminal block, white"
+],
+[
+"CTS10UY",
+"10 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS16",
+"16 mm² feed through screw clamp melamine terminal"
+],
+[
+"CTS16U",
+"16 mm² screw clamp terminal block, grey"
+],
+[
+"CTS16UBK",
+"16 mm² screw clamp terminal block, black"
+],
+[
+"CTS16UBR",
+"16 mm² screw clamp terminal block, brown"
+],
+[
+"CTS16UBU",
+"16 mm² screw clamp terminal block, blue"
+],
+[
+"CTS16UGN",
+"16 mm² screw clamp terminal block, green"
+],
+[
+"CTS16UR",
+"16 mm² screw clamp terminal block, red"
+],
+[
+"CTS16UW",
+"16 mm² screw clamp terminal block, white"
+],
+[
+"CTS16UY",
+"16 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS2.5",
+"4 mm² screw clamp terminal block, beige"
+],
+[
+"CTS2.5UE",
+"2.5 mm² feed through screw clamp terminal block"
+],
+[
+"CTS2.5UEBK",
+"2.5 mm² feed through screw clamp terminal black"
+],
+[
+"CTS2.5UEBU",
+"2.5 mm² feed through screw clamp terminal blue"
+],
+[
+"CTS2.5UEGN",
+"2.5 mm² feed through screw clamp terminal green"
+],
+[
+"CTS2.5UEO",
+"2.5 sq feed through PA scr terminal (6 mm thick) org"
+],
+[
+"CTS2.5UER",
+"2.5 mm² feed through screw clamp terminal red"
+],
+[
+"CTS2.5UEW",
+"2.5 sq feed through PA scr terminal (6 mm thick) white"
+],
+[
+"CTS2.5UEY",
+"2.5 mm² feed through screw clamp terminal yellow"
+],
+[
+"CTS2.5UN",
+"2.5 mm² screw clamp terminal block, grey"
+],
+[
+"CTS2.5UNBG",
+"2.5 mm² screw clamp terminal block, beige"
+],
+[
+"CTS2.5UNBK",
+"2.5 mm² screw clamp terminal block, black"
+],
+[
+"CTS2.5UNBR",
+"2.5 mm² screw clamp terminal block, brown"
+],
+[
+"CTS2.5UNBU",
+"2.5 mm² screw clamp terminal block, blue"
+],
+[
+"CTS2.5UNGN",
+"2.5 mm² screw clamp terminal block, green"
+],
+[
+"CTS2.5UNO",
+"2.5 mm² screw clamp terminal block, orange"
+],
+[
+"CTS2.5UNR",
+"2.5 mm² screw clamp terminal block, red"
+],
+[
+"CTS2.5UNW",
+"2.5 mm² screw clamp terminal block, white"
+],
+[
+"CTS2.5UNY",
+"2.5 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS25UN",
+"25 mm² screw clamp terminal block, grey"
+],
+[
+"CTS25UNBK",
+"25 mm² screw clamp terminal block, black"
+],
+[
+"CTS25UNBU",
+"25 mm² screw clamp terminal block, blue"
+],
+[
+"CTS25UNGN",
+"25 mm² screw clamp terminal block, green"
+],
+[
+"CTS25UNR",
+"25 mm² screw clamp terminal block, red"
+],
+[
+"CTS25UNY",
+"25 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS35",
+"35 mm² screw clamp terminal block, beige"
+],
+[
+"CTS35UN",
+"35 mm² screw clamp terminal block, grey"
+],
+[
+"CTS35UNA",
+"35 mm² screw clamp terminal block, grey"
+],
+[
+"CTS35UNABK",
+"35 mm² screw clamp terminal block, black"
+],
+[
+"CTS35UNABU",
+"35 mm² screw clamp terminal block, blue"
+],
+[
+"CTS35UNAGN",
+"35 mm² screw clamp terminal block, green"
+],
+[
+"CTS35UNAR",
+"35 mm² screw clamp terminal block, red"
+],
+[
+"CTS35UNAY",
+"35 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS35UNBK",
+"35 mm² screw clamp terminal block, black"
+],
+[
+"CTS35UNBU",
+"35 mm² screw clamp terminal block, blue"
+],
+[
+"CTS35UNGN",
+"35 mm² screw clamp terminal block, green"
+],
+[
+"CTS35UNR",
+"35 mm² screw clamp terminal block, red"
+],
+[
+"CTS35UNY",
+"35 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS4SC",
+"4 mm² screw clamp terminal block, beige"
+],
+[
+"CTS4UN",
+"4 mm² screw clamp terminal block, grey"
+],
+[
+"CTS4UNBG",
+"4 mm² screw clamp terminal block, beige"
+],
+[
+"CTS4UNBK",
+"4 mm² screw clamp terminal block, black"
+],
+[
+"CTS4UNBR",
+"4 mm² screw clamp terminal block, brown"
+],
+[
+"CTS4UNBU",
+"4 mm² screw clamp terminal block, blue"
+],
+[
+"CTS4UNGN",
+"4 mm² screw clamp terminal block, green"
+],
+[
+"CTS4UNO",
+"4 mm² screw clamp terminal block, orange"
+],
+[
+"CTS4UNR",
+"4 mm² screw clamp terminal block, red"
+],
+[
+"CTS4UNW",
+"4 mm² screw clamp terminal block, white"
+],
+[
+"CTS4UNY",
+"4 mm² screw clamp terminal block, yellow"
+],
+[
+"CTS6",
+"6 mm² feed through screw clamp melamine terminal"
+],
+[
+"CTS6SC",
+"6 mm² screw clamp terminal block, beige"
+],
+[
+"CTS6U",
+"6 mm² screw clamp terminal block, grey"
+],
+[
+"CTS6UBG",
+"6 mm² screw clamp terminal block, beige"
+],
+[
+"CTS6UBK",
+"6 mm² screw clamp terminal block, black"
+],
+[
+"CTS6UBR",
+"6 mm² screw clamp terminal block, brown"
+],
+[
+"CTS6UBU",
+"6 mm² screw clamp terminal block, blue"
+],
+[
+"CTS6UGN",
+"6 mm² screw clamp terminal block, green"
+],
+[
+"CTS6UO",
+"6 mm² screw clamp terminal block, orange"
+],
+[
+"CTS6UR",
+"6 mm² screw clamp terminal block, red"
+],
+[
+"CTS6UW",
+"6 mm² screw clamp terminal block, white"
+],
+[
+"CTS6UY",
+"6 mm² screw clamp terminal block, yellow"
+],
+[
+"CX10",
+"10 mm² spring clamp terminal block"
+],
+[
+"CX10BK",
+"10 mm² spring clamp terminal block, black"
+],
+[
+"CX10BU",
+"10 mm² spring clamp terminal block, blue"
+],
+[
+"CX10GN",
+"10 mm² spring clamp terminal block, green"
+],
+[
+"CX10R",
+"10 mm² spring clamp terminal block, red"
+],
+[
+"CX10Y",
+"10 mm² spring clamp terminal block, yellow"
+],
+[
+"CX2.5",
+"2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CX2.5/1B",
+"2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CX2.5/2B",
+"2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CX2.5BK",
+"2.5 mm² spring clamp terminal block, black"
+],
+[
+"CX2.5BR",
+"2.5 mm² spring clamp terminal block, brown"
+],
+[
+"CX2.5BU",
+"2.5 mm² spring clamp terminal block, blue"
+],
+[
+"CX2.5GN",
+"2.5 mm² spring clamp terminal block, green"
+],
+[
+"CX2.5O",
+"2.5 mm² spring clamp terminal block, orange"
+],
+[
+"CX2.5PN",
+"2.5 mm² spring clamp plug for terminal blocks, 1 pole, grey"
+],
+[
+"CX2.5PN/10",
+"2.5 mm² spring clamp plug for terminal blocks, 10 pole, grey"
+],
+[
+"CX2.5PN/12",
+"2.5 mm² spring clamp plug for terminal blocks, 12 pole, grey"
+],
+[
+"CX2.5PN/13",
+"2.5 mm² spring clamp plug for terminal blocks, 13 pole, grey"
+],
+[
+"CX2.5PN/15",
+"2.5 mm² spring clamp plug for terminal blocks, 15 pole, grey"
+],
+[
+"CX2.5PN/2",
+"2.5 mm² spring clamp plug for terminal blocks, 2 pole, grey"
+],
+[
+"CX2.5PN/3",
+"2.5 mm² spring clamp plug for terminal blocks, 3 pole, grey"
+],
+[
+"CX2.5PN/4",
+"2.5 mm² spring clamp plug for terminal blocks, 4 pole, grey"
+],
+[
+"CX2.5PN/5",
+"2.5 mm² spring clamp plug for terminal blocks, 5 pole, grey"
+],
+[
+"CX2.5PN/6",
+"2.5 mm² spring clamp plug for terminal blocks, 6 pole, grey"
+],
+[
+"CX2.5PN/8",
+"2.5 mm² spring clamp plug for terminal blocks, 8 pole, grey"
+],
+[
+"CX2.5R",
+"2.5 mm² spring clamp terminal block, red"
+],
+[
+"CX2.5SN",
+"2.5 mm² spring clamp plug for terminal blocks, 1 pole, grey"
+],
+[
+"CX2.5SN/10",
+"2.5 mm² spring clamp plug for terminal blocks, 10 pole, grey"
+],
+[
+"CX2.5SN/12",
+"2.5 mm² spring clamp plug for terminal blocks, 12 pole, grey"
+],
+[
+"CX2.5SN/15",
+"2.5 mm² spring clamp plug for terminal blocks, 15 pole, grey"
+],
+[
+"CX2.5SN/2",
+"2.5 mm² spring clamp plug for terminal blocks, 2 pole, grey"
+],
+[
+"CX2.5SN/3",
+"2.5 mm² spring clamp plug for terminal blocks, 3 pole, grey"
+],
+[
+"CX2.5SN/4",
+"2.5 mm² spring clamp plug for terminal blocks, 4 pole, grey"
+],
+[
+"CX2.5SN/5",
+"2.5 mm² spring clamp plug for terminal blocks, 5 pole, grey"
+],
+[
+"CX2.5SN/6",
+"2.5 mm² spring clamp plug for terminal blocks, 6 pole, grey"
+],
+[
+"CX2.5SN/7",
+"2.5 mm² spring clamp plug for terminal blocks, 7 pole, grey"
+],
+[
+"CX2.5W",
+"2.5 mm² spring clamp terminal block, white"
+],
+[
+"CX2.5Y",
+"2.5 mm² spring clamp terminal block, yellow"
+],
+[
+"CX35",
+"35 mm² spring clamp terminal block, grey"
+],
+[
+"CX35BU",
+"35 mm² spring clamp terminal block, blue"
+],
+[
+"CX4",
+"4 mm² spring clamp terminal block, grey"
+],
+[
+"CX4BK",
+"4 mm² spring clamp terminal block, black"
+],
+[
+"CX4BR",
+"4 mm² spring clamp terminal block, brown"
+],
+[
+"CX4BU",
+"4 mm² spring clamp terminal block, blue"
+],
+[
+"CX4GN",
+"4 mm² spring clamp terminal block, green"
+],
+[
+"CX4O",
+"4 mm² spring clamp terminal block, orange"
+],
+[
+"CX4R",
+"4 mm² spring clamp terminal block, red"
+],
+[
+"CX4Y",
+"4 mm² spring clamp terminal block, yellow"
+],
+[
+"CX6",
+"6 mm² spring clamp terminal block, grey"
+],
+[
+"CX6BK",
+"6 mm² spring clamp terminal block, black"
+],
+[
+"CX6BU",
+"6 mm² spring clamp terminal block, blue"
+],
+[
+"CX6GN",
+"6 mm² spring clamp terminal block, green"
+],
+[
+"CX6R",
+"6 mm² spring clamp terminal block, red"
+],
+[
+"CX6Y",
+"6 mm² spring clamp terminal block, yellow"
+],
+[
+"CXG2.5/3/1B",
+"2.5 mm² 3 wire plugable spring clamp ground terminal"
+],
+[
+"CXS10",
+"10 mm² spring clamp terminal block, grey"
+],
+[
+"CXS2.5",
+"2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CXS2.5BK",
+"2.5 mm² spring clamp terminal block, black"
+],
+[
+"CXS2.5BU",
+"2.5 mm² spring clamp terminal block, blue"
+],
+[
+"CXS2.5GN",
+"2.5 mm² spring clamp terminal block, green"
+],
+[
+"CXS2.5R",
+"2.5 mm² spring clamp terminal block, red"
+],
+[
+"CXS2.5Y",
+"2.5 mm² spring clamp terminal block, yellow"
+],
+[
+"CXS4",
+"4 mm² spring clamp terminal block, grey"
+],
+[
+"CXS4BK",
+"4 mm² spring clamp terminal block, black"
+],
+[
+"CXS4BU",
+"4 mm² spring clamp terminal block, blue"
+],
+[
+"CXS4GN",
+"4 mm² spring clamp terminal block, green"
+],
+[
+"CXS4R",
+"4 mm² spring clamp terminal block, red"
+],
+[
+"CXS6",
+"6 mm² spring clamp terminal block, grey"
+],
+[
+"CY10",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CY10BU",
+"10 mm² screw clamp terminal block, blue"
+],
+[
+"CY16",
+"16 mm² screw clamp terminal block, grey"
+],
+[
+"CY2.5",
+"2.5 mm² screw clamp terminal block, grey"
+],
+[
+"CY2.5BU",
+"2.5 mm² screw clamp terminal block, blue"
+],
+[
+"CY4",
+"4 mm² screw clamp terminal block, grey"
+],
+[
+"CY4BU",
+"4 mm² screw clamp terminal block, blue"
+],
+[
+"CY6",
+"6 mm² screw clamp terminal block, grey"
+],
+[
+"CY6BU",
+"6 mm² screw clamp terminal block, blue"
+],
+[
+"STH3",
+"6 mm² stud type terminal block, grey"
+],
+[
+"STH3BK",
+"6 mm² stud type terminal block, black"
+],
+[
+"STH3BU",
+"6 mm² stud type terminal block, blue"
+],
+[
+"STH3GN",
+"6 mm² stud type terminal block, green"
+],
+[
+"STH3R",
+"6 mm² stud type terminal block, red"
+],
+[
+"STH3Y",
+"6 mm² stud type terminal block, yellow"
+],
+[
+"STH4",
+"6 mm² stud type terminal block, grey"
+],
+[
+"STH4BK",
+"6 mm² stud type terminal block, black"
+],
+[
+"STH4DTFT",
+"6 mm² stud type terminal block, grey"
+],
+[
+"STH4DTFTBU",
+"6 mm² stud type terminal block, blue"
+],
+[
+"STH4GN",
+"6 mm² stud type terminal block, green"
+],
+[
+"STH4TP",
+"Hinge type PA stud terminal grey width tp"
+],
+[
+"STH5",
+"16 mm² M5 stud terminal with captive nuts"
+],
+[
+"STH6",
+"35 mm² stud type terminal block, grey"
+],
+[
+"STH6BK",
+"35 mm² stud type terminal block, black"
+],
+[
+"STH6BU",
+"35 mm² stud type terminal block, blue"
+],
+[
+"STH6R",
+"35 mm² stud type terminal block, red"
+],
+[
+"STH6Y",
+"35 mm² stud type terminal block, yellow"
+]
+]
+},
+{
+"name": "Multi-connection",
+"rows": [
+[
+"AS2.5/3",
+"2.5 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"AS2.5/3BU",
+"2.5 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"AS2.5/4",
+"2.5 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"AS2.5/4BU",
+"2.5 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"AS2.5/4R",
+"2.5 mm² spring clamp 4 wire terminal block, red"
+],
+[
+"AS4/3",
+"4 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"AS4/3BU",
+"4 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"AS4/4",
+"4 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"AS4/4R",
+"4 mm² spring clamp 4 wire terminal block, red"
+],
+[
+"AS6/3",
+"6 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"AS6/3BU",
+"6 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CMC1-2",
+"4 mm² screw clamp 3 wire terminal block, grey"
+],
+[
+"CMC1-2BU",
+"4 mm² screw clamp 3 wire terminal block, blue"
+],
+[
+"CMC1-2R",
+"4 mm² screw clamp 3 wire terminal block, red"
+],
+[
+"CMC2-2",
+"4 mm² screw clamp 4 wire terminal block, grey"
+],
+[
+"CMC2-2BK",
+"4 mm² screw clamp 4 wire terminal block, black"
+],
+[
+"CMC2-2BU",
+"4 mm² screw clamp 4 wire terminal block, blue"
+],
+[
+"CMC2-2GN",
+"4 mm² screw clamp 4 wire terminal block, green"
+],
+[
+"CMC2-2R",
+"4 mm² screw clamp 4 wire terminal block, red"
+],
+[
+"CMC2-2W",
+"4 mm² screw clamp 4 wire terminal block, white"
+],
+[
+"CMC2-2Y",
+"4 mm² screw clamp 4 wire terminal block, yellow"
+],
+[
+"CP1.5/3",
+"1.5 mm² push-in 3 wire terminal block, grey"
+],
+[
+"CP1.5/3BU",
+"1.5 mm² push-in 3 wire terminal block, blue"
+],
+[
+"CP1.5/4",
+"1.5 mm² push-in 4 wire terminal block, grey"
+],
+[
+"CP1.5/4BK",
+"1.5 mm² push-in 4 wire terminal block, black"
+],
+[
+"CP1.5/4BU",
+"1.5 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP1.5/4R",
+"1.5 mm² push-in 4 wire terminal block, red"
+],
+[
+"CP1.5/4Y",
+"1.5 mm² push-in 4 wire terminal block, yellow"
+],
+[
+"CP2.5/3",
+"2.5 mm² push-in 3 wire terminal block, grey"
+],
+[
+"CP2.5/3BK",
+"2.5 mm² push-in 3 wire terminal block, black"
+],
+[
+"CP2.5/3BU",
+"2.5 mm² push-in 3 wire terminal block, blue"
+],
+[
+"CP2.5/4",
+"2.5 mm² push-in 4 wire terminal block, grey"
+],
+[
+"CP2.5/4BU",
+"2.5 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP2.5/4R",
+"2.5 mm² push-in 4 wire terminal block, red"
+],
+[
+"CP2.5/4Y",
+"2.5 mm² push-in 4 wire terminal block, yellow"
+],
+[
+"CP4/3",
+"4 mm² push-in 3 wire terminal block, grey"
+],
+[
+"CP4/3BU",
+"4 mm² push-in 3 wire terminal block, blue"
+],
+[
+"CP4/4",
+"4 mm² push-in 4 wire terminal block, grey"
+],
+[
+"CP4/4BK",
+"4 mm² push-in 4 wire terminal block, black"
+],
+[
+"CP4/4BU",
+"4 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP4/4R",
+"4 mm² push-in 4 wire terminal block, red"
+],
+[
+"CP4/4Y",
+"4 mm² push-in 4 wire terminal block, yellow"
+],
+[
+"CP6/10/3",
+"10 mm² push-in 3 wire terminal block, grey"
+],
+[
+"CP6/10/3BU",
+"10 mm² push-in 3 wire terminal block, blue"
+],
+[
+"CSC16/3T",
+"16 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CTC4U",
+"4 mm² tab 5 wire terminal block, grey"
+],
+[
+"CX10/3",
+"10 mm² spring clamp 3 wire terminal block"
+],
+[
+"CX10/3BU",
+"10 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX2.5/3",
+"2.5 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CX2.5/3/1B",
+"2.5 mm² spring clamp 2 wire terminal block, grey"
+],
+[
+"CX2.5/3BK",
+"2.5 mm² spring clamp 3 wire terminal block, black"
+],
+[
+"CX2.5/3BU",
+"2.5 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX2.5/3GN",
+"2.5 mm² spring clamp 3 wire terminal block, green"
+],
+[
+"CX2.5/3R",
+"2.5 mm² spring clamp 3 wire terminal block, red"
+],
+[
+"CX2.5/3Y",
+"2.5 mm² spring clamp 3 wire terminal block, yellow"
+],
+[
+"CX2.5/4",
+"2.5 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"CX2.5/4/2B",
+"2.5 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"CX2.5/4/4B",
+"2.5 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"CX2.5/4BK",
+"2.5 mm² spring clamp 4 wire terminal block, black"
+],
+[
+"CX2.5/4BU",
+"2.5 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"CX2.5/4GN",
+"2.5 mm² spring clamp 4 wire terminal block, green"
+],
+[
+"CX2.5/4O",
+"2.5 mm² spring clamp 4 wire terminal block, orange"
+],
+[
+"CX2.5/4P",
+"2.5 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"CX2.5/4R",
+"2.5 mm² spring clamp 4 wire terminal block, red"
+],
+[
+"CX2.5/4Y",
+"2.5 mm² spring clamp 4 wire terminal block, yellow"
+],
+[
+"CX4/3",
+"4 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CX4/3BK",
+"4 mm² spring clamp 3 wire terminal block, black"
+],
+[
+"CX4/3BU",
+"4 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX4/3GN",
+"4 mm² spring clamp 3 wire terminal block, green"
+],
+[
+"CX4/4",
+"4 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"CX4/4BK",
+"4 mm² spring clamp 4 wire terminal block, black"
+],
+[
+"CX4/4BU",
+"4 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"CX4/4O",
+"4 mm² spring clamp 4 wire terminal block, orange"
+],
+[
+"CX4/4R",
+"4 mm² spring clamp 4 wire terminal block, red"
+],
+[
+"CX6/3",
+"6 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CX6/3BK",
+"6 mm² spring clamp 3 wire terminal block, black"
+],
+[
+"CX6/3BU",
+"6 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX6/3R",
+"6 mm² spring clamp 3 wire terminal block, red"
+],
+[
+"CX6/3Y",
+"6 mm² spring clamp 3 wire terminal block, yellow"
+],
+[
+"CY4/3",
+"4 mm² screw clamp 3 wire terminal block, grey"
+],
+[
+"CY4/4",
+"4 mm² screw clamp 4 wire terminal block, grey"
+]
+]
+},
+{
+"name": "Multi-level",
+"rows": [
+[
+"CDL4UN",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CDL4UN(I.S)",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CDL4UN(I.S)BK",
+"4 mm² screw clamp two level terminal block, black"
+],
+[
+"CDL4UN(I.S)BU",
+"4 mm² screw clamp two level terminal block, blue"
+],
+[
+"CDL4UN(I.S)GN",
+"4 mm² screw clamp two level terminal block, green"
+],
+[
+"CDL4UN(I.S)R",
+"4 mm² screw clamp two level terminal block, red"
+],
+[
+"CDL4UN(I.S)W",
+"4 mm² screw clamp two level terminal block, white"
+],
+[
+"CDL4UN(I.S)Y",
+"4 mm² screw clamp two level terminal block, yellow"
+],
+[
+"CDL4UNBK",
+"4 mm² screw clamp two level terminal block, black"
+],
+[
+"CDL4UNBR",
+"4 mm² screw clamp two level terminal block, brown"
+],
+[
+"CDL4UNBU",
+"4 mm² screw clamp two level terminal block, blue"
+],
+[
+"CDL4UNGN",
+"4 mm² screw clamp two level terminal block, green"
+],
+[
+"CDL4UNO",
+"4 mm² screw clamp two level terminal block, orange"
+],
+[
+"CDL4UNR",
+"4 mm² screw clamp two level terminal block, red"
+],
+[
+"CDL4UNW",
+"4 mm² screw clamp two level terminal block, white"
+],
+[
+"CDL4UNY",
+"4 mm² screw clamp two level terminal block, yellow"
+],
+[
+"CDLG2.5",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CDLG4",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CPDL1.5",
+"1.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL1.5(I.S)",
+"1.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL1.5BU",
+"1.5 mm² push-in two level terminal block, blue"
+],
+[
+"CPDL2.5",
+"2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL2.5(I.S)",
+"2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL2.5BU",
+"2.5 mm² push-in two level terminal block, blue"
+],
+[
+"CPDL4",
+"4 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL4(I.S)",
+"4 mm² push-in two level terminal block, grey"
+],
+[
+"CPDLG1.5",
+"1.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDLG2.5",
+"2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDLG4",
+"4 mm² push-in two level terminal block, grey"
+],
+[
+"CPTL2.5",
+"2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CPTL2.5(I.S)",
+"2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CPTLG2.5",
+"2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CTL2.5U",
+"2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"CTL2.5U(I.S)",
+"2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"CTL2.5UBK",
+"2.5 mm² screw clamp three level terminal block, black"
+],
+[
+"CTL2.5UBU",
+"2.5 mm² screw clamp three level terminal block, blue"
+],
+[
+"CTL2.5UGN",
+"2.5 mm² screw clamp three level terminal block, green"
+],
+[
+"CTL2.5UL24V",
+"2.5 mm² screw clamp three level terminal block, LED, 24 V, grey"
+],
+[
+"CTLG2.5",
+"2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"CXDL2.5",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5(I.S)",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5(I.S)BU",
+"2.5 mm² spring clamp two level terminal block, blue"
+],
+[
+"CXDL2.5/2B",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5/2B(I.S)",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5/3",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5/3(I.S)",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5BK",
+"2.5 mm² spring clamp two level terminal block, black"
+],
+[
+"CXDL2.5BU",
+"2.5 mm² spring clamp two level terminal block, blue"
+],
+[
+"CXDL2.5R",
+"2.5 mm² spring clamp two level terminal block, red"
+],
+[
+"CXDL2.5Y",
+"2.5 mm² spring clamp two level terminal block, yellow"
+],
+[
+"CXDLG2.5",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDLG2.5/2B",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDLG2.5/3",
+"2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CYDL2.5",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDL2.5(I.S)",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDL2.5BU",
+"2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"CYDL4",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDL4(I.S)",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLF4FT",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLG2.5",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLG4",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLGF4FT",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYTL2.5",
+"2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"ODL2.5",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL2.5(I.S)",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL2.5A",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL2.5A(I.S)",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL4U",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL4UA",
+"4 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL4UBU",
+"4 mm² screw clamp two level terminal block, blue"
+],
+[
+"ODLG2.5",
+"2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODLG2.5A",
+"2.5 mm² screw clamp two level terminal block, grey"
+]
+]
+},
+{
+"name": "Ground",
+"rows": [
+[
+"AGT2.5",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT2.5/3",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT2.5/4",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT4",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT4/4",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT6",
+"6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT6/3",
+"6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CDLG4(I.S)",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT10N",
+"10 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT10U",
+"10 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT16N",
+"16 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT35U",
+"35 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT4U",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT50/70N",
+"70 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT6N",
+"6 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CMCG4",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CPDLG1.5(I.S)",
+"1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPDLG2.5(I.S)",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPDLG4(I.S)",
+"4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG1.5",
+"1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG1.5/3",
+"1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG1.5/4",
+"1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG16",
+"16 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG2.5",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG2.5/3",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG2.5/4",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG4",
+"4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG4/3",
+"4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG4/4",
+"4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG6/10",
+"10 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG6/10/3",
+"10 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPTLG2.5(I.S)",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CSCG16/3T",
+"16 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CSCG16T",
+"16 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CTSG2.5",
+"2.5 mm² screw clamp ground terminal block, green-yellow"
+],
+[
+"CTSG4",
+"4 mm² screw clamp ground terminal block, green-yellow"
+],
+[
+"CXDLG2.5(I.S)",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXDLG2.5/2B(I.S)",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXDLG2.5/3(I.S)",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG10",
+"10 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG10/3",
+"10 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/1B",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/2B",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/3",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/4",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/4/2B",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/4/4B",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG35",
+"35 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG4",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG4/3",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG4/4",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG6",
+"6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG6/3",
+"6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXSG2.5",
+"2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXSG4",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXSG6",
+"6 mm² spring clamp ground terminal block, green-yellow"
+],
+[
+"CXSG10",
+"10 mm² spring clamp ground terminal block, green-yellow"
+],
+[
+"CYDLG2.5(I.S)",
+"2.5 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG10",
+"10 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG16",
+"16 mm² screw clamp ground terminal block, green-yellow"
+],
+[
+"CYG2.5",
+"2.5 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG4",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG4/3",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG4/4",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG6",
+"6 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"ODLG2.5(I.S)",
+"2.5 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"ODLG2.5A(I.S)",
+"2.5 mm² screw clamp ground terminal block, yellow-green"
+]
+]
+},
+{
+"name": "Fuse",
+"rows": [
+[
+"CAFL4U",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CAFL4UL110V",
+"4 mm² screw clamp fuse terminal block, LED, 110 V, grey"
+],
+[
+"CAFL4UL220V",
+"4 mm² screw clamp fuse terminal block, LED, 220 V, grey"
+],
+[
+"CAFL4UL220VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 220 V, without fuse"
+],
+[
+"CAFL4UL24V",
+"4 mm² screw clamp fuse terminal block, LED, 24 V, grey"
+],
+[
+"CAFL4UL24VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 24 V, without fuse"
+],
+[
+"CAFL4UL440V",
+"4 mm² screw clamp fuse terminal block, LED, 440 V"
+],
+[
+"CAFL4UL48V",
+"4 mm² screw clamp fuse terminal block, LED, 48 V, grey"
+],
+[
+"CAFL4UW/F",
+"4 mm² screw clamp fuse terminal block, without fuse, grey"
+],
+[
+"CF4U",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CF4U0.05",
+"4 mm² screw clamp fuse terminal block, 0.05 A fuse"
+],
+[
+"CF4U0.1",
+"4 mm² screw clamp fuse terminal block, 0.1 A fuse"
+],
+[
+"CF4U0.5",
+"4 mm² screw clamp fuse terminal block, 0.5 A fuse"
+],
+[
+"CF4U1.0",
+"4 mm² screw clamp fuse terminal block, 1 A fuse"
+],
+[
+"CF4U2.0",
+"4 mm² screw clamp fuse terminal block, 2 A fuse"
+],
+[
+"CF4U4",
+"4 mm² screw clamp fuse terminal block, 4 A fuse"
+],
+[
+"CF4U5.0",
+"4 mm² screw clamp fuse terminal block, 5 A fuse"
+],
+[
+"CF4U6",
+"4 mm² screw clamp fuse terminal block, 6 A fuse"
+],
+[
+"CF4U6.3",
+"4 mm² screw clamp fuse terminal block, 6.3 A fuse"
+],
+[
+"CF4UBK",
+"4 mm² screw clamp fuse terminal block, black"
+],
+[
+"CF4UBU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CF4UL110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CF4UL110-240V0.1",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, 0.1 A fuse"
+],
+[
+"CF4UL110-240V0.5",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, 0.5 A fuse"
+],
+[
+"CF4UL110-240V1.0",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, 1 A fuse"
+],
+[
+"CF4UL110-240V2.0",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, 2 A fuse"
+],
+[
+"CF4UL110-240V4.0",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, 4 A fuse"
+],
+[
+"CF4UL110-240VBK",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, black"
+],
+[
+"CF4UL110-240VBU",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, blue"
+],
+[
+"CF4UL110-240VR",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, red"
+],
+[
+"CF4UL110-240VRP",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, reverse print, grey"
+],
+[
+"CF4UL110-240VRPR",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, reverse print, red"
+],
+[
+"CF4UL110-240VY",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, yellow"
+],
+[
+"CF4UL440V",
+"4 mm² screw clamp fuse terminal block, LED, 440 V"
+],
+[
+"CF4UL440V5.0",
+"4 mm² screw clamp fuse terminal block, LED, 440 V, 5 A fuse"
+],
+[
+"CF4UL6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CF4UL6-60V0.1",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 0.1 A fuse"
+],
+[
+"CF4UL6-60V0.5",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 0.5 A fuse"
+],
+[
+"CF4UL6-60V1.0",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 1 A fuse"
+],
+[
+"CF4UL6-60V2.0",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 2 A fuse"
+],
+[
+"CF4UL6-60V4.0",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 4 A fuse"
+],
+[
+"CF4UL6-60V6.3",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, 6.3 A fuse"
+],
+[
+"CF4UL6-60VBK",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, black"
+],
+[
+"CF4UL6-60VBU",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, blue"
+],
+[
+"CF4UL6-60VGN",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, green"
+],
+[
+"CF4UL6-60VO",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, orange"
+],
+[
+"CF4UL6-60VR",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, red"
+],
+[
+"CF4UL6-60VRP",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, reverse print, grey"
+],
+[
+"CF4UL6-60VRPBK",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, reverse print, black"
+],
+[
+"CF4UL6-60VRPBU",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, reverse print, blue"
+],
+[
+"CF4UL6-60VY",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, yellow"
+],
+[
+"CF4UR",
+"4 mm² screw clamp fuse terminal block, red"
+],
+[
+"CF4UY",
+"4 mm² screw clamp fuse terminal block, yellow"
+],
+[
+"CPAF6",
+"10 mm² push-in fuse terminal block, grey"
+],
+[
+"CPAF6L12V",
+"10 mm² push-in fuse terminal block, LED, 12 V"
+],
+[
+"CPAF6L24V",
+"10 mm² push-in fuse terminal block, LED, 24 V"
+],
+[
+"CPAF6L48V",
+"10 mm² push-in fuse terminal block, LED, 48 V"
+],
+[
+"CPDLF2.5",
+"2.5 mm² push-in fuse terminal block, grey"
+],
+[
+"CPDLF2.5L110-240V",
+"2.5 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPDLF2.5L6-60V",
+"2.5 mm² push-in fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPDLFK2.5",
+"2.5 mm² push-in fuse terminal block, grey"
+],
+[
+"CPDLFK2.5L110-240V",
+"2.5 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPDLFK2.5L6-60V",
+"2.5 mm² push-in fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPF4N",
+"4 mm² push-in fuse terminal block, grey"
+],
+[
+"CPF4NL110-240V",
+"4 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPF4NL6-60V",
+"4 mm² push-in fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPF6",
+"10 mm² push-in fuse terminal block, grey"
+],
+[
+"CPF6L6-60V",
+"10 mm² push-in fuse terminal block, LED, 6 to 60 V"
+],
+[
+"CXAF4/3",
+"4 mm² spring clamp fuse terminal block, grey"
+],
+[
+"CXAF4/3L24V",
+"4 mm² spring clamp fuse terminal block, LED, 24 V, grey"
+],
+[
+"CXF4",
+"4 mm² spring clamp fuse terminal block, grey"
+],
+[
+"CXF4/3",
+"4 mm² spring clamp fuse terminal block, grey"
+],
+[
+"CXF4/3L110-240V",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V"
+],
+[
+"CXF4/3L6-60V",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V"
+],
+[
+"CXF4BU",
+"4 mm² spring clamp fuse terminal block, blue"
+],
+[
+"CXF4L110-240V",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CXF4L110-240VBK",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V, black"
+],
+[
+"CXF4L110-240VBU",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V, blue"
+],
+[
+"CXF4L110-240VR",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V, red"
+],
+[
+"CXF4L110-240VY",
+"4 mm² spring clamp fuse terminal block, LED, 110 to 240 V, yellow"
+],
+[
+"CXF4L6-60V",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CXF4L6-60V1A",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, 1 A fuse"
+],
+[
+"CXF4L6-60VBK",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, black"
+],
+[
+"CXF4L6-60VBU",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, blue"
+],
+[
+"CXF4L6-60VR",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, red"
+],
+[
+"CXF4L6-60VY",
+"4 mm² spring clamp fuse terminal block, LED, 6 to 60 V, yellow"
+],
+[
+"CXF4Y",
+"4 mm² spring clamp fuse terminal block, yellow"
+],
+[
+"CXVF2.5A",
+"Spring clamp fuse terminal block, grey"
+],
+[
+"CXVFA",
+"6 mm² Ø5 x 20 mm fuse spring clamp terminal"
+],
+[
+"CXVFAL24V",
+"6 mm² Ø5 x 20 mm fuse spring clamp terminal 24V"
+],
+[
+"CXVFB",
+"6 mm² Ø5 x 25 mm fuse spring clamp terminal"
+],
+[
+"CXVFC",
+"6 mm² Ø6.3 x 32 mm vertical fuse spring clamp terminal"
+],
+[
+"CYDLF4",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYDLF4L110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CYDLF4L6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CYDLF4LR",
+"4 mm² 2 level Ø5 x 20 mm screw clamp fuse terminal"
+],
+[
+"CYDLGF4",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYDLGF4L110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CYDLGF4L6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CYDLGF4LR",
+"4 mm² 2 level Ø5 x 20 mm fuse and ground screw clamp terminal"
+],
+[
+"CYF4",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYF4BU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CYF4L10-36V",
+"4 mm² screw clamp fuse terminal block, LED, 10 to 36 V, grey"
+],
+[
+"CYF4L110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CYF4L6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CYTLF2.5",
+"2.5 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYTLF2.5L110-240V",
+"2.5 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CYTLF2.5L6-60V",
+"2.5 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CYTLGF2.5",
+"2.5 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYTLGF2.5L110-240V",
+"2.5 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CYTLGF2.5L6-60V",
+"2.5 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"DDFL4",
+"4 mm² screw clamp fuse terminal block, black"
+],
+[
+"DDFL4L110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, black"
+],
+[
+"DDFL4L6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, black"
+],
+[
+"DDFL4U",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"DDFL4U0.5A",
+"4 mm² screw clamp fuse terminal block, 0.5 A fuse"
+],
+[
+"DDFL4U1A",
+"4 mm² screw clamp fuse terminal block, 1 A fuse"
+],
+[
+"DDFL4UBK",
+"4 mm² screw clamp fuse terminal block, black"
+],
+[
+"DDFL4UBU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"DDFL4UE110-240RPWF",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, without fuse, reverse print"
+],
+[
+"DDFL4UE110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V"
+],
+[
+"DDFL4UE110-240VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, without fuse"
+],
+[
+"DDFL4UE110V",
+"4 mm² screw clamp fuse terminal block, LED, 110 V, grey"
+],
+[
+"DDFL4UE110VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 110 V, without fuse"
+],
+[
+"DDFL4UE220V",
+"4 mm² screw clamp fuse terminal block, LED, 220 V, grey"
+],
+[
+"DDFL4UE220V2A",
+"4 mm² screw clamp fuse terminal block, LED, 220 V, 2 A fuse"
+],
+[
+"DDFL4UE220VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 220 V, without fuse"
+],
+[
+"DDFL4UE24V",
+"4 mm² screw clamp fuse terminal block, LED, 24 V, grey"
+],
+[
+"DDFL4UE24V1A",
+"4 mm² screw clamp fuse terminal block, LED, 24 V, 1 A fuse"
+],
+[
+"DDFL4UE24VW/F",
+"4 mm² screw clamp fuse terminal block, LED, 24 V, without fuse"
+],
+[
+"DDFL4UE440V",
+"4 mm² screw clamp fuse terminal block, LED, 440 V, grey"
+],
+[
+"DDFL4UE48V",
+"4 mm² screw clamp fuse terminal block, LED, 48 V, grey"
+],
+[
+"DDFL4UE6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V"
+],
+[
+"DDFL4UE6-60VBU",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, blue"
+],
+[
+"DDFL4UELR110V",
+"4 mm² 2 level Ø5 x 20 mm 6.3A screw clamp fuse"
+],
+[
+"DDFL4UELR220V",
+"4 mm² 2 level Ø5 x 20 mm 6.3A screw clamp fuse 220V"
+],
+[
+"DDFL4UELR24V",
+"4 mm² 2 level Ø5 x 20 mm 6.3A screw clamp fuse 24V"
+],
+[
+"DDFL4UELR48V",
+"4 mm² 2 level Ø5 x 20 mm 6.3A screw clamp fuse 48V"
+],
+[
+"DDFL4ULR",
+"4 mm² 2 level Ø5 x 20 mm 6.3A screw clamp fuse terminal"
+],
+[
+"DDFL4ULRW/F",
+"4 mm² 2 level Ø5 x 20 mm screw clamp fuse terminal"
+],
+[
+"DDFL4UR",
+"4 mm² screw clamp fuse terminal block, red"
+],
+[
+"DDFL4UW/F",
+"4 mm² 2 level Ø5 x 20 mm screw clamp fuse terminal"
+],
+[
+"DDFL4UY",
+"4 mm² screw clamp fuse terminal block, yellow"
+]
+]
+},
+{
+"name": "Disconnect & Test",
+"rows": [
+[
+"CBDT4UNS",
+"6 mm² stud type disconnect terminal block, grey"
+],
+[
+"CBDT4UNSE",
+"6 mm² M4 stl stud slid link disc soc hd nut"
+],
+[
+"CDS4U",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CDS6U",
+"6 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CDS6U/FTS",
+"6 mm² feed through CDS6U prof 1 tst soc screw clamp"
+],
+[
+"CDS6U/TS",
+"6 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CDS6UBK",
+"6 mm² screw clamp disconnect terminal block, black"
+],
+[
+"CDS6UBU",
+"6 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CDS6UGN",
+"6 mm² screw clamp disconnect terminal block, green"
+],
+[
+"CDS6UR",
+"6 mm² screw clamp disconnect terminal block, red"
+],
+[
+"CDS6UY",
+"6 mm² screw clamp disconnect terminal block, yellow"
+],
+[
+"CDT4",
+"4 mm² disconnect type metering terminal"
+],
+[
+"CDTTU",
+"6 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CDTTUBK",
+"6 mm² screw clamp disconnect terminal block, black"
+],
+[
+"CDTTUBU",
+"6 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CDTTUGN",
+"6 mm² screw clamp disconnect terminal block, green"
+],
+[
+"CDTTUSH",
+"10 mm² disconnect shortd screw clamp terminal"
+],
+[
+"CKT4SP",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4SPBK",
+"4 mm² screw clamp disconnect terminal block, black"
+],
+[
+"CKT4SPBU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4SPY",
+"4 mm² screw clamp disconnect terminal block, yellow"
+],
+[
+"CKT4U",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4U/4",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4U/S",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4U/SBU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4UBU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4UD1",
+"4 mm² screw clamp disconnect terminal block, 1 diode, circuit D1, grey"
+],
+[
+"CKT4UD2",
+"4 mm² screw clamp disconnect terminal block, 1 diode, circuit D2, grey"
+],
+[
+"CKT4UR",
+"4 mm² screw clamp disconnect terminal block, red"
+],
+[
+"CKT4UY",
+"4 mm² screw clamp disconnect terminal block, yellow"
+],
+[
+"CKT6U",
+"6 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CMDT4",
+"6 mm² stud type disconnect terminal block, beige"
+],
+[
+"CMDT4S",
+"6 mm² stud type disconnect terminal block, beige"
+],
+[
+"CMDT4SH",
+"6 mm² stud type disconnect terminal block, beige"
+],
+[
+"CPDLK2.5",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPDLK2.5(I.S)",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPDLKFT2.5",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPK2.5",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPK2.5/4",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPK2.5BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
+"CPK6",
+"10 mm² push-in disconnect terminal block, grey"
+],
+[
+"CSDL4U",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CSE5U",
+"16 mm² stud type disconnect terminal block, grey"
+],
+[
+"CXK2.5",
+"2.5 mm² spring clamp disconnect terminal block, grey"
+],
+[
+"CXK2.5/4",
+"2.5 mm² spring clamp disconnect terminal block, grey"
+],
+[
+"CXK2.5/4BU",
+"2.5 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CXK2.5BK",
+"2.5 mm² spring clamp disconnect terminal block, black"
+],
+[
+"CXK2.5BU",
+"2.5 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CXK2.5R",
+"2.5 mm² spring clamp disconnect terminal block, red"
+],
+[
+"CXK2.5W",
+"2.5 mm² spring clamp disconnect terminal block, white"
+],
+[
+"CXK2.5Y",
+"2.5 mm² spring clamp disconnect terminal block, yellow"
+],
+[
+"CXK4",
+"4 mm² spring clamp disconnect terminal block, grey"
+],
+[
+"CXK4/3",
+"4 mm² spring clamp disconnect terminal block, grey"
+],
+[
+"CXK4BU",
+"4 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CYDLGK4",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYDLK4",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK2.5",
+"2.5 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK2.5N",
+"2.5 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK4",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK4BU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"DDDL4UBU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"DDDL4ULR",
+"4 mm² 2 level disconnect screw clamp terminal"
+],
+[
+"STH4DT",
+"6 mm² stud type disconnect terminal block, grey"
+],
+[
+"STH4DTBK",
+"6 mm² stud type disconnect terminal block, black"
+],
+[
+"STH4DTBU",
+"6 mm² stud type disconnect terminal block, blue"
+],
+[
+"STH4DTGN",
+"6 mm² stud type disconnect terminal block, green"
+],
+[
+"STH4DTR",
+"6 mm² stud type disconnect terminal block, red"
+],
+[
+"STH4DTSH",
+"6 mm² stud type disconnect terminal block, grey"
+],
+[
+"STH4DTTP",
+"6 mm² stud type disconnect terminal block, With test socket, grey"
+],
+[
+"STH4DTY",
+"6 mm² stud type disconnect terminal block, yellow"
+]
+]
+},
+{
+"name": "Distribution",
+"rows": [
+[
+"CDB10/1",
+"35 mm² screw clamp distribution block, 4 output connections"
+],
+[
+"CDB10/1BK",
+"35 mm² screw clamp distribution block, 4 output connections, black"
+],
+[
+"CDB10/1BU",
+"35 mm² screw clamp distribution block, 4 output connections, blue"
+],
+[
+"CDB10/1R",
+"35 mm² screw clamp distribution block, 4 output connections, red"
+],
+[
+"CDB10/1Y",
+"35 mm² screw clamp distribution block, 4 output connections, yellow"
+],
+[
+"CDB10/2",
+"35 mm² screw clamp distribution block, 8 output connections, grey"
+],
+[
+"CDB10/2BK",
+"35 mm² screw clamp distribution block, 8 output connections, black"
+],
+[
+"CDB10/2BU",
+"35 mm² screw clamp distribution block, 8 output connections, blue"
+],
+[
+"CDB10/2GN",
+"35 mm² screw clamp distribution block, 8 output connections, green"
+],
+[
+"CDB10/2R",
+"35 mm² screw clamp distribution block, 8 output connections, red"
+],
+[
+"CDB10/2Y",
+"35 mm² screw clamp distribution block, 8 output connections, yellow"
+],
+[
+"CDB10/3",
+"35 mm² screw clamp distribution block, 12 output connections, grey"
+],
+[
+"CDB10/3BK",
+"35 mm² screw clamp distribution block, 12 output connections, black"
+],
+[
+"CDB10/3BU",
+"35 mm² screw clamp distribution block, 12 output connections, blue"
+],
+[
+"CDB10/3GN",
+"35 mm² screw clamp distribution block, 12 output connections, green"
+],
+[
+"CDB10/3R",
+"35 mm² screw clamp distribution block, 12 output connections, red"
+],
+[
+"CDB10/3Y",
+"35 mm² screw clamp distribution block, 12 output connections, yellow"
+],
+[
+"CDB10/4",
+"35 mm² screw clamp distribution block, 16 output connections, grey"
+],
+[
+"CDB10/4BK",
+"35 mm² screw clamp distribution block, 16 output connections, black"
+],
+[
+"CDB10/4BU",
+"35 mm² screw clamp distribution block, 16 output connections, blue"
+],
+[
+"CDB10/4GN",
+"35 mm² screw clamp distribution block, 16 output connections, green"
+],
+[
+"CDB10/4R",
+"35 mm² screw clamp distribution block, 16 output connections, red"
+],
+[
+"CDB10/4Y",
+"35 mm² screw clamp distribution block, 16 output connections, yellow"
+],
+[
+"CDB25/1",
+"50 mm² screw clamp distribution block, 4 output connections, grey"
+],
+[
+"CDB25/1BK",
+"50 mm² screw clamp distribution block, 4 output connections, black"
+],
+[
+"CDB25/1BU",
+"50 mm² screw clamp distribution block, 4 output connections, blue"
+],
+[
+"CDB25/1R",
+"50 mm² screw clamp distribution block, 4 output connections, red"
+],
+[
+"CDB25/1Y",
+"50 mm² screw clamp distribution block, 4 output connections, yellow"
+],
+[
+"CDB25/2",
+"50 mm² screw clamp distribution block, 8 output connections, grey"
+],
+[
+"CDB25/2BK",
+"50 mm² screw clamp distribution block, 8 output connections, black"
+],
+[
+"CDB25/2BU",
+"50 mm² screw clamp distribution block, 8 output connections, blue"
+],
+[
+"CDB25/2GN",
+"50 mm² screw clamp distribution block, 8 output connections, green"
+],
+[
+"CDB25/2R",
+"50 mm² screw clamp distribution block, 8 output connections, red"
+],
+[
+"CDB25/2Y",
+"50 mm² screw clamp distribution block, 8 output connections, yellow"
+],
+[
+"CDB25/3",
+"50 mm² screw clamp distribution block, 12 output connections, grey"
+],
+[
+"CDB25/3BK",
+"50 mm² screw clamp distribution block, 12 output connections, black"
+],
+[
+"CDB25/3BU",
+"50 mm² screw clamp distribution block, 12 output connections, blue"
+],
+[
+"CDB25/3R",
+"50 mm² screw clamp distribution block, 12 output connections, red"
+],
+[
+"CDB25/3Y",
+"50 mm² screw clamp distribution block, 12 output connections, yellow"
+],
+[
+"CDB25/4",
+"50 mm² screw clamp distribution block, 16 output connections, grey"
+],
+[
+"CDB25/4BK",
+"50 mm² screw clamp distribution block, 16 output connections, black"
+],
+[
+"CDB25/4BU",
+"50 mm² screw clamp distribution block, 16 output connections, blue"
+],
+[
+"CDB25/4R",
+"50 mm² screw clamp distribution block, 16 output connections, red"
+],
+[
+"CDB25/4Y",
+"50 mm² screw clamp distribution block, 16 output connections, yellow"
+],
+[
+"CDB4/1",
+"16 mm² screw clamp distribution block, 4 output connections, grey"
+],
+[
+"CDB4/10(1)",
+"16 mm² screw clamp distribution block, 22 output connections, grey"
+],
+[
+"CDB4/11(1)",
+"16 mm² screw clamp distribution block, 24 output connections, grey"
+],
+[
+"CDB4/1BK",
+"16 mm² screw clamp distribution block, 4 output connections, black"
+],
+[
+"CDB4/1BU",
+"16 mm² screw clamp distribution block, 4 output connections, blue"
+],
+[
+"CDB4/1R",
+"16 mm² screw clamp distribution block, 4 output connections, red"
+],
+[
+"CDB4/1Y",
+"16 mm² screw clamp distribution block, 4 output connections, yellow"
+],
+[
+"CDB4/2",
+"16 mm² screw clamp distribution block, 8 output connections, grey"
+],
+[
+"CDB4/2(1)",
+"16 mm² screw clamp distribution block, 6 output connections, grey"
+],
+[
+"CDB4/2BK",
+"16 mm² screw clamp distribution block, 8 output connections, black"
+],
+[
+"CDB4/2BU",
+"16 mm² screw clamp distribution block, 8 output connections, blue"
+],
+[
+"CDB4/2GN",
+"16 mm² screw clamp distribution block, 8 output connections, green"
+],
+[
+"CDB4/2R",
+"16 mm² screw clamp distribution block, 8 output connections, red"
+],
+[
+"CDB4/2Y",
+"16 mm² screw clamp distribution block, 8 output connections, yellow"
+],
+[
+"CDB4/3",
+"16 mm² screw clamp distribution block, 12 output connections, grey"
+],
+[
+"CDB4/3(1)",
+"16 mm² screw clamp distribution block, 8 output connections, grey"
+],
+[
+"CDB4/3BK",
+"16 mm² screw clamp distribution block, 12 output connections, black"
+],
+[
+"CDB4/3BU",
+"16 mm² screw clamp distribution block, 12 output connections, blue"
+],
+[
+"CDB4/3R",
+"16 mm² screw clamp distribution block, 12 output connections, red"
+],
+[
+"CDB4/3Y",
+"16 mm² screw clamp distribution block, 12 output connections, yellow"
+],
+[
+"CDB4/4",
+"16 mm² screw clamp distribution block, 16 output connections, grey"
+],
+[
+"CDB4/4(1)",
+"16 mm² screw clamp distribution block, 10 output connections, grey"
+],
+[
+"CDB4/4BK",
+"16 mm² screw clamp distribution block, 16 output connections, black"
+],
+[
+"CDB4/4BU",
+"16 mm² screw clamp distribution block, 16 output connections, blue"
+],
+[
+"CDB4/4R",
+"16 mm² screw clamp distribution block, 16 output connections, red"
+],
+[
+"CDB4/4Y",
+"16 mm² screw clamp distribution block, 16 output connections, yellow"
+],
+[
+"CDB4/5",
+"16 mm² screw clamp distribution block, 20 output connections, grey"
+],
+[
+"CDB4/5(1)",
+"16 mm² screw clamp distribution block, 12 output connections, grey"
+],
+[
+"CDB4/5BK",
+"16 mm² screw clamp distribution block, 20 output connections, black"
+],
+[
+"CDB4/5BU",
+"16 mm² screw clamp distribution block, 20 output connections, blue"
+],
+[
+"CDB4/5R",
+"16 mm² screw clamp distribution block, 20 output connections, red"
+],
+[
+"CDB4/5Y",
+"16 mm² screw clamp distribution block, 20 output connections, yellow"
+],
+[
+"CDB4/6",
+"16 mm² screw clamp distribution block, 24 output connections, grey"
+],
+[
+"CDB4/6(1)",
+"16 mm² screw clamp distribution block, 16 output connections, grey"
+],
+[
+"CDB4/6BU",
+"16 mm² screw clamp distribution block, 24 output connections, blue"
+],
+[
+"CDB4/6R",
+"16 mm² screw clamp distribution block, 24 output connections, red"
+],
+[
+"CDB4/6Y",
+"16 mm² screw clamp distribution block, 24 output connections, yellow"
+],
+[
+"CDB6/1",
+"25 mm² screw clamp distribution block, 4 output connections, grey"
+],
+[
+"CDB6/1BU",
+"25 mm² screw clamp distribution block, 4 output connections, blue"
+],
+[
+"CDB6/1R",
+"25 mm² screw clamp distribution block, 4 output connections, red"
+],
+[
+"CDB6/1Y",
+"25 mm² screw clamp distribution block, 4 output connections, yellow"
+],
+[
+"CDB6/2",
+"25 mm² screw clamp distribution block, 8 output connections, grey"
+],
+[
+"CDB6/2BK",
+"25 mm² screw clamp distribution block, 8 output connections, black"
+],
+[
+"CDB6/2BU",
+"25 mm² screw clamp distribution block, 8 output connections, blue"
+],
+[
+"CDB6/2GN",
+"25 mm² screw clamp distribution block, 8 output connections, green"
+],
+[
+"CDB6/2R",
+"25 mm² screw clamp distribution block, 8 output connections, red"
+],
+[
+"CDB6/2Y",
+"25 mm² screw clamp distribution block, 8 output connections, yellow"
+],
+[
+"CDB6/3",
+"25 mm² screw clamp distribution block, 12 output connections, grey"
+],
+[
+"CDB6/3BK",
+"25 mm² screw clamp distribution block, 12 output connections, black"
+],
+[
+"CDB6/3BU",
+"25 mm² screw clamp distribution block, 12 output connections, blue"
+],
+[
+"CDB6/3R",
+"25 mm² screw clamp distribution block, 12 output connections, red"
+],
+[
+"CDB6/3Y",
+"25 mm² screw clamp distribution block, 12 output connections, yellow"
+],
+[
+"CDB6/4",
+"25 mm² screw clamp distribution block, 16 output connections, grey"
+],
+[
+"CDB6/4BK",
+"25 mm² screw clamp distribution block, 16 output connections, black"
+],
+[
+"CDB6/4BU",
+"25 mm² screw clamp distribution block, 16 output connections, blue"
+],
+[
+"CDB6/4GN",
+"25 mm² screw clamp distribution block, 16 output connections, green"
+],
+[
+"CDB6/4R",
+"25 mm² screw clamp distribution block, 16 output connections, red"
+],
+[
+"CDB6/4Y",
+"25 mm² screw clamp distribution block, 16 output connections, yellow"
+],
+[
+"CLP35/2",
+"35 mm² screw clamp distribution block, grey"
+],
+[
+"CLP35/2A",
+"35 mm² screw clamp distribution block, grey"
+],
+[
+"CLP35/3A",
+"35 mm² screw clamp distribution block, grey"
+],
+[
+"CMDB10/10",
+"10 mm² screw clamp distribution block, 20 connection points, grey"
+],
+[
+"CMDB10/2",
+"10 mm² screw clamp distribution block, 4 connection points, grey"
+],
+[
+"CMDB10/2BU",
+"10 mm² screw clamp distribution block, 4 connection points, blue"
+],
+[
+"CMDB10/2R",
+"10 mm² screw clamp distribution block, 4 connection points, red"
+],
+[
+"CMDB10/2Y",
+"10 mm² screw clamp distribution block, 4 connection points, yellow"
+],
+[
+"CMDB10/3",
+"10 mm² screw clamp distribution block, 6 connection points, grey"
+],
+[
+"CMDB10/3BK",
+"10 mm² screw clamp distribution block, 6 connection points, black"
+],
+[
+"CMDB10/3BU",
+"10 mm² screw clamp distribution block, 6 connection points, blue"
+],
+[
+"CMDB10/3R",
+"10 mm² screw clamp distribution block, 6 connection points, red"
+],
+[
+"CMDB10/3Y",
+"10 mm² screw clamp distribution block, 6 connection points, yellow"
+],
+[
+"CMDB10/4",
+"10 mm² screw clamp distribution block, 8 connection points, grey"
+],
+[
+"CMDB10/4BK",
+"10 mm² screw clamp distribution block, 8 connection points, black"
+],
+[
+"CMDB10/4BU",
+"10 mm² screw clamp distribution block, 8 connection points, blue"
+],
+[
+"CMDB10/4R",
+"10 mm² screw clamp distribution block, 8 connection points, red"
+],
+[
+"CMDB10/4Y",
+"10 mm² screw clamp distribution block, 8 connection points, yellow"
+],
+[
+"CMDB12",
+"10 mm² screw clamp distribution block, 20 output connections, grey"
+],
+[
+"CMDB12BK",
+"10 mm² screw clamp distribution block, 20 output connections, black"
+],
+[
+"CMDB12BU",
+"10 mm² screw clamp distribution block, 20 output connections, blue"
+],
+[
+"CMDB12GN",
+"10 mm² screw clamp distribution block, 20 output connections, green"
+],
+[
+"CMDB12R",
+"10 mm² screw clamp distribution block, 20 output connections, red"
+],
+[
+"CMDB12Y",
+"10 mm² screw clamp distribution block, 20 output connections, yellow"
+],
+[
+"CMDB12YG",
+"10 mm² screw clamp distribution block, 20 output connections, yellow-green"
+],
+[
+"CMDB25/10",
+"25 mm² screw clamp distribution block, 20 connection points, grey"
+],
+[
+"CMDB25/2",
+"25 mm² screw clamp distribution block, 4 connection points, grey"
+],
+[
+"CMDB25/2BU",
+"25 mm² screw clamp distribution block, 4 connection points, blue"
+],
+[
+"CMDB25/2R",
+"25 mm² screw clamp distribution block, 4 connection points, red"
+],
+[
+"CMDB25/2Y",
+"25 mm² screw clamp distribution block, 4 connection points, yellow"
+],
+[
+"CMDB25/3",
+"25 mm² screw clamp distribution block, 6 connection points, grey"
+],
+[
+"CMDB25/3BU",
+"25 mm² screw clamp distribution block, 6 connection points, blue"
+],
+[
+"CMDB25/3R",
+"25 mm² screw clamp distribution block, 6 connection points, red"
+],
+[
+"CMDB25/3Y",
+"25 mm² screw clamp distribution block, 6 connection points, yellow"
+],
+[
+"CMDB25/4",
+"25 mm² screw clamp distribution block, 8 connection points, grey"
+],
+[
+"CMDB25/4BU",
+"25 mm² screw clamp distribution block, 8 connection points, blue"
+],
+[
+"CMDB25/4R",
+"25 mm² screw clamp distribution block, 8 connection points, red"
+],
+[
+"CMDB25/4Y",
+"25 mm² screw clamp distribution block, 8 connection points, yellow"
+],
+[
+"CMDB4/10",
+"4 mm² screw clamp distribution block, 20 connection points, grey"
+],
+[
+"CMDB4/10BK",
+"4 mm² screw clamp distribution block, 20 connection points, black"
+],
+[
+"CMDB4/10BU",
+"4 mm² screw clamp distribution block, 20 connection points, blue"
+],
+[
+"CMDB4/10GN",
+"4 mm² screw clamp distribution block, 20 connection points, green"
+],
+[
+"CMDB4/10O",
+"4 mm² screw clamp distribution block, 20 connection points, orange"
+],
+[
+"CMDB4/10R",
+"4 mm² screw clamp distribution block, 20 connection points, red"
+],
+[
+"CMDB4/10W",
+"4 mm² screw clamp distribution block, 20 connection points, white"
+],
+[
+"CMDB4/10Y",
+"4 mm² screw clamp distribution block, 20 connection points, yellow"
+],
+[
+"CMDB4/2",
+"4 mm² screw clamp distribution block, 4 connection points, grey"
+],
+[
+"CMDB4/3",
+"4 mm² screw clamp distribution block, 6 connection points, grey"
+],
+[
+"CMDB4/4",
+"4 mm² screw clamp distribution block, 8 connection points, grey"
+],
+[
+"CMDB4/4BK",
+"4 mm² screw clamp distribution block, 8 connection points, black"
+],
+[
+"CMDB4/4BU",
+"4 mm² screw clamp distribution block, 8 connection points, blue"
+],
+[
+"CMDB4/4GN",
+"4 mm² screw clamp distribution block, 8 connection points, green"
+],
+[
+"CMDB4/4O",
+"4 mm² screw clamp distribution block, 8 connection points, orange"
+],
+[
+"CMDB4/4R",
+"4 mm² screw clamp distribution block, 8 connection points, red"
+],
+[
+"CMDB4/4W",
+"4 mm² screw clamp distribution block, 8 connection points, white"
+],
+[
+"CMDB4/4Y",
+"4 mm² screw clamp distribution block, 8 connection points, yellow"
+],
+[
+"CMDB4/6",
+"4 mm² screw clamp distribution block, 12 connection points"
+],
+[
+"CMDB4/6BK",
+"4 mm² screw clamp distribution block, 12 connection points, black"
+],
+[
+"CMDB4/6BU",
+"4 mm² screw clamp distribution block, 12 connection points, blue"
+],
+[
+"CMDB4/6GN",
+"4 mm² screw clamp distribution block, 12 connection points, green"
+],
+[
+"CMDB4/6R",
+"4 mm² screw clamp distribution block, 12 connection points, red"
+],
+[
+"CMDB6/10",
+"6 mm² screw clamp distribution block, 20 connection points, grey"
+],
+[
+"CMDB6/10BK",
+"6 mm² screw clamp distribution block, 20 connection points, black"
+],
+[
+"CMDB6/10BU",
+"6 mm² screw clamp distribution block, 20 connection points, blue"
+],
+[
+"CMDB6/10GN",
+"6 mm² screw clamp distribution block, 20 connection points, green"
+],
+[
+"CMDB6/10R",
+"6 mm² screw clamp distribution block, 20 connection points, red"
+],
+[
+"CMDB6/10Y",
+"6 mm² screw clamp distribution block, 20 connection points, yellow"
+],
+[
+"CMDB6/2",
+"6 mm² screw clamp distribution block, 4 connection points, grey"
+],
+[
+"CMDB6/2BK",
+"6 mm² screw clamp distribution block, 4 connection points, black"
+],
+[
+"CMDB6/2R",
+"6 mm² screw clamp distribution block, 4 connection points, red"
+],
+[
+"CMDB6/3",
+"6 mm² screw clamp distribution block, 6 connection points, grey"
+],
+[
+"CMDB6/3BK",
+"6 mm² screw clamp distribution block, 6 connection points, black"
+],
+[
+"CMDB6/3BU",
+"6 mm² screw clamp distribution block, 6 connection points, blue"
+],
+[
+"CMDB6/3R",
+"6 mm² screw clamp distribution block, 6 connection points, red"
+],
+[
+"CMDB6/3Y",
+"6 mm² screw clamp distribution block, 6 connection points, yellow"
+],
+[
+"CMDB6/4",
+"6 mm² screw clamp distribution block, 8 connection points, grey"
+],
+[
+"CMDB6/4BK",
+"6 mm² screw clamp distribution block, 8 connection points, black"
+],
+[
+"CMDB6/4BU",
+"6 mm² screw clamp distribution block, 8 connection points, blue"
+],
+[
+"CMDB6/4R",
+"6 mm² screw clamp distribution block, 8 connection points, red"
+],
+[
+"CMDB6/4Y",
+"6 mm² screw clamp distribution block, 8 connection points, yellow"
+],
+[
+"CXDB35/10",
+"35 mm² spring clamp distribution block, grey"
+],
+[
+"CXDB35/10A",
+"35 mm² spring clamp distribution block, grey"
+],
+[
+"DB16",
+"16 mm² screw clamp distribution block, grey"
+],
+[
+"DB16BK",
+"16 mm² screw clamp distribution block, black"
+],
+[
+"DB16BU",
+"16 mm² screw clamp distribution block, blue"
+],
+[
+"DB16GN",
+"16 mm² screw clamp distribution block, green"
+],
+[
+"DB16R",
+"16 mm² screw clamp distribution block, red"
+],
+[
+"DB16Y",
+"16 mm² screw clamp distribution block, yellow"
+],
+[
+"DB35",
+"35 mm² screw clamp distribution block, grey"
+],
+[
+"DB35BK",
+"35 mm² screw clamp distribution block, black"
+],
+[
+"DB35BU",
+"35 mm² screw clamp distribution block, blue"
+],
+[
+"DB35GN",
+"35 mm² screw clamp distribution block, green"
+],
+[
+"DB35R",
+"35 mm² screw clamp distribution block, red"
+],
+[
+"DB35Y",
+"35 mm² screw clamp distribution block, yellow"
+],
+[
+"PDB120",
+"120 mm² 250 A distribution block"
+],
+[
+"PDB185",
+"185 mm² 400 A distribution block"
+],
+[
+"PDB70",
+"70 mm² 160 A distribution block"
+]
+]
+},
+{
+"name": "Sensor & Actuator",
+"rows": [
+[
+"CPPT2.5/3",
+"2.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPPTG2.5/4",
+"2.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPST1.5/3",
+"1.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPST1.5/3L110-240V",
+"1.5 mm² push-in sensor terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPST1.5/3L6-60V",
+"1.5 mm² push-in sensor terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPST1.5/4",
+"1.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPST1.5/4L110-240V",
+"1.5 mm² push-in sensor terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPST1.5/4L6-60V",
+"1.5 mm² push-in sensor terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPSTG1.5/4",
+"1.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPSTG1.5/4L110-240",
+"1.5 mm² push-in sensor terminal block, LED, 110 to 240 V"
+],
+[
+"CPSTG1.5/4L6-60V",
+"1.5 mm² push-in sensor terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CTL2.5UH",
+"2.5 mm² screw clamp sensor terminal block, grey"
+],
+[
+"CTL2.5UHBU",
+"2.5 mm² screw clamp sensor terminal block, blue"
+],
+[
+"CTL2.5UHL24V",
+"2.5 mm² screw clamp sensor terminal block, LED, 24 V, grey"
+]
+]
+},
+{
+"name": "Marshalling",
+"rows": [
+[
+"CP4L16",
+"1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP4L16(I.S)",
+"1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP8L32",
+"1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP8L32(I.S)",
+"1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP8L32(I.S)BK",
+"1.5 mm² push-in marshalling terminal block, black"
+],
+[
+"CP8L32(I.S)BU",
+"1.5 mm² push-in marshalling terminal block, blue"
+],
+[
+"CP8L32(I.S)H",
+"1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP8L32(I.S)R",
+"1.5 mm² push-in marshalling terminal block, red"
+],
+[
+"CP8L32BK",
+"1.5 mm² push-in marshalling terminal block, black"
+],
+[
+"CP8L32BU",
+"1.5 mm² push-in marshalling terminal block, blue"
+]
+]
+},
+{
+"name": "High Current",
+"rows": [
+[
+"CBB120",
+"120 mm² stud type high current terminal block, grey"
+],
+[
+"CBB120BK",
+"120 mm² stud type high current terminal block, black"
+],
+[
+"CBB120BU",
+"120 mm² stud type high current terminal block, blue"
+],
+[
+"CBB120E",
+"120 mm² stud type eco power BOLT/NUT terminal"
+],
+[
+"CBB120GN",
+"120 mm² stud type high current terminal block, green"
+],
+[
+"CBB120LS",
+"120 mm² stud type high current terminal block, grey"
+],
+[
+"CBB120R",
+"120 mm² stud type high current terminal block, red"
+],
+[
+"CBB120Y",
+"120 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB150",
+"150 mm² stud type high current terminal block, grey"
+],
+[
+"CBB150BK",
+"150 mm² stud type high current terminal block, black"
+],
+[
+"CBB150BU",
+"150 mm² stud type high current terminal block, blue"
+],
+[
+"CBB150LS",
+"150 mm² stud type high current terminal block, grey"
+],
+[
+"CBB150R",
+"150 mm² stud type high current terminal block, red"
+],
+[
+"CBB150Y",
+"150 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB185",
+"185 mm² stud type high current terminal block, grey"
+],
+[
+"CBB185BK",
+"185 mm² stud type high current terminal block, black"
+],
+[
+"CBB185BU",
+"185 mm² stud type high current terminal block, blue"
+],
+[
+"CBB185LS",
+"185 mm² stud type high current terminal block, grey"
+],
+[
+"CBB185R",
+"185 mm² stud type high current terminal block, red"
+],
+[
+"CBB185Y",
+"185 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB35/50",
+"50 mm² stud type high current terminal block, grey"
+],
+[
+"CBB35/50BK",
+"50 mm² stud type high current terminal block, black"
+],
+[
+"CBB35/50BU",
+"50 mm² stud type high current terminal block, blue"
+],
+[
+"CBB35/50GN",
+"50 mm² stud type high current terminal block, green"
+],
+[
+"CBB35/50LS",
+"50 mm² stud type high current terminal block, grey"
+],
+[
+"CBB35/50LSBK",
+"50 mm² stud type high current terminal block, black"
+],
+[
+"CBB35/50LSBU",
+"50 mm² stud type high current terminal block, blue"
+],
+[
+"CBB35/50LSR",
+"50 mm² stud type high current terminal block, red"
+],
+[
+"CBB35/50LSY",
+"50 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB35/50R",
+"50 mm² stud type high current terminal block, red"
+],
+[
+"CBB35/50Y",
+"50 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB70",
+"70 mm² stud type high current terminal block, grey"
+],
+[
+"CBB70BK",
+"70 mm² stud type high current terminal block, black"
+],
+[
+"CBB70BU",
+"70 mm² stud type high current terminal block, blue"
+],
+[
+"CBB70GN",
+"70 mm² stud type high current terminal block, green"
+],
+[
+"CBB70LS",
+"70 mm² stud type high current terminal block, grey"
+],
+[
+"CBB70LSBK",
+"70 mm² stud type high current terminal block, black"
+],
+[
+"CBB70LSBU",
+"70 mm² stud type high current terminal block, blue"
+],
+[
+"CBB70LSR",
+"70 mm² stud type high current terminal block, red"
+],
+[
+"CBB70LSY",
+"70 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB70R",
+"70 mm² stud type high current terminal block, red"
+],
+[
+"CBB70Y",
+"70 mm² stud type high current terminal block, yellow"
+],
+[
+"CBB95",
+"95 mm² stud type high current terminal block, grey"
+],
+[
+"CBB95BK",
+"95 mm² stud type high current terminal block, black"
+],
+[
+"CBB95BU",
+"95 mm² stud type high current terminal block, blue"
+],
+[
+"CBB95GN",
+"95 mm² stud type high current terminal block, green"
+],
+[
+"CBB95LS",
+"95 mm² stud type high current terminal block, grey"
+],
+[
+"CBB95LSR",
+"95 mm² stud type high current terminal block, red"
+],
+[
+"CBB95R",
+"95 mm² stud type high current terminal block, red"
+],
+[
+"CBB95Y",
+"95 mm² stud type high current terminal block, yellow"
+],
+[
+"CTS35L",
+"50 mm² stud type high current terminal block, beige"
+],
+[
+"CTS35LS",
+"50 mm² stud type high current terminal block, beige"
+],
+[
+"CTS50/70N",
+"70 mm² screw clamp high current terminal block, grey"
+],
+[
+"CTS50/70NA",
+"70 mm² screw clamp high current terminal block, grey"
+],
+[
+"CTS50/70NABK",
+"70 mm² screw clamp high current terminal block, black"
+],
+[
+"CTS50/70NABU",
+"70 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS50/70NAGN",
+"70 mm² screw clamp high current terminal block, green"
+],
+[
+"CTS50/70NAR",
+"70 mm² screw clamp high current terminal block, red"
+],
+[
+"CTS50/70NAY",
+"70 mm² screw clamp high current terminal block, yellow"
+],
+[
+"CTS50/70NBK",
+"70 mm² screw clamp high current terminal block, black"
+],
+[
+"CTS50/70NBU",
+"70 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS50/70NGN",
+"70 mm² screw clamp high current terminal block, green"
+],
+[
+"CTS50/70NR",
+"70 mm² screw clamp high current terminal block, red"
+],
+[
+"CTS50/70NY",
+"70 mm² screw clamp high current terminal block, yellow"
+],
+[
+"CTS70L",
+"70 mm² stud type high current terminal block, beige"
+],
+[
+"CTS70LS",
+"70 mm² stud type high current terminal block, beige"
+],
+[
+"CTS95/120N",
+"120 mm² screw clamp high current terminal block, grey"
+],
+[
+"CTS95/120NBK",
+"120 mm² screw clamp high current terminal block, black"
+],
+[
+"CTS95/120NBU",
+"120 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS95/120NGN",
+"120 mm² screw clamp high current terminal block, green"
+],
+[
+"CTS95/120NR",
+"120 mm² screw clamp high current terminal block, red"
+],
+[
+"CTS95/120NY",
+"120 mm² screw clamp high current terminal block, yellow"
+],
+[
+"CTS95L",
+"95 mm² stud type high current terminal block, beige"
+],
+[
+"CTS95LS",
+"95 mm² stud type high current terminal block, beige"
+],
+[
+"PTB120/150",
+"150 mm² stud type high current terminal block, grey"
+],
+[
+"PTB120/150SH",
+"150 mm² stud type high current terminal block, grey"
+],
+[
+"PTB120/150SHGN",
+"150 mm² stud type high current terminal block, green"
+],
+[
+"PTB185/240",
+"240 mm² stud type high current terminal block, grey"
+],
+[
+"PTB185/240SH",
+"240 mm² stud type high current terminal block, grey"
+],
+[
+"PTB300",
+"300 mm² feed through barrier type bolt terminal"
+],
+[
+"PTB300SH",
+"300 mm² stud type high current terminal block, grey"
+],
+[
+"PTB35/50",
+"50 mm² stud type high current terminal block, grey"
+],
+[
+"PTB35/50BU",
+"50 mm² stud type high current terminal block, blue"
+],
+[
+"PTB35/50R",
+"50 mm² stud type high current terminal block, red"
+],
+[
+"PTB35/50SH",
+"50 mm² stud type high current terminal block, grey"
+],
+[
+"PTB35/50SHBK",
+"50 mm² stud type high current terminal block, black"
+],
+[
+"PTB35/50SHBU",
+"50 mm² stud type high current terminal block, blue"
+],
+[
+"PTB35/50SHGN",
+"50 mm² stud type high current terminal block, green"
+],
+[
+"PTB35/50SHR",
+"50 mm² stud type high current terminal block, red"
+],
+[
+"PTB35/50SHY",
+"50 mm² stud type high current terminal block, yellow"
+],
+[
+"PTB35/50Y",
+"50 mm² stud type high current terminal block, yellow"
+],
+[
+"PTB70/95",
+"95 mm² stud type high current terminal block, grey"
+],
+[
+"PTB70/95BK",
+"95 mm² stud type high current terminal block, black"
+],
+[
+"PTB70/95BU",
+"95 mm² stud type high current terminal block, blue"
+],
+[
+"PTB70/95R",
+"95 mm² stud type high current terminal block, red"
+],
+[
+"PTB70/95SH",
+"95 mm² stud type high current terminal block, grey"
+],
+[
+"PTB70/95SHBK",
+"95 mm² stud type high current terminal block, black"
+],
+[
+"PTB70/95SHBU",
+"95 mm² stud type high current terminal block, blue"
+],
+[
+"PTB70/95SHR",
+"95 mm² stud type high current terminal block, red"
+],
+[
+"PTB70/95SHY",
+"95 mm² stud type high current terminal block, yellow"
+],
+[
+"PTB70/95Y",
+"95 mm² stud type high current terminal block, yellow"
+]
+]
+},
+{
+"name": "Miniature",
+"rows": [
+[
+"CGMT4",
+"4 mm² screw clamp mini terminal block, yellow-green"
+],
+[
+"CMS2.5",
+"2.5 mm² spring clamp mini terminal block, grey"
+],
+[
+"CMT4",
+"4 mm² screw clamp mini terminal block, grey"
+],
+[
+"CMT4BK",
+"4 mm² screw clamp mini terminal block, black"
+],
+[
+"CMT4BU",
+"4 mm² screw clamp mini terminal block, blue"
+],
+[
+"CMT4GN",
+"4 mm² screw clamp mini terminal block, green"
+],
+[
+"CMT4R",
+"4 mm² screw clamp mini terminal block, red"
+],
+[
+"CMT4Y",
+"4 mm² screw clamp mini terminal block, yellow"
+],
+[
+"CXCP2.5",
+"2.5 mm² spring clamp mini terminal block, grey"
+],
+[
+"CXCP2.5/4",
+"2.5 mm² spring clamp mini terminal block, grey"
+],
+[
+"CXM2.5",
+"2.5 mm² spring clamp mini terminal block"
+],
+[
+"CXM2.5BU",
+"2.5 mm² spring clamp mini terminal block, blue"
+],
+[
+"CXM2.5GN",
+"2.5 mm² spring clamp mini terminal block, green"
+],
+[
+"CXM2.5R",
+"2.5 mm² spring clamp mini terminal block, red"
+],
+[
+"CXMG2.5",
+"2.5 mm² spring clamp mini terminal block, yellow-green"
+]
+]
+},
+{
+"name": "Panel Mount",
+"rows": [
+[
+"CM1.5S",
+"1.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM1.5S2",
+"1.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM1.5S2BK",
+"1.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM1.5S2BU",
+"1.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM1.5S2O",
+"1.5 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM1.5S2R",
+"1.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM1.5S2Y",
+"1.5 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM1.5S2YG",
+"1.5 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM1.5SBK",
+"1.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM1.5SBU",
+"1.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM1.5SGN",
+"1.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM1.5SO",
+"1.5 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM1.5SR",
+"1.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM1.5SY",
+"1.5 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM1.5SYG",
+"1.5 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM2.5S",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM2.5S2",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM2.5S2BK",
+"2.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM2.5S2BU",
+"2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM2.5S2GN",
+"2.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM2.5S2LF",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM2.5S2O",
+"2.5 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM2.5S2R",
+"2.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM2.5S2Y",
+"2.5 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM2.5S2YG",
+"2.5 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM2.5SBK",
+"2.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM2.5SBU",
+"2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM2.5SGN",
+"2.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM2.5SLF",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM2.5SO",
+"2.5 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM2.5SR",
+"2.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM2.5SY",
+"2.5 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM2.5SYG",
+"2.5 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM4S",
+"4 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM4S2",
+"4 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM4S2BK",
+"4 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM4S2BU",
+"4 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM4S2LF",
+"4 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM4S2O",
+"4 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM4S2R",
+"4 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM4S2Y",
+"4 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM4S2YG",
+"4 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM4SBK",
+"4 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CM4SBU",
+"4 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM4SGN",
+"4 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM4SO",
+"4 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM4SR",
+"4 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CM4SY",
+"4 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM4SYG",
+"4 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CMB4",
+"4 mm² screw clamp panel mount terminal block, grey"
+],
+[
+"CMB4BK",
+"4 mm² screw clamp panel mount terminal block, black"
+],
+[
+"CMB4BR",
+"4 mm² screw clamp panel mount terminal block, brown"
+],
+[
+"CMB4BU",
+"4 mm² screw clamp panel mount terminal block, blue"
+],
+[
+"CMB4GN",
+"4 mm² screw clamp panel mount terminal block, green"
+],
+[
+"CMB4O",
+"4 mm² screw clamp panel mount terminal block, orange"
+],
+[
+"CMB4R",
+"4 mm² screw clamp panel mount terminal block, red"
+],
+[
+"CMB4W",
+"4 mm² screw clamp panel mount terminal block, white"
+],
+[
+"CMB4Y",
+"4 mm² screw clamp panel mount terminal block, yellow"
+],
+[
+"CSCP2.5T",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CSCP2.5T2",
+"2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CSCP2.5T2BK",
+"2.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CSCP2.5T2BU",
+"2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CSCP2.5T2GN",
+"2.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CSCP2.5T2R",
+"2.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CSCP2.5TBK",
+"2.5 mm² spring clamp panel mount terminal block, black"
+],
+[
+"CSCP2.5TBU",
+"2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CSCP2.5TGN",
+"2.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CSCP2.5TR",
+"2.5 mm² spring clamp panel mount terminal block, red"
+],
+[
+"CSCP2.5TY",
+"2.5 mm² spring clamp panel mount terminal block, yellow"
+]
+]
+},
+{
+"name": "Thermocouple",
+"rows": [
+[
+"CTT2.5UE",
+"2.5 mm² screw clamp thermocouple terminal block, Type E, grey"
+],
+[
+"CTT2.5UJ",
+"2.5 mm² screw clamp thermocouple terminal block, Type J, grey"
+],
+[
+"CTT2.5UK",
+"2.5 mm² screw clamp thermocouple terminal block, Type K, grey"
+],
+[
+"CTT2.5UT",
+"2.5 mm² screw clamp thermocouple terminal block, Type T, grey"
+]
+]
+},
+{
+"name": "Electronic / Component Carriers",
+"rows": [
+[
+"CCC4U",
+"4 mm² screw clamp component carrier terminal, grey"
+],
+[
+"CDL4U(O)",
+"4 mm² screw clamp component carrier terminal, grey"
+],
+[
+"CDL4UED1",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D1, grey"
+],
+[
+"CDL4UED2",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D2, grey"
+],
+[
+"CDL4UED3",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D3, grey"
+],
+[
+"CDL4UEDD1",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD1, grey"
+],
+[
+"CDL4UEDD2",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD2, grey"
+],
+[
+"CDL4UEDD3",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD3, grey"
+],
+[
+"CDL4UEDD4",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD4, grey"
+],
+[
+"CDL4UEDD5",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD5, grey"
+],
+[
+"CDL4UELD1-24V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD1, grey"
+],
+[
+"CDL4UELD5-110V",
+"4 mm² screw clamp terminal block with components, LED and diode, 110 V, circuit LD5, grey"
+],
+[
+"CDL4UELD5-220V",
+"4 mm² screw clamp terminal block with components, LED and diode, 220 V, circuit LD5, grey"
+],
+[
+"CDL4UEMOV-275V",
+"4 mm² screw clamp terminal block with components, Surge suppressor (MOV), 275 V, grey"
+],
+[
+"CDL4UEMOV-30V",
+"4 mm² screw clamp terminal block with components, Surge suppressor (MOV), 30 V, grey"
+],
+[
+"CDL4UERCO-0.1MF",
+"4 mm² screw clamp terminal block with components, Surge suppressor (RC), 0.1 µF"
+],
+[
+"CDL4UERR1",
+"4 mm² screw clamp terminal block with components, 2 resistors, circuit RR1, grey"
+],
+[
+"CDL4UESDB-160V",
+"4 mm² screw clamp terminal block with components, Suppressor diode, 160 V, bidirectional"
+],
+[
+"CDL4UESDUA24V",
+"4 mm² screw clamp terminal block with components, Suppressor diode, 24 V, unidirectional"
+],
+[
+"CPCC4N",
+"4MM² component carrier push in terminal"
+],
+[
+"CPCC6",
+"10 mm² push-in component carrier terminal, grey"
+],
+[
+"CPDL2.5(E)D1",
+"2.5 mm² push-in terminal block with components, 1 diode, circuit D1, grey"
+],
+[
+"CPDL2.5(E)D2",
+"2.5 mm² push-in terminal block with components, 1 diode, circuit D2, grey"
+],
+[
+"CPDL2.5(E)D3",
+"2.5 mm² push-in terminal block with components, 1 diode, circuit D3, grey"
+],
+[
+"CPDL2.5(E)DD1",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD1, grey"
+],
+[
+"CPDL2.5(E)DD2",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD2, grey"
+],
+[
+"CPDL2.5(E)DD3",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD3, grey"
+],
+[
+"CPDL2.5(E)DD4",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD4, grey"
+],
+[
+"CPDL2.5(E)DD5",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD5, grey"
+],
+[
+"CPDL2.5(E)DD6",
+"2.5 mm² push-in terminal block with components, 2 diodes, circuit DD6"
+],
+[
+"CPDL2.5(E)LD1240V",
+"2.5 mm² push-in terminal block with components, LED and diode, 240 V, circuit LD1, grey"
+],
+[
+"CPDL2.5(E)LD16-60V",
+"2.5 mm² push-in terminal block with components, LED and diode, 6 to 60 V, circuit LD1, grey"
+],
+[
+"CTL2.5UH(I.S)D2",
+"2.5 mm² 3LVL 4 wire screw clamp internally shrtd D2"
+],
+[
+"CTLG2.5EMOV-275V",
+"2.5 mm² 3 level screw clamp surg suppr MOV 275V"
+],
+[
+"CX2.5/4(E)D1",
+"2.5 mm² spring clamp terminal block with components, 1 diode, circuit D1, grey"
+],
+[
+"CX2.5/4(E)D2",
+"2.5 mm² spring clamp terminal block with components, 1 diode, circuit D2, grey"
+],
+[
+"CX2.5/4(E)R1",
+"2.5 mm² spring clamp terminal block with components, Resistor, circuit R1"
+],
+[
+"CX2.5/4(E)R2",
+"2.5 mm² spring clamp terminal block with components, Resistor, circuit R2"
+],
+[
+"CX2.5/4(E)R3",
+"2.5 mm² spring clamp terminal block with components, Resistor, circuit R3"
+],
+[
+"CX2.5/4(E)R4",
+"2.5 mm² spring clamp terminal block with components, Resistor, circuit R4"
+],
+[
+"CXCC2.5/4",
+"2.5 mm² spring clamp component carrier terminal, grey"
+],
+[
+"CXCC4",
+"4 mm² spring clamp component carrier terminal, grey"
+],
+[
+"CXCC4/3",
+"4 mm² spring clamp component carrier terminal, grey"
+],
+[
+"CXDL2.5(E)D1",
+"2.5 mm² spring clamp terminal block with components, 1 diode, circuit D1, grey"
+],
+[
+"CXDL2.5(E)D2",
+"2.5 mm² spring clamp terminal block with components, 1 diode, circuit D2, grey"
+],
+[
+"CXDL2.5(E)D3",
+"2.5 mm² spring clamp terminal block with components, 1 diode, circuit D3, grey"
+],
+[
+"CXDL2.5(E)DD1",
+"2.5 mm² spring clamp terminal block with components, 2 diodes, circuit DD1, grey"
+],
+[
+"CXDL2.5(E)DD2",
+"2.5 mm² spring clamp terminal block with components, 2 diodes, circuit DD2, grey"
+],
+[
+"CXDL2.5(E)DD3",
+"2.5 mm² spring clamp terminal block with components, 2 diodes, circuit DD3, grey"
+],
+[
+"CXDL2.5(E)DD4",
+"2.5 mm² spring clamp terminal block with components, 2 diodes, circuit DD4, grey"
+],
+[
+"CXDL2.5(E)LD16-60V",
+"2.5 mm² spring clamp terminal block with components, LED and diode, 6 to 60 V, circuit LD1"
+],
+[
+"CYDL4ED1",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D1, grey"
+],
+[
+"CYDL4ED2",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D2, grey"
+],
+[
+"CYDL4ED3",
+"4 mm² screw clamp terminal block with components, 1 diode, circuit D3, grey"
+],
+[
+"CYDL4EDD1",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD1, grey"
+],
+[
+"CYDL4EDD2",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD2, grey"
+],
+[
+"CYDL4EDD3",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD3, grey"
+],
+[
+"CYDL4EDD4",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD4, grey"
+],
+[
+"CYDL4EDD512V",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD5, 12 V"
+],
+[
+"CYDL4EDD524V",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit DD5, 24 V"
+],
+[
+"CYDL4EL124V",
+"4 mm² screw clamp terminal block with components, LED, 24 V, circuit L1"
+],
+[
+"CYDL4EL224V",
+"4 mm² screw clamp terminal block with components, LED, 24 V, circuit L2"
+],
+[
+"CYDL4ELD124V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD1, grey"
+],
+[
+"CYDL4ELD224V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD2, grey"
+],
+[
+"CYDL4ELD312V",
+"4 mm² screw clamp terminal block with components, LED and diode, 12 V, circuit LD3, grey"
+],
+[
+"CYDL4ELD324V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD3, grey"
+],
+[
+"CYDL4ELD424V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD4, grey"
+],
+[
+"CYDL4ELD448V",
+"4 mm² screw clamp terminal block with components, LED and diode, 48 V, circuit LD4"
+],
+[
+"CYDL4ELD5220V",
+"4 mm² screw clamp terminal block with components, LED and diode, 220 V, circuit LD5, grey"
+],
+[
+"CYDL4ELD524V",
+"4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD5, grey"
+]
+]
+},
+{
+"name": "Neutral and Earth Clamps",
+"rows": [
+[
+"CENC16",
+"16 mm² screw clamp neutral and earth clamp, green"
+],
+[
+"CENC16BK",
+"16 mm² screw clamp neutral and earth clamp, black"
+],
+[
+"CENC16BU",
+"16 mm² screw clamp neutral and earth clamp, blue"
+],
+[
+"CENC16G",
+"16 mm² screw clamp neutral and earth clamp, grey"
+],
+[
+"CENC16R",
+"16 mm² screw clamp neutral and earth clamp, red"
+],
+[
+"CENC16Y",
+"16 mm² screw clamp neutral and earth clamp, yellow"
+],
+[
+"CENC35",
+"35 mm² screw clamp neutral and earth clamp, green"
+],
+[
+"CENC35BK",
+"35 mm² screw clamp neutral and earth clamp, black"
+],
+[
+"CENC35BU",
+"35 mm² screw clamp neutral and earth clamp, blue"
+],
+[
+"CENC35G",
+"35 mm² screw clamp neutral and earth clamp, grey"
+],
+[
+"CENC35Y",
+"35 mm² screw clamp neutral and earth clamp, yellow"
+],
+[
+"CENC4",
+"4 mm² neutral and earth clamp green"
+],
+[
+"CENC4BK",
+"4 mm² neutral and earth clamp black"
+],
+[
+"CENC4BU",
+"4 mm² neutral and earth clamp blue"
+],
+[
+"CENC4G",
+"4 mm² neutral and earth clamp grey"
+],
+[
+"CENC4R",
+"4 mm² neutral and earth clamp red"
+],
+[
+"CENC4Y",
+"4 mm² neutral and earth clamp yellow"
+]
+]
+},
+{
+"name": "Jumpers and Shorting Links",
+"rows": [
+[
+"CA507/L/1",
+"Long shorting stud for 6.7 and 8 mm wide terminal"
+],
+[
+"CA507/S/1",
+"Short shorting stud for 6.7 and 8 mm wide terminal"
+],
+[
+"CA507/S/2",
+"Short shorting stud for 10 and 12 mm wide terminal"
+],
+[
+"CA512/1-2",
+"Fork jumper, 2 pole, not insulated"
+],
+[
+"CA512/1-3",
+"Fork jumper, 3 pole, not insulated"
+],
+[
+"CA512/13-2",
+"Fork jumper, 2 pole, not insulated"
+],
+[
+"CA512/13-3",
+"Fork jumper, 3 pole, not insulated"
+],
+[
+"CA512/13-4",
+"Fork jumper, 4 pole, not insulated"
+],
+[
+"CA512/1-4",
+"Fork jumper, 4 pole, not insulated"
+],
+[
+"CA512/14-2",
+"Ring jumper, 2 pole, not insulated"
+],
+[
+"CA512/14-3",
+"Ring jumper, 3 pole, not insulated"
+],
+[
+"CA512/14-4",
+"Ring jumper, 4 pole, not insulated"
+],
+[
+"CA512/15-2",
+"Fork jumper, 2 pole, not insulated"
+],
+[
+"CA512/15-3",
+"Fork jumper, 3 pole, not insulated"
+],
+[
+"CA512/15-4",
+"Fork jumper, 4 pole, not insulated"
+],
+[
+"CA512/17-2",
+"Ring jumper, 2 pole, not insulated"
+],
+[
+"CA512/17-4",
+"Ring jumper, 4 pole, not insulated"
+],
+[
+"CA512/2-2",
+"Fork jumper, 2 pole, not insulated"
+],
+[
+"CA512/2-3",
+"Fork jumper, 3 pole, not insulated"
+],
+[
+"CA512/2-4",
+"Fork jumper, 4 pole, not insulated"
+],
+[
+"CA512/3-2",
+"Ring jumper, 2 pole, not insulated"
+],
+[
+"CA512/3-4",
+"Ring jumper, 4 pole, not insulated"
+],
+[
+"CA512/4-2",
+"Ring jumper, 2 pole, not insulated"
+],
+[
+"CA512/4-3",
+"Ring jumper, 3 pole, not insulated"
+],
+[
+"CA512/4-4",
+"Ring jumper, 4 pole, not insulated"
+],
+[
+"CA512/5-2",
+"2 pole removable shorting link for 10 mm wide terminal"
+],
+[
+"CA512/5-3",
+"3 pole removable shorting link for 10 mm wide terminal"
+],
+[
+"CA512/5-4",
+"4 pole removable shorting link for 10 mm wide terminal"
+],
+[
+"CA512/6-2",
+"2 pole permanent shorting link for 10 mm wide terminal"
+],
+[
+"CA512/7-2",
+"Fork jumper, 2 pole, not insulated"
+],
+[
+"CA514/1-2",
+"Fork jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/1-3",
+"Fork jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/13-2",
+"Fork jumper, 2 pole, insulated, black"
+],
+[
+"CA514/13-3",
+"Fork jumper, 3 pole, insulated, black"
+],
+[
+"CA514/13-4",
+"Fork jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/1-4",
+"Fork jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/14-10",
+"Ring jumper, 10 pole, insulated, orange"
+],
+[
+"CA514/14-2",
+"Ring jumper, 2 pole, insulated, black"
+],
+[
+"CA514/14-3",
+"Ring jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/14-3A",
+"Ring jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/14-4",
+"Ring jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/14-4A",
+"Ring jumper, 10 pole, insulated, orange"
+],
+[
+"CA514/15-2",
+"Fork jumper, 2 pole, insulated, black"
+],
+[
+"CA514/15-3",
+"Fork jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/15-4",
+"Fork jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/17-2",
+"Ring jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/17-3",
+"Ring jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/17-4",
+"Ring jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/2-2",
+"Fork jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/2-3",
+"Fork jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/2-4",
+"Fork jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/3-2",
+"Ring jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/3-4",
+"Ring jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/4-2",
+"Ring jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/4-3",
+"Ring jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/4-4",
+"Ring jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/5-2",
+"2 pole insulated removable shorting link for 10 mm wide terminal"
+],
+[
+"CA514/5-3",
+"3 pole insulated removable shorting link for 10 mm wide terminal"
+],
+[
+"CA514/5-4",
+"4 pole insulated removable shorting link for 10 mm wide terminal"
+],
+[
+"CA514/6-2",
+"2 pole insulated permanent shorting link for 10 mm wide terminal"
+],
+[
+"CA514/6-4",
+"4 pole insulated permanent shorting link for 10 mm wide terminal"
+],
+[
+"CA514/7-2",
+"Fork jumper, 2 pole, insulated, orange"
+],
+[
+"CA514/7-4",
+"Fork jumper, 4 pole, insulated, orange"
+],
+[
+"CA514/8-2",
+"Ring jumper, 2 pole, insulated, black"
+],
+[
+"CA514/8-3",
+"Ring jumper, 3 pole, insulated, black"
+],
+[
+"CA514/9-2",
+"2 pole insulated removable shorting link for 15 mm wide terminal"
+],
+[
+"CA521/2",
+"2 pole pre assembled shorting link for 6 mm wide terminal"
+],
+[
+"CA521/4",
+"4 pole pre assembled shorting link for 6 mm wide terminal"
+],
+[
+"CA522/10",
+"10 pole pre assembled shorting link for 6.7 mm wide terminal"
+],
+[
+"CA522/2",
+"2 pole pre assembled shorting link for 6.7 mm wide terminal"
+],
+[
+"CA522/3",
+"3 pole pre assembled shorting link for 6.7 mm wide terminal"
+],
+[
+"CA522/4",
+"4 pole pre assembled shorting link for 6.7 mm wide terminal"
+],
+[
+"CA604/1",
+"1.5 mm² hook type lug for spring loaded terminal"
+],
+[
+"CA604/2",
+"2.5 mm² hook type lug for spring loaded terminal"
+],
+[
+"CA604/5",
+"4 mm² hook type lug for spring loaded terminal"
+],
+[
+"CA607/L/Q",
+"Long sleeve screw for temporary shorting 6 mm wide terminal"
+],
+[
+"CA607/S/Q",
+"Short sleeve screw for permanent shorting 6 mm wide terminal"
+],
+[
+"CA621/2",
+"2 pole insulated pre ass shorting link for 6 mm wd terminal"
+],
+[
+"CA623/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA623/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA623/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA623/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA624/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA624/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA624/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA624/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA625/10",
+"10 pole pre assembled shorting link for 10 mm wide terminal"
+],
+[
+"CA625/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA625/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA625/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA627/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA627/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA627/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA627/4",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA628/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA628/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA629/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA629/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA644/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA645/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA645/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA703",
+"Steel mounting bracket hole M6 ht 1 inch"
+],
+[
+"CA703/01",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/1",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/10",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/11",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/2",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/3",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/4",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/6",
+"2 pole permanent shorting link for 8 mm wide terminal"
+],
+[
+"CA703/8",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA703/9",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA704/01",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/1",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/10",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/11",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/2",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/3",
+"3 pole permanent shorting link for 10 mm wide terminal"
+],
+[
+"CA704/4",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/6",
+"3 pole permanent shorting link for 8 mm wide terminal"
+],
+[
+"CA704/8",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA704/9",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA705/1",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA705/10",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA705/2",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA705/3",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA705/4",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA705/6",
+"4 pole permanent shorting link for 8 mm wide terminal"
+],
+[
+"CA705/8",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA706/01",
+"2 pole removable shorting link for 5 mm wide terminal"
+],
+[
+"CA706/1",
+"2 pole removable shorting link for 6 mm wide terminal"
+],
+[
+"CA706/2",
+"2 pole removable shorting link for 8 mm wide terminal"
+],
+[
+"CA707/L/Q/01",
+"Long sleeve screw for temporary shorting 5 and 6 mm wide terminal"
+],
+[
+"CA707/L/Q/1",
+"Long sleeve screw for temporary shorting 8 and 10 mm wide terminal"
+],
+[
+"CA707/S/Q/01",
+"Short sleeve screw for permanent shorting 5 and 6 mm wide terminal"
+],
+[
+"CA707/S/Q/1",
+"Short sleeve screw for per shorting 8/10/12 mm wide terminal"
+],
+[
+"CA707/S/Q/2",
+"Short sleeve screw for per shorting 12 and 16 mm wide terminal"
+],
+[
+"CA707/TS/05",
+"Test socket for CTS6U/10U"
+],
+[
+"CA707/TS/06",
+"Test socket for CTS25UN/35UN"
+],
+[
+"CA710/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA710/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA710/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA710/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA711/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA711/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA711/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA711/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA713/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA713/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA713/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA714/10",
+"10 pole insulated external shorting link for 6 mm wide terminal"
+],
+[
+"CA714/2",
+"2 pole insulated external shorting link for 6 mm wide terminal"
+],
+[
+"CA714/3",
+"3 pole insulated external shorting link for 6 mm wide terminal"
+],
+[
+"CA714/4",
+"4 pole insulated external shorting link for 6 mm wide terminal"
+],
+[
+"CA715/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA715/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA715/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA715/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA716/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA716/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA716/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA716/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA716/5-3A",
+"3 way insulated comb link for CB16"
+],
+[
+"CA717/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA717/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA717/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA717/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA718/10",
+"External comb jumper, 10 pole, insulated, black"
+],
+[
+"CA718/2",
+"External comb jumper, 2 pole, insulated, black"
+],
+[
+"CA718/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA718/4",
+"External comb jumper, 4 pole, insulated, black"
+],
+[
+"CA721/10",
+"Screw jumper, 10 pole"
+],
+[
+"CA721/100",
+"100 pole pre assembled shorting link for 5 mm wide terminal"
+],
+[
+"CA721/2",
+"Screw jumper, 2 pole"
+],
+[
+"CA721/3",
+"Screw jumper, 3 pole"
+],
+[
+"CA721/4",
+"Screw jumper, 4 pole"
+],
+[
+"CA722/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA722/100",
+"100 pole pre assembled shorting link for 6 mm wide terminal"
+],
+[
+"CA722/10N",
+"10 pole pre assembld shorting link for 6 mm wide terminal"
+],
+[
+"CA722/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA722/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA722/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA722/5",
+"5W pre ass link for CTS4UN"
+],
+[
+"CA722/6",
+"6W pre ass link for CTS4UN and CR4(NPCIL)"
+],
+[
+"CA723/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA723/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA723/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA723/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA723/5",
+"5 pole pre assembled shorting link for 8 mm wide terminal"
+],
+[
+"CA723/6",
+"6 pole pre assembled shorting link for 8 mm wide terminal"
+],
+[
+"CA723/7",
+"7 pole pre assembled shorting link for 8 mm wide terminal"
+],
+[
+"CA724/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA724/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA724/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA724/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA725/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA725/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA725/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA725/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA727/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA727/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA727/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA727/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA728/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA728/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA728/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA728/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA729/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA729/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA729/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA729/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA731/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA731/100",
+"100 pole permanent shorting link breakable for 5 mm wide terminal"
+],
+[
+"CA732/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA732/100",
+"100 pole permanent shorting link breakable for 6 mm wide terminal"
+],
+[
+"CA732/10-A",
+"10 pole permanent shorting link for CTS4UN (breakable)"
+],
+[
+"CA733/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA734/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA735/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA737/10",
+"10 pole permanent shorting link for 8 mm wide terminal"
+],
+[
+"CA739/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA741/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA741/2",
+"Screw jumper, 2 pole, orange"
+],
+[
+"CA741/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA741/4",
+"Screw jumper, 4 pole, orange"
+],
+[
+"CA742/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA742/100",
+"100 pole insulated preassem shorting link FR6 mm wide terminal"
+],
+[
+"CA742/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA742/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA742/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA743/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA743/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA743/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA743/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA744/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA744/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA744/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA744/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA745/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA745/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA745/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA745/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA747/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA747/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA747/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA747/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA749/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA749/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA749/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA749/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA751/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA751/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA751/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA751/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA761/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA761/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA761/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA761/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA770/10",
+"Jumper bar for shorting, 10 pole, not insulated"
+],
+[
+"CA771/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA771/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA771/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA771/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA772/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA772/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA772/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA772/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA773/10",
+"Screw jumper, 10 pole, not insulated"
+],
+[
+"CA773/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA773/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA773/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA774/2",
+"Screw jumper, 2 pole, not insulated"
+],
+[
+"CA774/3",
+"Screw jumper, 3 pole, not insulated"
+],
+[
+"CA774/4",
+"Screw jumper, 4 pole, not insulated"
+],
+[
+"CA781/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"CA781/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA781/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA790/2",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA790/3",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA791/2",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA791/3",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA793/2",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA793/3",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA794/2",
+"Jumper bar for shorting, 2 pole, not insulated"
+],
+[
+"CA794/3",
+"Jumper bar for shorting, 3 pole, not insulated"
+],
+[
+"CA801/1",
+"2 pole shorting link for AS2.5 series"
+],
+[
+"CA801/2",
+"2 pole shorting link for AS4 series"
+],
+[
+"CA801/2-3",
+"2 pole alt shorting link for AS4 series"
+],
+[
+"CA801/3",
+"2 pole shorting link for AS6 series"
+],
+[
+"CA801/3-3",
+"2 pole alt shorting link for 8 mm wide spring clamp terminal"
+],
+[
+"CA801/5",
+"2 pole shorting link for 16 mm wide spring clamp terminal"
+],
+[
+"CA901/2",
+"2 pole wire shorting link for 6 mm wide spring clamp terminal"
+],
+[
+"CA901/4",
+"2 pole stepdwn shorting link for 8 to 6 mm spring clamp terminal"
+],
+[
+"CA901/5",
+"2 pole stepdwn shorting link for 8 to 5 mm spring clamp terminal"
+],
+[
+"JT2.5/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"JT2.5/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"JT2.5/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"JT2.5/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"JT4/10",
+"Screw jumper, 10 pole, insulated, orange"
+],
+[
+"JT4/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"JT4/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"JT4/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"JX1.5/10",
+"Pluggable jumper, 10 pole, insulated, orange"
+],
+[
+"JX1.5/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JX1.5/3",
+"Pluggable jumper, 3 pole, insulated, orange"
+],
+[
+"JX1.5/4",
+"Pluggable jumper, 4 pole, insulated, orange"
+],
+[
+"JX10/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JX2.5/10",
+"Pluggable jumper, 10 pole, insulated, orange"
+],
+[
+"JX2.5/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JX2.5/3",
+"Pluggable jumper, 3 pole, insulated, orange"
+],
+[
+"JX2.5/4",
+"Pluggable jumper, 4 pole, insulated, orange"
+],
+[
+"JX2.5/5",
+"Pluggable jumper, 5 pole, insulated, orange"
+],
+[
+"JX2.5/6",
+"Pluggable jumper, 6 pole, insulated, orange"
+],
+[
+"JX2.5/7",
+"Pluggable jumper, 7 pole, insulated, orange"
+],
+[
+"JX2.5/8",
+"Pluggable jumper, 8 pole, insulated, orange"
+],
+[
+"JX4/10",
+"Pluggable jumper, 10 pole, insulated, orange"
+],
+[
+"JX4/16",
+"Pluggable jumper, 16 pole, insulated, orange"
+],
+[
+"JX4/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JX4/3",
+"Pluggable jumper, 3 pole, insulated, orange"
+],
+[
+"JX4/4",
+"Pluggable jumper, 4 pole, insulated, orange"
+],
+[
+"JX4/5",
+"Pluggable jumper, 5 pole, insulated, orange"
+],
+[
+"JX4/6",
+"Pluggable jumper, 6 pole, insulated, orange"
+],
+[
+"JX4/8",
+"Pluggable jumper, 8 pole, insulated, orange"
+],
+[
+"JX6/10",
+"Pluggable jumper, 10 pole, insulated, orange"
+],
+[
+"JX6/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JX6/3",
+"Pluggable jumper, 3 pole, insulated, orange"
+],
+[
+"JX6/4",
+"Pluggable jumper, 4 pole, insulated, orange"
+],
+[
+"JX6/5",
+"Pluggable jumper, 5 pole, insulated, orange"
+],
+[
+"JXS10/2.5",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"JXS10/4",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"JXS10/6",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"JXS6/2.5",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"JXS6/4",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"JY10/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JY16/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JY6/10",
+"10 pole insulated shorting link for CY6"
+],
+[
+"JY6/2",
+"Pluggable jumper, 2 pole, insulated, orange"
+],
+[
+"JY6/3",
+"Pluggable jumper, 3 pole, insulated, orange"
+],
+[
+"JY6/4",
+"Pluggable jumper, 4 pole, insulated, orange"
+],
+[
+"JY6/5",
+"Pluggable jumper, 5 pole, insulated, orange"
+],
+[
+"JY6/6",
+"6 pole insulated shorting link for CY6"
+],
+[
+"JY6/7",
+"7 pole insulated shorting link for CY6"
+],
+[
+"JY6/8",
+"8 pole insulated shorting link for CY6"
+],
+[
+"JYS10/2.5",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"QJ11/2",
+"Shorting plug, 2 pole, insulated"
+],
+[
+"QJ11/3",
+"Shorting plug, 3 pole, insulated"
+],
+[
+"QJ11/4",
+"4 pole banana plug for STH4DT / STH4DTSH"
+],
+[
+"QJ8/2",
+"Shorting plug, 2 pole, insulated"
+],
+[
+"SLS2",
+"CT shorting sliding jumper, 2 pole, orange"
+],
+[
+"SLS3",
+"3 pole CT shorting link for CDS6U series"
+],
+[
+"SLS4",
+"4 pole CT shorting link for CDS6U series"
+]
+]
+},
+{
+"name": "End Plates",
+"rows": [
+[
+"CSTSEP2",
+"End plate for CSTSB3, CSTSN4, CSTSN5, CSTSN6, CSTSN415, CSTSN515 series terminal blocks, grey"
+],
+[
+"CSTSREP",
+"End plate for CSTSRN5 and CSTSRN6 series terminal blocks, grey"
+],
+[
+"CTSEP1",
+"End plate for CTS6SC, CTS4SC, CTS10, CTS6, CTS2.5 series terminal blocks, grey"
+],
+[
+"CTSEP1SC",
+"End plate for CTS10SC series terminal blocks, grey"
+],
+[
+"CTSEP2",
+"End plate for CTS16 series terminal blocks, grey"
+],
+[
+"CTSEP3",
+"End plate for CTS35 series terminal blocks, grey"
+],
+[
+"EP1ODL2.5",
+"End plate for ODL2.5 and ODL2.5A series terminal blocks, grey"
+],
+[
+"EP1ODL4U",
+"End plate for ODL4U series terminal blocks, grey"
+],
+[
+"EP2.5/4UN",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, grey"
+],
+[
+"EP2.5/4UNBG",
+"End plt for 2.5UN/4UN bge"
+],
+[
+"EP2.5/4UNBK",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, black"
+],
+[
+"EP2.5/4UNBR",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, brown"
+],
+[
+"EP2.5/4UNBU",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, blue"
+],
+[
+"EP2.5/4UNGN",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, green"
+],
+[
+"EP2.5/4UNO",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, orange"
+],
+[
+"EP2.5/4UNR",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, red"
+],
+[
+"EP2.5/4UNW",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, white"
+],
+[
+"EP2.5/4UNY",
+"End plate for CTS2.5UN and CTS4UN series terminal blocks, yellow"
+],
+[
+"EP4P",
+"End plate for CTS35L, CTS70L and CTS95L terminal blocks, grey"
+],
+[
+"EP6/10U",
+"End plate for CTS6U and CTS10U series terminal blocks, grey"
+],
+[
+"EP6/10UBK",
+"End plate for CTS6U and CTS10U series terminal blocks, black"
+],
+[
+"EP6/10UBR",
+"End plate for CTS6U and CTS10U series terminal blocks, brown"
+],
+[
+"EP6/10UBU",
+"End plate for CTS6U and CTS10U series terminal blocks, blue"
+],
+[
+"EP6/10UGN",
+"End plate for CTS6U and CTS10U series terminal blocks, green"
+],
+[
+"EP6/10UR",
+"End plate for CTS6U and CTS10U series terminal blocks, red"
+],
+[
+"EP6/10UW",
+"End plate for CTS6U and CTS10U series terminal blocks, white"
+],
+[
+"EP6/10UY",
+"End plate for CTS6U and CTS10U series terminal blocks, yellow"
+],
+[
+"EPAS2.5",
+"End plate for AS2.5 and AS2.5/3 series terminal blocks, grey"
+],
+[
+"EPAS2.5BU",
+"End plate for AS2.5, AS2.5/3, AS2.5/4 series terminal blocks, blue"
+],
+[
+"EPAS2.5O",
+"End plate for AS2.5, AS2.5/3, AS2.5/4 series terminal blocks, orange"
+],
+[
+"EPAS4",
+"End plate for AS4, AS4/3, AS4/4 series terminal blocks, grey"
+],
+[
+"EPAS4BU",
+"End plate for AS4, AS4/3, AS4/4 series terminal blocks, grey"
+],
+[
+"EPAS6",
+"End plate for AS6 and AS6/3 series terminal blocks, grey"
+],
+[
+"EPCAFL4U",
+"End plate for CAFL4U series terminal blocks, grey"
+],
+[
+"EPCBDT4UN",
+"End plate for CBDT4UN series terminal blocks, grey"
+],
+[
+"EPCBS3U",
+"End plate for CBS3U, CBS4U, CBS5U series terminal blocks, grey"
+],
+[
+"EPCDL4U",
+"End plate for CDL4U"
+],
+[
+"EPCDL4UN",
+"End plate for CDL4UN series terminal blocks, grey"
+],
+[
+"EPCDL4UNBK",
+"End plate for CDL4UN series terminal blocks, black"
+],
+[
+"EPCDL4UNBU",
+"End plate for CDL4UN series terminal blocks, blue"
+],
+[
+"EPCDL4UNR",
+"End plate for CDL4UN series terminal blocks, red"
+],
+[
+"EPCDLG2.5",
+"End plate for CDLG2.5 series terminal blocks, grey"
+],
+[
+"EPCDS6U",
+"End plate for CDS6U series terminal blocks, grey"
+],
+[
+"EPCDTTU",
+"End plate for CDTTU series terminal blocks, grey"
+],
+[
+"EPCDTTUBK",
+"End plate for CDTTU series terminal blocks, black"
+],
+[
+"EPCGT4UY",
+"End plate for CGT4U series terminal blocks, yellow"
+],
+[
+"EPCKT4U",
+"End plate for CKT4U series terminal blocks, grey"
+],
+[
+"EPCKT4U/4",
+"End plate for CKT4U/4 series terminal blocks, grey"
+],
+[
+"EPCKT4UBK",
+"End plate for CKT4U/4 series terminal blocks, black"
+],
+[
+"EPCM1.5S",
+"End plate for CM1.5S and CM1.5S2 series terminal blocks, grey"
+],
+[
+"EPCM2.5S",
+"End plate for CM2.5S and CM2.5S2 series terminal blocks, grey"
+],
+[
+"EPCM2.5SR",
+"End plate for CM2.5S and CM2.5S2 series terminal blocks, red"
+],
+[
+"EPCM4S",
+"End plate for CM4S and CM4S2 series terminal blocks, grey"
+],
+[
+"EPCMB4",
+"End plate for CMB4 series terminal blocks, grey"
+],
+[
+"EPCMB4BU",
+"End plate for CMB4 series terminal blocks, blue"
+],
+[
+"EPCMB4R",
+"End plate for CMB4 series terminal blocks, red"
+],
+[
+"EPCMC1-2",
+"End plate for CMC1-2 and CMC2-2 series terminal blocks, grey"
+],
+[
+"EPCMC2-2",
+"End plate for CMC1-2 and CMC2-2 series terminal blocks, grey"
+],
+[
+"EPCMDT4",
+"End plate for CMDT4 and CMDT4S series terminal blocks, grey"
+],
+[
+"EPCMS2.5",
+"End plate suitable for CMS2.5 series terminal blocks, grey"
+],
+[
+"EPCMT10",
+"End plate for CMT10 series terminal blocks, grey"
+],
+[
+"EPCMT4",
+"End plate for CMT4 series terminal blocks, grey"
+],
+[
+"EPCP1.5",
+"End plate for CP1.5 series terminal blocks, grey"
+],
+[
+"EPCP1.5/3",
+"End plate for CP1.5/3 series terminal blocks, grey"
+],
+[
+"EPCP1.5/4",
+"End plate for CP1.5/4 series terminal blocks, grey"
+],
+[
+"EPCP16",
+"End plate for CP16 and CPG16 terminal block, grey"
+],
+[
+"EPCP4LG2.5",
+"End plate for CP4LG2.5 series terminal blocks, orange"
+],
+[
+"EPCPDL1.5",
+"End plate for CPDL1.5 series terminal blocks, grey"
+],
+[
+"EPCPDL4",
+"End plate for CPDL4 series terminal blocks, grey"
+],
+[
+"EPCPDLK2.5",
+"End plate for CPDLK2.5 series terminal blocks, grey"
+],
+[
+"EPCPK2.5/4",
+"End plate for CPK2.5/4 terminal block, grey"
+],
+[
+"EPCPPT2.5/3",
+"End plate for CPPT2.5/3 series terminal blocks, grey"
+],
+[
+"EPCPPT2.5/4",
+"End plate for CPPT2.5/4 series terminal blocks, grey"
+],
+[
+"EPCPTL2.5",
+"End plate for CPTL2.5 series terminal blocks, grey"
+],
+[
+"EPCSC16/3T",
+"End plate for CSC16/3T series terminal blocks, grey"
+],
+[
+"EPCSC16T",
+"End plate for CSC16T series terminal blocks, grey"
+],
+[
+"EPCSC16TBU",
+"End plate for CSC16T series terminal blocks, blue"
+],
+[
+"EPCSCP2.5T",
+"End plate for CSC2.5T and CSC2.5T2 series terminal blocks, grey"
+],
+[
+"EPCSFL4U",
+"End plate for CSDL4U series terminal blocks, grey"
+],
+[
+"EPCSTSB4/N4",
+"End plate for CSTSB4/N4 series terminal blocks, grey"
+],
+[
+"EPCSTSU",
+"End plate for CSTSN4U, CSTSN5U, CSTSN6U, CSTSN6USH, CSN6 series terminal blocks, grey"
+],
+[
+"EPCSTSUBU",
+"End plate for CSTSN4U, CSTSN5U, CSTSN6U, CSTSN6USH, CSN6 series terminal blocks, blue"
+],
+[
+"EPCTC4U",
+"End plate for CTC4U series terminal blocks, grey"
+],
+[
+"EPCTL2.5U",
+"End plate for CTL2.5U series terminal blocks, grey"
+],
+[
+"EPCTL2.5UBK",
+"End plate for CTL2.5U series terminal blocks, black"
+],
+[
+"EPCTL2.5UH",
+"End plate for CTL2.5UH series terminal blocks, grey"
+],
+[
+"EPCTLG2.5",
+"End plate for CTLG2.5 series terminal blocks, grey"
+],
+[
+"EPCX10",
+"End plate for CX10 and CP6/10 series terminal blocks, grey"
+],
+[
+"EPCX10/3",
+"End plate for CX10/3 and CP6/10/3 series terminal blocks, grey"
+],
+[
+"EPCX10BK",
+"End plate for CX10/3 and CP6/10/3 series terminal blocks, black"
+],
+[
+"EPCX10BU",
+"End plate for CX10/3 and CP6/10/3 series terminal blocks, blue"
+],
+[
+"EPCX10GN",
+"End plate for CX10/3 and CP6/10/3 series terminal blocks, green"
+],
+[
+"EPCX10R",
+"End plate for CX10/3 and CP6/10/3 series terminal blocks, red"
+],
+[
+"EPCX2.5",
+"End plate for CX2.5 and CP2.5 series terminal blocks, grey"
+],
+[
+"EPCX2.5/3",
+"End plate for CX2.5/3 and CP2.5/3 series terminal blocks, grey"
+],
+[
+"EPCX2.5/3BU",
+"End plate for CX2.5/3 and CP2.5/3 series terminal blocks, blue"
+],
+[
+"EPCX2.5/3RL",
+"End plate for CX2.5/3 and CP2.5/3 series terminal blocks, grey"
+],
+[
+"EPCX2.5/4",
+"End plate for CP2.5/4 series terminal blocks, grey"
+],
+[
+"EPCX2.5/4/2B",
+"End plate for CX2.5/4/2B series terminal blocks, grey"
+],
+[
+"EPCX2.5/4/4B",
+"End plate for CX2.5/4/4B series terminal blocks, grey"
+],
+[
+"EPCX2.5/4BU",
+"End plate for CX2.5/4 and CXG2.5/4 blue"
+],
+[
+"EPCX2.5/4O",
+"End plate for CX2.5/4 orange"
+],
+[
+"EPCX2.5/4RL",
+"End plate for CP2.5/4 and CX2.5/4 series terminal blocks, grey"
+],
+[
+"EPCX2.5BK",
+"End plate for CX2.5 and CP2.5 series terminal blocks, black"
+],
+[
+"EPCX2.5BU",
+"End plate for CX2.5 and CP2.5 series terminal blocks, blue"
+],
+[
+"EPCX2.5O",
+"End plate for CX2.5 and CP2.5 series terminal blocks, orange"
+],
+[
+"EPCX2.5SN",
+"End plate for CX2.5SN series pluggable type sockets, grey"
+],
+[
+"EPCX4",
+"End plate for CX4 and CP4 series terminal blocks, grey"
+],
+[
+"EPCX4/3",
+"End plate for CX4/3 and CP4/3 series terminal blocks, grey"
+],
+[
+"EPCX4/4",
+"End plate for CX4/4 and CP4/4 series terminal blocks, grey"
+],
+[
+"EPCX4BK",
+"End plate for CX4 and CP4 series terminal blocks, black"
+],
+[
+"EPCX4BU",
+"End plate for CX4 and CP4 series terminal blocks, blue"
+],
+[
+"EPCX4R",
+"End plate for CX4 and CP4 series terminal blocks, red"
+],
+[
+"EPCX6",
+"End plate for CX6 and CP6/10 series terminal blocks, grey"
+],
+[
+"EPCX6/3",
+"End plate for CX6/3 and CP6/10/3 series terminal blocks, grey"
+],
+[
+"EPCX6BU",
+"End plate for CX6 and CP6/10 series terminal blocks, blue"
+],
+[
+"EPCX6R",
+"End plate for CX6 and CP6/10 series terminal blocks, red"
+],
+[
+"EPCXCP2.5/4",
+"End plate for CXCP2.5 series terminal blocks, grey"
+],
+[
+"EPCXDL2.5",
+"End plate for CXDL2.5 and CPDL2.5 series terminal blocks, grey"
+],
+[
+"EPCXDL2.5/2B",
+"End plate for CXDL2.5/2B(I.S) series terminal blocks, grey"
+],
+[
+"EPCXDL2.5/3",
+"End plate for CXDL2.5/3 series"
+],
+[
+"EPCXM2.5",
+"End plate for CXM2.5 series terminal blocks, grey"
+],
+[
+"EPCXS10",
+"End plate for CXS10 and CXSG10"
+],
+[
+"EPCXS2.5",
+"End plate for CXS2.5 and CXS4 series terminal blocks, grey"
+],
+[
+"EPCXS2.5O",
+"End plate for CXS2.5 and CXS4 series terminal blocks, orange"
+],
+[
+"EPCXS6",
+"End plate for CXS6 and CXSG6 series terminal blocks, grey"
+],
+[
+"EPCY2.5/10",
+"End plate for feedthrough (2.5 - 10sq.mm) series terminal blocks, grey"
+],
+[
+"EPCY4/3",
+"End plate for CY4/3 series terminal blocks, grey"
+],
+[
+"EPCY4/4",
+"End plate for CY4/4 series terminal blocks, grey"
+],
+[
+"EPCYDL2.5/4",
+"End plate for CYDL2.5 series terminal blocks, grey"
+],
+[
+"EPDDFL4",
+"End plate for DDFL4"
+],
+[
+"EPDDFL4U",
+"End plate for DDDL4U series terminal blocks, grey"
+],
+[
+"EPDDFL4UBU",
+"End plate for DDDL4U series terminal blocks, blue"
+],
+[
+"EPG2.5/4",
+"End plate for CTSG2.5 and CTSG4 terminal blocks, green"
+],
+[
+"EPODL2.5",
+"End plate for ODL2.5 and ODL2.5A series terminal blocks, grey"
+],
+[
+"EPODL4U",
+"End plate for ODL4U series terminal blocks, grey"
+],
+[
+"EPSTH3",
+"End plate for STH3 series terminal blocks, grey"
+],
+[
+"EPSTH4",
+"End plate for STH4 series terminal blocks, grey"
+],
+[
+"EPSTH4DT",
+"End plate for STH4DT series terminal blocks, grey"
+],
+[
+"EPSTH6",
+"End plate for STH6 series terminal blocks, grey"
+],
+[
+"EPUSC",
+"End plate for spring loaded and high voltage CHV series terminal blocks, grey"
+]
+]
+},
+{
+"name": "Partition and Separator Plates",
+"rows": [
+[
+"CSTSPP",
+"Partition plate for CSTSN4/N5/N6"
+],
+[
+"CTSEP4",
+"Partition plate for CTS35L/70L/95L"
+],
+[
+"CTSEP4LO",
+"Locating support for CTSEP4/EP4P"
+],
+[
+"CTSPP1L",
+"Partition plate for CTS2.5/6/10 long"
+],
+[
+"CTSPP2",
+"Partition plate for CTS16"
+],
+[
+"CTSPP3",
+"Partition plate for CTS35"
+],
+[
+"PP2.5/4UN",
+"Partition plate for CTS2.5UN and CTS4UN series terminal blocks, grey"
+],
+[
+"PP2.5/4UNBU",
+"Partition plate for CTS2.5UN and CTS4UN series terminal blocks, blue"
+],
+[
+"PP25UN",
+"Partition plate for CTS25UN series terminal blocks, grey"
+],
+[
+"PP35UN",
+"Partition plate for CTS35UN series terminal blocks, grey"
+],
+[
+"PP6/10U",
+"Partition plate for CTS6U and CTS10U series terminal blocks, grey"
+],
+[
+"PP6/10UBU",
+"Partition plate for CTS6U and CTS10U series terminal blocks, blue"
+],
+[
+"PPCBB",
+"Partition plate for CBB35/50, CBB35/50LS, CBB70, CBB70E, CBB70LS, CBB70LSE series terminal blocks, grey"
+],
+[
+"PPCBB1",
+"Partition plate for CBB95, CBB120, CBB120E, CBB150, CBB185, CBB95LS, CBB120LS, CBB120LSE, CBB150LS, CBB185LS series terminal blocks, grey"
+],
+[
+"PPCMT4",
+"Partition plate for CMT4 series terminal blocks, grey"
+],
+[
+"PPCX10",
+"Partition plate for terminal blocks, grey"
+],
+[
+"PPCX4",
+"Partition plate for CX4 and CP4 series terminal blocks, grey"
+],
+[
+"PPCX4/3",
+"Partition plate for CX4/3 and CP4/3 series terminal blocks, grey"
+],
+[
+"PPCX4/4",
+"Partition plate for CX4/4 and CP4/4 series terminal blocks, grey"
+],
+[
+"PPCY2.5/10",
+"Partition plate for CY series (2.5 - 10sq.mm) feedthrough terminal blocks, grey"
+],
+[
+"PPCYDL2.5/4",
+"Partition plate for CYDL2.5 and CYDL4 series terminal blocks, grey"
+],
+[
+"SP2.5/4UN",
+"Separator plate for CTS2.5UN and CTS4UN series terminal blocks, grey"
+],
+[
+"SP6/10U",
+"Separator plate for CTS6U and CTS10U series terminal blocks, grey"
+],
+[
+"SPCDL4U",
+"Separator plate for CDL4U grey"
+],
+[
+"SPCDLG2.5",
+"Separator plate for CDLG2.5 series terminal blocks, grey"
+],
+[
+"SPCMB4",
+"Separator plate for CMB4 series terminal blocks, grey"
+],
+[
+"SPCP4L16",
+"Separator plate for CP4L16 and CP4L16(I.S) series terminal blocks, grey"
+],
+[
+"SPCP8L32",
+"Separator plate for CP8L32, CP8L32(I.S), CP8L32(I.S)H series terminal blocks, grey"
+]
+]
+},
+{
+"name": "Plugs and Small Parts",
+"rows": [
+[
+"AUX6",
+"6 mm² aux terminal for CTS50/70N and CTS95/120N"
+],
+[
+"CASP",
+"Snap on mounting type blank spacer for DIN32 and DIN35 type DIN rails, black"
+],
+[
+"CC4FNL110-240V",
+"Fuse plug (110-240V) for CPCC4N terminal"
+],
+[
+"CC6F",
+"Fuse plug for CPCC6 terminal"
+],
+[
+"CC6FL110-240V",
+"Fuse plug (110-240V) for CPCC6 terminal"
+],
+[
+"CC6FL6-60V",
+"Fuse plug (6-60V) for CPCC6 terminal"
+],
+[
+"CDL4USP",
+"Polyamide spacer for CDL4U series"
+],
+[
+"CIP",
+"Isolation plug assembly for CCC4U/CXCC4"
+],
+[
+"CPD1",
+"Diode plug for CCC4U/CXCC4 terminal block"
+],
+[
+"CPF",
+"Fuse plug for component carrier terminal block, grey"
+],
+[
+"CPFL110-240V",
+"Fuse plug for component carrier terminal block with 110-240V LED indication, grey"
+],
+[
+"CPFL6-60V",
+"Fuse plug for component carrier terminal block with 6-60V LED indication, grey"
+],
+[
+"CX2.5PLN",
+"2.5 mm² 1 pole plug spring clamp stack end terminal"
+],
+[
+"CXDIN",
+"DIN rail mounting feet for CX2.5SN series pluggable type sockets, grey"
+],
+[
+"CXLP2N",
+"2 pole locking clip for pluggable type terminal blocks, orange"
+],
+[
+"CXLPN",
+"Locking clip for pluggable type terminal blocks, orange"
+],
+[
+"CXPOLN",
+"Coding pin for polarisation of pluggable type terminal blocks assembly, grey"
+],
+[
+"CXSR2N",
+"2 pole strain relief plate for plugs of pluggable type terminal blocks assembly, orange"
+],
+[
+"CXSR4N",
+"4 pole strain relief plate for plugs of pluggable type terminal blocks assembly, orange"
+],
+[
+"LCCDS",
+"Sliding locking clip for CDS6U/SCN and CDS6U series terminal blocks, orange"
+],
+[
+"SWCBDT",
+"Switchable link assembly for CBDT4U"
+],
+[
+"SWCDS",
+"Switchable link assembly for CDS6U"
+],
+[
+"TPSLS",
+"Test plug, 1 pole, insulated, grey"
+],
+[
+"TPSLSBK",
+"Insulated test socket for CDS6U series black"
+],
+[
+"TPSLSBU",
+"Insulated test socket for CDS6U series blue"
+],
+[
+"TPSLSGN",
+"Insulated test socket for CDS6U series green"
+],
+[
+"TPSLSR",
+"Insulated test socket for CDS6U series red"
+],
+[
+"TPSLSY",
+"Insulated test socket for CDS6U series yellow"
+],
+[
+"TX2.5",
+"2.5 mm² test plug for CX2.5"
+]
+]
+}
+],
+"installation-products": [
+{
+"name": "DIN Rails & Supports",
+"rows": [
+[
+"CA501-1M",
+"DIN32/15 mm 1 m long unslotted DIN rails"
+],
+[
+"CA501-1M-S",
+"DIN32/15 mm 1 m long slotted DIN rails"
+],
+[
+"CA501-2M",
+"DIN32 rail 2 m long"
+],
+[
+"CA501-2M-S",
+"DIN32 rail slotted 2 m long"
+],
+[
+"CA601-1M",
+"DIN15/5 mm 1 m long unslotted DIN rails"
+],
+[
+"CA603",
+"Mounting brackets for mounting DIN rails"
+],
+[
+"CA701-15-1M",
+"DIN35/15 mm 1 m long unslotted DIN rails"
+],
+[
+"CA701-15-1M-S",
+"DIN35/15 mm 1 m long slotted DIN rails"
+],
+[
+"CA701-15-2M",
+"DIN35/15 mm 2 m long unslotted DIN rails"
+],
+[
+"CA701-15-2M-S",
+"DIN35/15 mm 2 m long slotted DIN rails"
+],
+[
+"CA701-1M",
+"DIN35/7.5 mm 1 m long unslotted DIN rails"
+],
+[
+"CA701-1M-S",
+"DIN35/7.5 mm 1 m long slotted DIN rails"
+],
+[
+"CA701-2M",
+"DIN35/7.5 mm 2 m long unslotted DIN rails"
+],
+[
+"CA701-2M-S",
+"DIN35/7.5 mm 2 m long slotted DIN rails"
+],
+[
+"CA701-AL-1M",
+"DIN35/7.5 mm 1 m long unslotted aluminium DIN rails"
+],
+[
+"CA803",
+"Mounting brackets for mounting DIN rails"
+],
+[
+"CA903",
+"Mounting brackets for mounting DIN rails"
+],
+[
+"CC14",
+"Shielding clamps for 14 mm cable dia"
+],
+[
+"CC20",
+"Shielding clamps for 20 mm cable dia"
+],
+[
+"CC35",
+"Shielding clamps for 35 mm cable dia"
+],
+[
+"CC8",
+"Shielding clamps for 8 mm cable dia"
+],
+[
+"CMTB35",
+"Mounting base for DIN35 type DIN rails, grey"
+],
+[
+"ECAP35/15",
+"End cap for DIN35/15 type DIN rails, grey"
+],
+[
+"ECAP35/7.5",
+"End cap for DIN35/7.5 type DIN rails, grey"
+],
+[
+"MH2.5(FG)",
+"Mounting handle for 2.5UN/2.5UE"
+],
+[
+"MH4(FG)",
+"Mounting handle for 4UN"
+],
+[
+"NEB10",
+"Copper bus bar 10 x 3 mm 1 m long"
+],
+[
+"NEB6",
+"Copper bus bar 6 x 6 mm 1 m long"
+],
+[
+"NES",
+"Plastic support for NEB"
+],
+[
+"NESCC",
+"End bracket and support for NEB busbar"
+]
+]
+},
+{
+"name": "End Clamps",
+"rows": [
+[
+"CA102",
+"End clamp with DIN rail clamping screw for DIN32 and DIN35 type DIN rails, grey"
+],
+[
+"CA103",
+"End clamp with snap on mounting for DIN35 type DIN rails, grey"
+],
+[
+"CA104",
+"End clamp with snap on mounting for DIN35 type DIN rails, grey"
+],
+[
+"CA202",
+"End clamp with center DIN rail clamping screw for DIN35 type DIN rails, grey"
+],
+[
+"CA302",
+"End clamp with DIN rail clamping screw for DIN35 type DIN rails, grey"
+],
+[
+"CA402",
+"End clamp with DIN rail clamping screw for DIN35 type DIN rails, grey"
+],
+[
+"CA502",
+"End clamp with DIN rail clamping screw for DIN32 type DIN rails, grey"
+],
+[
+"CA602",
+"End clamp with DIN rail clamping screw for DIN15 type DIN rails, grey"
+],
+[
+"CA702",
+"End clamp with DIN rail clamping screw for DIN32 and DIN35 type DIN rails, grey"
+],
+[
+"CA802",
+"End clamp with DIN rail clamping screw for DIN35 type DIN rails, grey"
+]
+]
+},
+{
+"name": "Group Carriers & Markers",
+"rows": [
+[
+"CA502/F",
+"Marker fixing screw fiber washer for cmst"
+],
+[
+"CA509/K2GWHT",
+"Blank K-TYPE marker for CDLG/CTLG2.5 white"
+],
+[
+"CA509/K2GWP",
+"K-TYPE printed marker for CDLG/CTLG2.5 white"
+],
+[
+"GMH1",
+"Group marker holder mounted on CA602"
+],
+[
+"GMH2",
+"Group marker carrier for mounting on CA702 end clamps, grey"
+],
+[
+"GMH3",
+"Group marker carrier for mounting on CA802 end clamps, grey"
+],
+[
+"GMH4",
+"Group marker carrier for mounting on CA802 end clamps, grey"
+],
+[
+"GMH5",
+"Group marker carrier for mounting on CA702 end clamps, grey"
+],
+[
+"GMH6",
+"Group marker holder with blank marker strip and transparent strip for DIN32 and DIN35 type DIN rails, grey"
+],
+[
+"GMH7",
+"Group marker holder with blank marker strip and transparent strip for DIN32 and DIN35 type DIN rails, grey"
+],
+[
+"GMH8",
+"Group marker holder with blank marker strip and transparent strip for mounting on CA103 and CA104 end clamps for DIN35 type DIN rails, grey"
+],
+[
+"GMH8N",
+"Group marker holder with blank marker strip and transparent strip for mounting on CA103 and CA104 end clamps for DIN35 type DIN rails, grey"
+],
+[
+"GMH9",
+"Group marker holder with blank marker strip and transparent strip for accomodating protective cover on CA103 and CA104 end clamps for DIN35 type DIN rails, grey"
+],
+[
+"MC10",
+"Marker card (Blank) for 10 mm width terminal blocks with 42 tags"
+],
+[
+"MC10WP",
+"Printed marker card 10 mm pitch 42 tags"
+],
+[
+"MC12",
+"Marker card (Blank) for 12 mm width terminal blocks with 36 tags"
+],
+[
+"MC12WP",
+"Printed marker card 12 mm pitch 36 tags"
+],
+[
+"MC16",
+"Marker card (Blank) for 16 mm width terminal blocks with 24 tags"
+],
+[
+"MC16WP",
+"Printed marker card 16 mm pitch 24 tags"
+],
+[
+"MC2",
+"Marker card (Blank) for 6 mm terminal blocks with 72 tags"
+],
+[
+"MC2B4",
+"Marker card (Blank) for stud and bolt type terminal blocks with 72 tags"
+],
+[
+"MC2B4WP",
+"Printed marker card 6 mm pitch 72 tags"
+],
+[
+"MC2WP",
+"Printed marker card 6 mm pitch 72 tags"
+],
+[
+"MC3.5",
+"Marker card (Blank) for 3.5 mm width terminal blocks with 120 tags"
+],
+[
+"MC3.5WP",
+"Printed marker card 3.5 mm pitch 120 tags"
+],
+[
+"MC4",
+"Marker card (Blank) for 5 mm terminal blocks with 84 tags"
+],
+[
+"MC4WP",
+"Printed marker card 5 mm pitch 84 tags"
+],
+[
+"MC5",
+"Marker card (Blank) for 5 mm width terminal blocks with 84 tags"
+],
+[
+"MC5WP",
+"Printed marker card 5 mm pitch 84 tags"
+],
+[
+"MC6",
+"Marker card (Blank) for 6 mm width terminal blocks with 72 tags"
+],
+[
+"MC6WP",
+"Printed marker card 6 mm pitch 72 tags"
+],
+[
+"MC8",
+"Marker card (Blank) for 8 mm width terminal blocks with 48 tags"
+],
+[
+"MC8WP",
+"Printed marker card 8 mm pitch 48 tags"
+],
+[
+"MC9",
+"Marker card (Blank) for 9 mm terminal blocks with 42 tags"
+],
+[
+"MC9WP",
+"Printed marker card 9 mm pitch 42 tags"
+],
+[
+"MHPTB70/95",
+"Marker holder for PTB70/95"
+],
+[
+"MS3.5WHT",
+"MS3.5 100 horizontal print marker blank"
+],
+[
+"MS3.5WP",
+"MS3.5 100 horizontal printed markers white"
+],
+[
+"MS5WHT",
+"5 mm wide marker (strip) blank"
+],
+[
+"MS5WP",
+"5 mm wide marker (strip) printed"
+],
+[
+"SWL16",
+"Warning label (with black colour warning sign printed) for CSC16T and CSC16/3T series terminal blocks, orange"
+],
+[
+"SWL4",
+"Warning label (with black colour warning sign printed) for terminal blocks, orange"
+],
+[
+"SWL6",
+"Warning label (with black colour warning sign printed) for terminal blocks, orange"
+],
+[
+"TM3.5",
+"Tree marker carrier for mounting on CPDL2.5 series terminal blocks, grey"
+],
+[
+"TM5",
+"Tree marker carrier for mounting on CXDL2.5 series terminal blocks, grey"
+],
+[
+"WLX10",
+"Warning label (with black colour warning sign printed) for 10 mm wide spring clamp series terminal blocks, orange"
+],
+[
+"WLX2.5",
+"Warning label (with black colour warning sign printed) for 5 mm wide spring clamp series terminal blocks, orange"
+],
+[
+"WLX4",
+"Warning label (with black colour warning sign printed) for 6 mm wide spring clamp series terminal blocks, orange"
+]
+]
+},
+{
+"name": "Professional Tools",
+"rows": [
+[
+"SCM0.4/2.5",
+"0.4 x 2.5 mm screwdriver for spring clamp"
+],
+[
+"SCM0.5/3",
+"0.5 x 3 mm screwdriver for spring clamp"
+],
+[
+"SCM0.8/4",
+"Electrician's screwdriver with 0.8 x 4 mm blade size for operating screw, spring and Push-in type terminal blocks"
+],
+[
+"SCM1/5.5",
+"1 x 5.5 mm screwdriver for spring clamp"
+],
+[
+"SCNT6",
+"Size 6 nut driver"
+],
+[
+"SCPH2",
+"Phillips screwdriver for operating screw clamp terminal blocks with Phillips screw"
+],
+[
+"SCPH2I",
+"Phillips No. 2 insulated screw driver"
+],
+[
+"SCS0.5/3",
+"Electrician's screwdriver with 0.5 x 3 mm blade size for operating screw, spring and Push-in type terminal blocks"
+],
+[
+"SCS0.5/3I",
+"0.5 x 3 mm insulated screw driver for slotted screw"
+],
+[
+"SCS0.6/3.5",
+"Electrician's screwdriver with 0.6 x 3.5 mm blade size for operating screw, spring and Push-in type terminal blocks"
+],
+[
+"SCS0.6/3.5I",
+"0.6 x 3.5 mm insulated screw driver for slotted screw"
+],
+[
+"SCS0.8/4",
+"Electrician's screwdriver with 0.8 x 4 mm blade size for operating screw, spring and Push-in type terminal blocks"
+],
+[
+"SCS0.8/4I",
+"0.8 x 4 mm insulated screw driver for slotted screw"
+],
+[
+"SCS1/5.5",
+"Electrician's screwdriver with 1 x 5.5 mm blade size for operating screw, spring and Push-in type terminal blocks"
+],
+[
+"SCS1/5.5I",
+"1 x 5.5 mm insulated screw driver for slotted screw"
+]
+]
+},
+{
+"name": "Protective Covers & Supports",
+"rows": [
+[
+"CBBPC1/100",
+"Protective cover for CBB35/50/70/95 100 mm long"
+],
+[
+"CBBPC1/130",
+"Protective cover for CBB35/50/70/95 130 mm long"
+],
+[
+"CBBPC1/160",
+"Protective cover for CBB35/50/70/95 160 mm long"
+],
+[
+"CBBPC1/200",
+"Protective cover for CBB35/50/70/95 200 mm long"
+],
+[
+"CBBPC1/250",
+"Protective cover for CBB35/50/70/95 250 mm long"
+],
+[
+"CBBPC1/70",
+"Protective cover for CBB35/50/70/95 70 mm long"
+],
+[
+"CBBPC1/80",
+"Protective cover for CBB35/50/70/95 80 mm long"
+],
+[
+"CBBPC2/160",
+"Protective cover for CBB120/150/185 160 mm long"
+],
+[
+"CBBPC2/200",
+"Protective cover for CBB120/150/185 200 mm"
+],
+[
+"CBBPC2/250",
+"Protective cover for CBB120/150/185 250 mm long"
+],
+[
+"CDTPC1",
+"Protective cover for direct mounting on stud and bolt type terminal blocks"
+],
+[
+"CDTPC2",
+"Protective cover for 3 CMDT4 terminals"
+],
+[
+"CDTPC3",
+"Protective cover for CMDT4 100 mm long"
+],
+[
+"CDTPC4",
+"Protective cover for CMDT4 200 mm long"
+],
+[
+"CDTPC5",
+"Protective cover for direct mounting on stud and bolt type terminal blocks"
+],
+[
+"CSP1",
+"Support plate for CTSPC protective covers"
+],
+[
+"CSP2",
+"Support plate for CTSPC1 protective covers"
+],
+[
+"CSTSPC1",
+"Protective cover for 2 terminals, 17 mm wide"
+],
+[
+"CSTSPC1-1",
+"Protective cover for 3 terminals, 17 mm wide"
+],
+[
+"CSTSPC1-2",
+"Protective cover for CSTSB3/B4/N4/N5 105 mm"
+],
+[
+"CSTSPC1-3",
+"Protective cover for CSTSB3/B4/N4/N5 200 mm"
+],
+[
+"CSTSPC1-4",
+"Protective cover for CSTSB3/B4/N4/N5 300 mm"
+],
+[
+"CSTSPC1-5",
+"Protective cover for CSTSB4/N4 100 mm"
+],
+[
+"CSTSPC1-6",
+"Protective cover for CSTSB4/N4 200 mm"
+],
+[
+"CSTSPC1-7",
+"Protective cover for direct mounting on stud and bolt type terminal blocks"
+],
+[
+"CSTSPC2",
+"Protective cover for 2 terminals, 13 mm wide"
+],
+[
+"CSTSPC2-1",
+"Protective cover for 3 terminals, 13 mm wide"
+],
+[
+"CSTSPC3",
+"Protective cover for 2 terminals, 10 mm wide"
+],
+[
+"CSTSPC3-1",
+"Protective cover for 3 terminals, 10 mm wide"
+],
+[
+"CSTSPC4",
+"Protective cover for 2 terminals, 15 mm wide"
+],
+[
+"CSTSPC4-1",
+"Protective cover for 3 15 mm wide"
+],
+[
+"CTSPC(100MM)",
+"Protective cover for CSP1 100 mm with 60 mm hole centres"
+],
+[
+"CTSPC(130MM)",
+"Protective cover for CSP1 130 mm with 90 mm hole centres"
+],
+[
+"CTSPC(150MM)",
+"Protective cover for CSP1 150 mm with 110 mm hole centres"
+],
+[
+"CTSPC(200MM)",
+"Protective cover for CSP1 200 mm with 160 mm hole centres"
+],
+[
+"CTSPC(300MM)",
+"Protective cover for CSP1 300 mm with 260 mm hole centres"
+],
+[
+"CTSPC(330MM)",
+"Protective cover for CSP1 330 mm with 290 mm hole centres"
+],
+[
+"CTSPC(40MM)",
+"Protective cover for CSP1 40 mm with 20 mm hole centres"
+],
+[
+"CTSPC(460MM)",
+"Protective cover for CSP1 460 mm with 420 mm hole centres"
+],
+[
+"CTSPC(90MM)",
+"Protective cover for CSP1 90 mm with 50 mm hole centres"
+],
+[
+"CTSPC1(760MM)",
+"Protective cover, 760 mm, transparent"
+],
+[
+"CTSPC2-1",
+"Protective cover for CTS35L/70L 100 mm long"
+],
+[
+"CTSPC2-2",
+"Protective cover for CTS35L/70L 190 mm long"
+],
+[
+"CTSPC3-1",
+"Protective cover for CTS95L/LS 90 mm long"
+],
+[
+"CTSPC3-2",
+"Protective cover for CTS35L/70L 210 mm long"
+],
+[
+"PSPTB35/50",
+"Protective shroud for PTB35/50"
+],
+[
+"PSPTB70/95",
+"Protective shroud for PTB70/95"
+]
+]
+},
+{
+"name": "DIN Rail Sockets",
+"rows": [
+[
+"CDINS16",
+"DIN rail mountable socket 15 A"
+],
+[
+"CDINS6",
+"DIN rail mountable socket 5 A"
+],
+[
+"CDINSD",
+"DIN rail mountable socket 16 A"
+],
+[
+"CDINSUK",
+"DIN rail mountable 7648.UK socket 13 A"
+],
+[
+"CDINSW1",
+"DIN rail mountable 1 pole switch"
+],
+[
+"CDINSW2",
+"DIN rail mountable 2 pole switch"
+],
+[
+"CDSIN",
+"DIN rail socket for Indian plugs, 6/16 A, 250 V, with switch"
+],
+[
+"CDSSH",
+"DIN rail socket for Schuko plugs, 16 A, 250 V"
+],
+[
+"CDSUK",
+"DIN rail socket for UK plugs, 13 A, 250 V, with switch"
+]
+]
+}
+]
+}

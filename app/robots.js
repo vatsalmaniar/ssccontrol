@@ -25,11 +25,16 @@ const AI_AGENTS = [
   'CCBot', // Common Crawl
 ];
 
+// Every part code links to the enquiry form with its own ?product= address. They are all the
+// same form, so crawlers skip those and read only the plain /enquiry/ page.
+const OFF_LIMITS = ['/api/', '/enquiry?', '/enquiry/?'];
+
 export default function robots() {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: '/api/' },
-      { userAgent: AI_AGENTS, allow: '/', disallow: '/api/' },
+      { userAgent: '*', allow: '/', disallow: OFF_LIMITS },
+      { userAgent: AI_AGENTS, allow: '/', disallow: OFF_LIMITS },
+      { userAgent: 'AhrefsBot', disallow: '/' }, // SEO tool crawler: uses requests, brings no visitors
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
