@@ -1,5 +1,5 @@
 import { withOg } from '@/lib/og';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { notFound } from 'next/navigation';
 import '../../solution.css';
 import '../panel-manufacturing.css';

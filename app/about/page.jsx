@@ -1,5 +1,5 @@
 import { withOg } from '@/lib/og';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import './about.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import AboutNav from '@/components/AboutNav';

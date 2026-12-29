@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import CadBackdrop from '@/components/CadBackdrop';
 import { quotePath } from '@/lib/routes';
 import { whatsappHref } from './PmContact';

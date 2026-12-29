@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { PM_BASE } from '@/data/panels';
 
 const TABS = [

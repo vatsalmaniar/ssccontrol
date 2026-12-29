@@ -1,5 +1,5 @@
 import { withOg } from '@/lib/og';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import './insights.css';
 import { getAllPosts, formatDate } from '@/lib/insights';
 import InsightsList from '@/components/InsightsList';

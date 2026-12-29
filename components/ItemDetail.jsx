@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import './product.css';
 import './item.css';
 import { ROUTES, enquiryPath } from '@/lib/routes';

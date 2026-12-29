@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import './contact.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import { COMPANY } from '@/data/site';

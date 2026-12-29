@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 
 export const CONSENT_KEY = 'ssc-cookie-consent';
 // Fired on window when the visitor chooses, so Analytics can load right away.

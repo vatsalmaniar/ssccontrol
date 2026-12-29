@@ -3,7 +3,7 @@
 // workspace (inputs left, sticky result right), and help below (how it works, FAQ,
 // guide and product links). Styles: app/tools/tools.css. Content: data/tool-info.js.
 
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { useEffect, useRef, useState } from 'react';
 import CadBackdrop from '@/components/CadBackdrop';
 import { enquiryPath } from '@/lib/routes';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS, AUDIENCE_LINKS } from '@/lib/routes';
 import { COMPANY } from '@/data/site';

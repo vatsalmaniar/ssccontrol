@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { COMPANY, FOOTER_COLUMNS, LEGAL_LINKS } from '@/data/site';
 import { InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
 

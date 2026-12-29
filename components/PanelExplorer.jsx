@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import PartsGuide from './PartsGuide';
 import MachinePicker from './MachinePicker';
 import dynamic from 'next/dynamic';

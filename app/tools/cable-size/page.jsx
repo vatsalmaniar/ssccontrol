@@ -2,7 +2,7 @@
 import '../tools.css';
 import './cable-size.css';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
 import { TOOL_INFO } from '@/data/tool-info';
 import { enquiryPath } from '@/lib/routes';

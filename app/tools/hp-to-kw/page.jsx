@@ -2,7 +2,7 @@
 import '../tools.css';
 import './hp-to-kw.css';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
 import { TOOL_INFO } from '@/data/tool-info';
 import { KW_PER_HP, MOTORS, fmt, amps, powerError, rangeError, fullLoad, standardSize, toolLinks } from './calc';

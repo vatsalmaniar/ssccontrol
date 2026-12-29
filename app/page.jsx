@@ -1,5 +1,5 @@
 import './home.css';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { CLIENTS, TESTIMONIALS, REEL, toEmbedSrc } from '@/data/home';
 import { COMPANY } from '@/data/site';
 import { ROUTES } from '@/lib/routes';

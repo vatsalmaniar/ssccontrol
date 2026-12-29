@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import './brand.css';
 import CadBackdrop from '@/components/CadBackdrop';
 import { ROUTES, enquiryPath } from '@/lib/routes';

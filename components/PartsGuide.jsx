@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { grouped } from './part-groups';
 
 // Everything on the selected machine or panel, sorted by the job it does. Every

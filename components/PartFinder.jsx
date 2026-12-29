@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { enquiryPath } from '@/lib/routes';
 
 const FIRST = 12;
