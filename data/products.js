@@ -24,11 +24,46 @@ export const PRODUCT_PAGES = {
         image: '/products/mitsubishi/plc-melsec-iq-r-series.webp',
       },
       {
-        name: 'MELSEC iQ-F Series',
-        tag: 'Compact / Next-Gen',
-        desc: 'A next-generation compact controller (FX5) packed with built-in functions, positioning, analog, high-speed counters, Ethernet and security, in a small, scalable footprint.',
-        features: ['Built-in positioning & analog I/O', 'Integrated Ethernet & security', 'Compact and scalable'],
+        name: 'FX5U (MELSEC iQ-F)',
+        tag: 'Compact / Expandable',
+        desc: 'The main compact PLC of the iQ-F range. Ethernet, RS-485, analog and four pulse axes are built in, and it grows to 384 points.',
+        features: ['32, 64 or 80 points', 'AC or 24 V DC supply', 'Up to 16 extension modules'],
         image: '/products/mitsubishi/plc-melsec-iq-f-series.webp',
+      },
+      {
+        name: 'FX5UC (MELSEC iQ-F)',
+        tag: 'Slim',
+        desc: 'The same program size and speed as FX5U in a housing from 42 mm wide, with connectors or spring clamp terminals.',
+        features: ['32, 64 or 96 points', '24 V DC supply', 'Slim modules, 32 points in 20 mm'],
+        image: '/products/mitsubishi/models/fx5uc-64mt-d.webp',
+      },
+      {
+        name: 'FX5UJ (MELSEC iQ-F)',
+        tag: 'Entry Level / Expandable',
+        desc: 'An economical compact PLC that still takes extension modules, for machines that may grow later.',
+        features: ['24, 40 or 60 points', 'Ethernet, USB and SD slot', 'Up to 256 points'],
+        image: '/products/mitsubishi/models/fx5uj-24mr-es.webp',
+      },
+      {
+        name: 'FX5S (MELSEC iQ-F)',
+        tag: 'Stand-Alone Machines',
+        desc: 'A compact PLC for machines with a fixed number of signals. Ethernet and four pulse axes are built in.',
+        features: ['30, 40, 60 or 80 points', 'AC or 24 V DC supply', 'Boards and adapters for analog and serial'],
+        image: '/products/mitsubishi/models/fx5s-30mt-es.webp',
+      },
+      {
+        name: 'FX5 Modules',
+        tag: 'Extension Modules',
+        desc: 'Digital, analog, temperature, positioning, network and safety modules for the FX5 range.',
+        features: ['I/O, analog and temperature', 'Servo and network modules', 'Safety, power and cables'],
+        image: '/products/mitsubishi/models/fx5-8ad.webp',
+      },
+      {
+        name: 'MXF100 (MELSEC MX-F)',
+        tag: 'PLC and Motion in One',
+        desc: 'A controller that runs logic and up to 16 servo axes over CC-Link IE TSN in one compact unit.',
+        features: ['8 or 16 servo axes', '250 µs motion cycle', 'Takes FX5 modules'],
+        image: '/products/mitsubishi/models/mxf100-16-n32.webp',
       },
       {
         name: 'MELSEC-Q Series',
@@ -541,7 +576,18 @@ export const PRODUCT_PAGES = {
           "Hardware function keys",
           "HMI + PLC in one"
         ],
-        "image": "/products/mitsubishi/goc-goc43.webp"
+        "image": "/products/mitsubishi/models/gc43.webp"
+      },
+      {
+        "name": "GOC Cards",
+        "tag": "I/O and 4G",
+        "desc": "Cards that add digital, analog, temperature and counter signals to a GOC, and a 4G modem for cloud data.",
+        "features": [
+          "Digital and relay cards",
+          "Analog, Pt100 and thermocouple",
+          "4G modem with MQTT"
+        ],
+        "image": "/products/mitsubishi/models/gc-cards.webp"
       }
     ],
     "highlights": [

@@ -16,6 +16,15 @@ const energy = { type: 'Energy Measuring Unit', choose: 'Model', compare: ['Accu
 const drive = { type: 'Inverter (VFD)', titleType: 'VFD', compare: ['Motor, normal duty', 'Output current', 'Size (W x H x D)', 'Weight'] };
 const hmi = { type: 'HMI', group: 'hmi', choose: 'Model', compareTitle: 'Compare GOT models', compare: ['Screen', 'Resolution', 'Supply', 'Panel cut-out (W x H)', 'Weight'] };
 
+const plc = { type: 'PLC', compare: ['Inputs and outputs', 'Supply', 'Outputs', 'Size (W x H x D)', 'Weight'] };
+const plcIo = { type: 'I/O Module', choose: 'Model', compare: ['Inputs', 'Outputs', 'Load per output', 'Wiring', 'Size (W x H x D)'] };
+const plcModule = { type: 'PLC Module', choose: 'Model' };
+const goc = { type: 'HMI and PLC', compare: ['Screen', 'Inputs and outputs', 'Output type', 'Ethernet', 'Size (W x H x D)'] };
+
+const servoMotor = { type: 'Servo Motor', kind: 'motor', compare: ['Rated output', 'Rated torque', 'Maximum torque', 'Speed (rated / maximum)', 'Size (flange x length)', 'Weight'] };
+const servoAmp = { type: 'Servo Amplifier', kind: 'amplifier', compare: ['Motor capacity', 'Output current', 'Supply', 'Input current', 'Size (W x H x D)', 'Weight'] };
+const converter = { type: 'Servo Converter', kind: 'amplifier', compare: ['Continuous power', 'Peak power', 'Output current', 'Input current', 'Size (W x H x D)', 'Weight'] };
+
 export const MITSUBISHI_SERIES = {
   ST: { ...contactor, name: 'S-T', taxonomy: ['Low Voltage Switchgear', 'Magnetic Contactors', 'S-T'] },
   SN: { ...contactor, name: 'S-N', taxonomy: ['Low Voltage Switchgear', 'Magnetic Contactors', 'S-N'] },
@@ -76,4 +85,46 @@ export const MITSUBISHI_SERIES = {
   GT25: { ...hmi, group: 'GT25', name: 'GOT2000 GT25', taxonomy: ['HMI', 'GOT2000', 'GT25'] },
   GT21: { ...hmi, group: 'GT21', name: 'GOT2000 GT21', taxonomy: ['HMI', 'GOT2000', 'GT21'] },
   GS21: { ...hmi, group: 'GS21', name: 'GOT SIMPLE GS21', taxonomy: ['HMI', 'GOT SIMPLE', 'GS21'] },
+  FX5U: { ...plc, name: 'FX5U', compareTitle: 'Compare FX5U sizes', taxonomy: ['PLC', 'MELSEC iQ-F', 'FX5U'] },
+  FX5UC: { ...plc, name: 'FX5UC', compareTitle: 'Compare FX5UC sizes', taxonomy: ['PLC', 'MELSEC iQ-F', 'FX5UC'] },
+  FX5UJ: { ...plc, name: 'FX5UJ', compareTitle: 'Compare FX5UJ sizes', taxonomy: ['PLC', 'MELSEC iQ-F', 'FX5UJ'] },
+  FX5S: { ...plc, name: 'FX5S', compareTitle: 'Compare FX5S sizes', taxonomy: ['PLC', 'MELSEC iQ-F', 'FX5S'] },
+  FX5IOE: { ...plcIo, name: 'FX5 I/O modules', compareTitle: 'Compare FX5 I/O modules', taxonomy: ['PLC', 'MELSEC iQ-F', 'I/O Modules'] },
+  FX5IOP: { ...plcIo, name: 'FX5 powered I/O modules', compareTitle: 'Compare powered I/O modules', taxonomy: ['PLC', 'MELSEC iQ-F', 'I/O Modules'] },
+  FX5IOC: { ...plcIo, name: 'FX5 slim I/O modules', compareTitle: 'Compare slim I/O modules', taxonomy: ['PLC', 'MELSEC iQ-F', 'I/O Modules'] },
+  FX5ANA: { ...plcModule, name: 'FX5 analog modules', compareTitle: 'Compare analog and temperature modules', compare: ['Channels', 'Signals', 'Accuracy at 25 °C', 'Conversion', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Analog Modules'] },
+  FX5MOT: { ...plcModule, name: 'FX5 motion modules', compareTitle: 'Compare positioning and motion modules', compare: ['Axes', 'Drive connection', 'Speed or cycle', 'Type', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Motion Modules'] },
+  FX5NET: { ...plcModule, name: 'FX5 network modules', compareTitle: 'Compare network modules', compare: ['Network', 'Function', 'Connection', 'Speed', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Communication Modules'] },
+  FX5SER: { ...plcModule, name: 'FX5 serial modules', compareTitle: 'Compare serial boards and adapters', compare: ['Port', 'Longest cable', 'Isolated', 'Connector', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Communication Modules'] },
+  FX5SAF: { ...plcModule, name: 'FX5 safety modules', compareTitle: 'Compare safety modules', compare: ['Safety inputs', 'Safety outputs', 'Safety level', 'Most per PLC', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Safety Modules'] },
+  FX5PWR: { ...plcModule, name: 'FX5 power and connection', compareTitle: 'Compare power and connection modules', compare: ['Function', 'For', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC iQ-F', 'Power and Connection'] },
+  MXFC: { ...plc, type: 'Motion Controller', name: 'MXF100', compareTitle: 'Compare MXF100 controllers', compare: ['Servo axes', 'Inputs and outputs', 'Stations', 'Fastest cycle', 'Size (W x H x D)'], taxonomy: ['PLC', 'MELSEC MX-F', 'MXF100'] },
+  MXFIO: { ...plcIo, name: 'MXF100 I/O modules', compareTitle: 'Compare MXF100 I/O modules', taxonomy: ['PLC', 'MELSEC MX-F', 'I/O Modules'] },
+  GOC35: { ...goc, name: 'GOC35', compareTitle: 'Compare GOC35 sizes', taxonomy: ['HMI and PLC', 'GOC', 'GOC35'] },
+  GOC43: { ...goc, name: 'GOC43', compareTitle: 'Compare GOC43 sizes', taxonomy: ['HMI and PLC', 'GOC', 'GOC43'] },
+  GOCX: { type: 'GOC Card', choose: 'Model', name: 'GOC cards', compareTitle: 'Compare GOC cards', compare: ['Signals', 'On GOC35', 'On GOC43', 'Isolation'], taxonomy: ['HMI and PLC', 'GOC', 'Cards'] },
+  MRJ5: { ...servoAmp, name: 'MR-J5', compareTitle: 'Compare MR-J5 sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-J5'] },
+  MRJ5W: { ...servoAmp, name: 'MR-J5W', compareTitle: 'Compare MR-J5W sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-J5W'] },
+  MRJ5D: { ...servoAmp, type: 'Servo Drive Unit', name: 'MR-J5D', compareTitle: 'Compare MR-J5D sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-J5D'] },
+  MRJ4: { ...servoAmp, name: 'MR-J4', compareTitle: 'Compare MR-J4 sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-J4'] },
+  MRJ4W: { ...servoAmp, name: 'MR-J4W', compareTitle: 'Compare MR-J4W sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-J4W'] },
+  MRJET: { ...servoAmp, name: 'MR-JET', compareTitle: 'Compare MR-JET sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-JET'] },
+  MRJE: { ...servoAmp, name: 'MR-JE', compareTitle: 'Compare MR-JE sizes', taxonomy: ['Servo', 'Servo Amplifiers', 'MR-JE'] },
+  MRCV: { ...converter, name: 'MR-CV', compareTitle: 'Compare MR-CV sizes', taxonomy: ['Servo', 'Servo Converters', 'MR-CV'] },
+  MRCM: { ...converter, choose: 'Model', name: 'MR-CM', compareTitle: 'Compare MR-CM converters', taxonomy: ['Servo', 'Servo Converters', 'MR-CM'] },
+  HKKT: { ...servoMotor, name: 'HK-KT', compareTitle: 'Compare HK-KT sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-KT'] },
+  HKST: { ...servoMotor, name: 'HK-ST', compareTitle: 'Compare HK-ST sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-ST'] },
+  HKRT: { ...servoMotor, name: 'HK-RT', compareTitle: 'Compare HK-RT sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-RT'] },
+  HKJT: { ...servoMotor, name: 'HK-JT', compareTitle: 'Compare HK-JT sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-JT'] },
+  HKKN: { ...servoMotor, name: 'HK-KN', compareTitle: 'Compare HK-KN sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-KN'] },
+  HKFN: { ...servoMotor, name: 'HK-FN', compareTitle: 'Compare HK-FN sizes', taxonomy: ['Servo', 'Servo Motors', 'HK-FN'] },
+  HGKR: { ...servoMotor, name: 'HG-KR', compareTitle: 'Compare HG-KR sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-KR'] },
+  HGSR: { ...servoMotor, name: 'HG-SR', compareTitle: 'Compare HG-SR sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-SR'] },
+  HGJR: { ...servoMotor, name: 'HG-JR', compareTitle: 'Compare HG-JR sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-JR'] },
+  HGKN: { ...servoMotor, name: 'HG-KN', compareTitle: 'Compare HG-KN sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-KN'] },
+  HGSN: { ...servoMotor, name: 'HG-SN', compareTitle: 'Compare HG-SN sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-SN'] },
+  HGKNS: { ...servoMotor, name: 'HG-KNS', compareTitle: 'Compare HG-KNS sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-KNS'] },
+  HGSNS: { ...servoMotor, name: 'HG-SNS', compareTitle: 'Compare HG-SNS sizes', taxonomy: ['Servo', 'Servo Motors', 'HG-SNS'] },
+  HJKS: { ...servoMotor, name: 'HJ-KS', compareTitle: 'Compare HJ-KS sizes', taxonomy: ['Servo', 'Servo Motors', 'HJ-KS'] },
+  HJFS: { ...servoMotor, name: 'HJ-FS', compareTitle: 'Compare HJ-FS sizes', taxonomy: ['Servo', 'Servo Motors', 'HJ-FS'] },
 };

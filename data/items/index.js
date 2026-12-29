@@ -110,7 +110,9 @@ export function itemSiblings(item) {
     return splitBy(list.filter((i) => groupOf(i) !== groupOf(item)), (i) => i.series).map((l) => nearest(item, l)).slice(0, MAX_SIBLINGS);
   }
   const shown = new Set(itemModels(item).map((i) => i.model));
-  const all = splitBy(list.filter((i) => !shown.has(i.model)), (i) => i.model).map((l) => closest(item, l));
+  // On a page with several kinds of product, such as servo motors and amplifiers, stay with the same kind.
+  const kind = (i) => !item.range.kind || i.range.kind === item.range.kind;
+  const all = splitBy(list.filter((i) => i.options && kind(i) && !shown.has(i.model)), (i) => i.model).map((l) => closest(item, l));
   const best = [...all].sort((a, b) => Math.abs(a.amps - item.amps) - Math.abs(b.amps - item.amps)).slice(0, MAX_SIBLINGS);
   return all.filter((i) => best.includes(i));
 }

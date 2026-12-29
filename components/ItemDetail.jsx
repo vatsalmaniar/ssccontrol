@@ -107,7 +107,7 @@ export default function ItemDetail({ item, brand }) {
             )}
 
             {choose.map((c) => (
-              <div className="it-choose" key={c.label}>
+              <div className={`it-choose${c.values.some((v) => v.value.length > 14) ? ' is-long' : ''}`} key={c.label}>
                 <div className="it-choose-head"><h2>{c.label}</h2></div>
                 <ul className={c.values.length > 9 ? 'is-many' : undefined}>
                   {c.values.map((v) => (
