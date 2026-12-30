@@ -21,6 +21,9 @@ import { CONNECTWELL_SERIES } from './connectwell-series';
 import schmersalItems from './schmersal.json';
 import schmersalCodes from './schmersal-codes.json';
 import { SCHMERSAL_SERIES } from './schmersal-series';
+import abbItems from './abb.json';
+import abbCodes from './abb-codes.json';
+import { ABB_SERIES } from './abb-series';
 import { NVENT_ACCESSORIES, NVENT_ACCESSORY_SERIES } from './nvent-accessories';
 import { PRODUCT_PAGES } from '@/data/products';
 
@@ -30,6 +33,7 @@ const SOURCES = [
   { brandSlug: 'hicool', items: hicoolItems, series: HICOOL_SERIES },
   { brandSlug: 'connectwell', items: connectwellItems, series: CONNECTWELL_SERIES },
   { brandSlug: 'schmersal', items: schmersalItems, series: SCHMERSAL_SERIES },
+  { brandSlug: 'abb', items: abbItems, series: ABB_SERIES },
 ];
 
 export const ITEMS = SOURCES.flatMap(({ brandSlug, items, series }) =>
@@ -58,7 +62,7 @@ export const itemType = (i) => i.type || i.range.type;
 
 // Every part number the maker lists for a series page: [part number, description, height, width, depth, page address].
 // Only parts with verified ratings have a page of their own; the rest are listed by size.
-const CODES = { nvent: nventCodes, mitsubishi: mitsubishiCodes, hicool: hicoolCodes, connectwell: connectwellCodes, schmersal: schmersalCodes };
+const CODES = { nvent: nventCodes, mitsubishi: mitsubishiCodes, hicool: hicoolCodes, connectwell: connectwellCodes, schmersal: schmersalCodes, abb: abbCodes };
 export const codesOnPage = (brand, page) => (CODES[brand]?.[page] || []).map((f) => ({
   id: f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
   name: f.name,

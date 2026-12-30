@@ -4206,7 +4206,7 @@ export const PRODUCT_PAGES = {
     "label": "Motor Contactors",
     "title": "ABB",
     "titleEm": "Contactors",
-    "tagline": "AF electronic and AX classic contactors, 9A to 2650A.",
+    "tagline": "AF electronic, AX and A contactors, 9A to 2850A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/contactors-af09-to-af96-series.webp",
     "seriesLabel": "Contactor Lineup",
@@ -4217,24 +4217,39 @@ export const PRODUCT_PAGES = {
         "tag": "9 to 96A, electronic coil",
         "desc": "Block contactors with an electronic coil interface that accepts a wide control voltage range, with built in surge suppression for direct motor control.",
         "features": [
-          "Rating: 9 to 96 A AC-3, up to 45 kW at 400V",
+          "Rating: 9 to 96 A AC-3, up to 45 kW at 415V",
           "Poles: 3 / 4",
           "Coil: electronic wide band, 24 to 250V AC or DC",
           "Use: motor starting and power switching"
         ],
-        "image": "/products/abb/contactors-af09-to-af96-series.webp"
+        "image": "/products/abb/contactors-af09-to-af96-series.webp",
+        "family": "AF09 to AF96"
       },
       {
         "name": "AF116 to AF370 Series",
         "tag": "116 to 370A, electronic coil",
         "desc": "Large frame AF contactors with pre mounted auxiliary contacts and double clamp terminals for high power motor and distribution duty.",
         "features": [
-          "Rating: 116 to 370 A AC-3, up to 200 kW at 400V",
-          "Poles: 3",
+          "Rating: 116 to 370 A AC-3, up to 200 kW at 415V",
+          "Poles: 3 / 4",
           "Coil: electronic wide band, low holding consumption",
           "Use: high power motor control and switching"
         ],
-        "image": "/products/abb/contactors-af116-to-af370-series.webp"
+        "image": "/products/abb/models/af-large.webp",
+        "family": "AF116 to AF370"
+      },
+      {
+        "name": "AF400 to AF2850 Series",
+        "tag": "400 to 2850A, electronic coil",
+        "desc": "The largest AF contactors, up to 1050 A for motors and up to 2850 A for resistive loads.",
+        "features": [
+          "Rating: 400 to 1050 A AC-3, 600 to 2850 A AC-1",
+          "Poles: 3",
+          "Coil: electronic wide band, AC or DC",
+          "Use: large motors and power switching"
+        ],
+        "image": "/products/abb/models/af-large.webp",
+        "family": "AF400 to AF2850"
       },
       {
         "name": "AX Series",
@@ -4246,7 +4261,21 @@ export const PRODUCT_PAGES = {
           "Coil: AC operated, single voltage 24 to 400V AC",
           "Use: three phase motor and power circuits up to 690V"
         ],
-        "image": "/products/abb/contactors-ax-series.webp"
+        "image": "/products/abb/contactors-ax-series.webp",
+        "family": "AX Series"
+      },
+      {
+        "name": "A Series",
+        "tag": "9 to 185A, AC coil",
+        "desc": "Classic AC operated block contactors for switching three phase motors and power circuits across a wide rating span.",
+        "features": [
+          "Rating: 9 to 185 A AC-3, 4 to 90 kW at 415V",
+          "Poles: 3 / 4",
+          "Coil: AC operated",
+          "Use: motor control, DOL and star delta starters up to 690V"
+        ],
+        "image": "/products/abb/models/a09.webp",
+        "family": "A Series"
       },
       {
         "name": "B6 / B7 Mini Contactors",
@@ -4258,11 +4287,36 @@ export const PRODUCT_PAGES = {
           "Coil: AC or DC operated, 12 to 240V",
           "Use: small motor and resistive load switching"
         ],
-        "image": "/products/abb/contactors-b6-b7-mini-contactors.webp"
+        "image": "/products/abb/contactors-b6-b7-mini-contactors.webp",
+        "family": false
       },
-      {"name": "A Series", "tag": "9 to 300A, AC coil", "desc": "Classic AC operated block contactors for switching three phase motors and power circuits across a wide rating span.", "features": ["Rating: 9 to 300 A AC-3, 4 to 160 kW at 400V", "Poles: 3", "Coil: AC operated", "Use: motor control, DOL and star delta starters up to 690V"], "image": "/products/abb/contactors-a-series.webp"},
-      {"name": "AFS Safety Contactors", "tag": "9 to 96A, mirror contacts", "desc": "AF contactors with mirror and mechanically linked auxiliary contacts dedicated to machine safety applications.", "features": ["Rating: 9 to 96 A AC-3, 4 to 45 kW at 400V", "Poles: 3", "Coil: electronic, 24 to 250V AC or DC", "Feature: mirror and mechanically linked contacts for safety", "Use: machine safety circuits and monitoring"], "image": "/products/abb/contactors-afs-safety-contactors.webp"},
-      {"name": "UA / UA-RA Capacitor Contactors", "tag": "Capacitor duty", "desc": "Three pole contactors for switching capacitor banks, with UA-RA versions adding a damping resistor block to limit inrush current.", "features": ["Rating: capacitor banks 12.5 to 60 kVAr at 400V, UA16 to UA110", "Poles: 3", "Type: capacitor switching with damping resistors", "Use: power factor correction panels and capacitor bank switching"], "image": "/products/abb/contactors-ua-ua-ra-capacitor-contactors.webp"}
+      {
+        "name": "AFS Safety Contactors",
+        "tag": "9 to 96A, mirror contacts",
+        "desc": "AF contactors with mirror and mechanically linked auxiliary contacts dedicated to machine safety applications.",
+        "features": [
+          "Rating: 9 to 96 A AC-3, 4 to 45 kW at 400V",
+          "Poles: 3",
+          "Coil: electronic, 24 to 250V AC or DC",
+          "Feature: mirror and mechanically linked contacts for safety",
+          "Use: machine safety circuits and monitoring"
+        ],
+        "image": "/products/abb/models/afs.webp",
+        "family": false
+      },
+      {
+        "name": "UA / UA-RA Capacitor Contactors",
+        "tag": "Capacitor duty",
+        "desc": "Three pole contactors for switching capacitor banks, with UA-RA versions adding a damping resistor block to limit inrush current.",
+        "features": [
+          "Rating: capacitor banks 12.5 to 60 kVAr at 400V, UA16 to UA110",
+          "Poles: 3",
+          "Type: capacitor switching with damping resistors",
+          "Use: power factor correction panels and capacitor bank switching"
+        ],
+        "image": "/products/abb/contactors-ua-ua-ra-capacitor-contactors.webp",
+        "family": false
+      }
     ],
     "highlights": [
       {
@@ -4388,83 +4442,163 @@ export const PRODUCT_PAGES = {
   "abb/mccb": {
     "brandSlug": "abb",
     "slug": "mccb",
-    "category": "MCCBs, Tmax XT Series",
+    "category": "MCCBs, Tmax XT and Formula DSP",
     "label": "Moulded Case Circuit Breakers",
     "title": "ABB",
     "titleEm": "MCCBs",
-    "tagline": "Tmax XT moulded case breakers, 160A to 630A.",
+    "tagline": "Tmax XT and Formula DSP moulded case breakers, 1 A to 1600 A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/mccb-tmax-xt2.webp",
     "seriesLabel": "MCCB Lineup",
-    "seriesTitle": "Tmax XT MCCB Series",
+    "seriesTitle": "ABB MCCB Series",
     "series": [
       {
         "name": "Tmax XT1",
-        "tag": "Up to 160A",
-        "desc": "Compact entry level moulded case breaker for residential and light commercial distribution.",
+        "tag": "16 to 160 A",
+        "desc": "Compact 160 A frame with thermal magnetic protection for feeders and distribution panels.",
         "features": [
           "Frame: 160 A",
-          "Breaking: 18 to 70 kA at 415V",
+          "Rating: 16 to 160 A",
+          "Breaking: 18 / 25 / 36 / 50 / 70 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic",
-          "Use: feeder and cable protection in small panels"
+          "Trip: thermal magnetic, TMF or TMD",
+          "Use: feeders and distribution panels"
         ],
-        "image": "/products/abb/mccb-tmax-xt1.webp"
+        "image": "/products/abb/models/xt1-tm.webp",
+        "family": "Tmax XT1"
       },
       {
         "name": "Tmax XT2",
-        "tag": "Up to 160A",
-        "desc": "High performance 160A frame supporting thermomagnetic and Ekip electronic releases.",
+        "tag": "1 to 160 A",
+        "desc": "160 A frame with thermal magnetic or Ekip electronic protection, from 1 A motor circuits up to 160 A feeders.",
         "features": [
           "Frame: 160 A",
-          "Breaking: 36 to 120 kA at 415V",
+          "Rating: 1 to 160 A",
+          "Breaking: 36 / 50 / 70 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic or Ekip electronic",
-          "Use: motor and feeder protection with metering"
+          "Trip: TMD, TMA, Ekip Dip, Ekip Touch, motor protection",
+          "Use: feeders, motors and metering"
         ],
-        "image": "/products/abb/mccb-tmax-xt2.webp"
+        "image": "/products/abb/models/xt2.webp",
+        "family": "Tmax XT2"
       },
       {
         "name": "Tmax XT3",
-        "tag": "Up to 250A",
-        "desc": "250A frame breaker for distribution boards needing higher continuous current.",
+        "tag": "100 to 250 A",
+        "desc": "250 A frame with thermal magnetic protection for sub distribution, and a magnetic only version for motors.",
         "features": [
           "Frame: 250 A",
-          "Breaking: 25 to 50 kA at 415V",
+          "Rating: 100 to 250 A",
+          "Breaking: 36 / 50 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic",
-          "Use: sub distribution and feeder protection"
+          "Trip: TMD, or MA for motors",
+          "Use: sub distribution and motor feeders"
         ],
-        "image": "/products/abb/mccb-tmax-xt3.webp"
+        "image": "/products/abb/models/xt3-tm.webp",
+        "family": "Tmax XT3"
       },
       {
         "name": "Tmax XT4",
-        "tag": "Up to 250A",
-        "desc": "Premium 250A frame with full Ekip Touch electronic protection and precision metering.",
+        "tag": "200 to 250 A",
+        "desc": "250 A frame with TMA thermal magnetic or Ekip electronic protection, including Ekip Touch with metering.",
         "features": [
           "Frame: 250 A",
-          "Breaking: 36 to 200 kA at 415V",
+          "Rating: 200 to 250 A",
+          "Breaking: 36 / 50 / 70 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic or Ekip electronic",
-          "Use: critical feeders, generators and motor circuits"
+          "Trip: TMA, Ekip Dip, Ekip Touch, motor protection",
+          "Use: feeders, generators and motors"
         ],
-        "image": "/products/abb/mccb-tmax-xt4.webp"
+        "image": "/products/abb/models/xt4-dip-3p.webp",
+        "family": "Tmax XT4"
       },
       {
         "name": "Tmax XT5",
-        "tag": "Up to 630A",
-        "desc": "Larger frame breaker covering 400 to 630A mains and feeder duties with Ekip releases.",
+        "tag": "320 to 630 A",
+        "desc": "400 A and 630 A frame for large feeders and incomers, thermal magnetic or electronic.",
         "features": [
-          "Frame: 400 to 630 A",
-          "Breaking: 36 to 200 kA at 415V",
+          "Frame: 630 A",
+          "Rating: 320 to 630 A",
+          "Breaking: 36 / 50 / 70 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic or Ekip electronic",
-          "Use: main incomers and large feeder protection"
+          "Trip: TMA, Ekip Dip, Ekip Touch, motor protection",
+          "Use: incomers and large feeders"
         ],
-        "image": "/products/abb/mccb-tmax-xt5.webp"
+        "image": "/products/abb/models/xt5.webp",
+        "family": "Tmax XT5"
       },
-      {"name": "DSP", "tag": "160 to 630A", "desc": "ABB SACE Formula DSP thermomagnetic moulded case range on P1, P2 and P3 frames for distribution and motor protection.", "features": ["Frame: 160 to 630 A", "Breaking: 18 / 25 / 36 / 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic, fixed or adjustable", "Use: industrial and commercial power distribution"], "image": "/products/abb/mccb-dsp.webp"},
-      {"name": "DSA", "tag": "125 to 630A", "desc": "ABB SACE Formula DSA spanning A1, A2 and A3 frames with thermomagnetic or electronic releases for feeders and distribution boards.", "features": ["Frame: 125 to 630 A", "Breaking: 4.5 to 50 kA", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: distribution boards, feeders and panel protection"], "image": "/products/abb/mccb-dsa.webp"}
+      {
+        "name": "Tmax XT6",
+        "tag": "630 to 800 A",
+        "desc": "800 A frame for incomers and large feeders, thermal magnetic or Ekip Dip electronic.",
+        "features": [
+          "Frame: 800 A",
+          "Rating: 630 to 800 A",
+          "Breaking: 36 / 50 / 70 kA at 415 V",
+          "Poles: 3 / 4",
+          "Trip: TMA, Ekip Dip, motor protection",
+          "Use: incomers and large feeders"
+        ],
+        "image": "/products/abb/models/xt6-tm-4p.webp",
+        "family": "Tmax XT6"
+      },
+      {
+        "name": "Tmax XT7",
+        "tag": "800 to 1600 A",
+        "desc": "Largest Tmax XT frame. XT7M is the version for a motor operator.",
+        "features": [
+          "Frame: 1600 A",
+          "Rating: 800 to 1600 A",
+          "Breaking: 50 / 70 kA at 415 V",
+          "Poles: 3 / 4",
+          "Trip: Ekip Dip, Ekip Touch",
+          "Use: main incomers and generator panels"
+        ],
+        "image": "/products/abb/models/xt7-dip.webp",
+        "family": "Tmax XT7"
+      },
+      {
+        "name": "Tmax XT Switch-Disconnectors",
+        "tag": "160 to 1600 A",
+        "desc": "Tmax XT frames without a trip unit, for isolating a circuit that a breaker or fuse above protects.",
+        "features": [
+          "Frame: XT1D to XT7D",
+          "Rating: 160 to 1600 A",
+          "Poles: 3 / 4",
+          "Trip: none",
+          "Use: sub panel incomers and bus couplers"
+        ],
+        "image": "/products/abb/models/xt-d.webp",
+        "family": "Tmax XT Switch-Disconnectors"
+      },
+      {
+        "name": "Formula DSP",
+        "tag": "40 to 800 A",
+        "desc": "SACE Formula DSP in four frames, P1 to P4, with thermal magnetic protection and Ics equal to Icu.",
+        "features": [
+          "Frame: P1 160 A, P2 250 A, P3 630 A, P4 800 A",
+          "Breaking: 18 / 25 / 36 / 50 kA at 415 V",
+          "Poles: 3 / 4",
+          "Trip: thermal magnetic, TMD or TMA",
+          "Use: industrial and commercial distribution"
+        ],
+        "image": "/products/abb/models/dsp-range.webp",
+        "family": "Formula DSP"
+      },
+      {
+        "name": "DSA",
+        "tag": "125 to 630A",
+        "desc": "ABB SACE Formula DSA spanning A1, A2 and A3 frames with thermomagnetic or electronic releases for feeders and distribution boards.",
+        "features": [
+          "Frame: 125 to 630 A",
+          "Breaking: 4.5 to 50 kA",
+          "Poles: 3 / 4",
+          "Trip: thermomagnetic or electronic",
+          "Use: distribution boards, feeders and panel protection"
+        ],
+        "image": "/products/abb/mccb-dsa.webp",
+        "family": false
+      }
     ],
     "highlights": [
       {
@@ -4490,15 +4624,15 @@ export const PRODUCT_PAGES = {
   "abb/acb": {
     "brandSlug": "abb",
     "slug": "acb",
-    "category": "ACBs, Emax 2 Series",
+    "category": "ACBs, Emax 2 and Formula Air",
     "label": "Air Circuit Breakers",
     "title": "ABB",
     "titleEm": "Air Circuit Breakers",
-    "tagline": "SACE Emax 2 air circuit breakers, 630A to 6300A.",
+    "tagline": "SACE Emax 2 and Formula Air circuit breakers, 630A to 6300A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/acb-emax-2-e6-2.webp",
     "seriesLabel": "ACB Lineup",
-    "seriesTitle": "Emax 2 ACB Series",
+    "seriesTitle": "ABB ACB Series",
     "series": [
       {
         "name": "Emax 2 E1.2",
@@ -4511,7 +4645,8 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "/products/abb/acb-emax-2-e1-2.webp"
+        "image": "/products/abb/acb-emax-2-e1-2.webp",
+        "family": false
       },
       {
         "name": "Emax 2 E2.2",
@@ -4524,7 +4659,8 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "/products/abb/acb-emax-2-e2-2.webp"
+        "image": "/products/abb/acb-emax-2-e2-2.webp",
+        "family": false
       },
       {
         "name": "Emax 2 E4.2",
@@ -4537,7 +4673,8 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "/products/abb/acb-emax-2-e4-2.webp"
+        "image": "/products/abb/acb-emax-2-e4-2.webp",
+        "family": false
       },
       {
         "name": "Emax 2 E6.2",
@@ -4550,9 +4687,23 @@ export const PRODUCT_PAGES = {
           "Type: fixed / withdrawable",
           "Trip: Ekip Dip / Touch / Hi-Touch"
         ],
-        "image": "/products/abb/acb-emax-2-e6-2.webp"
+        "image": "/products/abb/acb-emax-2-e6-2.webp",
+        "family": false
       },
-      {"name": "Formula A1 / A2 / A3", "tag": "Up to 630A", "desc": "ABB SACE Formula compact moulded case air break range with A1, A2 and A3 frames for low voltage circuit protection.", "features": ["Frame: A1 125 A, A2 250 A, A3 630 A", "Breaking: 36 to 50 kA at 415V", "Poles: 3 / 4", "Trip: thermomagnetic or electronic", "Use: compact distribution and general circuit protection"], "image": "/products/abb/acb-formula-a1-a2-a3.webp"}
+      {
+        "name": "SACE Formula Air",
+        "tag": "800 to 4000 A",
+        "desc": "Air circuit breaker in three frames with Ek 1 and Ek 2 trip units, for main incomers and distribution switchboards.",
+        "features": [
+          "Rating: FA1 800 to 1600 A, FA2 1600 to 2000 A, FA4 2500 to 4000 A",
+          "Breaking: 50 kA at 415 V, Icw 50 kA for 1 s",
+          "Poles: 3 / 4",
+          "Type: fixed / withdrawable",
+          "Trip: Ek 1 LI, Ek 1 LSIG, Ek 2 LSIG"
+        ],
+        "image": "/products/abb/models/formula-air.webp",
+        "family": "Formula Air Accessories"
+      }
     ],
     "highlights": [
       {
@@ -4589,6 +4740,48 @@ export const PRODUCT_PAGES = {
     "seriesTitle": "System pro M compact Series",
     "series": [
       {
+        "name": "SB200M",
+        "tag": "0.5 to 63 A, B / C / D",
+        "desc": "10 kA miniature circuit breaker to IS/IEC 60898-1 for distribution boards.",
+        "features": [
+          "Rating: 0.5 to 63 A",
+          "Poles: 1 / 1+N / 2 / 3 / 3+N / 4",
+          "Breaking: 10 kA",
+          "Curve: B / C / D",
+          "Use: final circuits and distribution boards"
+        ],
+        "image": "/products/abb/models/mcb-3p.webp",
+        "family": "SB200M"
+      },
+      {
+        "name": "SB200M Industrial",
+        "tag": "0.5 to 63 A, B / C / D",
+        "desc": "The same ratings tested to IS/IEC 60947-2 for industrial panels, for pollution degree 3.",
+        "features": [
+          "Rating: 0.5 to 63 A",
+          "Poles: 1 / 1+N / 2 / 3 / 3+N / 4",
+          "Breaking: Icu 10 kA, Ics 7.5 kA",
+          "Curve: B / C / D",
+          "Use: machine and industrial control panels"
+        ],
+        "image": "/products/abb/models/mcbi-3p.webp",
+        "family": "SB200M Industrial"
+      },
+      {
+        "name": "SB200 DC",
+        "tag": "1.6 to 63 A, C curve",
+        "desc": "Miniature circuit breaker made for DC circuits, with marked polarity.",
+        "features": [
+          "Rating: 1.6 to 63 A",
+          "Poles: 1 / 2",
+          "Breaking: 6 kA",
+          "Curve: C",
+          "Use: DC circuits up to 250 V (1 pole) or 500 V (2 pole)"
+        ],
+        "image": "/products/abb/models/mcb-dc-2p.webp",
+        "family": "SB200 DC"
+      },
+      {
         "name": "S200 MCB",
         "tag": "0.5 to 63A, B/C/D",
         "desc": "General purpose miniature circuit breaker for overload and short circuit protection in distribution boards.",
@@ -4599,7 +4792,8 @@ export const PRODUCT_PAGES = {
           "Curve: B / C / D",
           "Use: final circuit and feeder protection"
         ],
-        "image": "/products/abb/mcb-s200-mcb.webp"
+        "image": "/products/abb/mcb-s200-mcb.webp",
+        "family": false
       },
       {
         "name": "S800 High Performance MCB",
@@ -4612,7 +4806,8 @@ export const PRODUCT_PAGES = {
           "Curve: B / C / D / K",
           "Use: industrial heavy duty and back up protection"
         ],
-        "image": "/products/abb/mcb-s800-high-performance-mcb.webp"
+        "image": "/products/abb/mcb-s800-high-performance-mcb.webp",
+        "family": false
       },
       {
         "name": "F200 RCCB",
@@ -4625,7 +4820,8 @@ export const PRODUCT_PAGES = {
           "Breaking: 10 kA",
           "Use: earth fault and shock protection"
         ],
-        "image": "/products/abb/mcb-f200-rccb.webp"
+        "image": "/products/abb/mcb-f200-rccb.webp",
+        "family": false
       },
       {
         "name": "DS201 RCBO",
@@ -4638,7 +4834,8 @@ export const PRODUCT_PAGES = {
           "Curve: B / C",
           "Use: combined overcurrent and residual current protection"
         ],
-        "image": "/products/abb/mcb-ds201-rcbo.webp"
+        "image": "/products/abb/mcb-ds201-rcbo.webp",
+        "family": false
       }
     ],
     "highlights": [
@@ -4926,36 +5123,52 @@ export const PRODUCT_PAGES = {
     "label": "Compact & Modular 22mm",
     "title": "Push Buttons",
     "titleEm": "& Signalling",
-    "tagline": "22mm pushbuttons, pilot lights, selectors and emergency stops.",
+    "tagline": "22mm pushbuttons, pilot lights, selectors, joysticks and emergency stops.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/push-buttons-push-buttons-signalling.webp",
     "seriesLabel": "Pilot Device Lineup",
     "seriesTitle": "22mm Pilot Devices",
     "series": [
       {
-        "name": "Compact Pilot Devices",
-        "tag": "22mm modular",
-        "desc": "All in one pushbuttons and pilot lights with the operator and contact block combined for fast panel mounting.",
+        "name": "Compact Pushbuttons",
+        "tag": "22mm, contacts built in",
+        "desc": "Pushbuttons with the contacts built in, flush or extended, for fast panel mounting.",
         "features": [
-          "Type: pushbutton, momentary or maintained",
+          "Type: flush or extended, momentary or maintained",
           "Size: 22 mm",
-          "Illumination: LED",
-          "Contacts: 1 NO / 1 NC integrated",
+          "Illumination: none",
+          "Contacts: 1 or 2, built in",
           "Use: machine control panels"
         ],
-        "image": "/products/abb/push-buttons-compact-pilot-devices.webp"
+        "image": "/products/abb/models/cp-flush.webp",
+        "family": "Compact Pushbuttons"
       },
       {
-        "name": "CE4 Compact Emergency Stop",
-        "tag": "22mm mount",
-        "desc": "Mushroom emergency stop with twist to release latching action for safe machine shutdown.",
+        "name": "Compact Selector Switches",
+        "tag": "2 and 3 position",
+        "desc": "Two and three position selector switches with contacts built in, maintained or momentary.",
         "features": [
-          "Type: emergency stop",
-          "Size: 22 mm, 40 mm mushroom",
-          "Contacts: 1 NC positive opening",
-          "Use: safety stop circuits on machinery"
+          "Type: selector, 2 or 3 position",
+          "Size: 22 mm",
+          "Illumination: none",
+          "Contacts: 1 or 2, built in",
+          "Use: hand and auto, local and remote"
         ],
-        "image": "/products/abb/push-buttons-ce4-compact-emergency-stop.webp"
+        "image": "/products/abb/models/css.webp",
+        "family": "Compact Selector Switches"
+      },
+      {
+        "name": "Compact Emergency Stops",
+        "tag": "30 and 40mm head",
+        "desc": "Red emergency stops and black machine stops with twist, pull or key release and contacts built in.",
+        "features": [
+          "Type: emergency stop or machine stop",
+          "Size: 22 mm hole, 30 or 40 mm mushroom",
+          "Contacts: 1 NC, 2 NC or 1 NO + 1 NC, positive opening",
+          "Use: stop circuits on machinery"
+        ],
+        "image": "/products/abb/models/ce4-twist.webp",
+        "family": "Compact Emergency and Machine Stops"
       },
       {
         "name": "CL2 Compact Pilot Lights",
@@ -4967,10 +5180,11 @@ export const PRODUCT_PAGES = {
           "Illumination: built in LED",
           "Use: status and signalling on control panels"
         ],
-        "image": "/products/abb/push-buttons-cl2-compact-pilot-lights.webp"
+        "image": "/products/abb/models/cl2.webp",
+        "family": "Compact Pilot Lights"
       },
       {
-        "name": "Modular Pilot Devices",
+        "name": "Modular Pushbuttons",
         "tag": "22mm modular",
         "desc": "Flexible operator range where heads, fixing collars and contact blocks are ordered separately.",
         "features": [
@@ -4980,20 +5194,98 @@ export const PRODUCT_PAGES = {
           "Contacts: snap on 1 NO or 1 NC, stackable",
           "Use: custom built control and signalling stations"
         ],
-        "image": "/products/abb/push-buttons-modular-pilot-devices.webp"
+        "image": "/products/abb/models/mp-flush.webp",
+        "family": "Modular Pushbuttons"
       },
       {
-        "name": "Compact Selector Switches",
-        "tag": "22mm modular",
-        "desc": "Two and three position selector switches with short or long handle for mode and function selection.",
+        "name": "Modular Emergency Stops",
+        "tag": "30, 40 and 60mm head",
+        "desc": "Mushroom operators with twist, pull or key release, plain or illuminated, for use with separate contact blocks.",
         "features": [
-          "Type: selector",
-          "Size: 22 mm",
-          "Illumination: illuminated and non illuminated",
-          "Contacts: maintained positions",
-          "Use: manual mode selection on operator panels"
+          "Type: emergency stop or machine stop",
+          "Size: 22 mm hole, 30, 40 or 60 mm mushroom",
+          "Illumination: optional",
+          "Contacts: add-on blocks",
+          "Use: machine stop circuits"
         ],
-        "image": "/products/abb/push-buttons-compact-selector-switches.webp"
+        "image": "/products/abb/models/mpep4-r.webp",
+        "family": "Modular Emergency and Machine Stops"
+      },
+      {
+        "name": "Modular Selector Switches",
+        "tag": "2 and 3 position",
+        "desc": "Selector switches with a short or long handle, or with a key, for use with separate contact blocks.",
+        "features": [
+          "Type: selector or key switch",
+          "Size: 22 mm",
+          "Illumination: none",
+          "Contacts: add-on blocks",
+          "Use: mode selection and authorised access"
+        ],
+        "image": "/products/abb/models/mss.webp",
+        "family": "Modular Selector Switches"
+      },
+      {
+        "name": "Modular Pilot Lights",
+        "tag": "Lens and LED block",
+        "desc": "ML1 pilot light heads and MLBL lamp blocks in five control voltages.",
+        "features": [
+          "Type: pilot light head and lamp block",
+          "Size: 22 mm",
+          "Illumination: LED block, 24 to 230 V",
+          "Use: status lamps in control panels"
+        ],
+        "image": "/products/abb/models/ml1-red.webp",
+        "family": "Modular Pilot Lights and Lamp Blocks"
+      },
+      {
+        "name": "Joysticks and Special Operators",
+        "tag": "Joystick, toggle, double button",
+        "desc": "Joysticks, toggle switches, double pushbuttons, reset buttons and potentiometers.",
+        "features": [
+          "Type: joystick, toggle, double button, potentiometer",
+          "Size: 22 mm",
+          "Contacts: add-on blocks",
+          "Use: cranes, positioning and drive speed setting"
+        ],
+        "image": "/products/abb/models/mjs.webp",
+        "family": "Joysticks and Special Operators"
+      },
+      {
+        "name": "Contact Blocks",
+        "tag": "1 NO / 1 NC",
+        "desc": "Snap-on contact blocks and holders for every modular operator.",
+        "features": [
+          "Type: contact block and holder",
+          "Contacts: 1 NO or 1 NC, up to 6 per operator",
+          "Use: behind modular operators"
+        ],
+        "image": "/products/abb/models/mcb-nc.webp",
+        "family": "Contact Blocks and Holders"
+      },
+      {
+        "name": "CB1 Buzzers",
+        "tag": "Continuous or pulsating",
+        "desc": "Panel buzzers for four control voltages.",
+        "features": [
+          "Type: buzzer",
+          "Size: 22 mm",
+          "Use: alarms on control panels"
+        ],
+        "image": "/products/abb/models/cb1.webp",
+        "family": "Buzzers"
+      },
+      {
+        "name": "Stop Stations and Enclosures",
+        "tag": "1 to 6 seat",
+        "desc": "Assembled stop stations and empty plastic enclosures for compact and modular operators.",
+        "features": [
+          "Type: assembled station or empty enclosure",
+          "Size: 1, 2, 3, 4 or 6 operators",
+          "Use: conveyors, pump sets and local control"
+        ],
+        "image": "/products/abb/models/enclosures.webp",
+        "family": "Enclosures"
       }
     ],
     "highlights": [
