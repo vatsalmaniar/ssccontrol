@@ -85,9 +85,19 @@ export default function ProductSearch({ onOpen }) {
   const found = useMemo(() => (ix ? search(ix, text, all ? 60 : 8) : null), [ix, text, all]);
   const asked = text.replace(/[^a-z0-9]/gi, '').length > 1;
   const nothing = found && asked && !found.exact && !found.codes.length && !found.ranges.length;
+  // A search that finds nothing: counted once the visitor stops typing for 1.5 s, once per
+  // search text, without the text itself (it may hold a name or number).
+  const missed = useRef('');
+  useEffect(() => {
+    if (!nothing) return undefined;
+    const q = text.trim().toLowerCase();
+    if (q === missed.current) return undefined;
+    const t = setTimeout(() => { missed.current = q; track('product_search', { found: 'no', length: q.length }); }, 1500);
+    return () => clearTimeout(t);
+  }, [nothing, text]);
 
   const go = (hit) => {
-    if (hit) track('product_search', { product: hit.code, brand: hit.brand }); // the part opened, never the typed text
+    if (hit) track('product_search', { found: 'yes', product: hit.code, brand: hit.brand }); // the part opened, never the typed text
     close();
   };
   const openFirst = (r) => {
@@ -154,7 +164,7 @@ export default function ProductSearch({ onOpen }) {
               <div className="ps-none">
                 <h3>No match for “{text.trim()}”</h3>
                 <p>We supply many more parts than the site lists. Send us the part number and our engineers will check it.</p>
-                <Link className="ui-btn ui-btn-primary" href={enquiryPath('', text.trim())} rel="nofollow" onClick={() => go(null)}>Send this part number</Link>
+                <Link className="ui-btn ui-btn-primary" href={enquiryPath('', text.trim())} rel="nofollow" data-track-product="no" onClick={() => go(null)}>Send this part number</Link>
               </div>
             )}
           </div>

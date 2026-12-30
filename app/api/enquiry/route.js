@@ -33,7 +33,10 @@ const STEPS = {
   // the lead step carries every answer (so a capped draft never loses a real lead)
   who: { customer_type: 30, brand: 40, need: 200, mobile: 20, email: 254, name: 120, company: 160 },
 };
-const INVISIBLE_RE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f​-\u200F-\u202E⁠-\u2069﻿]/g;
+// Invisible or direction-changing characters (C0/C1 controls, zero-width, line/paragraph
+// separators, bidi embeddings and isolates). Written only with \u escapes: a literal invisible
+// character here once turned part of the class into a range that deleted every hyphen.
+const INVISIBLE_RE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g;
 const TOKEN_RE = /^[A-Za-z0-9_-]{32,128}$/;
 const SITE_HOSTS = ['www.ssccontrol.com', 'ssccontrol.com'];
 

@@ -7,6 +7,7 @@ import Link from '@/components/SiteLink';
 import { useEffect, useRef, useState } from 'react';
 import CadBackdrop from '@/components/CadBackdrop';
 import { enquiryPath } from '@/lib/routes';
+import { track } from '@/lib/track';
 
 export function ToolHero({ variant, tag, title, sub, chips = [] }) {
   return (
@@ -69,8 +70,22 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  // Which tool this is, from the address (/tools/cable-size/ -> cable-size). Never any typed values.
+  const tool = () => (typeof window === 'undefined' ? '' : (window.location.pathname.match(/^\/tools\/([a-z0-9-]+)/) || [])[1] || '');
+  // One tool_use per visit, the first time a result is shown.
+  const used = useRef(false);
+  useEffect(() => {
+    if (empty || used.current) return;
+    used.current = true;
+    track('tool_use', { tool: tool() });
+  }, [empty]);
   const copy = async () => {
     try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
+    track('tool_share', { tool: tool() });
+  };
+  const downloadReport = () => {
+    track('tool_download', { tool: tool() });
+    onDownload();
   };
   return (
     <aside className="tl-result" id="tl-result" aria-live="polite">
@@ -107,7 +122,7 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
                 </a>
               )}
               <div className="tl-actions-2">
-                {onDownload && <button type="button" className="tl-btn tl-btn-ghost" onClick={onDownload}>Download report</button>}
+                {onDownload && <button type="button" className="tl-btn tl-btn-ghost" onClick={downloadReport}>Download report</button>}
                 <button type="button" className="tl-btn tl-btn-ghost" onClick={copy}>{copied ? 'Link copied' : 'Copy link'}</button>
               </div>
             </div>

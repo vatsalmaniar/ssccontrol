@@ -52,6 +52,12 @@ function recordSend(ip) {
   while (sends.size > MAX_TRACKED_IPS) sends.delete(sends.keys().next().value);
 }
 
+// Give back a slot reserved by recordSend when the message is not sent after all.
+function releaseSend(ip) {
+  const e = sends.get(ip);
+  if (e && e.count > 0) e.count -= 1;
+}
+
 // The visitor's IP as set by Vercel's edge (x-real-ip, then x-forwarded-for,
 // both overwritten by Vercel). Anything that is not a plain IP is ignored.
 function clientIp(req) {
@@ -173,19 +179,22 @@ export async function POST(req) {
   if (ip && overLimit(ip)) {
     return fail('Too many messages. Please try again later or email us directly.', 429);
   }
+  // Reserve this IP's slot now, in the same synchronous step as the check, so
+  // parallel requests waiting on Turnstile below cannot all pass the limit.
+  // The slot is given back if the message is not sent, so failed captchas
+  // never use up a real visitor's allowance.
+  if (ip) recordSend(ip);
 
   if (!(await verifyTurnstile(d.captchaToken, ip, new URL(req.url).host.toLowerCase()))) {
+    if (ip) releaseSend(ip);
     return fail('Verification failed. Please try again.', 403);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    if (ip) releaseSend(ip);
     return fail('Email service not configured yet.', 503);
   }
-
-  // Count this message against the sender's IP only now that it has passed
-  // every check and is about to be sent.
-  if (ip) recordSend(ip);
 
   const isProduct = d.type === 'product';
   const subject = oneLine(
@@ -238,10 +247,12 @@ export async function POST(req) {
       html,
     });
     if (error) {
+      if (ip) releaseSend(ip);
       return fail('Could not send. Please email us directly.', 502);
     }
     return Response.json({ success: true });
   } catch {
+    if (ip) releaseSend(ip);
     return fail('Could not send. Please email us directly.', 502);
   }
 }
