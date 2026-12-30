@@ -5127,20 +5127,24 @@ export const PRODUCT_PAGES = {
     "tagline": "Separate Actuator for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/separate-actuator-switches-az-16.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Safety Switches: AZ 15, AZ 16 and AZ 17",
+    "metaDescription": "Schmersal AZ 15, AZ 16 and AZ 17 safety switches with separate actuator. Part numbers, contacts, actuators and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Switches with Separate Actuator",
     "series": [
       {
         "name": "AZ 15",
-        "tag": "Metal housing",
-        "desc": "Mechanical safety switch with separate actuator in a rugged metal enclosure for sliding and hinged guards.",
+        "tag": "Thermoplastic, 75 mm high",
+        "desc": "Mechanical safety switch with separate actuator in a short thermoplastic housing for sliding and hinged guards.",
         "features": [
           "Type: mechanical tongue actuator interlock",
-          "Contacts: up to 1NO + 2NC, positive break NC",
-          "Actuation: separate coded actuator",
-          "Housing: die-cast metal"
+          "Contacts: 1NC, positive break",
+          "Actuation: separate actuator",
+          "Housing: thermoplastic, double insulated"
         ],
-        "image": "/products/schmersal/separate-actuator-switches-az-15.webp"
+        "image": "/products/schmersal/models/az-15.webp",
+        "family": "AZ 15"
       },
       {
         "name": "AZ 16",
@@ -5152,7 +5156,8 @@ export const PRODUCT_PAGES = {
           "Rated voltage: up to 240V AC",
           "Housing: thermoplastic, double insulated"
         ],
-        "image": "/products/schmersal/separate-actuator-switches-az-16.webp"
+        "image": "/products/schmersal/separate-actuator-switches-az-16.webp",
+        "family": "AZ 16"
       },
       {
         "name": "AZ 17",
@@ -5164,7 +5169,8 @@ export const PRODUCT_PAGES = {
           "Actuation: 8 actuating planes, coded actuator",
           "Housing: thermoplastic, double insulated"
         ],
-        "image": "/products/schmersal/separate-actuator-switches-az-17.webp"
+        "image": "/products/schmersal/separate-actuator-switches-az-17.webp",
+        "family": "AZ 17"
       },
       {
         "name": "AZ 200",
@@ -5176,7 +5182,8 @@ export const PRODUCT_PAGES = {
           "Rated voltage: 24V DC",
           "Housing: thermoplastic"
         ],
-        "image": "/products/schmersal/separate-actuator-switches-az-200.webp"
+        "image": "/products/schmersal/separate-actuator-switches-az-200.webp",
+        "family": false
       },
       {
         "name": "AZ 201",
@@ -5188,7 +5195,19 @@ export const PRODUCT_PAGES = {
           "Rated voltage: 24V DC",
           "Housing: thermoplastic with status LEDs"
         ],
-        "image": "/products/schmersal/separate-actuator-switches-az-201.webp"
+        "image": "/products/schmersal/separate-actuator-switches-az-201.webp",
+        "family": false
+      },
+      {
+        "name": "Actuators",
+        "tag": "For AZ, AZM and BNS",
+        "desc": "Key actuators, contact bridges and coded magnets. Each switch works only with its own actuator.",
+        "features": [
+          "Type: actuators and magnets",
+          "Smallest radius: 45 mm with the flexible B2"
+        ],
+        "image": "/products/schmersal/models/safety-switch-actuators.webp",
+        "family": "Actuators"
       }
     ],
     "highlights": [
@@ -5222,6 +5241,9 @@ export const PRODUCT_PAGES = {
     "tagline": "Guard Locking for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/solenoid-interlocks-azm161.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Solenoid Interlocks: AZM 170 and TZF",
+    "metaDescription": "Schmersal solenoid interlocks for guard doors: AZM 170, TZF, AZM161, AZM201 and more. Holding force, contacts and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Solenoid Interlocks",
     "series": [
@@ -5235,7 +5257,8 @@ export const PRODUCT_PAGES = {
           "Output: 2 safety outputs (OSSD)",
           "Housing: thermoplastic, 119.5 x 40 x 20 mm"
         ],
-        "image": "/products/schmersal/solenoid-interlocks-azm40.webp"
+        "image": "/products/schmersal/solenoid-interlocks-azm40.webp",
+        "family": false
       },
       {
         "name": "AZM150",
@@ -5247,7 +5270,8 @@ export const PRODUCT_PAGES = {
           "Contacts: NO / NC safety contacts",
           "Housing: glass fibre reinforced thermoplastic"
         ],
-        "image": "/products/schmersal/solenoid-interlocks-azm150.webp"
+        "image": "/products/schmersal/solenoid-interlocks-azm150.webp",
+        "family": false
       },
       {
         "name": "AZM161",
@@ -5259,7 +5283,8 @@ export const PRODUCT_PAGES = {
           "Contacts: up to 3, positive break NC",
           "Rated voltage: 24V DC or 230V AC"
         ],
-        "image": "/products/schmersal/solenoid-interlocks-azm161.webp"
+        "image": "/products/schmersal/solenoid-interlocks-azm161.webp",
+        "family": false
       },
       {
         "name": "AZM201",
@@ -5271,7 +5296,8 @@ export const PRODUCT_PAGES = {
           "Inputs/Outputs: 2 safety inputs and 2 outputs",
           "Housing: thermoplastic"
         ],
-        "image": "/products/schmersal/solenoid-interlocks-azm201.webp"
+        "image": "/products/schmersal/solenoid-interlocks-azm201.webp",
+        "family": false
       },
       {
         "name": "AZM300",
@@ -5283,7 +5309,34 @@ export const PRODUCT_PAGES = {
           "Output: 2 safety outputs (OSSD)",
           "Housing: thermoplastic, rotatable head"
         ],
-        "image": "/products/schmersal/solenoid-interlocks-azm300.webp"
+        "image": "/products/schmersal/solenoid-interlocks-azm300.webp",
+        "family": false
+      },
+      {
+        "name": "AZM 170",
+        "tag": "Compact, 1000 N",
+        "desc": "Slim solenoid interlock with a key actuator, in power to unlock and power to lock versions.",
+        "features": [
+          "Type: solenoid interlock, separate actuator",
+          "Locking force: 1000 N",
+          "Output: 1NO + 1NC contacts",
+          "Housing: thermoplastic, IP67"
+        ],
+        "image": "/products/schmersal/models/azm-170.webp",
+        "family": "AZM 170"
+      },
+      {
+        "name": "TZF",
+        "tag": "Power to unlock, 1500 N",
+        "desc": "Solenoid interlock with separate contacts for the door and the solenoid, and a key for manual release.",
+        "features": [
+          "Type: solenoid interlock, separate actuator",
+          "Locking force: 1500 N",
+          "Output: door and solenoid contacts",
+          "Housing: thermoplastic, IP65 and IP67"
+        ],
+        "image": "/products/schmersal/models/tzf.webp",
+        "family": "TZF"
       }
     ],
     "highlights": [
@@ -5317,6 +5370,9 @@ export const PRODUCT_PAGES = {
     "tagline": "Limit Switches for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/position-switches-ps116.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Position and Limit Switches: 236, 335, 336",
+    "metaDescription": "Schmersal position and limit switches: 236, 335 and 336 series, PS116, PS215 and PS315. Part numbers, contacts and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Position Switches / Limit Switches",
     "series": [
@@ -5330,7 +5386,8 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast zinc and thermoplastic, IP66/67",
           "Actuation: interchangeable actuators, elevator duty to EN 81"
         ],
-        "image": "/products/schmersal/position-switches-ps116.webp"
+        "image": "/products/schmersal/position-switches-ps116.webp",
+        "family": false
       },
       {
         "name": "PS215",
@@ -5342,7 +5399,8 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast metal / thermoplastic, IP66/67",
           "Actuation: wide range of interchangeable actuators"
         ],
-        "image": "/products/schmersal/position-switches-ps215.webp"
+        "image": "/products/schmersal/position-switches-ps215.webp",
+        "family": false
       },
       {
         "name": "PS315",
@@ -5354,19 +5412,60 @@ export const PRODUCT_PAGES = {
           "Housing: die-cast metal, IP66/67",
           "Actuation: interchangeable plungers and roller levers"
         ],
-        "image": "/products/schmersal/position-switches-ps315.webp"
+        "image": "/products/schmersal/position-switches-ps315.webp",
+        "family": false
       },
       {
-        "name": "Z / T Series",
-        "tag": "Metal & plastic",
-        "desc": "Metal and thermoplastic limit switches with snap or slow action contacts for machine position monitoring.",
+        "name": "236 Series",
+        "tag": "30 mm, thermoplastic",
+        "desc": "Slim position switches to EN 50047 with roller plunger, offset roller lever or adjustable lever.",
         "features": [
-          "Type: limit switch",
-          "Contacts: NO / NC, optional manual reset latching",
-          "Housing: die-cast metal or thermoplastic",
-          "Actuation: plunger and roller lever"
+          "Type: position switch, snap action",
+          "Contacts: 1NO + 1NC",
+          "Housing: thermoplastic, IP65 and IP67",
+          "Actuation: roller plunger and roller levers"
         ],
-        "image": "/products/schmersal/position-switches-z-t-series.webp"
+        "image": "/products/schmersal/models/z1r-236.webp",
+        "family": "236 Series"
+      },
+      {
+        "name": "335 Series",
+        "tag": "40 mm, metal",
+        "desc": "Strong metal position switches to EN 50041 for machines, conveyors and lift tables.",
+        "features": [
+          "Type: position switch, snap or slow action",
+          "Contacts: 1NO + 1NC, 2NC or 3NC",
+          "Housing: painted metal",
+          "Actuation: roller plunger and roller levers"
+        ],
+        "image": "/products/schmersal/models/z4vh-335.webp",
+        "family": "335 Series"
+      },
+      {
+        "name": "336 Series",
+        "tag": "40 mm, thermoplastic",
+        "desc": "The 335 size in a double-insulated plastic housing.",
+        "features": [
+          "Type: position switch, snap action",
+          "Contacts: 1NO + 1NC",
+          "Housing: thermoplastic, IP65 and IP67",
+          "Actuation: adjustable roller lever"
+        ],
+        "image": "/products/schmersal/models/z4v7h-336.webp",
+        "family": "336 Series"
+      },
+      {
+        "name": "ZS 232",
+        "tag": "Switch insert",
+        "desc": "Open switch insert with plunger for use inside another housing.",
+        "features": [
+          "Type: switch insert, snap action",
+          "Contacts: 1NO + 1NC",
+          "Housing: open insert, IP40",
+          "Actuation: stainless steel plunger"
+        ],
+        "image": "/products/schmersal/models/zs-232.webp",
+        "family": "ZS 232"
       }
     ],
     "highlights": [
@@ -5400,6 +5499,9 @@ export const PRODUCT_PAGES = {
     "tagline": "Rope Pull E-Stop for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/pull-wire-estop-zq-900.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Pull-Wire Switches: ZQ 700 and ZQ 900",
+    "metaDescription": "Schmersal pull-wire emergency stop switches ZQ 700 and ZQ 900 with rope fittings. Rope lengths, contacts and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Pull-Wire Emergency Stop Switches",
     "series": [
@@ -5410,10 +5512,11 @@ export const PRODUCT_PAGES = {
         "features": [
           "Type: pull wire emergency stop",
           "Rope length: up to 10 m",
-          "Contacts: 2NC snap action",
+          "Contacts: 1NO + 1NC or 2NC, snap action",
           "Reset: manual latching, IP67"
         ],
-        "image": "/products/schmersal/pull-wire-estop-zq-700.webp"
+        "image": "/products/schmersal/pull-wire-estop-zq-700.webp",
+        "family": "ZQ 700"
       },
       {
         "name": "ZQ 900",
@@ -5425,7 +5528,8 @@ export const PRODUCT_PAGES = {
           "Contacts: NC / NO combinations",
           "Reset: manual latch, metal housing"
         ],
-        "image": "/products/schmersal/pull-wire-estop-zq-900.webp"
+        "image": "/products/schmersal/pull-wire-estop-zq-900.webp",
+        "family": "ZQ 900"
       },
       {
         "name": "ZQ 901",
@@ -5437,7 +5541,8 @@ export const PRODUCT_PAGES = {
           "Contacts: NC / NO combinations",
           "Reset: manual latch, stainless housing"
         ],
-        "image": "/products/schmersal/pull-wire-estop-zq-901.webp"
+        "image": "/products/schmersal/pull-wire-estop-zq-901.webp",
+        "family": false
       },
       {
         "name": "RS 655",
@@ -5449,7 +5554,8 @@ export const PRODUCT_PAGES = {
           "Contacts: safety NC plus signalling",
           "Reset: manual latch"
         ],
-        "image": "/products/schmersal/pull-wire-estop-rs-655.webp"
+        "image": "/products/schmersal/pull-wire-estop-rs-655.webp",
+        "family": false
       },
       {
         "name": "T3Z 068",
@@ -5461,7 +5567,19 @@ export const PRODUCT_PAGES = {
           "Contacts: 1NC / 1NO and variants",
           "Reset: manual latch, cast housing"
         ],
-        "image": "/products/schmersal/pull-wire-estop-t3z-068.webp"
+        "image": "/products/schmersal/pull-wire-estop-t3z-068.webp",
+        "family": false
+      },
+      {
+        "name": "Pull-Wire Fittings",
+        "tag": "For 5 mm rope",
+        "desc": "Eyebolt, shackle, tensioner, wire clamp and thimble for a complete rope run.",
+        "features": [
+          "Type: rope fittings",
+          "Rope: 5 mm"
+        ],
+        "image": "/products/schmersal/models/pull-wire-fittings.webp",
+        "family": "Pull-Wire Fittings"
       }
     ],
     "highlights": [
@@ -5495,6 +5613,9 @@ export const PRODUCT_PAGES = {
     "tagline": "Non-Contact Sensors for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/safety-sensors-css-300.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Safety Sensors: BNS, RSS and CSS",
+    "metaDescription": "Schmersal safety sensors for guard doors: coded magnetic BNS 250 and BNS 33, RFID RSS and CSS 300. Part numbers and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Sensors",
     "series": [
@@ -5508,7 +5629,8 @@ export const PRODUCT_PAGES = {
           "Output: 2 PNP safety outputs, cross monitored",
           "Use: series wiring up to 31 sensors"
         ],
-        "image": "/products/schmersal/safety-sensors-css-300.webp"
+        "image": "/products/schmersal/safety-sensors-css-300.webp",
+        "family": false
       },
       {
         "name": "RSS 16",
@@ -5520,7 +5642,8 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 8 mm",
           "Output: 2 OSSD plus diagnostic"
         ],
-        "image": "/products/schmersal/safety-sensors-rss-16.webp"
+        "image": "/products/schmersal/safety-sensors-rss-16.webp",
+        "family": false
       },
       {
         "name": "RSS 260",
@@ -5532,7 +5655,8 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 8 mm",
           "Output: 2 OSSD plus diagnostic"
         ],
-        "image": "/products/schmersal/safety-sensors-rss-260.webp"
+        "image": "/products/schmersal/safety-sensors-rss-260.webp",
+        "family": false
       },
       {
         "name": "BNS 33",
@@ -5544,7 +5668,34 @@ export const PRODUCT_PAGES = {
           "Sensing: assured distance approx 5 to 8 mm",
           "Output: 2 channel reed (1NO + 1NC variants)"
         ],
-        "image": "/products/schmersal/safety-sensors-bns-33.webp"
+        "image": "/products/schmersal/safety-sensors-bns-33.webp",
+        "family": false
+      },
+      {
+        "name": "BNS 250",
+        "tag": "Small coded magnetic",
+        "desc": "Small coded magnetic sensor for guards, with reed contacts and a cable. Works with the BPS 250 magnet.",
+        "features": [
+          "Technology: magnetic coded reed",
+          "Coding: coded reed combination",
+          "Sensing: on within 4 mm, off beyond 14 mm",
+          "Output: 1NO + 2NC reed contacts"
+        ],
+        "image": "/products/schmersal/models/bns-250.webp",
+        "family": "BNS 250"
+      },
+      {
+        "name": "EX-BNS 250",
+        "tag": "ATEX Zone 2 and 22",
+        "desc": "The BNS 250 sensor for areas with explosive gas or dust, in a protective enclosure.",
+        "features": [
+          "Technology: magnetic coded reed",
+          "Coding: coded reed combination",
+          "Sensing: on within 4 mm, off beyond 14 mm",
+          "Output: 1NO + 2NC reed contacts"
+        ],
+        "image": "/products/schmersal/models/ex-bns-250.webp",
+        "family": "EX-BNS 250"
       }
     ],
     "highlights": [
@@ -5909,6 +6060,9 @@ export const PRODUCT_PAGES = {
     "tagline": "SRB / SRR Relays for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/safety-relays-protect-srb-e.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Safety Relays: SRB-E-301ST, 301MC",
+    "metaDescription": "Schmersal safety relays SRB-E-301ST, SRB-E-301MC and SRB301MC, up to PL e and SIL 3. Contacts, timing and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Safety Relays",
     "series": [
@@ -5922,7 +6076,8 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Use: universal signal evaluation"
         ],
-        "image": "/products/schmersal/safety-relays-protect-srb-e.webp"
+        "image": "/products/schmersal/safety-relays-protect-srb-e.webp",
+        "family": "SRB-E"
       },
       {
         "name": "SRB-E-301MC",
@@ -5934,7 +6089,8 @@ export const PRODUCT_PAGES = {
           "Safety: Cat. 4 / PL e / SIL 3",
           "Use: light grids, E-stop and contact sensors"
         ],
-        "image": "/products/schmersal/safety-relays-srb-e-301mc.webp"
+        "image": "/products/schmersal/safety-relays-srb-e-301mc.webp",
+        "family": "SRB-E"
       },
       {
         "name": "SRB-EXi",
@@ -5946,7 +6102,21 @@ export const PRODUCT_PAGES = {
           "Safety: PL e / SIL 3",
           "Use: safe signal evaluation in Ex zones"
         ],
-        "image": "/products/schmersal/safety-relays-srb-exi.webp"
+        "image": "/products/schmersal/safety-relays-srb-exi.webp",
+        "family": false
+      },
+      {
+        "name": "SRB301MC",
+        "tag": "6 A safety contacts",
+        "desc": "Safety relay with three safety contacts rated 6 A and one signalling output.",
+        "features": [
+          "Type: safety relay module",
+          "Outputs: 3 safety contacts plus signalling",
+          "Safety: Cat. 4 / PL e / SIL 3",
+          "Use: E-stop, guards and light curtains"
+        ],
+        "image": "/products/schmersal/models/srb301mc.webp",
+        "family": "SRB301MC"
       }
     ],
     "highlights": [
@@ -6122,6 +6292,9 @@ export const PRODUCT_PAGES = {
     "tagline": "Industrial Foot Switches for machine safety.",
     "intro": "Schmersal is a global leader in machine safety, supplying safety switchgear, sensors, opto-electronic guards and safety control systems that protect people at industrial machinery. SSC Control is Schmersal's No.1 channel partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/schmersal/foot-switches-tfh-232.webp",
+    "finderNote": "Schmersal makes many more versions, so send us any part number that is not listed here.",
+    "metaTitle": "Schmersal Foot Switches: TFH 232, LKF and NKF",
+    "metaDescription": "Schmersal foot switches TFH 232, T2FH 232, LKF and NKF for machines and presses. Part numbers and selection help from SSC Control, India.",
     "seriesLabel": "Product Lineup",
     "seriesTitle": "Foot Switches",
     "series": [
@@ -6135,7 +6308,8 @@ export const PRODUCT_PAGES = {
           "Contacts: two or four contacts",
           "Rating: die-cast aluminium, IP65"
         ],
-        "image": "/products/schmersal/foot-switches-tfh-232.webp"
+        "image": "/products/schmersal/foot-switches-tfh-232.webp",
+        "family": false
       },
       {
         "name": "T2FH 232",
@@ -6147,7 +6321,8 @@ export const PRODUCT_PAGES = {
           "Contacts: four, six or eight",
           "Rating: die-cast aluminium, IP65"
         ],
-        "image": "/products/schmersal/foot-switches-t2fh-232.webp"
+        "image": "/products/schmersal/foot-switches-t2fh-232.webp",
+        "family": false
       },
       {
         "name": "LKF",
@@ -6159,7 +6334,8 @@ export const PRODUCT_PAGES = {
           "Contacts: NO and NC elements",
           "Housing: glass fibre reinforced thermoplastic"
         ],
-        "image": "/products/schmersal/foot-switches-lkf.webp"
+        "image": "/products/schmersal/foot-switches-lkf.webp",
+        "family": "Foot Switches"
       },
       {
         "name": "NKF",
@@ -6171,7 +6347,8 @@ export const PRODUCT_PAGES = {
           "Contacts: NO / NC per pedal",
           "Use: ergonomic control in confined areas"
         ],
-        "image": "/products/schmersal/foot-switches-nkf.webp"
+        "image": "/products/schmersal/foot-switches-nkf.webp",
+        "family": false
       }
     ],
     "highlights": [

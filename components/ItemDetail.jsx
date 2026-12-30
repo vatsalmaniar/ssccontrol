@@ -39,7 +39,7 @@ export default function ItemDetail({ item, brand }) {
   // Accessories have no size list, so they link to each other here.
   const siblings = item.h ? [] : itemSiblings(item);
   const accTitle = item.h ? 'Accessories' : 'Goes with';
-  const notesTitle = item.h ? 'Planning your panel' : models.length ? `Selecting ${item.mpn}` : `Using ${item.mpn}`;
+  const notesTitle = range.notesTitle ? range.notesTitle : item.h ? 'Planning your panel' : models.length ? `Selecting ${item.mpn}` : `Using ${item.mpn}`;
   const notesTab = item.h ? 'Planning' : models.length ? 'Selection' : 'How to use it';
   const hasAccessoryPage = PRODUCT_PAGES[`${item.brandSlug}/panel-accessories`] && item.page !== 'panel-accessories';
 
@@ -122,7 +122,7 @@ export default function ItemDetail({ item, brand }) {
             ))}
 
             {picks.length > 1 && (
-              <div className="it-choose">
+              <div className={`it-choose${picks.some((i) => String(i.pick).length > 18) ? ' is-long' : ''}`}>
                 <div className="it-choose-head">
                   <h2>{range.choose} {range.chooseNote && <span>{range.chooseNote}</span>}</h2>
                   {models.length > picks.length && <a href="#models">All {models.length} models</a>}
@@ -149,6 +149,7 @@ export default function ItemDetail({ item, brand }) {
               <li>Genuine {brand.name}, with manufacturer warranty</li>
               <li>Selection help from our engineers</li>
               {item.datasheet && <li><a href={item.datasheet} target="_blank" rel="noopener noreferrer">Manufacturer datasheet{item.datasheetFor ? ` for ${item.datasheetFor}` : ''} (PDF)</a></li>}
+              {item.manual && <li><a href={item.manual} target="_blank" rel="noopener noreferrer">Manufacturer operating instructions (PDF)</a></li>}
               {/* For a product with no datasheet of its own: the official catalogue, opened at its page. */}
               {item.catalogue && <li><a href={item.catalogue.href} target="_blank" rel="noopener noreferrer">Technical data in the {brand.name} catalogue, PDF page {item.catalogue.page} ({item.catalogue.size})</a></li>}
             </ul>
@@ -175,7 +176,7 @@ export default function ItemDetail({ item, brand }) {
         <section className="it-section" id="part-codes">
           <div className="pd-inner">
             <h2 className="it-h2 it-h2-sub">{item.mpn} part codes</h2>
-            <p className="it-sub">{codes.rows.length === 1 ? 'One part code.' : `${codes.rows.length} part codes share the ratings on this page.`}{range.codeNote && codes.rows.length > 1 ? ` ${range.codeNote}` : ''}</p>
+            <p className="it-sub">{range.codesIntro ? range.codesIntro : codes.rows.length === 1 ? 'One part code.' : `${codes.rows.length} part codes share the ratings on this page.`}{range.codeNote && codes.rows.length > 1 ? ` ${range.codeNote}` : ''}</p>
             <div className="pd-table-wrap it-codes" tabIndex={0} role="region" aria-label={`${item.mpn} part codes`}>
               <table className="pd-table it-table">
                 <thead><tr><th scope="col">Part code</th>{codes.cols.map((c) => <th scope="col" key={c}>{c}</th>)}<th scope="col"><span className="it-vh">Enquire</span></th></tr></thead>
@@ -306,8 +307,8 @@ export default function ItemDetail({ item, brand }) {
       <div className="pd-cta-section it-cta">
         <CadBackdrop variant="rung" grid={false} />
         <div className="pd-cta-inner">
-          <h2>Is {item.mpn} right for your panel?</h2>
-          <p>{models.length ? 'Tell us about the load, the supply and the panel. Our engineers will check the rating and accessories with you.' : 'Tell us what goes inside and where it will be installed. Our engineers will check the size, rating and cooling with you.'}</p>
+          <h2>{range.ctaTitle || `Is ${item.mpn} right for your ${range.ctaText ? 'machine' : 'panel'}?`}</h2>
+          <p>{range.ctaText ? range.ctaText : models.length ? 'Tell us about the load, the supply and the panel. Our engineers will check the rating and accessories with you.' : 'Tell us what goes inside and where it will be installed. Our engineers will check the size, rating and cooling with you.'}</p>
           <div className="pd-cta-btns">
             <Link href={enquire} rel="nofollow" className="pd-btn-white">Enquire now</Link>
           </div>

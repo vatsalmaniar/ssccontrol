@@ -37,6 +37,7 @@ export default function PartFinder({ families, brandSlug, brandName }) {
   const words = text.trim().replace(/(\d)\s*[x×*]\s*(?=\d)/gi, '$1x').split(/\s+/).map(plain).filter((w) => w && !brandWords.includes(w));
   const hit = (x, skip = -1) => (!fam || x.f === fam) && words.every((w) => (/^\d+x\d/.test(w) ? `x${plain(size(x.r))}`.includes(`x${w}`) : x.key.includes(w))) && dims.every((v, n) => n === skip || !v || x.r[n + 2] === Number(v));
   const count = rows.filter((x) => hit(x)).length;
+  const first = count <= FIRST + 3 ? count : FIRST; // no button just to show the last few rows
   const filtered = Boolean(text || dims.some(Boolean));
   let shown = 0;
 
@@ -65,7 +66,7 @@ export default function PartFinder({ families, brandSlug, brandName }) {
       </div>
       <ul className={rows.some((x) => size(x.r)) ? 'pf-list' : 'pf-list pf-plain'}>
         {rows.map((x) => {
-          const on = hit(x) && (all || shown < FIRST);
+          const on = hit(x) && (all || shown < first);
           if (on) shown += 1;
           const [mpn, label, , , , href] = x.r;
           return (
@@ -81,7 +82,7 @@ export default function PartFinder({ families, brandSlug, brandName }) {
         })}
       </ul>
       {count === 0 && <p className="pf-none">No part number matches. Clear the filters, or send us what you need.</p>}
-      {count > FIRST && <button type="button" className="pf-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${count}`}</button>}
+      {count > first && <button type="button" className="pf-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${count}`}</button>}
     </div>
   );
 }

@@ -53,7 +53,8 @@ export default function SeriesDetail({ product, brand }) {
       <section className="sr-ranges" aria-label={product.seriesTitle}>
         <div className={`pd-inner sr-grid ${cols}`}>
           {product.series.map((s) => {
-            const f = familyOf(s.name, families);
+            // `family` names the part number list of a tile; false means the parts are not listed yet.
+            const f = s.family === undefined ? familyOf(s.name, families) : families.find((x) => x.name === s.family);
             const src = s.image || brand.logo;
             return (
               <article className="sr-tile" key={s.name}>
@@ -87,7 +88,7 @@ export default function SeriesDetail({ product, brand }) {
         {families.map((f) => <span key={f.id} id={`sizes-${f.id}`} className="sr-anchor" />)}
         <div className="pd-inner">
           <h2 className="it-h2">Find your part number</h2>
-          <p className="sr-sub">{total === 1 ? 'One part number' : `${total} part numbers`} from the {brand.name} range.{sized ? ' Sizes are height x width x depth.' : ''}</p>
+          <p className="sr-sub">{total === 1 ? 'One part number' : `${total} part numbers`} from the {brand.name} range.{sized ? ' Sizes are height x width x depth.' : ''}{product.finderNote ? ` ${product.finderNote}` : ''}</p>
           <PartFinder families={families} brandSlug={brand.slug} brandName={brand.name} />
         </div>
       </section>
