@@ -297,7 +297,7 @@ export default function ItemDetail({ item, brand }) {
           <h2 className="it-h2">Related pages</h2>
           <div className="pd-links">
             <Link href={parentHref} className="pd-link pd-link-guide">All {brand.name} {parent.category}</Link>
-            {siblings.map((i) => <Link key={i.slug} href={itemPath(i)} className="pd-link">{i.mpn} {itemType(i)}</Link>)}
+            {siblings.map((i) => <Link key={i.slug} href={itemPath(i)} className="pd-link">{i.pageName ? i.mpn : `${i.mpn} ${itemType(i)}`}</Link>)}
             {guides.map((g) => <Link key={g.href} href={g.href} className="pd-link">{g.label}</Link>)}
             {hasAccessoryPage && <Link href={`/partners/${item.brandSlug}/panel-accessories`} className="pd-link">{brand.name} Panel Accessories</Link>}
           </div>
