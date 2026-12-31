@@ -1327,12 +1327,20 @@
 "2.5 mm² spring clamp terminal block, grey"
 ],
 [
+"AS2.5EX",
+"Ex version of AS2.5, for hazardous areas"
+],
+[
 "AS2.5BK",
 "2.5 mm² spring clamp terminal block, black"
 ],
 [
 "AS2.5BU",
 "2.5 mm² spring clamp terminal block, blue"
+],
+[
+"AS2.5BUEX",
+"Ex version of AS2.5BU, for hazardous areas"
 ],
 [
 "AS2.5R",
@@ -1347,12 +1355,20 @@
 "4 mm² spring clamp terminal block, grey"
 ],
 [
+"AS4EX",
+"Ex version of AS4, for hazardous areas"
+],
+[
 "AS4BK",
 "4 mm² spring clamp terminal block, black"
 ],
 [
 "AS4BU",
 "4 mm² spring clamp terminal block, blue"
+],
+[
+"AS4BUEX",
+"Ex version of AS4BU, for hazardous areas"
 ],
 [
 "AS4R",
@@ -1363,8 +1379,16 @@
 "6 mm² spring clamp terminal block, grey"
 ],
 [
+"AS6EX",
+"Ex version of AS6, for hazardous areas"
+],
+[
 "AS6BU",
 "6 mm² spring clamp terminal block, blue"
+],
+[
+"AS6BUEX",
+"Ex version of AS6BU, for hazardous areas"
 ],
 [
 "CB16/2H",
@@ -1447,12 +1471,20 @@
 "6 mm² stud type terminal block, grey"
 ],
 [
+"CBS3UEX",
+"Ex version of CBS3U, for hazardous areas"
+],
+[
 "CBS3UBK",
 "6 mm² stud type terminal block, black"
 ],
 [
 "CBS3UBU",
 "6 mm² stud type terminal block, blue"
+],
+[
+"CBS3UBUEX",
+"Ex version of CBS3UBU, for hazardous areas"
 ],
 [
 "CBS3UGN",
@@ -1471,12 +1503,24 @@
 "10 mm² stud type terminal block, grey"
 ],
 [
+"CBS4UGN",
+"10 mm² stud type terminal block, green"
+],
+[
+"CBS4UEX",
+"Ex version of CBS4U, for hazardous areas"
+],
+[
 "CBS4UBK",
 "10 mm² stud type terminal block, black"
 ],
 [
 "CBS4UBU",
 "10 mm² stud type terminal block, blue"
+],
+[
+"CBS4UBUEX",
+"Ex version of CBS4UBU, for hazardous areas"
 ],
 [
 "CBS4UR",
@@ -1491,8 +1535,16 @@
 "16 mm² stud type terminal block, grey"
 ],
 [
+"CBS5UEX",
+"Ex version of CBS5U, for hazardous areas"
+],
+[
 "CBS5UBU",
 "16 mm² stud type terminal block, blue"
+],
+[
+"CBS5UBUEX",
+"Ex version of CBS5UBU, for hazardous areas"
 ],
 [
 "CBS5UR",
@@ -1511,20 +1563,40 @@
 "10 mm² screw clamp terminal block, grey"
 ],
 [
+"CDTTUFTBU",
+"10 mm² screw clamp terminal block, blue"
+],
+[
 "CHV10U",
 "10 mm² screw clamp terminal block, grey"
+],
+[
+"CHV10UBU",
+"10 mm² screw clamp terminal block, blue"
 ],
 [
 "CHV4U",
 "4 mm² screw clamp terminal block, grey"
 ],
 [
+"CHV4UBU",
+"4 mm² screw clamp terminal block, blue"
+],
+[
 "CHV6U",
 "6 mm² screw clamp terminal block, grey"
 ],
 [
+"CHV6UBU",
+"6 mm² screw clamp terminal block, blue"
+],
+[
 "CM4SLF",
 "4 mm² spring clamp terminal block, grey"
+],
+[
+"CM4SLFO",
+"4 mm² spring clamp terminal block, orange"
 ],
 [
 "CMST1",
@@ -1579,8 +1651,28 @@
 "10 mm² screw clamp terminal block, grey"
 ],
 [
+"CMT10EX",
+"Ex version of CMT10, for hazardous areas"
+],
+[
+"CMT10BU",
+"10 mm² screw clamp terminal block, blue"
+],
+[
+"CMT10BUEX",
+"Ex version of CMT10BU, for hazardous areas"
+],
+[
 "CP1.5",
 "1.5 mm² push-in terminal block, grey"
+],
+[
+"CP1.5GN",
+"1.5 mm² push-in terminal block, green"
+],
+[
+"CP1.5EX",
+"Ex version of CP1.5, for hazardous areas"
 ],
 [
 "CP1.5BK",
@@ -1589,6 +1681,10 @@
 [
 "CP1.5BU",
 "1.5 mm² push-in terminal block, blue"
+],
+[
+"CP1.5BUEX",
+"Ex version of CP1.5BU, for hazardous areas"
 ],
 [
 "CP1.5R",
@@ -1603,8 +1699,32 @@
 "16 mm² push-in terminal block, grey"
 ],
 [
+"CP16GN",
+"16 mm² push-in terminal block, green"
+],
+[
+"CP16BK",
+"16 mm² push-in terminal block, black"
+],
+[
+"CP16Y",
+"16 mm² push-in terminal block, yellow"
+],
+[
+"CP16R",
+"16 mm² push-in terminal block, red"
+],
+[
+"CP16BU",
+"16 mm² push-in terminal block, blue"
+],
+[
 "CP2.5",
 "2.5 mm² push-in terminal block, grey"
+],
+[
+"CP2.5EX",
+"Ex version of CP2.5, for hazardous areas"
 ],
 [
 "CP2.5BK",
@@ -1613,6 +1733,10 @@
 [
 "CP2.5BU",
 "2.5 mm² push-in terminal block, blue"
+],
+[
+"CP2.5BUEX",
+"Ex version of CP2.5BU, for hazardous areas"
 ],
 [
 "CP2.5GN",
@@ -1651,12 +1775,24 @@
 "4 mm² push-in terminal block, grey"
 ],
 [
+"CP4GN",
+"4 mm² push-in terminal block, green"
+],
+[
+"CP4EX",
+"Ex version of CP4, for hazardous areas"
+],
+[
 "CP4BK",
 "4 mm² push-in terminal block, black"
 ],
 [
 "CP4BU",
 "4 mm² push-in terminal block, blue"
+],
+[
+"CP4BUEX",
+"Ex version of CP4BU, for hazardous areas"
 ],
 [
 "CP4R",
@@ -1671,12 +1807,24 @@
 "10 mm² push-in terminal block, grey"
 ],
 [
+"CP6/10GN",
+"10 mm² push-in terminal block, green"
+],
+[
+"CP6/10EX",
+"Ex version of CP6/10, for hazardous areas"
+],
+[
 "CP6/10BK",
 "10 mm² push-in terminal block, black"
 ],
 [
 "CP6/10BU",
 "10 mm² push-in terminal block, blue"
+],
+[
+"CP6/10BUEX",
+"Ex version of CP6/10BU, for hazardous areas"
 ],
 [
 "CP6/10R",
@@ -1691,12 +1839,20 @@
 "6 mm² stud type terminal block, grey"
 ],
 [
+"CSB3/N3UEX",
+"Ex version of CSB3/N3U, for hazardous areas"
+],
+[
 "CSB3/N3UBK",
 "6 mm² stud type terminal block, black"
 ],
 [
 "CSB3/N3UBU",
 "6 mm² stud type terminal block, blue"
+],
+[
+"CSB3/N3UBUEX",
+"Ex version of CSB3/N3UBU, for hazardous areas"
 ],
 [
 "CSB3/N3UGN",
@@ -1707,12 +1863,20 @@
 "6 mm² stud type terminal block, grey"
 ],
 [
+"CSB3/N3ULEX",
+"Ex version of CSB3/N3UL, for hazardous areas"
+],
+[
 "CSB3/N3ULBK",
 "6 mm² stud type terminal block, black"
 ],
 [
 "CSB3/N3ULBU",
 "6 mm² stud type terminal block, blue"
+],
+[
+"CSB3/N3ULBUEX",
+"Ex version of CSB3/N3ULBU, for hazardous areas"
 ],
 [
 "CSB3/N3ULGN",
@@ -1747,6 +1911,18 @@
 "10 mm² stud type terminal block, grey"
 ],
 [
+"CSB4/N4UNY",
+"10 mm² stud type terminal block, yellow"
+],
+[
+"CSB4/N4UNR",
+"10 mm² stud type terminal block, red"
+],
+[
+"CSB4/N4UNBU",
+"10 mm² stud type terminal block, blue"
+],
+[
 "CSB4/N4USH",
 "10 mm² stud type terminal block, grey"
 ],
@@ -1771,12 +1947,20 @@
 "16 mm² stud type terminal block, grey"
 ],
 [
+"CSB5/N5UEX",
+"Ex version of CSB5/N5U, for hazardous areas"
+],
+[
 "CSB5/N5UBK",
 "16 mm² stud type terminal block, black"
 ],
 [
 "CSB5/N5UBU",
 "16 mm² stud type terminal block, blue"
+],
+[
+"CSB5/N5UBUEX",
+"Ex version of CSB5/N5UBU, for hazardous areas"
 ],
 [
 "CSB5/N5UGN",
@@ -1799,12 +1983,20 @@
 "16 mm² spring clamp terminal block, grey"
 ],
 [
+"CSC16TEX",
+"Ex version of CSC16T, for hazardous areas"
+],
+[
 "CSC16TBK",
 "16 mm² spring clamp terminal block, black"
 ],
 [
 "CSC16TBU",
 "16 mm² spring clamp terminal block, blue"
+],
+[
+"CSC16TBUEX",
+"Ex version of CSC16TBU, for hazardous areas"
 ],
 [
 "CSC16TGN",
@@ -1979,6 +2171,14 @@
 "10 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS10UEX",
+"Ex version of CTS10U, for hazardous areas"
+],
+[
+"CTS10UO",
+"10 mm² screw clamp terminal block, orange"
+],
+[
 "CTS10UBK",
 "10 mm² screw clamp terminal block, black"
 ],
@@ -1989,6 +2189,10 @@
 [
 "CTS10UBU",
 "10 mm² screw clamp terminal block, blue"
+],
+[
+"CTS10UBUEX",
+"Ex version of CTS10UBU, for hazardous areas"
 ],
 [
 "CTS10UGN",
@@ -2015,6 +2219,10 @@
 "16 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS16UEX",
+"Ex version of CTS16U, for hazardous areas"
+],
+[
 "CTS16UBK",
 "16 mm² screw clamp terminal block, black"
 ],
@@ -2025,6 +2233,10 @@
 [
 "CTS16UBU",
 "16 mm² screw clamp terminal block, blue"
+],
+[
+"CTS16UBUEX",
+"Ex version of CTS16UBU, for hazardous areas"
 ],
 [
 "CTS16UGN",
@@ -2049,6 +2261,14 @@
 [
 "CTS2.5UE",
 "2.5 mm² feed through screw clamp terminal block"
+],
+[
+"CTS2.5UEEX",
+"Ex version of CTS2.5UE, for hazardous areas"
+],
+[
+"CTS2.5UEBUEX",
+"Ex version of CTS2.5UE, for hazardous areas"
 ],
 [
 "CTS2.5UEBK",
@@ -2083,6 +2303,10 @@
 "2.5 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS2.5UNEX",
+"Ex version of CTS2.5UN, for hazardous areas"
+],
+[
 "CTS2.5UNBG",
 "2.5 mm² screw clamp terminal block, beige"
 ],
@@ -2097,6 +2321,10 @@
 [
 "CTS2.5UNBU",
 "2.5 mm² screw clamp terminal block, blue"
+],
+[
+"CTS2.5UNBUEX",
+"Ex version of CTS2.5UNBU, for hazardous areas"
 ],
 [
 "CTS2.5UNGN",
@@ -2123,12 +2351,20 @@
 "25 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS25UNEX",
+"Ex version of CTS25UN, for hazardous areas"
+],
+[
 "CTS25UNBK",
 "25 mm² screw clamp terminal block, black"
 ],
 [
 "CTS25UNBU",
 "25 mm² screw clamp terminal block, blue"
+],
+[
+"CTS25UNBUEX",
+"Ex version of CTS25UNBU, for hazardous areas"
 ],
 [
 "CTS25UNGN",
@@ -2149,6 +2385,10 @@
 [
 "CTS35UN",
 "35 mm² screw clamp terminal block, grey"
+],
+[
+"CTS35UNEX",
+"Ex version of CTS35UN, for hazardous areas"
 ],
 [
 "CTS35UNA",
@@ -2183,6 +2423,10 @@
 "35 mm² screw clamp terminal block, blue"
 ],
 [
+"CTS35UNBUEX",
+"Ex version of CTS35UNBU, for hazardous areas"
+],
+[
 "CTS35UNGN",
 "35 mm² screw clamp terminal block, green"
 ],
@@ -2203,6 +2447,10 @@
 "4 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS4UNEX",
+"Ex version of CTS4UN, for hazardous areas"
+],
+[
 "CTS4UNBG",
 "4 mm² screw clamp terminal block, beige"
 ],
@@ -2217,6 +2465,10 @@
 [
 "CTS4UNBU",
 "4 mm² screw clamp terminal block, blue"
+],
+[
+"CTS4UNBUEX",
+"Ex version of CTS4UNBU, for hazardous areas"
 ],
 [
 "CTS4UNGN",
@@ -2251,6 +2503,10 @@
 "6 mm² screw clamp terminal block, grey"
 ],
 [
+"CTS6UEX",
+"Ex version of CTS6U, for hazardous areas"
+],
+[
 "CTS6UBG",
 "6 mm² screw clamp terminal block, beige"
 ],
@@ -2265,6 +2521,10 @@
 [
 "CTS6UBU",
 "6 mm² screw clamp terminal block, blue"
+],
+[
+"CTS6UBUEX",
+"Ex version of CTS6UBU, for hazardous areas"
 ],
 [
 "CTS6UGN",
@@ -2291,12 +2551,20 @@
 "10 mm² spring clamp terminal block"
 ],
 [
+"CX10EX",
+"Ex version of CX10, for hazardous areas"
+],
+[
 "CX10BK",
 "10 mm² spring clamp terminal block, black"
 ],
 [
 "CX10BU",
 "10 mm² spring clamp terminal block, blue"
+],
+[
+"CX10BUEX",
+"Ex version of CX10BU, for hazardous areas"
 ],
 [
 "CX10GN",
@@ -2313,6 +2581,10 @@
 [
 "CX2.5",
 "2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CX2.5EX",
+"Ex version of CX2.5, for hazardous areas"
 ],
 [
 "CX2.5/1B",
@@ -2333,6 +2605,10 @@
 [
 "CX2.5BU",
 "2.5 mm² spring clamp terminal block, blue"
+],
+[
+"CX2.5BUEX",
+"Ex version of CX2.5BU, for hazardous areas"
 ],
 [
 "CX2.5GN",
@@ -2443,12 +2719,24 @@
 "35 mm² spring clamp terminal block, grey"
 ],
 [
+"CX35EX",
+"Ex version of CX35, for hazardous areas"
+],
+[
 "CX35BU",
 "35 mm² spring clamp terminal block, blue"
 ],
 [
+"CX35BUEX",
+"Ex version of CX35BU, for hazardous areas"
+],
+[
 "CX4",
 "4 mm² spring clamp terminal block, grey"
+],
+[
+"CX4EX",
+"Ex version of CX4, for hazardous areas"
 ],
 [
 "CX4BK",
@@ -2461,6 +2749,10 @@
 [
 "CX4BU",
 "4 mm² spring clamp terminal block, blue"
+],
+[
+"CX4BUEX",
+"Ex version of CX4BU, for hazardous areas"
 ],
 [
 "CX4GN",
@@ -2483,12 +2775,20 @@
 "6 mm² spring clamp terminal block, grey"
 ],
 [
+"CX6EX",
+"Ex version of CX6, for hazardous areas"
+],
+[
 "CX6BK",
 "6 mm² spring clamp terminal block, black"
 ],
 [
 "CX6BU",
 "6 mm² spring clamp terminal block, blue"
+],
+[
+"CX6BUEX",
+"Ex version of CX6BU, for hazardous areas"
 ],
 [
 "CX6GN",
@@ -2511,8 +2811,24 @@
 "10 mm² spring clamp terminal block, grey"
 ],
 [
+"CXS10EX",
+"Ex version of CXS10, for hazardous areas"
+],
+[
+"CXS10BU",
+"10 mm² spring clamp terminal block, blue"
+],
+[
+"CXS10BUEX",
+"Ex version of CXS10BU, for hazardous areas"
+],
+[
 "CXS2.5",
 "2.5 mm² spring clamp terminal block, grey"
+],
+[
+"CXS2.5EX",
+"Ex version of CXS2.5, for hazardous areas"
 ],
 [
 "CXS2.5BK",
@@ -2521,6 +2837,10 @@
 [
 "CXS2.5BU",
 "2.5 mm² spring clamp terminal block, blue"
+],
+[
+"CXS2.5BUEX",
+"Ex version of CXS2.5BU, for hazardous areas"
 ],
 [
 "CXS2.5GN",
@@ -2539,12 +2859,20 @@
 "4 mm² spring clamp terminal block, grey"
 ],
 [
+"CXS4EX",
+"Ex version of CXS4, for hazardous areas"
+],
+[
 "CXS4BK",
 "4 mm² spring clamp terminal block, black"
 ],
 [
 "CXS4BU",
 "4 mm² spring clamp terminal block, blue"
+],
+[
+"CXS4BUEX",
+"Ex version of CXS4BU, for hazardous areas"
 ],
 [
 "CXS4GN",
@@ -2559,40 +2887,156 @@
 "6 mm² spring clamp terminal block, grey"
 ],
 [
+"CXS6EX",
+"Ex version of CXS6, for hazardous areas"
+],
+[
+"CXS6BU",
+"6 mm² spring clamp terminal block, blue"
+],
+[
+"CXS6BUEX",
+"Ex version of CXS6BU, for hazardous areas"
+],
+[
 "CY10",
 "10 mm² screw clamp terminal block, grey"
+],
+[
+"CY10EX",
+"Ex version of CY10, for hazardous areas"
+],
+[
+"CY10GN",
+"10 mm² screw clamp terminal block, green"
+],
+[
+"CY10BK",
+"10 mm² screw clamp terminal block, black"
+],
+[
+"CY10Y",
+"10 mm² screw clamp terminal block, yellow"
+],
+[
+"CY10R",
+"10 mm² screw clamp terminal block, red"
 ],
 [
 "CY10BU",
 "10 mm² screw clamp terminal block, blue"
 ],
 [
+"CY10BUEX",
+"Ex version of CY10BU, for hazardous areas"
+],
+[
 "CY16",
 "16 mm² screw clamp terminal block, grey"
+],
+[
+"CY16BUEX",
+"Ex version of CY16, for hazardous areas"
+],
+[
+"CY16EX",
+"Ex version of CY16, for hazardous areas"
 ],
 [
 "CY2.5",
 "2.5 mm² screw clamp terminal block, grey"
 ],
 [
+"CY2.5Y",
+"2.5 mm² screw clamp terminal block, yellow"
+],
+[
+"CY2.5R",
+"2.5 mm² screw clamp terminal block, red"
+],
+[
+"CY2.5GN",
+"2.5 mm² screw clamp terminal block, green"
+],
+[
+"CY2.5EX",
+"Ex version of CY2.5, for hazardous areas"
+],
+[
+"CY2.5BK",
+"2.5 mm² screw clamp terminal block, black"
+],
+[
 "CY2.5BU",
 "2.5 mm² screw clamp terminal block, blue"
+],
+[
+"CY2.5BUEX",
+"Ex version of CY2.5BU, for hazardous areas"
 ],
 [
 "CY4",
 "4 mm² screw clamp terminal block, grey"
 ],
 [
+"CY4Y",
+"4 mm² screw clamp terminal block, yellow"
+],
+[
+"CY4R",
+"4 mm² screw clamp terminal block, red"
+],
+[
+"CY4GN",
+"4 mm² screw clamp terminal block, green"
+],
+[
+"CY4EX",
+"Ex version of CY4, for hazardous areas"
+],
+[
+"CY4BK",
+"4 mm² screw clamp terminal block, black"
+],
+[
 "CY4BU",
 "4 mm² screw clamp terminal block, blue"
+],
+[
+"CY4BUEX",
+"Ex version of CY4BU, for hazardous areas"
 ],
 [
 "CY6",
 "6 mm² screw clamp terminal block, grey"
 ],
 [
+"CY6EX",
+"Ex version of CY6, for hazardous areas"
+],
+[
+"CY6GN",
+"6 mm² screw clamp terminal block, green"
+],
+[
+"CY6BK",
+"6 mm² screw clamp terminal block, black"
+],
+[
+"CY6Y",
+"6 mm² screw clamp terminal block, yellow"
+],
+[
+"CY6R",
+"6 mm² screw clamp terminal block, red"
+],
+[
 "CY6BU",
 "6 mm² screw clamp terminal block, blue"
+],
+[
+"CY6BUEX",
+"Ex version of CY6BU, for hazardous areas"
 ],
 [
 "STH3",
@@ -2605,6 +3049,10 @@
 [
 "STH3BU",
 "6 mm² stud type terminal block, blue"
+],
+[
+"STH3BUEX",
+"Ex version of STH3BU, for hazardous areas"
 ],
 [
 "STH3GN",
@@ -2621,6 +3069,14 @@
 [
 "STH4",
 "6 mm² stud type terminal block, grey"
+],
+[
+"STH4BUEX",
+"Ex version of STH4, for hazardous areas"
+],
+[
+"STH4EX",
+"Ex version of STH4, for hazardous areas"
 ],
 [
 "STH4BK",
@@ -2651,6 +3107,10 @@
 "35 mm² stud type terminal block, grey"
 ],
 [
+"STH6EX",
+"Ex version of STH6, for hazardous areas"
+],
+[
 "STH6BK",
 "35 mm² stud type terminal block, black"
 ],
@@ -2659,12 +3119,332 @@
 "35 mm² stud type terminal block, blue"
 ],
 [
+"STH6BUEX",
+"Ex version of STH6BU, for hazardous areas"
+],
+[
 "STH6R",
 "35 mm² stud type terminal block, red"
 ],
 [
 "STH6Y",
 "35 mm² stud type terminal block, yellow"
+],
+[
+"CDTTUFTSC",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CF4SPFT",
+"4 mm² screw clamp terminal block, grey"
+],
+[
+"CF4SPFTEX",
+"Ex version of CF4SPFT, for hazardous areas"
+],
+[
+"CF4SPFTBU",
+"4 mm² screw clamp terminal block, blue"
+],
+[
+"CF4SPFTBUEX",
+"Ex version of CF4SPFTBU, for hazardous areas"
+],
+[
+"CM4SLFYG",
+"4 mm² spring clamp terminal block, yellow-green"
+],
+[
+"CMST22W",
+"2.5 mm² screw clamp terminal block, 2 pole, beige"
+],
+[
+"CP2.5P/10",
+"2.5 mm² push-in plug for terminal blocks, 10 pole, grey"
+],
+[
+"CP2.5P/11",
+"2.5 mm² push-in plug for terminal blocks, 11 pole, grey"
+],
+[
+"CP2.5P/12",
+"2.5 mm² push-in plug for terminal blocks, 12 pole, grey"
+],
+[
+"CP2.5P/13",
+"2.5 mm² push-in plug for terminal blocks, 13 pole, grey"
+],
+[
+"CP2.5P/14",
+"2.5 mm² push-in plug for terminal blocks, 14 pole, grey"
+],
+[
+"CP2.5P/15",
+"2.5 mm² push-in plug for terminal blocks, 15 pole, grey"
+],
+[
+"CP2.5P/2",
+"2.5 mm² push-in plug for terminal blocks, 2 pole, grey"
+],
+[
+"CP2.5P/3",
+"2.5 mm² push-in plug for terminal blocks, 3 pole, grey"
+],
+[
+"CP2.5P/4",
+"2.5 mm² push-in plug for terminal blocks, 4 pole, grey"
+],
+[
+"CP2.5P/5",
+"2.5 mm² push-in plug for terminal blocks, 5 pole, grey"
+],
+[
+"CP2.5P/6",
+"2.5 mm² push-in plug for terminal blocks, 6 pole, grey"
+],
+[
+"CP2.5P/7",
+"2.5 mm² push-in plug for terminal blocks, 7 pole, grey"
+],
+[
+"CP2.5P/8",
+"2.5 mm² push-in plug for terminal blocks, 8 pole, grey"
+],
+[
+"CP2.5P/9",
+"2.5 mm² push-in plug for terminal blocks, 9 pole, grey"
+],
+[
+"CP2.5PD/10",
+"2.5 mm² push-in plug for terminal blocks, 10 pole, grey"
+],
+[
+"CP2.5PD/11",
+"2.5 mm² push-in plug for terminal blocks, 11 pole, grey"
+],
+[
+"CP2.5PD/12",
+"2.5 mm² push-in plug for terminal blocks, 12 pole, grey"
+],
+[
+"CP2.5PD/13",
+"2.5 mm² push-in plug for terminal blocks, 13 pole, grey"
+],
+[
+"CP2.5PD/14",
+"2.5 mm² push-in plug for terminal blocks, 14 pole, grey"
+],
+[
+"CP2.5PD/15",
+"2.5 mm² push-in plug for terminal blocks, 15 pole, grey"
+],
+[
+"CP2.5PD/2",
+"2.5 mm² push-in plug for terminal blocks, 2 pole, grey"
+],
+[
+"CP2.5PD/3",
+"2.5 mm² push-in plug for terminal blocks, 3 pole, grey"
+],
+[
+"CP2.5PD/4",
+"2.5 mm² push-in plug for terminal blocks, 4 pole, grey"
+],
+[
+"CP2.5PD/5",
+"2.5 mm² push-in plug for terminal blocks, 5 pole, grey"
+],
+[
+"CP2.5PD/6",
+"2.5 mm² push-in plug for terminal blocks, 6 pole, grey"
+],
+[
+"CP2.5PD/7",
+"2.5 mm² push-in plug for terminal blocks, 7 pole, grey"
+],
+[
+"CP2.5PD/8",
+"2.5 mm² push-in plug for terminal blocks, 8 pole, grey"
+],
+[
+"CP2.5PD/9",
+"2.5 mm² push-in plug for terminal blocks, 9 pole, grey"
+],
+[
+"CP2.5PJ/10",
+"2.5 mm² push-in plug for terminal blocks, 10 pole, grey"
+],
+[
+"CP2.5PJ/11",
+"2.5 mm² push-in plug for terminal blocks, 11 pole, grey"
+],
+[
+"CP2.5PJ/12",
+"2.5 mm² push-in plug for terminal blocks, 12 pole, grey"
+],
+[
+"CP2.5PJ/13",
+"2.5 mm² push-in plug for terminal blocks, 13 pole, grey"
+],
+[
+"CP2.5PJ/14",
+"2.5 mm² push-in plug for terminal blocks, 14 pole, grey"
+],
+[
+"CP2.5PJ/15",
+"2.5 mm² push-in plug for terminal blocks, 15 pole, grey"
+],
+[
+"CP2.5PJ/2",
+"2.5 mm² push-in plug for terminal blocks, 2 pole, grey"
+],
+[
+"CP2.5PJ/3",
+"2.5 mm² push-in plug for terminal blocks, 3 pole, grey"
+],
+[
+"CP2.5PJ/4",
+"2.5 mm² push-in plug for terminal blocks, 4 pole, grey"
+],
+[
+"CP2.5PJ/5",
+"2.5 mm² push-in plug for terminal blocks, 5 pole, grey"
+],
+[
+"CP2.5PJ/6",
+"2.5 mm² push-in plug for terminal blocks, 6 pole, grey"
+],
+[
+"CP2.5PJ/7",
+"2.5 mm² push-in plug for terminal blocks, 7 pole, grey"
+],
+[
+"CP2.5PJ/8",
+"2.5 mm² push-in plug for terminal blocks, 8 pole, grey"
+],
+[
+"CP2.5PJ/9",
+"2.5 mm² push-in plug for terminal blocks, 9 pole, grey"
+],
+[
+"CSST4",
+"4 mm² stud type terminal block, grey"
+],
+[
+"CSST6",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSST6/2",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSST8/2",
+"50 mm² stud type terminal block, grey"
+],
+[
+"CSTD5",
+"10 mm² stud type terminal block, grey"
+],
+[
+"CTS10USC",
+"10 mm² screw clamp terminal block, grey"
+],
+[
+"CTS4USC",
+"4 mm² screw clamp terminal block, grey"
+],
+[
+"CTS4USCBU",
+"4 mm² screw clamp terminal block, blue"
+],
+[
+"CTS6USC",
+"6 mm² screw clamp terminal block, grey"
+],
+[
+"CTS6USCBU",
+"6 mm² screw clamp terminal block, blue"
+],
+[
+"CX2.5PN/11",
+"2.5 mm² spring clamp plug for terminal blocks, 11 pole, grey"
+],
+[
+"CX2.5PN/14",
+"2.5 mm² spring clamp plug for terminal blocks, 14 pole, grey"
+],
+[
+"CX2.5PN/7",
+"2.5 mm² spring clamp plug for terminal blocks, 7 pole, grey"
+],
+[
+"CX2.5PN/9",
+"2.5 mm² spring clamp plug for terminal blocks, 9 pole, grey"
+],
+[
+"CX2.5SN/11",
+"2.5 mm² spring clamp plug for terminal blocks, 11 pole, grey"
+],
+[
+"CX2.5SN/13",
+"2.5 mm² spring clamp plug for terminal blocks, 13 pole, grey"
+],
+[
+"CX2.5SN/14",
+"2.5 mm² spring clamp plug for terminal blocks, 14 pole, grey"
+],
+[
+"CX2.5SN/8",
+"2.5 mm² spring clamp plug for terminal blocks, 8 pole, grey"
+],
+[
+"CX2.5SN/9",
+"2.5 mm² spring clamp plug for terminal blocks, 9 pole, grey"
+],
+[
+"CYK2.5/S",
+"CYK2.5/S"
+],
+[
+"STH6M5",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CPS2.5",
+"2.5 mm² push-in terminal block, grey"
+],
+[
+"CPS4",
+"4 mm² push-in terminal block, grey"
+],
+[
+"CSST6H12",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSST6V12",
+"35 mm² stud type terminal block, grey"
+],
+[
+"CSTD5E16",
+"16 mm² stud type terminal block, grey"
+],
+[
+"CSTSN415",
+"10 mm² stud type terminal block, yellow"
+],
+[
+"CSTSN515",
+"16 mm² stud type terminal block, yellow"
+],
+[
+"CSST8E",
+"Stud type terminal block for rolling stock"
+],
+[
+"CDL4UNSP",
+"4 mm² screw clamp terminal block"
 ]
 ]
 },
@@ -2676,16 +3456,32 @@
 "2.5 mm² spring clamp 3 wire terminal block, grey"
 ],
 [
+"AS2.5/3EX",
+"Ex version of AS2.5/3, for hazardous areas"
+],
+[
 "AS2.5/3BU",
 "2.5 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"AS2.5/3BUEX",
+"Ex version of AS2.5/3BU, for hazardous areas"
 ],
 [
 "AS2.5/4",
 "2.5 mm² spring clamp 4 wire terminal block, grey"
 ],
 [
+"AS2.5/4EX",
+"Ex version of AS2.5/4, for hazardous areas"
+],
+[
 "AS2.5/4BU",
 "2.5 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"AS2.5/4BUEX",
+"Ex version of AS2.5/4BU, for hazardous areas"
 ],
 [
 "AS2.5/4R",
@@ -2696,12 +3492,32 @@
 "4 mm² spring clamp 3 wire terminal block, grey"
 ],
 [
+"AS4/3EX",
+"Ex version of AS4/3, for hazardous areas"
+],
+[
 "AS4/3BU",
 "4 mm² spring clamp 3 wire terminal block, blue"
 ],
 [
+"AS4/3BUEX",
+"Ex version of AS4/3BU, for hazardous areas"
+],
+[
 "AS4/4",
 "4 mm² spring clamp 4 wire terminal block, grey"
+],
+[
+"AS4/4EX",
+"Ex version of AS4/4, for hazardous areas"
+],
+[
+"AS4/4BU",
+"4 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"AS4/4BUEX",
+"Ex version of AS4/4BU, for hazardous areas"
 ],
 [
 "AS4/4R",
@@ -2712,16 +3528,32 @@
 "6 mm² spring clamp 3 wire terminal block, grey"
 ],
 [
+"AS6/3EX",
+"Ex version of AS6/3, for hazardous areas"
+],
+[
 "AS6/3BU",
 "6 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"AS6/3BUEX",
+"Ex version of AS6/3BU, for hazardous areas"
 ],
 [
 "CMC1-2",
 "4 mm² screw clamp 3 wire terminal block, grey"
 ],
 [
+"CMC1-2EX",
+"Ex version of CMC1-2, for hazardous areas"
+],
+[
 "CMC1-2BU",
 "4 mm² screw clamp 3 wire terminal block, blue"
+],
+[
+"CMC1-2BUEX",
+"Ex version of CMC1-2BU, for hazardous areas"
 ],
 [
 "CMC1-2R",
@@ -2732,12 +3564,20 @@
 "4 mm² screw clamp 4 wire terminal block, grey"
 ],
 [
+"CMC2-2EX",
+"Ex version of CMC2-2, for hazardous areas"
+],
+[
 "CMC2-2BK",
 "4 mm² screw clamp 4 wire terminal block, black"
 ],
 [
 "CMC2-2BU",
 "4 mm² screw clamp 4 wire terminal block, blue"
+],
+[
+"CMC2-2BUEX",
+"Ex version of CMC2-2BU, for hazardous areas"
 ],
 [
 "CMC2-2GN",
@@ -2760,12 +3600,24 @@
 "1.5 mm² push-in 3 wire terminal block, grey"
 ],
 [
+"CP1.5/3EX",
+"Ex version of CP1.5/3, for hazardous areas"
+],
+[
 "CP1.5/3BU",
 "1.5 mm² push-in 3 wire terminal block, blue"
 ],
 [
+"CP1.5/3BUEX",
+"Ex version of CP1.5/3BU, for hazardous areas"
+],
+[
 "CP1.5/4",
 "1.5 mm² push-in 4 wire terminal block, grey"
+],
+[
+"CP1.5/4EX",
+"Ex version of CP1.5/4, for hazardous areas"
 ],
 [
 "CP1.5/4BK",
@@ -2774,6 +3626,10 @@
 [
 "CP1.5/4BU",
 "1.5 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP1.5/4BUEX",
+"Ex version of CP1.5/4BU, for hazardous areas"
 ],
 [
 "CP1.5/4R",
@@ -2788,6 +3644,10 @@
 "2.5 mm² push-in 3 wire terminal block, grey"
 ],
 [
+"CP2.5/3EX",
+"Ex version of CP2.5/3, for hazardous areas"
+],
+[
 "CP2.5/3BK",
 "2.5 mm² push-in 3 wire terminal block, black"
 ],
@@ -2796,12 +3656,24 @@
 "2.5 mm² push-in 3 wire terminal block, blue"
 ],
 [
+"CP2.5/3BUEX",
+"Ex version of CP2.5/3BU, for hazardous areas"
+],
+[
 "CP2.5/4",
 "2.5 mm² push-in 4 wire terminal block, grey"
 ],
 [
+"CP2.5/4EX",
+"Ex version of CP2.5/4, for hazardous areas"
+],
+[
 "CP2.5/4BU",
 "2.5 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP2.5/4BUEX",
+"Ex version of CP2.5/4BU, for hazardous areas"
 ],
 [
 "CP2.5/4R",
@@ -2816,12 +3688,24 @@
 "4 mm² push-in 3 wire terminal block, grey"
 ],
 [
+"CP4/3EX",
+"Ex version of CP4/3, for hazardous areas"
+],
+[
 "CP4/3BU",
 "4 mm² push-in 3 wire terminal block, blue"
 ],
 [
+"CP4/3BUEX",
+"Ex version of CP4/3BU, for hazardous areas"
+],
+[
 "CP4/4",
 "4 mm² push-in 4 wire terminal block, grey"
+],
+[
+"CP4/4EX",
+"Ex version of CP4/4, for hazardous areas"
 ],
 [
 "CP4/4BK",
@@ -2830,6 +3714,10 @@
 [
 "CP4/4BU",
 "4 mm² push-in 4 wire terminal block, blue"
+],
+[
+"CP4/4BUEX",
+"Ex version of CP4/4BU, for hazardous areas"
 ],
 [
 "CP4/4R",
@@ -2844,12 +3732,24 @@
 "10 mm² push-in 3 wire terminal block, grey"
 ],
 [
+"CP6/10/3EX",
+"Ex version of CP6/10/3, for hazardous areas"
+],
+[
 "CP6/10/3BU",
 "10 mm² push-in 3 wire terminal block, blue"
 ],
 [
+"CP6/10/3BUEX",
+"Ex version of CP6/10/3BU, for hazardous areas"
+],
+[
 "CSC16/3T",
 "16 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CSC16/3TBU",
+"16 mm² spring clamp 3 wire terminal block, blue"
 ],
 [
 "CTC4U",
@@ -2860,12 +3760,24 @@
 "10 mm² spring clamp 3 wire terminal block"
 ],
 [
+"CX10/3EX",
+"Ex version of CX10/3, for hazardous areas"
+],
+[
 "CX10/3BU",
 "10 mm² spring clamp 3 wire terminal block, blue"
 ],
 [
+"CX10/3BUEX",
+"Ex version of CX10/3BU, for hazardous areas"
+],
+[
 "CX2.5/3",
 "2.5 mm² spring clamp 3 wire terminal block, grey"
+],
+[
+"CX2.5/3EX",
+"Ex version of CX2.5/3, for hazardous areas"
 ],
 [
 "CX2.5/3/1B",
@@ -2878,6 +3790,10 @@
 [
 "CX2.5/3BU",
 "2.5 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX2.5/3BUEX",
+"Ex version of CX2.5/3BU, for hazardous areas"
 ],
 [
 "CX2.5/3GN",
@@ -2896,6 +3812,10 @@
 "2.5 mm² spring clamp 4 wire terminal block, grey"
 ],
 [
+"CX2.5/4EX",
+"Ex version of CX2.5/4, for hazardous areas"
+],
+[
 "CX2.5/4/2B",
 "2.5 mm² spring clamp 4 wire terminal block, grey"
 ],
@@ -2910,6 +3830,10 @@
 [
 "CX2.5/4BU",
 "2.5 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"CX2.5/4BUEX",
+"Ex version of CX2.5/4BU, for hazardous areas"
 ],
 [
 "CX2.5/4GN",
@@ -2936,12 +3860,20 @@
 "4 mm² spring clamp 3 wire terminal block, grey"
 ],
 [
+"CX4/3EX",
+"Ex version of CX4/3, for hazardous areas"
+],
+[
 "CX4/3BK",
 "4 mm² spring clamp 3 wire terminal block, black"
 ],
 [
 "CX4/3BU",
 "4 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX4/3BUEX",
+"Ex version of CX4/3BU, for hazardous areas"
 ],
 [
 "CX4/3GN",
@@ -2952,12 +3884,20 @@
 "4 mm² spring clamp 4 wire terminal block, grey"
 ],
 [
+"CX4/4EX",
+"Ex version of CX4/4, for hazardous areas"
+],
+[
 "CX4/4BK",
 "4 mm² spring clamp 4 wire terminal block, black"
 ],
 [
 "CX4/4BU",
 "4 mm² spring clamp 4 wire terminal block, blue"
+],
+[
+"CX4/4BUEX",
+"Ex version of CX4/4BU, for hazardous areas"
 ],
 [
 "CX4/4O",
@@ -2972,12 +3912,20 @@
 "6 mm² spring clamp 3 wire terminal block, grey"
 ],
 [
+"CX6/3EX",
+"Ex version of CX6/3, for hazardous areas"
+],
+[
 "CX6/3BK",
 "6 mm² spring clamp 3 wire terminal block, black"
 ],
 [
 "CX6/3BU",
 "6 mm² spring clamp 3 wire terminal block, blue"
+],
+[
+"CX6/3BUEX",
+"Ex version of CX6/3BU, for hazardous areas"
 ],
 [
 "CX6/3R",
@@ -2992,8 +3940,36 @@
 "4 mm² screw clamp 3 wire terminal block, grey"
 ],
 [
+"CY4/3R",
+"4 mm² screw clamp 3 wire terminal block, red"
+],
+[
+"CY4/3EX",
+"Ex version of CY4/3, for hazardous areas"
+],
+[
+"CY4/3BU",
+"4 mm² screw clamp 3 wire terminal block, blue"
+],
+[
+"CY4/3BUEX",
+"Ex version of CY4/3BU, for hazardous areas"
+],
+[
+"CY4/3BK",
+"4 mm² screw clamp 3 wire terminal block, black"
+],
+[
 "CY4/4",
 "4 mm² screw clamp 4 wire terminal block, grey"
+],
+[
+"CY4/4BU",
+"4 mm² screw clamp 4 wire terminal block, blue"
+],
+[
+"CPDL2.5/4(I.S)",
+"2.5 mm² push-in 8 wire terminal block, grey"
 ]
 ]
 },
@@ -3005,8 +3981,20 @@
 "4 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CDL4UNEX",
+"Ex version of CDL4UN, for hazardous areas"
+],
+[
 "CDL4UN(I.S)",
 "4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CDL4UN(I.S)O",
+"4 mm² screw clamp two level terminal block, orange"
+],
+[
+"CDL4UN(I.S)EX",
+"Ex version of CDL4UN(I.S), for hazardous areas"
 ],
 [
 "CDL4UN(I.S)BK",
@@ -3015,6 +4003,10 @@
 [
 "CDL4UN(I.S)BU",
 "4 mm² screw clamp two level terminal block, blue"
+],
+[
+"CDL4UN(I.S)BUEX",
+"Ex version of CDL4UN(I.S)BU, for hazardous areas"
 ],
 [
 "CDL4UN(I.S)GN",
@@ -3045,6 +4037,10 @@
 "4 mm² screw clamp two level terminal block, blue"
 ],
 [
+"CDL4UNBUEX",
+"Ex version of CDL4UNBU, for hazardous areas"
+],
+[
 "CDL4UNGN",
 "4 mm² screw clamp two level terminal block, green"
 ],
@@ -3069,72 +4065,180 @@
 "2.5 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CDLG2.5EX",
+"Ex version of CDLG2.5, for hazardous areas"
+],
+[
 "CDLG4",
 "4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CDLG4EX",
+"Ex version of CDLG4, for hazardous areas"
 ],
 [
 "CPDL1.5",
 "1.5 mm² push-in two level terminal block, grey"
 ],
 [
+"CPDL1.5EX",
+"Ex version of CPDL1.5, for hazardous areas"
+],
+[
 "CPDL1.5(I.S)",
 "1.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL1.5(I.S)BUEX",
+"Ex version of CPDL1.5(I.S), for hazardous areas"
+],
+[
+"CPDL1.5(I.S)EX",
+"Ex version of CPDL1.5(I.S), for hazardous areas"
 ],
 [
 "CPDL1.5BU",
 "1.5 mm² push-in two level terminal block, blue"
 ],
 [
+"CPDL1.5BUEX",
+"Ex version of CPDL1.5BU, for hazardous areas"
+],
+[
 "CPDL2.5",
 "2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL2.5EX",
+"Ex version of CPDL2.5, for hazardous areas"
 ],
 [
 "CPDL2.5(I.S)",
 "2.5 mm² push-in two level terminal block, grey"
 ],
 [
+"CPDL2.5(I.S)BUEX",
+"Ex version of CPDL2.5(I.S), for hazardous areas"
+],
+[
+"CPDL2.5(I.S)EX",
+"Ex version of CPDL2.5(I.S), for hazardous areas"
+],
+[
 "CPDL2.5BU",
 "2.5 mm² push-in two level terminal block, blue"
+],
+[
+"CPDL2.5BUEX",
+"Ex version of CPDL2.5BU, for hazardous areas"
 ],
 [
 "CPDL4",
 "4 mm² push-in two level terminal block, grey"
 ],
 [
+"CPDL4EX",
+"Ex version of CPDL4, for hazardous areas"
+],
+[
+"CPDL4BU",
+"4 mm² push-in two level terminal block, blue"
+],
+[
+"CPDL4BUEX",
+"Ex version of CPDL4BU, for hazardous areas"
+],
+[
 "CPDL4(I.S)",
 "4 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL4(I.S)BUEX",
+"Ex version of CPDL4(I.S), for hazardous areas"
+],
+[
+"CPDL4(I.S)EX",
+"Ex version of CPDL4(I.S), for hazardous areas"
 ],
 [
 "CPDLG1.5",
 "1.5 mm² push-in two level terminal block, grey"
 ],
 [
+"CPDLG1.5EX",
+"Ex version of CPDLG1.5, for hazardous areas"
+],
+[
 "CPDLG2.5",
 "2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDLG2.5EX",
+"Ex version of CPDLG2.5, for hazardous areas"
 ],
 [
 "CPDLG4",
 "4 mm² push-in two level terminal block, grey"
 ],
 [
+"CPDLG4EX",
+"Ex version of CPDLG4, for hazardous areas"
+],
+[
 "CPTL2.5",
 "2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CPTL2.5BUEX",
+"Ex version of CPTL2.5, for hazardous areas"
+],
+[
+"CPTL2.5EX",
+"Ex version of CPTL2.5, for hazardous areas"
 ],
 [
 "CPTL2.5(I.S)",
 "2.5 mm² push-in three level terminal block, grey"
 ],
 [
+"CPTL2.5(I.S)BUEX",
+"Ex version of CPTL2.5(I.S), for hazardous areas"
+],
+[
+"CPTL2.5(I.S)EX",
+"Ex version of CPTL2.5(I.S), for hazardous areas"
+],
+[
 "CPTLG2.5",
 "2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CPTLG2.5EX",
+"Ex version of CPTLG2.5, for hazardous areas"
 ],
 [
 "CTL2.5U",
 "2.5 mm² screw clamp three level terminal block, grey"
 ],
 [
+"CTL2.5UEX",
+"Ex version of CTL2.5U, for hazardous areas"
+],
+[
 "CTL2.5U(I.S)",
 "2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"CTL2.5U(I.S)EX",
+"Ex version of CTL2.5U(I.S), for hazardous areas"
+],
+[
+"CTL2.5U(I.S)BU",
+"2.5 mm² screw clamp three level terminal block, blue"
+],
+[
+"CTL2.5U(I.S)BUEX",
+"Ex version of CTL2.5U(I.S)BU, for hazardous areas"
 ],
 [
 "CTL2.5UBK",
@@ -3143,6 +4247,10 @@
 [
 "CTL2.5UBU",
 "2.5 mm² screw clamp three level terminal block, blue"
+],
+[
+"CTL2.5UBUEX",
+"Ex version of CTL2.5UBU, for hazardous areas"
 ],
 [
 "CTL2.5UGN",
@@ -3161,12 +4269,24 @@
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
 [
+"CXDL2.5EX",
+"Ex version of CXDL2.5, for hazardous areas"
+],
+[
 "CXDL2.5(I.S)",
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
 [
+"CXDL2.5(I.S)EX",
+"Ex version of CXDL2.5(I.S), for hazardous areas"
+],
+[
 "CXDL2.5(I.S)BU",
 "2.5 mm² spring clamp two level terminal block, blue"
+],
+[
+"CXDL2.5(I.S)BUEX",
+"Ex version of CXDL2.5(I.S)BU, for hazardous areas"
 ],
 [
 "CXDL2.5/2B",
@@ -3181,8 +4301,24 @@
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
 [
+"CXDL2.5/3BUEX",
+"Ex version of CXDL2.5/3, for hazardous areas"
+],
+[
+"CXDL2.5/3EX",
+"Ex version of CXDL2.5/3, for hazardous areas"
+],
+[
 "CXDL2.5/3(I.S)",
 "2.5 mm² spring clamp two level terminal block, grey"
+],
+[
+"CXDL2.5/3(I.S)BUEX",
+"Ex version of CXDL2.5/3(I.S), for hazardous areas"
+],
+[
+"CXDL2.5/3(I.S)EX",
+"Ex version of CXDL2.5/3(I.S), for hazardous areas"
 ],
 [
 "CXDL2.5BK",
@@ -3191,6 +4327,10 @@
 [
 "CXDL2.5BU",
 "2.5 mm² spring clamp two level terminal block, blue"
+],
+[
+"CXDL2.5BUEX",
+"Ex version of CXDL2.5BU, for hazardous areas"
 ],
 [
 "CXDL2.5R",
@@ -3205,6 +4345,10 @@
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
 [
+"CXDLG2.5EX",
+"Ex version of CXDLG2.5, for hazardous areas"
+],
+[
 "CXDLG2.5/2B",
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
@@ -3213,64 +4357,184 @@
 "2.5 mm² spring clamp two level terminal block, grey"
 ],
 [
+"CXDLG2.5/3EX",
+"Ex version of CXDLG2.5/3, for hazardous areas"
+],
+[
 "CYDL2.5",
 "2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDL2.5EX",
+"Ex version of CYDL2.5, for hazardous areas"
 ],
 [
 "CYDL2.5(I.S)",
 "2.5 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CYDL2.5(I.S)BUEX",
+"Ex version of CYDL2.5(I.S), for hazardous areas"
+],
+[
+"CYDL2.5(I.S)EX",
+"Ex version of CYDL2.5(I.S), for hazardous areas"
+],
+[
 "CYDL2.5BU",
 "2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"CYDL2.5BUEX",
+"Ex version of CYDL2.5BU, for hazardous areas"
 ],
 [
 "CYDL4",
 "4 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CYDL4EX",
+"Ex version of CYDL4, for hazardous areas"
+],
+[
+"CYDL4BU",
+"4 mm² screw clamp two level terminal block, blue"
+],
+[
+"CYDL4BUEX",
+"Ex version of CYDL4BU, for hazardous areas"
+],
+[
 "CYDL4(I.S)",
 "4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDL4(I.S)BUEX",
+"Ex version of CYDL4(I.S), for hazardous areas"
+],
+[
+"CYDL4(I.S)EX",
+"Ex version of CYDL4(I.S), for hazardous areas"
 ],
 [
 "CYDLF4FT",
 "4 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CYDLF4FTEX",
+"Ex version of CYDLF4FT, for hazardous areas"
+],
+[
+"CYDLF4FTBU",
+"4 mm² screw clamp two level terminal block, blue"
+],
+[
+"CYDLF4FTBUEX",
+"Ex version of CYDLF4FTBU, for hazardous areas"
+],
+[
 "CYDLG2.5",
 "2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLG2.5EX",
+"Ex version of CYDLG2.5, for hazardous areas"
 ],
 [
 "CYDLG4",
 "4 mm² screw clamp two level terminal block, grey"
 ],
 [
+"CYDLG4EX",
+"Ex version of CYDLG4, for hazardous areas"
+],
+[
 "CYDLGF4FT",
 "4 mm² screw clamp two level terminal block, grey"
+],
+[
+"CYDLGF4FTEX",
+"Ex version of CYDLGF4FT, for hazardous areas"
 ],
 [
 "CYTL2.5",
 "2.5 mm² screw clamp three level terminal block, grey"
 ],
 [
+"CYTL2.5BU",
+"2.5 mm² screw clamp three level terminal block, blue"
+],
+[
 "ODL2.5",
 "2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL2.5EX",
+"Ex version of ODL2.5, for hazardous areas"
+],
+[
+"ODL2.5BU",
+"2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"ODL2.5BUEX",
+"Ex version of ODL2.5BU, for hazardous areas"
 ],
 [
 "ODL2.5(I.S)",
 "2.5 mm² screw clamp two level terminal block, grey"
 ],
 [
+"ODL2.5(I.S)EX",
+"Ex version of ODL2.5(I.S), for hazardous areas"
+],
+[
+"ODL2.5(I.S)BU",
+"2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"ODL2.5(I.S)BUEX",
+"Ex version of ODL2.5(I.S)BU, for hazardous areas"
+],
+[
 "ODL2.5A",
 "2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL2.5AEX",
+"Ex version of ODL2.5A, for hazardous areas"
+],
+[
+"ODL2.5ABU",
+"2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"ODL2.5ABUEX",
+"Ex version of ODL2.5ABU, for hazardous areas"
 ],
 [
 "ODL2.5A(I.S)",
 "2.5 mm² screw clamp two level terminal block, grey"
 ],
 [
+"ODL2.5A(I.S)EX",
+"Ex version of ODL2.5A(I.S), for hazardous areas"
+],
+[
+"ODL2.5A(I.S)BU",
+"2.5 mm² screw clamp two level terminal block, blue"
+],
+[
+"ODL2.5A(I.S)BUEX",
+"Ex version of ODL2.5A(I.S)BU, for hazardous areas"
+],
+[
 "ODL4U",
 "4 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODL4UEX",
+"Ex version of ODL4U, for hazardous areas"
 ],
 [
 "ODL4UA",
@@ -3281,12 +4545,52 @@
 "4 mm² screw clamp two level terminal block, blue"
 ],
 [
+"ODL4UBUEX",
+"Ex version of ODL4UBU, for hazardous areas"
+],
+[
 "ODLG2.5",
 "2.5 mm² screw clamp two level terminal block, grey"
 ],
 [
+"ODLG2.5EX",
+"Ex version of ODLG2.5, for hazardous areas"
+],
+[
 "ODLG2.5A",
 "2.5 mm² screw clamp two level terminal block, grey"
+],
+[
+"ODLG2.5AEX",
+"Ex version of ODLG2.5A, for hazardous areas"
+],
+[
+"CP4LG2.5",
+"2.5 mm² push-in three level terminal block, grey"
+],
+[
+"CPDL2.5/4",
+"2.5 mm² push-in two level terminal block, grey"
+],
+[
+"CPDL2.5/4BU",
+"2.5 mm² push-in two level terminal block, blue"
+],
+[
+"CYTL2.5(I.S)",
+"2.5 mm² screw clamp three level terminal block, grey"
+],
+[
+"CYTL2.5(I.S)BU",
+"2.5 mm² screw clamp three level terminal block, blue"
+],
+[
+"CTL2.5UL",
+"2.5 mm² screw clamp three level terminal block with LED"
+],
+[
+"CTL2.5UHL",
+"2.5 mm² screw clamp three level terminal block with LED"
 ]
 ]
 },
@@ -3298,48 +4602,96 @@
 "2.5 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"AGT2.5EX",
+"Ex version of AGT2.5, for hazardous areas"
+],
+[
 "AGT2.5/3",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT2.5/3EX",
+"Ex version of AGT2.5/3, for hazardous areas"
 ],
 [
 "AGT2.5/4",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"AGT2.5/4EX",
+"Ex version of AGT2.5/4, for hazardous areas"
+],
+[
 "AGT4",
 "4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT4EX",
+"Ex version of AGT4, for hazardous areas"
 ],
 [
 "AGT4/4",
 "4 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"AGT4/4EX",
+"Ex version of AGT4/4, for hazardous areas"
+],
+[
 "AGT6",
 "6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT6EX",
+"Ex version of AGT6, for hazardous areas"
 ],
 [
 "AGT6/3",
 "6 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"AGT6/3EX",
+"Ex version of AGT6/3, for hazardous areas"
+],
+[
 "CDLG4(I.S)",
 "4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CDLG4(I.S)EX",
+"Ex version of CDLG4(I.S), for hazardous areas"
 ],
 [
 "CGT10N",
 "10 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CGT10NEX",
+"Ex version of CGT10N, for hazardous areas"
+],
+[
 "CGT10U",
 "10 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT10UEX",
+"Ex version of CGT10U, for hazardous areas"
 ],
 [
 "CGT16N",
 "16 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CGT16NEX",
+"Ex version of CGT16N, for hazardous areas"
+],
+[
 "CGT35U",
 "35 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT35UEX",
+"Ex version of CGT35U, for hazardous areas"
 ],
 [
 "CGT4U",
@@ -3350,8 +4702,16 @@
 "70 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CGT50/70NEX",
+"Ex version of CGT50/70N, for hazardous areas"
+],
+[
 "CGT6N",
 "6 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CGT6NEX",
+"Ex version of CGT6N, for hazardous areas"
 ],
 [
 "CMCG4",
@@ -3362,24 +4722,48 @@
 "1.5 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPDLG1.5(I.S)EX",
+"Ex version of CPDLG1.5(I.S), for hazardous areas"
+],
+[
 "CPDLG2.5(I.S)",
 "2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPDLG2.5(I.S)EX",
+"Ex version of CPDLG2.5(I.S), for hazardous areas"
 ],
 [
 "CPDLG4(I.S)",
 "4 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPDLG4(I.S)EX",
+"Ex version of CPDLG4(I.S), for hazardous areas"
+],
+[
 "CPG1.5",
 "1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG1.5EX",
+"Ex version of CPG1.5, for hazardous areas"
 ],
 [
 "CPG1.5/3",
 "1.5 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG1.5/3EX",
+"Ex version of CPG1.5/3, for hazardous areas"
+],
+[
 "CPG1.5/4",
 "1.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG1.5/4EX",
+"Ex version of CPG1.5/4, for hazardous areas"
 ],
 [
 "CPG16",
@@ -3390,36 +4774,72 @@
 "2.5 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG2.5EX",
+"Ex version of CPG2.5, for hazardous areas"
+],
+[
 "CPG2.5/3",
 "2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG2.5/3EX",
+"Ex version of CPG2.5/3, for hazardous areas"
 ],
 [
 "CPG2.5/4",
 "2.5 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG2.5/4EX",
+"Ex version of CPG2.5/4, for hazardous areas"
+],
+[
 "CPG4",
 "4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG4EX",
+"Ex version of CPG4, for hazardous areas"
 ],
 [
 "CPG4/3",
 "4 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG4/3EX",
+"Ex version of CPG4/3, for hazardous areas"
+],
+[
 "CPG4/4",
 "4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPG4/4EX",
+"Ex version of CPG4/4, for hazardous areas"
 ],
 [
 "CPG6/10",
 "10 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG6/10EX",
+"Ex version of CPG6/10, for hazardous areas"
+],
+[
 "CPG6/10/3",
 "10 mm² push-in ground terminal block, yellow-green"
 ],
 [
+"CPG6/10/3EX",
+"Ex version of CPG6/10/3, for hazardous areas"
+],
+[
 "CPTLG2.5(I.S)",
 "2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPTLG2.5(I.S)EX",
+"Ex version of CPTLG2.5(I.S), for hazardous areas"
 ],
 [
 "CSCG16/3T",
@@ -3430,16 +4850,32 @@
 "16 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CSCG16TEX",
+"Ex version of CSCG16T, for hazardous areas"
+],
+[
 "CTSG2.5",
 "2.5 mm² screw clamp ground terminal block, green-yellow"
+],
+[
+"CTSG2.5EX",
+"Ex version of CTSG2.5, for hazardous areas"
 ],
 [
 "CTSG4",
 "4 mm² screw clamp ground terminal block, green-yellow"
 ],
 [
+"CTSG4EX",
+"Ex version of CTSG4, for hazardous areas"
+],
+[
 "CXDLG2.5(I.S)",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXDLG2.5(I.S)EX",
+"Ex version of CXDLG2.5(I.S), for hazardous areas"
 ],
 [
 "CXDLG2.5/2B(I.S)",
@@ -3450,16 +4886,32 @@
 "2.5 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXDLG2.5/3(I.S)EX",
+"Ex version of CXDLG2.5/3(I.S), for hazardous areas"
+],
+[
 "CXG10",
 "10 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG10EX",
+"Ex version of CXG10, for hazardous areas"
 ],
 [
 "CXG10/3",
 "10 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXG10/3EX",
+"Ex version of CXG10/3, for hazardous areas"
+],
+[
 "CXG2.5",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5EX",
+"Ex version of CXG2.5, for hazardous areas"
 ],
 [
 "CXG2.5/1B",
@@ -3474,8 +4926,16 @@
 "2.5 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXG2.5/3EX",
+"Ex version of CXG2.5/3, for hazardous areas"
+],
+[
 "CXG2.5/4",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG2.5/4EX",
+"Ex version of CXG2.5/4, for hazardous areas"
 ],
 [
 "CXG2.5/4/2B",
@@ -3490,60 +4950,120 @@
 "35 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXG35EX",
+"Ex version of CXG35, for hazardous areas"
+],
+[
 "CXG4",
 "4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG4EX",
+"Ex version of CXG4, for hazardous areas"
 ],
 [
 "CXG4/3",
 "4 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXG4/3EX",
+"Ex version of CXG4/3, for hazardous areas"
+],
+[
 "CXG4/4",
 "4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG4/4EX",
+"Ex version of CXG4/4, for hazardous areas"
 ],
 [
 "CXG6",
 "6 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXG6EX",
+"Ex version of CXG6, for hazardous areas"
+],
+[
 "CXG6/3",
 "6 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXG6/3EX",
+"Ex version of CXG6/3, for hazardous areas"
 ],
 [
 "CXSG2.5",
 "2.5 mm² spring clamp ground terminal block, yellow-green"
 ],
 [
+"CXSG2.5EX",
+"Ex version of CXSG2.5, for hazardous areas"
+],
+[
 "CXSG4",
 "4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"CXSG4EX",
+"Ex version of CXSG4, for hazardous areas"
 ],
 [
 "CXSG6",
 "6 mm² spring clamp ground terminal block, green-yellow"
 ],
 [
+"CXSG6EX",
+"Ex version of CXSG6, for hazardous areas"
+],
+[
 "CXSG10",
 "10 mm² spring clamp ground terminal block, green-yellow"
+],
+[
+"CXSG10EX",
+"Ex version of CXSG10, for hazardous areas"
 ],
 [
 "CYDLG2.5(I.S)",
 "2.5 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CYDLG2.5(I.S)EX",
+"Ex version of CYDLG2.5(I.S), for hazardous areas"
+],
+[
 "CYG10",
 "10 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG10EX",
+"Ex version of CYG10, for hazardous areas"
 ],
 [
 "CYG16",
 "16 mm² screw clamp ground terminal block, green-yellow"
 ],
 [
+"CYG16EX",
+"Ex version of CYG16, for hazardous areas"
+],
+[
 "CYG2.5",
 "2.5 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CYG2.5EX",
+"Ex version of CYG2.5, for hazardous areas"
+],
+[
 "CYG4",
 "4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYG4EX",
+"Ex version of CYG4, for hazardous areas"
 ],
 [
 "CYG4/3",
@@ -3558,12 +5078,68 @@
 "6 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"CYG6EX",
+"Ex version of CYG6, for hazardous areas"
+],
+[
 "ODLG2.5(I.S)",
 "2.5 mm² screw clamp ground terminal block, yellow-green"
 ],
 [
+"ODLG2.5(I.S)EX",
+"Ex version of ODLG2.5(I.S), for hazardous areas"
+],
+[
 "ODLG2.5A(I.S)",
 "2.5 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"ODLG2.5A(I.S)EX",
+"Ex version of ODLG2.5A(I.S), for hazardous areas"
+],
+[
+"AGT4/3",
+"4 mm² spring clamp ground terminal block, yellow-green"
+],
+[
+"AGT4/3EX",
+"Ex version of AGT4/3, for hazardous areas"
+],
+[
+"CGT4N",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CPDLG2.5/4(I.S)",
+"2.5 mm² push-in ground terminal block, green-yellow"
+],
+[
+"CYDLG4(I.S)",
+"4 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CYDLG4(I.S)EX",
+"Ex version of CYDLG4(I.S), for hazardous areas"
+],
+[
+"CYTLG2.5(I.S)",
+"2.5 mm² screw clamp ground terminal block, yellow-green"
+],
+[
+"CPSG2.5",
+"2.5 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPSG4",
+"4 mm² push-in ground terminal block, yellow-green"
+],
+[
+"CPDLG2.5/4",
+"2.5 mm² push-in ground terminal block"
+],
+[
+"CGT50/70NA",
+"Screw clamp ground terminal block, 50 and 70 mm²"
 ]
 ]
 },
@@ -3573,6 +5149,22 @@
 [
 "CAFL4U",
 "4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CAFL4UEX",
+"Ex version of CAFL4U, for hazardous areas"
+],
+[
+"CAFL4UBU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CAFL4UBUEX",
+"Ex version of CAFL4UBU, for hazardous areas"
+],
+[
+"CAFL4UBK",
+"4 mm² screw clamp fuse terminal block, black"
 ],
 [
 "CAFL4UL110V",
@@ -3609,6 +5201,10 @@
 [
 "CF4U",
 "4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CF4UEX",
+"Ex version of CF4U, for hazardous areas"
 ],
 [
 "CF4U0.05",
@@ -3653,6 +5249,10 @@
 [
 "CF4UBU",
 "4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CF4UBUEX",
+"Ex version of CF4UBU, for hazardous areas"
 ],
 [
 "CF4UL110-240V",
@@ -3803,6 +5403,18 @@
 "2.5 mm² push-in fuse terminal block, grey"
 ],
 [
+"CPDLF2.5EX",
+"Ex version of CPDLF2.5, for hazardous areas"
+],
+[
+"CPDLF2.5BU",
+"2.5 mm² push-in fuse terminal block, blue"
+],
+[
+"CPDLF2.5BUEX",
+"Ex version of CPDLF2.5BU, for hazardous areas"
+],
+[
 "CPDLF2.5L110-240V",
 "2.5 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
 ],
@@ -3813,6 +5425,18 @@
 [
 "CPDLFK2.5",
 "2.5 mm² push-in fuse terminal block, grey"
+],
+[
+"CPDLFK2.5EX",
+"Ex version of CPDLFK2.5, for hazardous areas"
+],
+[
+"CPDLFK2.5BU",
+"2.5 mm² push-in fuse terminal block, blue"
+],
+[
+"CPDLFK2.5BUEX",
+"Ex version of CPDLFK2.5BU, for hazardous areas"
 ],
 [
 "CPDLFK2.5L110-240V",
@@ -3827,20 +5451,44 @@
 "4 mm² push-in fuse terminal block, grey"
 ],
 [
+"CPF4NBU",
+"4 mm² push-in fuse terminal block, blue"
+],
+[
 "CPF4NL110-240V",
 "4 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPF4NL110-240VBK",
+"4 mm² push-in fuse terminal block, LED, 110 to 240 V, black"
 ],
 [
 "CPF4NL6-60V",
 "4 mm² push-in fuse terminal block, LED, 6 to 60 V, grey"
 ],
 [
+"CPF4NL6-60VBU",
+"4 mm² push-in fuse terminal block, LED, 6 to 60 V, blue"
+],
+[
 "CPF6",
 "10 mm² push-in fuse terminal block, grey"
 ],
 [
+"CPF6EX",
+"Ex version of CPF6, for hazardous areas"
+],
+[
+"CPF6BU",
+"10 mm² push-in fuse terminal block, blue"
+],
+[
 "CPF6L6-60V",
 "10 mm² push-in fuse terminal block, LED, 6 to 60 V"
+],
+[
+"CPF6L6-60VBU",
+"10 mm² push-in fuse terminal block, LED, 6 to 60 V, blue"
 ],
 [
 "CXAF4/3",
@@ -3943,6 +5591,18 @@
 "4 mm² screw clamp fuse terminal block, grey"
 ],
 [
+"CYDLF4EX",
+"Ex version of CYDLF4, for hazardous areas"
+],
+[
+"CYDLF4BU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CYDLF4BUEX",
+"Ex version of CYDLF4BU, for hazardous areas"
+],
+[
 "CYDLF4L110-240V",
 "4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
 ],
@@ -3955,8 +5615,20 @@
 "4 mm² 2 level Ø5 x 20 mm screw clamp fuse terminal"
 ],
 [
+"CYDLF4LREX",
+"Ex version of CYDLF4LR, for hazardous areas"
+],
+[
+"CYDLF4LRBUEX",
+"Ex version of CYDLF4LR, for hazardous areas"
+],
+[
 "CYDLGF4",
 "4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYDLGF4EX",
+"Ex version of CYDLGF4, for hazardous areas"
 ],
 [
 "CYDLGF4L110-240V",
@@ -3975,8 +5647,16 @@
 "4 mm² screw clamp fuse terminal block, grey"
 ],
 [
+"CYF4EX",
+"Ex version of CYF4, for hazardous areas"
+],
+[
 "CYF4BU",
 "4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CYF4BUEX",
+"Ex version of CYF4BU, for hazardous areas"
 ],
 [
 "CYF4L10-36V",
@@ -3995,6 +5675,14 @@
 "2.5 mm² screw clamp fuse terminal block, grey"
 ],
 [
+"CYTLF2.5BUEX",
+"Ex version of CYTLF2.5, for hazardous areas"
+],
+[
+"CYTLF2.5EX",
+"Ex version of CYTLF2.5, for hazardous areas"
+],
+[
 "CYTLF2.5L110-240V",
 "2.5 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
 ],
@@ -4005,6 +5693,10 @@
 [
 "CYTLGF2.5",
 "2.5 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CYTLGF2.5EX",
+"Ex version of CYTLGF2.5, for hazardous areas"
 ],
 [
 "CYTLGF2.5L110-240V",
@@ -4029,6 +5721,10 @@
 [
 "DDFL4U",
 "4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"DDFL4UEX",
+"Ex version of DDFL4U, for hazardous areas"
 ],
 [
 "DDFL4U0.5A",
@@ -4141,6 +5837,222 @@
 [
 "DDFL4UY",
 "4 mm² screw clamp fuse terminal block, yellow"
+],
+[
+"CAFL4UN110V",
+"4 mm² screw clamp fuse terminal block, Neon lamp, 110 V, grey"
+],
+[
+"CAFL4UN220V",
+"4 mm² screw clamp fuse terminal block, Neon lamp, 220 V, grey"
+],
+[
+"CF4SP",
+"4 mm² screw clamp fuse terminal block, grey"
+],
+[
+"CF4SPEX",
+"Ex version of CF4SP, for hazardous areas"
+],
+[
+"CF4SPBK",
+"4 mm² screw clamp fuse terminal block, black"
+],
+[
+"CF4SPBU",
+"4 mm² screw clamp fuse terminal block, blue"
+],
+[
+"CF4SPBUEX",
+"Ex version of CF4SPBU, for hazardous areas"
+],
+[
+"CF4SPD1",
+"4 mm² screw clamp fuse terminal block, With diode, circuit D1, grey"
+],
+[
+"CF4SPD2",
+"4 mm² screw clamp fuse terminal block, With diode, circuit D2, grey"
+],
+[
+"CF4SPD3",
+"4 mm² screw clamp fuse terminal block, With diode, circuit D3, grey"
+],
+[
+"CF4SPL110-240V",
+"4 mm² screw clamp fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CF4SPL6-60V",
+"4 mm² screw clamp fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPF4NL10-36V",
+"4 mm² push-in fuse terminal block, LED, 10 to 36 V, grey"
+],
+[
+"CXAF4/3L12V",
+"4 mm² spring clamp fuse terminal block, LED, 12 V, grey"
+],
+[
+"CXVF2.5AL110V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 110 V, grey"
+],
+[
+"CXVF2.5AL12V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVF2.5AL230V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVF2.5AL24V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 24 V, grey"
+],
+[
+"CXVF2.5AL60V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 60 V, grey"
+],
+[
+"CXVF2.5B",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, grey"
+],
+[
+"CXVF2.5BL12V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVF2.5BL230V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVF2.5BL24V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 24 V, grey"
+],
+[
+"CXVF2.5BL60V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 60 V, grey"
+],
+[
+"CXVF2.5C",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, grey"
+],
+[
+"CXVF2.5CL12V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVF2.5CL230V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVF2.5CL24V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 24 V, grey"
+],
+[
+"CXVF2.5CL60V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 60 V, grey"
+],
+[
+"CXVFAL12V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVFAL230V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVFAL60V",
+"6 mm² spring clamp fuse terminal block, 5 x 20 mm fuse, LED, 60 V, grey"
+],
+[
+"CXVFBL12V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVFBL230V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVFBL24V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 24 V, grey"
+],
+[
+"CXVFBL60V",
+"6 mm² spring clamp fuse terminal block, 5 x 25 mm fuse, LED, 60 V, grey"
+],
+[
+"CXVFCL120V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 120 V, grey"
+],
+[
+"CXVFCL12V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 12 V, grey"
+],
+[
+"CXVFCL230V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 230 V, grey"
+],
+[
+"CXVFCL24V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 24 V, grey"
+],
+[
+"CXVFCL60V",
+"6 mm² spring clamp fuse terminal block, 6.3 x 32 mm fuse, LED, 60 V, grey"
+],
+[
+"CPSF4",
+"4 mm² push-in fuse terminal block, grey"
+],
+[
+"CPSF4BU",
+"4 mm² push-in fuse terminal block, blue"
+],
+[
+"CPSF4L6-60V",
+"4 mm² push-in fuse terminal block, LED, 6 to 60 V, grey"
+],
+[
+"CPSF4L110-240V",
+"4 mm² push-in fuse terminal block, LED, 110 to 240 V, grey"
+],
+[
+"CPAF4N",
+"4 mm² push-in fuse terminal block"
+],
+[
+"CYTLF2.5110-240V",
+"2.5 mm² screw clamp three level fuse terminal block, LED, 110 to 240 V"
+],
+[
+"CYTLGF2.5110-240V",
+"2.5 mm² screw clamp three level fuse terminal block with ground, LED, 110 to 240 V"
+],
+[
+"DDFL4LR",
+"4 mm² screw clamp double level fuse terminal block"
+],
+[
+"DDFL4LRL24V",
+"4 mm² screw clamp double level fuse terminal block, LED, 24 V"
+],
+[
+"DDFL4LRL48V",
+"4 mm² screw clamp double level fuse terminal block, LED, 48 V"
+],
+[
+"DDFL4UELR440V",
+"4 mm² screw clamp double level fuse terminal block, 440 V"
+],
+[
+"CYDLF4LRBU",
+"4 mm² screw clamp double level fuse terminal block, blue"
+],
+[
+"DDFL4UEBUEX",
+"Ex version of DDFL4UE, blue, for hazardous areas"
 ]
 ]
 },
@@ -4220,12 +6132,20 @@
 "4 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CKT4SPEX",
+"Ex version of CKT4SP, for hazardous areas"
+],
+[
 "CKT4SPBK",
 "4 mm² screw clamp disconnect terminal block, black"
 ],
 [
 "CKT4SPBU",
 "4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4SPBUEX",
+"Ex version of CKT4SPBU, for hazardous areas"
 ],
 [
 "CKT4SPY",
@@ -4236,20 +6156,48 @@
 "4 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CKT4UEX",
+"Ex version of CKT4U, for hazardous areas"
+],
+[
 "CKT4U/4",
 "4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4U/4EX",
+"Ex version of CKT4U/4, for hazardous areas"
+],
+[
+"CKT4U/4BU",
+"4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4U/4BUEX",
+"Ex version of CKT4U/4BU, for hazardous areas"
 ],
 [
 "CKT4U/S",
 "4 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CKT4U/SEX",
+"Ex version of CKT4U/S, for hazardous areas"
+],
+[
 "CKT4U/SBU",
 "4 mm² screw clamp disconnect terminal block, blue"
 ],
 [
+"CKT4U/SBUEX",
+"Ex version of CKT4U/SBU, for hazardous areas"
+],
+[
 "CKT4UBU",
 "4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT4UBUEX",
+"Ex version of CKT4UBU, for hazardous areas"
 ],
 [
 "CKT4UD1",
@@ -4272,6 +6220,18 @@
 "6 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CKT6UEX",
+"Ex version of CKT6U, for hazardous areas"
+],
+[
+"CKT6UBU",
+"6 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CKT6UBUEX",
+"Ex version of CKT6UBU, for hazardous areas"
+],
+[
 "CMDT4",
 "6 mm² stud type disconnect terminal block, beige"
 ],
@@ -4288,28 +6248,84 @@
 "2.5 mm² push-in disconnect terminal block, grey"
 ],
 [
+"CPDLK2.5EX",
+"Ex version of CPDLK2.5, for hazardous areas"
+],
+[
+"CPDLK2.5BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
+"CPDLK2.5BUEX",
+"Ex version of CPDLK2.5BU, for hazardous areas"
+],
+[
 "CPDLK2.5(I.S)",
 "2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPDLK2.5(I.S)EX",
+"Ex version of CPDLK2.5(I.S), for hazardous areas"
+],
+[
+"CPDLK2.5(I.S)BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
+"CPDLK2.5(I.S)BUEX",
+"Ex version of CPDLK2.5(I.S)BU, for hazardous areas"
 ],
 [
 "CPDLKFT2.5",
 "2.5 mm² push-in disconnect terminal block, grey"
 ],
 [
+"CPDLKFT2.5EX",
+"Ex version of CPDLKFT2.5, for hazardous areas"
+],
+[
+"CPDLKFT2.5BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
+"CPDLKFT2.5BUEX",
+"Ex version of CPDLKFT2.5BU, for hazardous areas"
+],
+[
 "CPK2.5",
 "2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPK2.5EX",
+"Ex version of CPK2.5, for hazardous areas"
 ],
 [
 "CPK2.5/4",
 "2.5 mm² push-in disconnect terminal block, grey"
 ],
 [
+"CPK2.5/4BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
 "CPK2.5BU",
 "2.5 mm² push-in disconnect terminal block, blue"
 ],
 [
+"CPK2.5BUEX",
+"Ex version of CPK2.5BU, for hazardous areas"
+],
+[
 "CPK6",
 "10 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPK6BUEX",
+"Ex version of CPK6, for hazardous areas"
+],
+[
+"CPK6EX",
+"Ex version of CPK6, for hazardous areas"
 ],
 [
 "CSDL4U",
@@ -4324,12 +6340,24 @@
 "2.5 mm² spring clamp disconnect terminal block, grey"
 ],
 [
+"CXK2.5EX",
+"Ex version of CXK2.5, for hazardous areas"
+],
+[
 "CXK2.5/4",
 "2.5 mm² spring clamp disconnect terminal block, grey"
 ],
 [
+"CXK2.5/4EX",
+"Ex version of CXK2.5/4, for hazardous areas"
+],
+[
 "CXK2.5/4BU",
 "2.5 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CXK2.5/4BUEX",
+"Ex version of CXK2.5/4BU, for hazardous areas"
 ],
 [
 "CXK2.5BK",
@@ -4338,6 +6366,10 @@
 [
 "CXK2.5BU",
 "2.5 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CXK2.5BUEX",
+"Ex version of CXK2.5BU, for hazardous areas"
 ],
 [
 "CXK2.5R",
@@ -4356,36 +6388,92 @@
 "4 mm² spring clamp disconnect terminal block, grey"
 ],
 [
+"CXK4EX",
+"Ex version of CXK4, for hazardous areas"
+],
+[
 "CXK4/3",
 "4 mm² spring clamp disconnect terminal block, grey"
+],
+[
+"CXK4/3EX",
+"Ex version of CXK4/3, for hazardous areas"
+],
+[
+"CXK4/3BU",
+"4 mm² spring clamp disconnect terminal block, blue"
+],
+[
+"CXK4/3BUEX",
+"Ex version of CXK4/3BU, for hazardous areas"
 ],
 [
 "CXK4BU",
 "4 mm² spring clamp disconnect terminal block, blue"
 ],
 [
+"CXK4BUEX",
+"Ex version of CXK4BU, for hazardous areas"
+],
+[
 "CYDLGK4",
 "4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYDLGK4EX",
+"Ex version of CYDLGK4, for hazardous areas"
 ],
 [
 "CYDLK4",
 "4 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CYDLK4BUEX",
+"Ex version of CYDLK4, for hazardous areas"
+],
+[
+"CYDLK4EX",
+"Ex version of CYDLK4, for hazardous areas"
+],
+[
 "CYK2.5",
 "2.5 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK2.5BUEX",
+"Ex version of CYK2.5, for hazardous areas"
+],
+[
+"CYK2.5EX",
+"Ex version of CYK2.5, for hazardous areas"
 ],
 [
 "CYK2.5N",
 "2.5 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CYK2.5NBUEX",
+"Ex version of CYK2.5N, for hazardous areas"
+],
+[
+"CYK2.5NEX",
+"Ex version of CYK2.5N, for hazardous areas"
+],
+[
 "CYK4",
 "4 mm² screw clamp disconnect terminal block, grey"
 ],
 [
+"CYK4EX",
+"Ex version of CYK4, for hazardous areas"
+],
+[
 "CYK4BU",
 "4 mm² screw clamp disconnect terminal block, blue"
+],
+[
+"CYK4BUEX",
+"Ex version of CYK4BU, for hazardous areas"
 ],
 [
 "DDDL4UBU",
@@ -4426,6 +6514,106 @@
 [
 "STH4DTY",
 "6 mm² stud type disconnect terminal block, yellow"
+],
+[
+"CDS6U/SC",
+"6 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CDTTUSC",
+"10 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4SPSC",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4UH",
+"4 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CKT4UHBUEX",
+"Ex version of CKT4UH, for hazardous areas"
+],
+[
+"CKT4UHEX",
+"Ex version of CKT4UH, for hazardous areas"
+],
+[
+"CYK2.5NFT",
+"2.5 mm² screw clamp disconnect terminal block, grey"
+],
+[
+"CYK2.5NFTBUEX",
+"Ex version of CYK2.5NFT, for hazardous areas"
+],
+[
+"CYK2.5NFTEX",
+"Ex version of CYK2.5NFT, for hazardous areas"
+],
+[
+"DDDL4UBK",
+"4 mm² screw clamp disconnect terminal block, black"
+],
+[
+"STH4DTNS",
+"6 mm² stud type disconnect terminal block, grey"
+],
+[
+"STH4DTNSBK",
+"6 mm² stud type disconnect terminal block, black"
+],
+[
+"STH4DTNSBU",
+"6 mm² stud type disconnect terminal block, blue"
+],
+[
+"STH4DTNSGN",
+"6 mm² stud type disconnect terminal block, green"
+],
+[
+"STH4DTNSR",
+"6 mm² stud type disconnect terminal block, red"
+],
+[
+"STH4DTNSY",
+"6 mm² stud type disconnect terminal block, yellow"
+],
+[
+"CPSK2.5",
+"2.5 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPSK2.5BU",
+"2.5 mm² push-in disconnect terminal block, blue"
+],
+[
+"CPSK4",
+"4 mm² push-in disconnect terminal block, grey"
+],
+[
+"CPSK4BU",
+"4 mm² push-in disconnect terminal block, blue"
+],
+[
+"CWSTHCT6",
+"Assembled CT terminal set, 6 mm², 41 A, 1000 V, 47 mm wide"
+],
+[
+"CWCBSCT6",
+"Assembled CT terminal set, 16 mm², 76 A, 1100 V, 49 mm wide"
+],
+[
+"CPK4N",
+"4 mm² push-in disconnect terminal block"
+],
+[
+"CPK4NBU",
+"4 mm² push-in disconnect terminal block, blue"
+],
+[
+"CDS6U/FTSS",
+"6 mm² screw clamp terminal block"
 ]
 ]
 },
@@ -5165,8 +7353,24 @@
 "35 mm² spring clamp distribution block, grey"
 ],
 [
+"CXDB35/10BUEX",
+"Ex version of CXDB35/10, for hazardous areas"
+],
+[
+"CXDB35/10EX",
+"Ex version of CXDB35/10, for hazardous areas"
+],
+[
 "CXDB35/10A",
 "35 mm² spring clamp distribution block, grey"
+],
+[
+"CXDB35/10ABUEX",
+"Ex version of CXDB35/10A, for hazardous areas"
+],
+[
+"CXDB35/10AEX",
+"Ex version of CXDB35/10A, for hazardous areas"
 ],
 [
 "DB16",
@@ -5282,12 +7486,36 @@
 "2.5 mm² screw clamp sensor terminal block, grey"
 ],
 [
+"CTL2.5UHEX",
+"Ex version of CTL2.5UH, for hazardous areas"
+],
+[
 "CTL2.5UHBU",
 "2.5 mm² screw clamp sensor terminal block, blue"
 ],
 [
+"CTL2.5UHBUEX",
+"Ex version of CTL2.5UHBU, for hazardous areas"
+],
+[
 "CTL2.5UHL24V",
 "2.5 mm² screw clamp sensor terminal block, LED, 24 V, grey"
+],
+[
+"CPPT2.5/4",
+"2.5 mm² push-in sensor terminal block, grey"
+],
+[
+"CPST1.5/3L",
+"1.5 mm² push-in sensor terminal block, with LED"
+],
+[
+"CPST1.5/4L",
+"1.5 mm² push-in sensor terminal block, with LED"
+],
+[
+"CPSTG1.5/4L",
+"1.5 mm² push-in sensor terminal block, with LED"
 ]
 ]
 },
@@ -5299,16 +7527,52 @@
 "1.5 mm² push-in marshalling terminal block, grey"
 ],
 [
+"CP4L16R",
+"1.5 mm² push-in marshalling terminal block, red"
+],
+[
+"CP4L16BU",
+"1.5 mm² push-in marshalling terminal block, blue"
+],
+[
+"CP4L16BK",
+"1.5 mm² push-in marshalling terminal block, black"
+],
+[
 "CP4L16(I.S)",
 "1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP4L16(I.S)R",
+"1.5 mm² push-in marshalling terminal block, red"
+],
+[
+"CP4L16(I.S)BU",
+"1.5 mm² push-in marshalling terminal block, blue"
+],
+[
+"CP4L16(I.S)BK",
+"1.5 mm² push-in marshalling terminal block, black"
 ],
 [
 "CP8L32",
 "1.5 mm² push-in marshalling terminal block, grey"
 ],
 [
+"CP8L32R",
+"1.5 mm² push-in marshalling terminal block, red"
+],
+[
+"CP8L32EX",
+"Ex version of CP8L32, for hazardous areas"
+],
+[
 "CP8L32(I.S)",
 "1.5 mm² push-in marshalling terminal block, grey"
+],
+[
+"CP8L32(I.S)EX",
+"Ex version of CP8L32(I.S), for hazardous areas"
 ],
 [
 "CP8L32(I.S)BK",
@@ -5317,6 +7581,10 @@
 [
 "CP8L32(I.S)BU",
 "1.5 mm² push-in marshalling terminal block, blue"
+],
+[
+"CP8L32(I.S)BUEX",
+"Ex version of CP8L32(I.S)BU, for hazardous areas"
 ],
 [
 "CP8L32(I.S)H",
@@ -5333,6 +7601,14 @@
 [
 "CP8L32BU",
 "1.5 mm² push-in marshalling terminal block, blue"
+],
+[
+"CP8L32BUEX",
+"Ex version of CP8L32BU, for hazardous areas"
+],
+[
+"CP8L32WR",
+"2.5 mm² push-in marshalling terminal block, white and red"
 ]
 ]
 },
@@ -5552,8 +7828,16 @@
 "70 mm² screw clamp high current terminal block, grey"
 ],
 [
+"CTS50/70NEX",
+"Ex version of CTS50/70N, for hazardous areas"
+],
+[
 "CTS50/70NA",
 "70 mm² screw clamp high current terminal block, grey"
+],
+[
+"CTS50/70NAEX",
+"Ex version of CTS50/70NA, for hazardous areas"
 ],
 [
 "CTS50/70NABK",
@@ -5562,6 +7846,10 @@
 [
 "CTS50/70NABU",
 "70 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS50/70NABUEX",
+"Ex version of CTS50/70NABU, for hazardous areas"
 ],
 [
 "CTS50/70NAGN",
@@ -5582,6 +7870,10 @@
 [
 "CTS50/70NBU",
 "70 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS50/70NBUEX",
+"Ex version of CTS50/70NBU, for hazardous areas"
 ],
 [
 "CTS50/70NGN",
@@ -5608,12 +7900,20 @@
 "120 mm² screw clamp high current terminal block, grey"
 ],
 [
+"CTS95/120NEX",
+"Ex version of CTS95/120N, for hazardous areas"
+],
+[
 "CTS95/120NBK",
 "120 mm² screw clamp high current terminal block, black"
 ],
 [
 "CTS95/120NBU",
 "120 mm² screw clamp high current terminal block, blue"
+],
+[
+"CTS95/120NBUEX",
+"Ex version of CTS95/120NBU, for hazardous areas"
 ],
 [
 "CTS95/120NGN",
@@ -5742,6 +8042,30 @@
 [
 "PTB70/95Y",
 "95 mm² stud type high current terminal block, yellow"
+],
+[
+"CSST10",
+"120 mm² stud type high current terminal block, grey"
+],
+[
+"CSST8",
+"70 mm² stud type high current terminal block, grey"
+],
+[
+"CBB70LSE",
+"70 mm² stud type high current terminal block, grey"
+],
+[
+"CBB120LSE",
+"120 mm² stud type high current terminal block, grey"
+],
+[
+"CBB35/50E",
+"Power terminal block with nut and bolt"
+],
+[
+"CBB35/50LSE",
+"Power terminal block with threaded current bar"
 ]
 ]
 },
@@ -5753,12 +8077,48 @@
 "4 mm² screw clamp mini terminal block, yellow-green"
 ],
 [
+"CGMT4EX",
+"Ex version of CGMT4, for hazardous areas"
+],
+[
 "CMS2.5",
 "2.5 mm² spring clamp mini terminal block, grey"
 ],
 [
+"CMS2.5EX",
+"Ex version of CMS2.5, for hazardous areas"
+],
+[
+"CMS2.5GN",
+"2.5 mm² spring clamp mini terminal block, green"
+],
+[
+"CMS2.5BK",
+"2.5 mm² spring clamp mini terminal block, black"
+],
+[
+"CMS2.5Y",
+"2.5 mm² spring clamp mini terminal block, yellow"
+],
+[
+"CMS2.5R",
+"2.5 mm² spring clamp mini terminal block, red"
+],
+[
+"CMS2.5BU",
+"2.5 mm² spring clamp mini terminal block, blue"
+],
+[
+"CMS2.5BUEX",
+"Ex version of CMS2.5BU, for hazardous areas"
+],
+[
 "CMT4",
 "4 mm² screw clamp mini terminal block, grey"
+],
+[
+"CMT4EX",
+"Ex version of CMT4, for hazardous areas"
 ],
 [
 "CMT4BK",
@@ -5767,6 +8127,10 @@
 [
 "CMT4BU",
 "4 mm² screw clamp mini terminal block, blue"
+],
+[
+"CMT4BUEX",
+"Ex version of CMT4BU, for hazardous areas"
 ],
 [
 "CMT4GN",
@@ -5789,12 +8153,40 @@
 "2.5 mm² spring clamp mini terminal block, grey"
 ],
 [
+"CXCP2.5/4EX",
+"Ex version of CXCP2.5/4, for hazardous areas"
+],
+[
+"CXCP2.5/4BU",
+"2.5 mm² spring clamp mini terminal block, blue"
+],
+[
+"CXCP2.5/4BUEX",
+"Ex version of CXCP2.5/4BU, for hazardous areas"
+],
+[
 "CXM2.5",
 "2.5 mm² spring clamp mini terminal block"
 ],
 [
+"CXM2.5EX",
+"Ex version of CXM2.5, for hazardous areas"
+],
+[
+"CXM2.5BK",
+"2.5 mm² spring clamp mini terminal block, black"
+],
+[
+"CXM2.5Y",
+"2.5 mm² spring clamp mini terminal block, yellow"
+],
+[
 "CXM2.5BU",
 "2.5 mm² spring clamp mini terminal block, blue"
+],
+[
+"CXM2.5BUEX",
+"Ex version of CXM2.5BU, for hazardous areas"
 ],
 [
 "CXM2.5GN",
@@ -5807,6 +8199,10 @@
 [
 "CXMG2.5",
 "2.5 mm² spring clamp mini terminal block, yellow-green"
+],
+[
+"CXMG2.5EX",
+"Ex version of CXMG2.5, for hazardous areas"
 ]
 ]
 },
@@ -5818,8 +8214,20 @@
 "1.5 mm² spring clamp panel mount terminal block, grey"
 ],
 [
+"CM1.5SEX",
+"Ex version of CM1.5S, for hazardous areas"
+],
+[
 "CM1.5S2",
 "1.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM1.5S2GN",
+"1.5 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM1.5S2EX",
+"Ex version of CM1.5S2, for hazardous areas"
 ],
 [
 "CM1.5S2BK",
@@ -5828,6 +8236,10 @@
 [
 "CM1.5S2BU",
 "1.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM1.5S2BUEX",
+"Ex version of CM1.5S2BU, for hazardous areas"
 ],
 [
 "CM1.5S2O",
@@ -5854,6 +8266,10 @@
 "1.5 mm² spring clamp panel mount terminal block, blue"
 ],
 [
+"CM1.5SBUEX",
+"Ex version of CM1.5SBU, for hazardous areas"
+],
+[
 "CM1.5SGN",
 "1.5 mm² spring clamp panel mount terminal block, green"
 ],
@@ -5878,8 +8294,16 @@
 "2.5 mm² spring clamp panel mount terminal block, grey"
 ],
 [
+"CM2.5SEX",
+"Ex version of CM2.5S, for hazardous areas"
+],
+[
 "CM2.5S2",
 "2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM2.5S2EX",
+"Ex version of CM2.5S2, for hazardous areas"
 ],
 [
 "CM2.5S2BK",
@@ -5888,6 +8312,10 @@
 [
 "CM2.5S2BU",
 "2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CM2.5S2BUEX",
+"Ex version of CM2.5S2BU, for hazardous areas"
 ],
 [
 "CM2.5S2GN",
@@ -5922,6 +8350,10 @@
 "2.5 mm² spring clamp panel mount terminal block, blue"
 ],
 [
+"CM2.5SBUEX",
+"Ex version of CM2.5SBU, for hazardous areas"
+],
+[
 "CM2.5SGN",
 "2.5 mm² spring clamp panel mount terminal block, green"
 ],
@@ -5950,8 +8382,20 @@
 "4 mm² spring clamp panel mount terminal block, grey"
 ],
 [
+"CM4SEX",
+"Ex version of CM4S, for hazardous areas"
+],
+[
 "CM4S2",
 "4 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM4S2GN",
+"4 mm² spring clamp panel mount terminal block, green"
+],
+[
+"CM4S2EX",
+"Ex version of CM4S2, for hazardous areas"
 ],
 [
 "CM4S2BK",
@@ -5962,8 +8406,16 @@
 "4 mm² spring clamp panel mount terminal block, blue"
 ],
 [
+"CM4S2BUEX",
+"Ex version of CM4S2BU, for hazardous areas"
+],
+[
 "CM4S2LF",
 "4 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CM4S2LFO",
+"4 mm² spring clamp panel mount terminal block, orange"
 ],
 [
 "CM4S2O",
@@ -5990,6 +8442,10 @@
 "4 mm² spring clamp panel mount terminal block, blue"
 ],
 [
+"CM4SBUEX",
+"Ex version of CM4SBU, for hazardous areas"
+],
+[
 "CM4SGN",
 "4 mm² spring clamp panel mount terminal block, green"
 ],
@@ -6014,6 +8470,10 @@
 "4 mm² screw clamp panel mount terminal block, grey"
 ],
 [
+"CMB4EX",
+"Ex version of CMB4, for hazardous areas"
+],
+[
 "CMB4BK",
 "4 mm² screw clamp panel mount terminal block, black"
 ],
@@ -6024,6 +8484,10 @@
 [
 "CMB4BU",
 "4 mm² screw clamp panel mount terminal block, blue"
+],
+[
+"CMB4BUEX",
+"Ex version of CMB4BU, for hazardous areas"
 ],
 [
 "CMB4GN",
@@ -6050,8 +8514,20 @@
 "2.5 mm² spring clamp panel mount terminal block, grey"
 ],
 [
+"CSCP2.5TEX",
+"Ex version of CSCP2.5T, for hazardous areas"
+],
+[
 "CSCP2.5T2",
 "2.5 mm² spring clamp panel mount terminal block, grey"
+],
+[
+"CSCP2.5T2EX",
+"Ex version of CSCP2.5T2, for hazardous areas"
+],
+[
+"CSCP2.5T2Y",
+"2.5 mm² spring clamp panel mount terminal block, yellow"
 ],
 [
 "CSCP2.5T2BK",
@@ -6060,6 +8536,10 @@
 [
 "CSCP2.5T2BU",
 "2.5 mm² spring clamp panel mount terminal block, blue"
+],
+[
+"CSCP2.5T2BUEX",
+"Ex version of CSCP2.5T2BU, for hazardous areas"
 ],
 [
 "CSCP2.5T2GN",
@@ -6078,6 +8558,10 @@
 "2.5 mm² spring clamp panel mount terminal block, blue"
 ],
 [
+"CSCP2.5TBUEX",
+"Ex version of CSCP2.5TBU, for hazardous areas"
+],
+[
 "CSCP2.5TGN",
 "2.5 mm² spring clamp panel mount terminal block, green"
 ],
@@ -6088,6 +8572,18 @@
 [
 "CSCP2.5TY",
 "2.5 mm² spring clamp panel mount terminal block, yellow"
+],
+[
+"CM2.5S2LFO",
+"2.5 mm² spring clamp panel mount terminal block, orange"
+],
+[
+"CM2.5S2LFYG",
+"2.5 mm² spring clamp panel mount terminal block, yellow-green"
+],
+[
+"CM4S2LFYG",
+"4 mm² spring clamp panel mount terminal block, yellow-green"
 ]
 ]
 },
@@ -6200,6 +8696,14 @@
 "10 mm² push-in component carrier terminal, grey"
 ],
 [
+"CPCC6BUEX",
+"Ex version of CPCC6, for hazardous areas"
+],
+[
+"CPCC6EX",
+"Ex version of CPCC6, for hazardous areas"
+],
+[
 "CPDL2.5(E)D1",
 "2.5 mm² push-in terminal block with components, 1 diode, circuit D1, grey"
 ],
@@ -6278,6 +8782,14 @@
 [
 "CXCC2.5/4",
 "2.5 mm² spring clamp component carrier terminal, grey"
+],
+[
+"CXCC2.5/4BUEX",
+"Ex version of CXCC2.5/4, for hazardous areas"
+],
+[
+"CXCC2.5/4EX",
+"Ex version of CXCC2.5/4, for hazardous areas"
 ],
 [
 "CXCC4",
@@ -6394,6 +8906,138 @@
 [
 "CYDL4ELD524V",
 "4 mm² screw clamp terminal block with components, LED and diode, 24 V, circuit LD5, grey"
+],
+[
+"CDL4UE3LA(90V)",
+"4 mm² screw clamp terminal block with components, surge suppressor, 90 V, circuit 3LA, grey"
+],
+[
+"CDL4UED4",
+"4 mm² screw clamp terminal block with components, 2 diodes, circuit D4, grey"
+],
+[
+"CDL4UEL1",
+"4 mm² screw clamp terminal block with components, LED, circuit L1, grey"
+],
+[
+"CDL4UEL2",
+"4 mm² screw clamp terminal block with components, LED, circuit L2, grey"
+],
+[
+"CDL4UELD1",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD1, grey"
+],
+[
+"CDL4UELD2",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD2, grey"
+],
+[
+"CDL4UELD3",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD3, grey"
+],
+[
+"CDL4UELD4",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD4, grey"
+],
+[
+"CDL4UELD5",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD5, grey"
+],
+[
+"CDL4UEMOV-60V",
+"4 mm² screw clamp terminal block with components, surge suppressor (MOV), 60 V, grey"
+],
+[
+"CDL4UEN1",
+"4 mm² screw clamp terminal block with components, Neon lamp, circuit N1, grey"
+],
+[
+"CDL4UERC0.22MF",
+"4 mm² screw clamp terminal block with components, surge suppressor (RC), 0.22 µF, grey"
+],
+[
+"CP4/4(E)D1",
+"4 mm² push-in terminal block with components, With diode, circuit D1, grey"
+],
+[
+"CP4/4(E)D2",
+"4 mm² push-in terminal block with components, With diode, circuit D2, grey"
+],
+[
+"CP4/4(E)D3",
+"4 mm² push-in terminal block with components, With diode, circuit D3, grey"
+],
+[
+"CP4/4(E)D4",
+"4 mm² push-in terminal block with components, With diode, circuit D4, grey"
+],
+[
+"CPDL2.5(E)LD1",
+"2.5 mm² push-in terminal block with components, LED, circuit LD1, grey"
+],
+[
+"CPDL2.5(E)TS1",
+"2.5 mm² push-in terminal block with components, Temperature sensor, circuit TS1, grey"
+],
+[
+"CSTDE",
+"6 mm² stud type terminal block with components, grey"
+],
+[
+"CSTDE1",
+"6 mm² tab terminal block with components, grey"
+],
+[
+"CSTDE2",
+"6 mm² stud type terminal block with components, grey"
+],
+[
+"CXDL2.5(E)LD1",
+"2.5 mm² spring clamp terminal block with components, LED, circuit LD1, grey"
+],
+[
+"CXDL2.5(E)TS1",
+"2.5 mm² spring clamp terminal block with components, Temperature sensor, circuit TS1, grey"
+],
+[
+"CYDL4ED4",
+"4 mm² screw clamp terminal block with components, With diode, circuit D4, grey"
+],
+[
+"CYDL4EL1",
+"4 mm² screw clamp terminal block with components, LED, circuit L1, grey"
+],
+[
+"CYDL4EL2",
+"4 mm² screw clamp terminal block with components, LED, circuit L2, grey"
+],
+[
+"CYDL4ELD1",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD1, grey"
+],
+[
+"CYDL4ELD2",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD2, grey"
+],
+[
+"CYDL4ELD3",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD3, grey"
+],
+[
+"CYDL4ELD4",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD4, grey"
+],
+[
+"CYDL4ELD5",
+"4 mm² screw clamp terminal block with components, LED and diode, circuit LD5, grey"
+],
+[
+"CPSCC4",
+"4 mm² push-in side entry component carrier terminal block, 500 V, 6 mm wide"
+],
+[
+"CDL4UELA(60V)",
+"4 mm² screw clamp terminal block with surge suppressor, 60 V"
 ]
 ]
 },
@@ -7876,6 +10520,158 @@
 [
 "SLS4",
 "4 pole CT shorting link for CDS6U series"
+],
+[
+"CA512/3-3",
+"Ring jumper, 3 pole, not insulated"
+],
+[
+"CA512/7-3",
+"Fork jumper, 3 pole, not insulated"
+],
+[
+"CA512/7-4",
+"Fork jumper, 4 pole, not insulated"
+],
+[
+"CA514/3-3",
+"Ring jumper, 3 pole, insulated, orange"
+],
+[
+"CA514/7-3",
+"Fork jumper, 3 pole, insulated, orange"
+],
+[
+"CA644/2",
+"Screw jumper, 2 pole, insulated, orange"
+],
+[
+"CA644/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA644/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA645/3",
+"Screw jumper, 3 pole, insulated, orange"
+],
+[
+"CA645/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"CA705/01",
+"Jumper bar for shorting, 4 pole, not insulated"
+],
+[
+"CA713/3",
+"External comb jumper, 3 pole, insulated, black"
+],
+[
+"CA781/4",
+"Screw jumper, 4 pole, insulated, orange"
+],
+[
+"JX2.5/20",
+"Pluggable jumper, 20 pole, insulated, orange"
+],
+[
+"JXS16/2.5",
+"Pluggable step down jumper, insulated, orange"
+],
+[
+"CA514/10-2",
+"Jumper, 2 pole"
+],
+[
+"CA514/10-3",
+"Jumper, 3 pole"
+],
+[
+"CA514/10-4",
+"Jumper, 4 pole"
+],
+[
+"CA521/10",
+"Jumper, 10 pole"
+],
+[
+"CA521/3",
+"Jumper, 3 pole"
+],
+[
+"CA621/10",
+"Jumper, 10 pole"
+],
+[
+"CA621/3",
+"Jumper, 3 pole"
+],
+[
+"CA621/4",
+"Jumper, 4 pole"
+],
+[
+"CA705/11",
+"Jumper"
+],
+[
+"CA705/9",
+"Jumper"
+],
+[
+"CA801/1-3",
+"Jumper"
+],
+[
+"CA801/8",
+"Jumper"
+],
+[
+"CA803/1",
+"Jumper"
+],
+[
+"CA508/S/Q",
+"Jumper"
+],
+[
+"CA611/S/Q",
+"Jumper"
+],
+[
+"CA707/S/Q/3",
+"Jumper, 3 pole"
+],
+[
+"CA707/TS/01",
+"Jumper, 01 pole"
+],
+[
+"CA731/10-A",
+"Jumper"
+],
+[
+"JXS4/2",
+"Step down pluggable jumper"
+],
+[
+"JB6/2",
+"Jumper bar, 2 pole"
+],
+[
+"JB6/3",
+"Jumper bar, 3 pole"
+],
+[
+"JB8/2",
+"Jumper bar, 2 pole"
+],
+[
+"JB8/3",
+"Jumper bar, 3 pole"
 ]
 ]
 },
@@ -8445,6 +11241,34 @@
 [
 "EPUSC",
 "End plate for spring loaded and high voltage CHV series terminal blocks, grey"
+],
+[
+"EPCGT4U",
+"End plate for CGT4U series terminal blocks, grey"
+],
+[
+"EPCPS2.5",
+"End plate for CPS2.5, CPS4, CPSG2.5 and CPSG4 terminal blocks"
+],
+[
+"EPCPSK2.5",
+"End plate for CPSK2.5 terminal blocks"
+],
+[
+"EPCPSF4",
+"End plate for CPSF4, CPSK4 and CPSCC4 terminal blocks"
+],
+[
+"EPCDGL2.5",
+"End plate"
+],
+[
+"EPCSCP2.5T(L&R)",
+"End plates, left and right, for CSCP2.5T terminal blocks"
+],
+[
+"EPCXCP2.5",
+"End plate for CXCP2.5 terminal blocks"
 ]
 ]
 },
@@ -8562,6 +11386,34 @@
 [
 "SPCP8L32",
 "Separator plate for CP8L32, CP8L32(I.S), CP8L32(I.S)H series terminal blocks, grey"
+],
+[
+"CSSTSP",
+"Separator plate for CSST series terminal blocks, grey"
+],
+[
+"SPCSST1",
+"Partition plate for CSTD5 and CSTD5E16 terminal blocks"
+],
+[
+"SPCSST2",
+"Partition plate for CSST and CSTDE terminal blocks"
+],
+[
+"SPCCST1",
+"Partition plate"
+],
+[
+"SPCCST2",
+"Partition plate"
+],
+[
+"CMSTPP",
+"Partition plate for CMST terminal blocks"
+],
+[
+"PPCSST1",
+"Partition plate for CSST terminal blocks"
 ]
 ]
 },
@@ -8683,6 +11535,46 @@
 [
 "TX2.5",
 "2.5 mm² test plug for CX2.5"
+],
+[
+"MH2.5",
+"Mounting handle suitable for CTS2.5UN"
+],
+[
+"MH4",
+"Mounting handle suitable for CTS2.5UE/ CTS4UN"
+],
+[
+"SCA2.5",
+"Spring clamp actuator for actuating springs in 5 mm width spring clamp terminal blocks, black"
+],
+[
+"TP2.5",
+"Test plug"
+],
+[
+"CPD2",
+"Component plug"
+],
+[
+"CC2.5D1",
+"Component plug with diode, for CXCC2.5 terminals"
+],
+[
+"CC2.5D2",
+"Component plug with diode, for CXCC2.5 terminals"
+],
+[
+"CC2.5R0.5",
+"Component plug with resistor, for CXCC2.5 terminals"
+],
+[
+"CC2.5R1",
+"Component plug with resistor, for CXCC2.5 terminals"
+],
+[
+"CC2.5R1.5",
+"Component plug with resistor, for CXCC2.5 terminals"
 ]
 ]
 }
@@ -8810,6 +11702,10 @@
 [
 "NESCC",
 "End bracket and support for NEB busbar"
+],
+[
+"CA902",
+"Mounting base for DIN32 type DIN rails, grey"
 ]
 ]
 },
@@ -9052,6 +11948,22 @@
 [
 "WLX4",
 "Warning label (with black colour warning sign printed) for 6 mm wide spring clamp series terminal blocks, orange"
+],
+[
+"CA509/K8WHT",
+"Marking tag, white"
+],
+[
+"CLM011",
+"Laser marking solution"
+],
+[
+"WLCSST6",
+"Warning label for CSST6 terminal blocks"
+],
+[
+"WLCSST8",
+"Warning label for CSST8 terminal blocks"
 ]
 ]
 },
@@ -9117,6 +12029,10 @@
 [
 "SCS1/5.5I",
 "1 x 5.5 mm insulated screw driver for slotted screw"
+],
+[
+"SCM0.6/3.5",
+"Screwdriver, 0.6 x 3.5 mm blade"
 ]
 ]
 },
@@ -9310,6 +12226,62 @@
 [
 "PSPTB70/95",
 "Protective shroud for PTB70/95"
+],
+[
+"CBDTPC3",
+"Protective cover, 100 mm, transparent"
+],
+[
+"CBDTPC4",
+"Protective cover, 200 mm, transparent"
+],
+[
+"CBDTPC5",
+"Protective cover, 300 mm, transparent"
+],
+[
+"CTSPC(760mm)",
+"Protective cover for CSP1 series protective cover holders"
+],
+[
+"CSSTPC",
+"Protective cover for CSST and CSTD terminal blocks"
+],
+[
+"SPCSST3",
+"Support plate for the CSSTPC protective cover"
+],
+[
+"SPCSST4",
+"Support plate for the CSSTPC protective cover"
+],
+[
+"CDS6UPC(110MM)",
+"Protective cover, 110 mm long"
+],
+[
+"CDS6UPC(85MM)",
+"Protective cover, 85 mm long"
+],
+[
+"CTSPC(240mm)",
+"Protective cover, 240 mm long"
+],
+[
+"CTSPC(430mm)",
+"Protective cover, 430 mm long"
+],
+[
+"CTSPC1(130MM)",
+"Protective cover, 130 mm long"
+],
+[
+"CTSPC1(70mm)",
+"Protective cover, 70 mm long"
+],
+[
+"CBBPC2/100",
+"Protective cover, 100 mm long"
 ]
 ]
 },

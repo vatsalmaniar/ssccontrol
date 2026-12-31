@@ -25,6 +25,8 @@ import abbItems from './abb.json';
 import abbCodes from './abb-codes.json';
 import { ABB_SERIES } from './abb-series';
 import { NVENT_ACCESSORIES, NVENT_ACCESSORY_SERIES } from './nvent-accessories';
+import accessoryPhotos from './accessory-photos.json';
+import codePhotos from './code-photos.json';
 import { PRODUCT_PAGES } from '@/data/products';
 
 const SOURCES = [
@@ -58,6 +60,44 @@ export const itemCodes = (i) => (i.codes ? i.codes.rows.map((r) => r[0]) : [i.mp
 const BY_MPN = new Map([...ITEMS.flatMap((i) => itemCodes(i).map((c) => [`${i.brandSlug}/${c}`, i])), ...ITEMS.map((i) => [`${i.brandSlug}/${i.mpn}`, i])]);
 const BY_CODE = new Map(ITEMS.flatMap((i) => itemCodes(i).map((c) => [`${i.brandSlug}/${c}`, `${itemPath(i)}/${i.codes ? '#part-codes' : ''}`])));
 export const itemByMpn = (brand, mpn) => BY_MPN.get(`${brand}/${mpn}`);
+
+// Small square picture of a part, made from its page photo by scripts/part-thumbs.mjs.
+export const itemThumb = (i) => {
+  const photo = i.photo || i.range.photo;
+  return photo && `/products/${photo.split('/')[2]}/thumbs/${photo.split('/').pop()}`;
+};
+// Every part code on a shared page with its own picture. A code with no photo of its own uses the page photo when
+// it looks the same, and a square of its colour when it does not.
+const SWATCH = { Grey: '#a9adb8', Black: '#2b2b2e', Blue: '#2f6fc1', Green: '#2f9a57', Orange: '#ee7a22', Red: '#cf2f2f', White: '#ffffff', Yellow: '#f0c419', Beige: '#ddd0b0', Brown: '#7a4f33', 'Yellow-Green': 'linear-gradient(135deg,#f0c419 50%,#2f9a57 50%)' };
+// Colours in lower case, with units and names such as LED left as they are.
+const lower = (t) => t.replace(/\b[A-Z][a-z]+/g, (w) => w.toLowerCase());
+export function codeVariants(item, brandName) {
+  if (!item.codes) return [];
+  const { cols, rows } = item.codes;
+  const at = cols.indexOf('Colour') + 1;
+  const shown = at && (rows.find((r) => r[0] === item.mpn) || rows[0])[at];
+  return rows.map((r) => {
+    const own = codePhotos[item.brandSlug]?.[r[0]];
+    const label = r.slice(1).filter((v) => v && v !== 'Standard').join(', ');
+    const colour = at ? r[at] : undefined;
+    const other = colour !== shown && SWATCH[colour];
+    return {
+      code: r[0], label,
+      thumb: own ? `/products/${item.brandSlug}/thumbs/${own}.webp` : other ? undefined : itemThumb(item),
+      swatch: own ? undefined : other || undefined,
+      photo: own && `/products/${item.brandSlug}/models/${own}.webp`,
+      alt: `${brandName} ${r[0]} ${itemType(item).toLowerCase()}${at ? `, ${lower(label)}` : ''}`,
+      caption: own || !other ? `${r[0]}${label ? `, ${lower(label)}` : ''}. Manufacturer photo.` : `${r[0]} is ${colour.toLowerCase()}. The photo shows the same part in ${String(shown).toLowerCase()}.`,
+    };
+  });
+}
+// An accessory uses the photo of its own page, or a photo of its type when it has no page. None means no picture is shown.
+export const accessoryThumb = (brand, mpn) => {
+  const page = itemByMpn(brand, mpn);
+  if (page) return itemThumb(page);
+  const name = accessoryPhotos[brand]?.[mpn];
+  return name && `/products/${brand}/thumbs/acc-${name}.webp`;
+};
 export const itemType = (i) => i.type || i.range.type;
 
 // Every part number the maker lists for a series page: [part number, description, height, width, depth, page address].
@@ -112,6 +152,16 @@ export function itemModels(item) {
   if (item.range.compareBy === 'model') return splitBy(inGroup(item), (o) => o.model).map((list) => (list.includes(item) ? item : closest(item, list)));
   return ITEMS.filter((o) => o.brandSlug === item.brandSlug && o.family === item.family && o.options.slice(1).every(([, v], n) => v === item.options[n + 1][1]))
     .sort((a, b) => a.amps - b.amps);
+}
+
+// The rated current that every code on the page shares, from the comparison table.
+export const sameRating = (item) => { const v = item.compare?.[item.range.compare?.indexOf('Rated current')]; return /^\d/.test(v || '') ? v : undefined; };
+// The choice beside the photo: Connectwell parts offer the same family at the same current first.
+export function itemPicks(item) {
+  const all = itemModels(item);
+  if (item.brandSlug !== 'connectwell' || !sameRating(item)) return all;
+  const same = all.filter((i) => sameRating(i) === sameRating(item));
+  return same.length > 1 ? same : all;
 }
 
 // A short list of other products on the same series page: the closest match from each other model or range.

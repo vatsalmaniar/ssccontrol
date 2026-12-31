@@ -4442,11 +4442,11 @@ export const PRODUCT_PAGES = {
   "abb/mccb": {
     "brandSlug": "abb",
     "slug": "mccb",
-    "category": "MCCBs, Tmax XT and Formula DSP",
+    "category": "MCCBs, Tmax XT and Formula",
     "label": "Moulded Case Circuit Breakers",
     "title": "ABB",
     "titleEm": "MCCBs",
-    "tagline": "Tmax XT and Formula DSP moulded case breakers, 1 A to 1600 A.",
+    "tagline": "Tmax XT, Formula DSP and Formula DSA moulded case breakers, 1 A to 1600 A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/mccb-tmax-xt2.webp",
     "seriesLabel": "MCCB Lineup",
@@ -4586,18 +4586,18 @@ export const PRODUCT_PAGES = {
         "family": "Formula DSP"
       },
       {
-        "name": "DSA",
-        "tag": "125 to 630A",
-        "desc": "ABB SACE Formula DSA spanning A1, A2 and A3 frames with thermomagnetic or electronic releases for feeders and distribution boards.",
+        "name": "Formula DSA",
+        "tag": "25 to 250 A",
+        "desc": "SACE Formula A1 and A2 with a fixed thermal magnetic trip unit, for distribution boards and simple feeders.",
         "features": [
-          "Frame: 125 to 630 A",
-          "Breaking: 4.5 to 50 kA",
+          "Frame: A1 25 to 125 A, A2 160 to 250 A",
+          "Breaking: A1 10 / 18 / 25 / 36 kA, A2 18 / 25 / 36 kA at 415 V",
           "Poles: 3 / 4",
-          "Trip: thermomagnetic or electronic",
-          "Use: distribution boards, feeders and panel protection"
+          "Trip: fixed thermal magnetic, TMF",
+          "Use: distribution boards, machines and small panels"
         ],
-        "image": "/products/abb/mccb-dsa.webp",
-        "family": false
+        "image": "/products/abb/models/dsa-a1-3p.webp",
+        "family": "Formula DSA"
       }
     ],
     "highlights": [
@@ -4702,7 +4702,20 @@ export const PRODUCT_PAGES = {
           "Trip: Ek 1 LI, Ek 1 LSIG, Ek 2 LSIG"
         ],
         "image": "/products/abb/models/formula-air.webp",
-        "family": "Formula Air Accessories"
+        "family": "Formula Air Circuit Breakers"
+      },
+      {
+        "name": "Emax 2 for 800 V to 1500 V",
+        "tag": "Special voltages",
+        "desc": "Emax 2 versions for networks above 690 V: /E9, /E10 and /E12 for AC, and MS/DC-E for 1500 V DC.",
+        "features": [
+          "AC: 800 to 900 V, 1000 V and 1200 V",
+          "DC: 1500 V switch disconnector up to 4000 A",
+          "Type: fixed / withdrawable",
+          "Use: solar, wind, mining and process plants"
+        ],
+        "image": "/products/abb/models/emax2.webp",
+        "family": "Emax 2 Special Versions"
       }
     ],
     "highlights": [
@@ -4866,59 +4879,67 @@ export const PRODUCT_PAGES = {
     "label": "Automatic Transfer & OT Switches",
     "title": "Switches &",
     "titleEm": "Transfer",
-    "tagline": "OT switch disconnectors and automatic transfer switches.",
+    "tagline": "Changeover switches, motorised switches and automatic transfer switches, 16 to 3200 A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/ats-switches-truone-ats.webp",
     "seriesLabel": "Switch Lineup",
     "seriesTitle": "Switches & Transfer Equipment",
     "series": [
       {
-        "name": "OT Switch Disconnectors",
-        "tag": "16 to 3150A",
-        "desc": "Manual front operated switch disconnectors for safe load break isolation in distribution boards and panels.",
+        "name": "OTM Automatic Transfer Switches",
+        "tag": "40 to 1600 A",
+        "desc": "Changeover switch with the C20D or C21D controller built in. It senses the supply and transfers the load by itself.",
         "features": [
-          "Rating: 16 to 3150 A",
-          "Poles: 3 / 4",
-          "Type: switch disconnector",
-          "Use: distribution boards, panels and machine isolation"
+          "Rating: Compact ATS 40 to 125 A, OTM_DPT 160 to 1600 A",
+          "Poles: 4",
+          "Controller: C20D, or C21D for generator use",
+          "Operation: I-0-II, automatic or by hand",
+          "Use: mains and standby generator changeover"
         ],
-        "image": "/products/abb/ats-switches-ot-switch-disconnectors.webp"
-      },
-      {
-        "name": "OS Fusible Switch Disconnectors",
-        "tag": "16 to 1250A",
-        "desc": "Switch fuse units combining a load break disconnector with fuse links for switching plus short circuit protection.",
-        "features": [
-          "Rating: 16 to 1250 A",
-          "Poles: 1 / 2 / 3 / 4",
-          "Type: fusible switch disconnector",
-          "Use: combined isolation and fuse protection"
-        ],
-        "image": "/products/abb/ats-switches-os-fusible-switch-disconnectors.webp"
-      },
-      {
-        "name": "OTM Transfer Switch Equipment",
-        "tag": "32 to 3200A",
-        "desc": "Motorized changeover and transfer switch equipment that switches loads between a main supply and a backup generator.",
-        "features": [
-          "Rating: 32 to 3200 A",
-          "Poles: 2 / 3 / 4",
-          "Type: automatic transfer switch",
-          "Use: source changeover between mains and standby generator"
-        ],
-        "image": "/products/abb/ats-switches-otm-transfer-switch-equipment.webp"
+        "image": "/products/abb/models/dpt-c21d.webp",
+        "family": "OTM Automatic Transfer Switches"
       },
       {
         "name": "TruONE ATS",
-        "tag": "30 to 1600A",
-        "desc": "All in one automatic transfer switch integrating switch and controller in a single device for fast reliable source transfer.",
+        "tag": "200 to 4000 A",
+        "desc": "Automatic transfer switch with the switch, controller and sensing in one unit, for critical supplies.",
         "features": [
-          "Rating: 30 to 1600 A",
-          "Poles: 2 / 3 / 4",
-          "Type: automatic transfer switch",
-          "Use: critical power backup for data centres, hospitals and industry"
+          "Rating: 200 to 1600 A, TruONE R5 1600 to 4000 A",
+          "Poles: 4",
+          "Controls: level 2 DIP switches, level 3 LCD, level 4 touch screen",
+          "Operation: I-0-II, delayed transition",
+          "Use: data centres, hospitals and industry"
         ],
-        "image": "/products/abb/ats-switches-truone-ats.webp"
+        "image": "/products/abb/models/truone.webp",
+        "family": "TruONE Automatic Transfer Switches"
+      },
+      {
+        "name": "OTM Motorised Changeover Switches",
+        "tag": "40 to 2500 A",
+        "desc": "Changeover switches with a motor drive, for a panel that has its own controller, AMF relay or PLC.",
+        "features": [
+          "Rating: 40 to 2500 A",
+          "Poles: 3 / 4",
+          "Motor: 110 to 240 V AC/DC up to 125 A, 220 to 240 V AC above",
+          "Operation: I-0-II",
+          "Use: AMF panels and remote changeover"
+        ],
+        "image": "/products/abb/models/otm-c.webp",
+        "family": "OTM Motorised Changeover Switches"
+      },
+      {
+        "name": "OT Manual Changeover Switches",
+        "tag": "16 to 3200 A",
+        "desc": "Changeover switches operated by hand, for planned transfer between two supplies.",
+        "features": [
+          "Rating: OT 16 to 3200 A, OT Plus 16 to 160 A",
+          "Poles: 3 / 4",
+          "Operation: I-0-II with bridging bars and handle",
+          "Standard: IEC 60947-3",
+          "Use: mains and generator changeover by hand"
+        ],
+        "image": "/products/abb/models/ot-changeover.webp",
+        "family": "OT Manual Changeover Switches"
       }
     ],
     "highlights": [
@@ -4941,6 +4962,632 @@ export const PRODUCT_PAGES = {
     ],
     "ctaTitle": "Need a switch or ATS?",
     "ctaText": "Our team can size the switch disconnector or transfer switch for your supply."
+  },
+  "abb/switch-disconnectors": {
+    "brandSlug": "abb",
+    "slug": "switch-disconnectors",
+    "category": "Switch Disconnectors & SFU",
+    "label": "Switch Disconnectors & Switch Fuses",
+    "title": "ABB",
+    "titleEm": "Switch Disconnectors",
+    "tagline": "OT switch disconnectors up to 4000 A, and OESA and OS switch fuse units up to 1250 A.",
+    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "heroImage": "/products/abb/models/ot-large.webp",
+    "seriesLabel": "Switch Lineup",
+    "seriesTitle": "Switches, Switch Fuses & Fuse Links",
+    "series": [
+      {
+        "name": "SFU for DIN Fuses",
+        "tag": "32 to 1250 A",
+        "desc": "OESA and OS switch fuse units for DIN type HRC fuse links. One unit switches, isolates and protects the circuit.",
+        "features": [
+          "Rating: OESA 32 to 160 A, OS 200 to 1250 A",
+          "Poles: 2 / 3 / TPN / 4",
+          "Fuse size: DIN 000 to 4",
+          "Supply: shaft and handle included up to 800 A",
+          "Use: feeders, motor circuits and panel incomers"
+        ],
+        "image": "/products/abb/models/sfu-os-3p.webp",
+        "family": "SFU, DIN Fuse Type"
+      },
+      {
+        "name": "SFU for BS Fuses",
+        "tag": "32 to 1250 A",
+        "desc": "OESA and OS switch fuse units for BS type bolted HRC fuse links.",
+        "features": [
+          "Rating: OESA 32 to 160 A, OS 200 to 1250 A",
+          "Poles: 2 / 3 / TPN / 4",
+          "Fuse size: BS A2 to D1",
+          "Supply: shaft and handle included up to 800 A",
+          "Use: feeders, motor circuits and panel incomers"
+        ],
+        "image": "/products/abb/models/sfu-oesa-b.webp",
+        "family": "SFU, BS Fuse Type"
+      },
+      {
+        "name": "OT Switch Disconnectors, 16 to 125 A",
+        "tag": "16 to 125 A",
+        "desc": "Compact front operated switches for machine panels and distribution boards.",
+        "features": [
+          "Rating: 16 / 25 / 40 / 63 / 80 / 100 / 125 A",
+          "Poles: 3 / 4",
+          "Handle: direct knob, or IP65 pistol type on a shaft",
+          "Use: main switch and local isolation"
+        ],
+        "image": "/products/abb/models/ot-small.webp",
+        "family": "OT Switch Disconnectors, 16 to 125 A"
+      },
+      {
+        "name": "OT Switch Disconnectors, 160 to 4000 A",
+        "tag": "160 to 4000 A",
+        "desc": "Front operated load break switches for incomers, bus couplers and large feeders.",
+        "features": [
+          "Rating: 160 to 4000 A",
+          "Poles: 2 / 3 / 4",
+          "Handle: IP65 pistol type, included up to 3200 A",
+          "Use: incomers, bus couplers and isolation"
+        ],
+        "image": "/products/abb/models/ot-large.webp",
+        "family": "OT Switch Disconnectors, 160 to 4000 A"
+      },
+      {
+        "name": "OT Door Mounted Switches",
+        "tag": "16 to 125 A",
+        "desc": "Switch disconnectors that fix to the panel door, with a separate handle.",
+        "features": [
+          "Rating: 16 to 125 A",
+          "Poles: 3 / 4",
+          "Fixing: snap on or screw type",
+          "Handle: black, or red and yellow, IP65"
+        ],
+        "image": "/products/abb/models/ot-door.webp",
+        "family": "OT Door Mounted Switch Disconnectors"
+      },
+      {
+        "name": "OT Plus Switch Disconnectors",
+        "tag": "63 to 160 A",
+        "desc": "Base, DIN rail and door mounted switches in frames G2 and G3, for power distribution and motor loads.",
+        "features": [
+          "Rating: 63 to 160 A below 415 V AC",
+          "Poles: 3 / 4",
+          "Mounting: base, DIN rail or door",
+          "Terminals: protected screw clamps"
+        ],
+        "image": "/products/abb/models/otplus-3p-bs.webp",
+        "family": "OT Plus Switch Disconnectors"
+      },
+      {
+        "name": "ONE20 Enclosed Switches",
+        "tag": "20 A",
+        "desc": "Small weatherproof switches in their own enclosure, for local isolation of pumps, HVAC and lighting.",
+        "features": [
+          "Thermal current: 20 A",
+          "Poles: 2 / 3 / 4",
+          "Protection: IP67, UV resistant",
+          "Colour: light grey, dark grey, red and yellow"
+        ],
+        "image": "/products/abb/models/one20.webp",
+        "family": "ONE20 Enclosed Switches"
+      },
+      {
+        "name": "XLP Fuse Switch Disconnectors",
+        "tag": "DIN 000 to 3",
+        "desc": "EasyLine fuse switch disconnectors for DIN fuse links, for UPS, telecom and general distribution.",
+        "features": [
+          "Fuse size: 000 / 00 / 1 / 2 / 3",
+          "Poles: 3",
+          "Protection: IP30 closed, IP20 open",
+          "Standard: IEC 60947-3"
+        ],
+        "image": "/products/abb/models/xlp.webp",
+        "family": "XLP Fuse Switch Disconnectors"
+      },
+      {
+        "name": "ZLBM Vertical Fuse Switches",
+        "tag": "160 to 1250 A",
+        "desc": "InLine II vertical fuse switch disconnectors for busbar mounting in distribution cabinets and substations.",
+        "features": [
+          "Rating: 160 to 1250 A",
+          "Poles: 1 / 3",
+          "Busbars: 185 mm distance",
+          "Standard: IEC 60947-3"
+        ],
+        "image": "/products/abb/models/zlbm.webp",
+        "family": "ZLBM Vertical Fuse Switch Disconnectors"
+      },
+      {
+        "name": "HRC Fuse Links and Bases, DIN",
+        "tag": "2 to 1250 A",
+        "desc": "OFAF gG fuse links and fuse bases in DIN sizes.",
+        "features": [
+          "Size: 000 to 4a",
+          "Class: gG",
+          "Voltage: 500 V",
+          "Breaking: 80 kA"
+        ],
+        "image": "/products/abb/models/fuse-base-din.webp",
+        "family": "HRC Fuse Links and Bases, DIN"
+      },
+      {
+        "name": "HRC Fuse Links and Bases, BS",
+        "tag": "2 to 800 A",
+        "desc": "OFF gG fuse links with offset blade, offset bolted and central bolted tags.",
+        "features": [
+          "Size: F1 to C3",
+          "Class: gG",
+          "Voltage: 415 V",
+          "Breaking: 80 kA"
+        ],
+        "image": "/products/abb/models/fuse-link-bs.webp",
+        "family": "HRC Fuse Links and Bases, BS"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine ABB",
+        "text": "Authentic ABB products with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Partner",
+        "text": "SSC Control is an authorised ABB channel partner."
+      },
+      {
+        "title": "Stock & Fast Delivery",
+        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
+      },
+      {
+        "title": "Selection Support",
+        "text": "Switchgear and control selection support from our engineering team."
+      }
+    ],
+    "ctaTitle": "Need a main switch or SFU?",
+    "ctaText": "Our team can size the switch and the fuse links for your load and cable."
+  },
+  "abb/rccb": {
+    "brandSlug": "abb",
+    "slug": "rccb",
+    "category": "RCCB & RCBO",
+    "label": "Residual Current Devices",
+    "title": "ABB",
+    "titleEm": "RCCB & RCBO",
+    "tagline": "FB200 and F200 RCCBs, DSB200M and DS201M RCBOs, 6 to 125 A, 30 to 300 mA.",
+    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "heroImage": "/products/abb/models/rccb-fb202.webp",
+    "seriesLabel": "RCCB and RCBO Lineup",
+    "seriesTitle": "Earth Leakage Protection",
+    "series": [
+      {
+        "name": "FB200 RCCB",
+        "tag": "25 to 63 A",
+        "desc": "Type AC residual current circuit breakers for homes, commercial buildings and industry.",
+        "features": [
+          "Rating: 25 / 40 / 63 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 2 / 4",
+          "Type: AC",
+          "Standard: IEC/EN 61008-1, ISI marked"
+        ],
+        "image": "/products/abb/models/rccb-fb202.webp",
+        "family": "FB200 RCCB, Type AC"
+      },
+      {
+        "name": "F200 RCCB",
+        "tag": "80 to 125 A",
+        "desc": "Type AC residual current circuit breakers for larger incomers.",
+        "features": [
+          "Rating: 2 pole 80 / 100 A, 4 pole 80 / 100 / 125 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Type: AC",
+          "Standard: IEC/EN 61008-1"
+        ],
+        "image": "/products/abb/models/rccb-f204.webp",
+        "family": "F200 RCCB, Type AC"
+      },
+      {
+        "name": "F200 RCCB AP-R",
+        "tag": "25 to 125 A",
+        "desc": "High immunity version that does not trip on surges and short leakage from drives, lighting and computers.",
+        "features": [
+          "Rating: 25 to 125 A",
+          "Sensitivity: 30 mA",
+          "Poles: 2 / 4",
+          "Type: A, AP-R"
+        ],
+        "image": "/products/abb/models/rccb-f202.webp",
+        "family": "F200 RCCB, Type A AP-R"
+      },
+      {
+        "name": "DSB201M RCBO, Type AC",
+        "tag": "6 to 40 A",
+        "desc": "Overload, short circuit and earth leakage protection in 2 modules.",
+        "features": [
+          "Rating: 6 to 40 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 1P+N",
+          "Curve: C",
+          "Breaking: 10 kA"
+        ],
+        "image": "/products/abb/models/rcbo-dsb201m.webp",
+        "family": "DSB201M RCBO, Type AC"
+      },
+      {
+        "name": "DSB201M RCBO, Type A",
+        "tag": "6 to 40 A",
+        "desc": "The same compact RCBO for circuits with electronic loads.",
+        "features": [
+          "Rating: 6 to 40 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 1P+N",
+          "Curve: C",
+          "Breaking: 10 kA"
+        ],
+        "image": "/products/abb/models/rcbo-dsb201m.webp",
+        "family": "DSB201M RCBO, Type A"
+      },
+      {
+        "name": "DSB202M RCBO",
+        "tag": "25 to 63 A",
+        "desc": "2 pole factory fitted RCBO, 4 modules wide.",
+        "features": [
+          "Rating: 25 / 40 / 63 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 2",
+          "Curve: C, type AC",
+          "Breaking: 10 kA"
+        ],
+        "image": "/products/abb/models/rcbo-dsb202m.webp",
+        "family": "DSB202M RCBO, Type AC"
+      },
+      {
+        "name": "DSB204M RCBO",
+        "tag": "25 to 63 A",
+        "desc": "4 pole factory fitted RCBO for three phase circuits.",
+        "features": [
+          "Rating: 25 / 40 / 63 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 4",
+          "Curve: C, type AC",
+          "Breaking: 10 kA"
+        ],
+        "image": "/products/abb/models/rcbo-dsb204m.webp",
+        "family": "DSB204M RCBO, Type AC"
+      },
+      {
+        "name": "DS201M RCBO AP-R",
+        "tag": "6 to 40 A",
+        "desc": "High immunity RCBO for circuits that trip without a real fault.",
+        "features": [
+          "Rating: 6 to 40 A",
+          "Sensitivity: 30 / 100 / 300 mA",
+          "Poles: 1P+N",
+          "Curve: C",
+          "Breaking: 10 kA"
+        ],
+        "image": "/products/abb/models/rcbo-ds201m.webp",
+        "family": "DS201M RCBO, AP-R"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine ABB",
+        "text": "Authentic ABB products with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Partner",
+        "text": "SSC Control is an authorised ABB channel partner."
+      },
+      {
+        "title": "Stock & Fast Delivery",
+        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
+      },
+      {
+        "title": "Selection Support",
+        "text": "Switchgear and control selection support from our engineering team."
+      }
+    ],
+    "ctaTitle": "Need earth leakage protection?",
+    "ctaText": "Our team can match the RCCB, RCBO and MCBs for your board."
+  },
+  "abb/distribution-boards": {
+    "brandSlug": "abb",
+    "slug": "distribution-boards",
+    "category": "Distribution Boards",
+    "label": "Distribution Boards",
+    "title": "ABB",
+    "titleEm": "Distribution Boards",
+    "tagline": "ITUS and Classic series boards, SPN, TPN and vertical, IP30 to IP54.",
+    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "heroImage": "/products/abb/models/itus-tpn-ad.webp",
+    "seriesLabel": "Board Lineup",
+    "seriesTitle": "ITUS and Classic Series",
+    "series": [
+      {
+        "name": "ITUS SPN",
+        "tag": "6 to 22 way",
+        "desc": "Single phase boards for homes, shops and offices, with a 2 pole incomer.",
+        "features": [
+          "Ways: 6 to 22",
+          "Door: none, metal, acrylic or IP54",
+          "Protection: IP30 / IP43 / IP54",
+          "Mounting: flush or surface"
+        ],
+        "image": "/products/abb/models/itus-spn-ad.webp",
+        "family": "ITUS SPN Distribution Boards"
+      },
+      {
+        "name": "ITUS TPN",
+        "tag": "4 to 16 way",
+        "desc": "Horizontal three phase boards with an 8 module incomer.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12 / 16",
+          "Door: none, metal, acrylic or IP54",
+          "Protection: IP30 / IP43 / IP54",
+          "Mounting: flush or surface"
+        ],
+        "image": "/products/abb/models/itus-tpn-ad.webp",
+        "family": "ITUS TPN Distribution Boards"
+      },
+      {
+        "name": "ITUS Per Phase Isolation",
+        "tag": "4 to 16 way",
+        "desc": "Three phase boards with a separate isolating device for each phase.",
+        "features": [
+          "Ways: horizontal 6 to 16, vertical 4 to 14",
+          "Sub incomer: one 2 pole device per phase",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/itus-hppi.webp",
+        "family": "ITUS Per Phase Isolation Boards"
+      },
+      {
+        "name": "ITUS Vertical TPN",
+        "tag": "4 to 16 way",
+        "desc": "Vertical boards for three phase and single phase outgoing, with MCB or MCCB incomer.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12 / 16",
+          "Incomer: MCB, Tmax XT1 160 A or Tmax XT3 250 A",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/itus-vtpn.webp",
+        "family": "ITUS Vertical TPN Boards"
+      },
+      {
+        "name": "ITUS 8 Segment",
+        "tag": "4 to 12 way",
+        "desc": "Three phase boards with separate compartments for incoming, sub incoming and each phase.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12",
+          "Sub incomer: 4 pole devices",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/itus-8seg.webp",
+        "family": "ITUS 8 Segment Boards"
+      },
+      {
+        "name": "ITUS Phase Selector",
+        "tag": "4 to 12 way",
+        "desc": "Boards with three built in phase selector switches and LED indication.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12",
+          "Selector: 63 A",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/itus-ps.webp",
+        "family": "ITUS Phase Selector Boards"
+      },
+      {
+        "name": "ITUS Flexi Tier",
+        "tag": "26 to 64 modules",
+        "desc": "Open boards in rows of modules, for your own layout.",
+        "features": [
+          "Rows: 2 / 3 / 4",
+          "Modules per row: 8 / 10 / 13 / 14 / 16",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/itus-flexi.webp",
+        "family": "ITUS Flexi Tier Boards"
+      },
+      {
+        "name": "Classic SPN",
+        "tag": "4 to 20 way",
+        "desc": "Classic series single phase boards in ivory.",
+        "features": [
+          "Ways: 4 to 20",
+          "Door: none, metal, acrylic or IP54",
+          "Protection: IP30 / IP43 / IP54"
+        ],
+        "image": "/products/abb/models/classic-spn-ad.webp",
+        "family": "Classic SPN Distribution Boards"
+      },
+      {
+        "name": "Classic TPN",
+        "tag": "4 to 16 way",
+        "desc": "Classic series horizontal three phase boards in ivory.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12 / 16",
+          "Door: none, metal, acrylic or IP54",
+          "Protection: IP30 / IP43 / IP54"
+        ],
+        "image": "/products/abb/models/classic-tpn-ad.webp",
+        "family": "Classic TPN Distribution Boards"
+      },
+      {
+        "name": "Classic Per Phase Isolation",
+        "tag": "6 to 16 way",
+        "desc": "Horizontal and vertical boards with isolation for each phase.",
+        "features": [
+          "Ways: horizontal 6 to 16, vertical 6 to 12",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/classic-ppi.webp",
+        "family": "Classic Per Phase Isolation Boards"
+      },
+      {
+        "name": "Classic Vertical TPN",
+        "tag": "4 to 12 way",
+        "desc": "Vertical boards with MCB, XT1 160 A or XT3 250 A incomer.",
+        "features": [
+          "Ways: 4 / 6 / 8 / 12",
+          "Incomer: MCB or Tmax XT MCCB",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/classic-vtpn-xt1.webp",
+        "family": "Classic Vertical TPN Boards"
+      },
+      {
+        "name": "Classic 7 Segment, Phase Selector and Flexy",
+        "tag": "4 to 12 way",
+        "desc": "Special Classic boards: 7 segment, 63 A phase selector, and flexy tier rows.",
+        "features": [
+          "7 segment: 4 / 6 / 8 / 12 way",
+          "Phase selector: 4 / 6 / 8 / 12 way",
+          "Flexy tier: 26 to 56 modules",
+          "Protection: IP43"
+        ],
+        "image": "/products/abb/models/classic-7seg.webp",
+        "family": "Classic 7 Segment, Phase Selector and Flexy Boards"
+      },
+      {
+        "name": "Mistral IP65 Enclosures",
+        "tag": "4 to 54 modules",
+        "desc": "Sealed enclosures with a transparent door for dusty and wet places.",
+        "features": [
+          "Modules: 4 to 54",
+          "Protection: IP65",
+          "Terminals: with or without connectors"
+        ],
+        "image": "/products/abb/models/mistral.webp",
+        "family": "Mistral IP65 Enclosures"
+      },
+      {
+        "name": "Enclosures and Socket Boards",
+        "tag": "2 to 8 modules",
+        "desc": "Small metal enclosures, plug and socket boards, and single MCCB enclosures.",
+        "features": [
+          "Metal enclosure: 2 / 4 / 6 / 8 modules",
+          "Socket board: 20 A, 30 A and 60 A",
+          "MCCB enclosure: XT1, XT3, A1, A2"
+        ],
+        "image": "/products/abb/models/itus-enclosure.webp",
+        "family": "Enclosures and Socket Boards"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine ABB",
+        "text": "Authentic ABB products with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Partner",
+        "text": "SSC Control is an authorised ABB channel partner."
+      },
+      {
+        "title": "Stock & Fast Delivery",
+        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
+      },
+      {
+        "title": "Selection Support",
+        "text": "Switchgear and control selection support from our engineering team."
+      }
+    ],
+    "ctaTitle": "Need a distribution board?",
+    "ctaText": "Our team can match the board, incomer and outgoing MCBs to your load list."
+  },
+  "abb/motor-controllers": {
+    "brandSlug": "abb",
+    "slug": "motor-controllers",
+    "category": "Motor Controllers, UMC100.3",
+    "label": "Intelligent Motor Management",
+    "title": "ABB",
+    "titleEm": "Motor Controllers",
+    "tagline": "UMC100.3 motor protection, control and communication for motors from 0.24 to 63 A, and up to 850 A with current transformers.",
+    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "heroImage": "/products/abb/models/umc-dc.webp",
+    "seriesLabel": "UMC100.3 System",
+    "seriesTitle": "Controllers, Modules & Interfaces",
+    "series": [
+      {
+        "name": "UMC100.3 Motor Controller",
+        "tag": "0.24 to 63 A",
+        "desc": "Motor protection, starter control and motor data in one device.",
+        "features": [
+          "Supply: 24 V DC, or 110 to 240 V AC/DC",
+          "Trip classes: 5E to 40E",
+          "I/O: 6 digital inputs, 4 digital outputs, 1 PTC input",
+          "Versions: standard, ATEX, ATEX with conformal coating"
+        ],
+        "image": "/products/abb/models/umc-dc.webp",
+        "family": "UMC100.3 Motor Controllers"
+      },
+      {
+        "name": "Expansion Modules",
+        "tag": "DX, VI and AI",
+        "desc": "More inputs and outputs, voltage and power measurement, and temperature inputs.",
+        "features": [
+          "Digital: DX111, DX122",
+          "Voltage: VI150, VI155, 150 to 690 V AC",
+          "Analogue: AI111, PT100, mA and V"
+        ],
+        "image": "/products/abb/models/umc-dx122.webp",
+        "family": "UMC100.3 Expansion Modules"
+      },
+      {
+        "name": "Communication Interfaces",
+        "tag": "5 networks",
+        "desc": "Connect the controller to the PLC and SCADA network.",
+        "features": [
+          "Serial: Profibus DP, Modbus RTU",
+          "Ethernet: Modbus TCP, Profinet IO, EtherNet/IP",
+          "Controllers: 1, or up to 4 on one interface"
+        ],
+        "image": "/products/abb/models/umc-pdp32.webp",
+        "family": "UMC100.3 Communication Interfaces"
+      },
+      {
+        "name": "Earth Fault Monitors and Current Transformers",
+        "tag": "CEM11, CT4L, CT5L",
+        "desc": "Sensors for earth leakage and for motors above 63 A.",
+        "features": [
+          "CEM11: 20 / 35 / 60 / 120 mm hole",
+          "CT4L: 60 to 300 A",
+          "CT5L: 200 to 850 A"
+        ],
+        "image": "/products/abb/models/umc-ct5.webp",
+        "family": "Earth Fault Monitors and Current Transformers"
+      },
+      {
+        "name": "Panel, Cables and Adapters",
+        "tag": "UMC100-PAN",
+        "desc": "Operator panel, door mounting cables, adapters and terminal blocks.",
+        "features": [
+          "Panel: graphic display, 8 languages",
+          "Cables: 0.3 to 3 m",
+          "Adapter: SMK3.0"
+        ],
+        "image": "/products/abb/models/umc-pan.webp",
+        "family": "UMC100.3 Accessories"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Genuine ABB",
+        "text": "Authentic ABB products with full manufacturer warranty."
+      },
+      {
+        "title": "Authorised Partner",
+        "text": "SSC Control is an authorised ABB channel partner."
+      },
+      {
+        "title": "Stock & Fast Delivery",
+        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
+      },
+      {
+        "title": "Selection Support",
+        "text": "Switchgear and control selection support from our engineering team."
+      }
+    ],
+    "ctaTitle": "Planning a motor control centre?",
+    "ctaText": "Our team can match the controller, modules and network interface to your motors and PLC."
   },
   "abb/energy-meters": {
     "brandSlug": "abb",
@@ -5049,7 +5696,7 @@ export const PRODUCT_PAGES = {
     "label": "PSR / PSE / PSTX Series",
     "title": "ABB",
     "titleEm": "Soft Starters",
-    "tagline": "PSR, PSE and PSTX softstarters, 3A to 1250A.",
+    "tagline": "PSR, PSRC, PSE and PSTX soft starters, 3.9 A to 1250 A.",
     "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
     "heroImage": "/products/abb/soft-starters-soft-starters.webp",
     "seriesLabel": "Soft Starter Lineup",
@@ -5057,42 +5704,62 @@ export const PRODUCT_PAGES = {
     "series": [
       {
         "name": "PSR Compact",
-        "tag": "3 to 105A",
-        "desc": "Compact softstarter for soft start and soft stop of small to medium motors where space saving matters.",
+        "tag": "3.9 to 105 A",
+        "desc": "The compact range, for soft start and soft stop of small and medium motors.",
         "features": [
-          "Current: 3 to 105 A",
-          "Power: 1.5 to 55 kW at 400V",
+          "Current: 3.9 to 105 A",
+          "Motor: 1.5 to 55 kW at 415 V",
+          "Main voltage: 208 to 600 V AC",
+          "Control: 100 to 240 V AC, or 24 V AC/DC",
           "Bypass: built in",
-          "Control: 24V DC or 100 to 250V AC",
-          "Use: pumps, fans, conveyors and small machinery"
+          "Use: pumps, fans, compressors and conveyors"
         ],
-        "image": "/products/abb/soft-starters-psr-compact.webp"
+        "image": "/products/abb/models/psr.webp",
+        "family": "PSR Compact"
+      },
+      {
+        "name": "PSRC for Scroll Compressors",
+        "tag": "3.9 to 105 A",
+        "desc": "PSR version for scroll compressors, for ambient temperatures from -25 to +60 °C.",
+        "features": [
+          "Current: 3.9 to 105 A",
+          "Motor: 1.5 to 55 kW at 415 V",
+          "Control: 100 to 240 V AC",
+          "Bypass: built in",
+          "Use: scroll compressors"
+        ],
+        "image": "/products/abb/models/psrc.webp",
+        "family": "PSRC for Scroll Compressors"
       },
       {
         "name": "PSE Efficient",
-        "tag": "18 to 370A",
-        "desc": "General purpose softstarter with built in electronic motor overload protection and torque control.",
+        "tag": "18 to 370 A",
+        "desc": "General purpose soft starter with torque control and built in motor overload protection.",
         "features": [
           "Current: 18 to 370 A",
-          "Power: 7.5 to 200 kW at 400V",
-          "Bypass: built in",
-          "Control: 100 to 250V AC",
-          "Use: pumps, fans, compressors and general industry"
+          "Motor: 7.5 to 200 kW at 415 V",
+          "Main voltage: 208 to 600 V AC",
+          "Control: 100 to 250 V AC",
+          "Bypass and Modbus RTU: built in",
+          "Use: pumps, fans, compressors and conveyors"
         ],
-        "image": "/products/abb/soft-starters-pse-efficient.webp"
+        "image": "/products/abb/models/pse.webp",
+        "family": "PSE Efficient"
       },
       {
         "name": "PSTX Advanced",
-        "tag": "30 to 1250A",
-        "desc": "Advanced softstarter with built in bypass and full torque control to protect demanding motor loads.",
+        "tag": "30 to 1250 A",
+        "desc": "Advanced soft starter that controls all three phases, with full motor protection and pump functions.",
         "features": [
           "Current: 30 to 1250 A",
-          "Power: 15 to 710 kW at 400V",
-          "Bypass: built in",
-          "Control: 100 to 250V AC",
-          "Use: heavy pumps, fans, crushers and high power processes"
+          "Motor: 15 to 710 kW at 415 V",
+          "Main voltage: 208 to 600 V or 208 to 690 V AC",
+          "Control: 100 to 250 V AC",
+          "Bypass and Modbus RTU: built in",
+          "Use: large pumps, fans, compressors and heavy loads"
         ],
-        "image": "/products/abb/soft-starters-pstx-advanced.webp"
+        "image": "/products/abb/models/pstx.webp",
+        "family": "PSTX Advanced"
       }
     ],
     "highlights": [

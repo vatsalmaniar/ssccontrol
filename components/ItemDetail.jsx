@@ -4,14 +4,22 @@ import './item.css';
 import { ROUTES, enquiryPath } from '@/lib/routes';
 import CadBackdrop from '@/components/CadBackdrop';
 import ItemGallery from '@/components/ItemGallery';
+import { CodePic, VariantActions, VariantChoices, VariantProvider } from '@/components/ItemVariants';
 import ItemDrawing from '@/components/ItemDrawing';
 import { COMPANY } from '@/data/site';
 import { PRODUCT_PAGES } from '@/data/products';
 import { productGuides } from '@/data/product-faqs';
-import { itemByMpn, itemChoices, itemModels, itemSiblings, itemPath, itemSize, itemType, itemVersions, nearbyItems, wallHeat } from '@/data/items';
+import { accessoryThumb, codeVariants, itemByMpn, itemChoices, itemModels, itemPicks, sameRating, itemSiblings, itemPath, itemSize, itemThumb, itemType, itemVersions, nearbyItems, wallHeat } from '@/data/items';
 import { itemIntro, itemSpecGroups, itemFacts, itemNotes } from '@/lib/items';
 
 const WA = (COMPANY.phoneHref || '').replace(/[^0-9]/g, '');
+
+// Small picture beside a part code. It repeats the code next to it, so it has no alt text.
+const Thumb = ({ src, size }) => <img className="it-pic" src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />;
+
+const MAX_COLOURS = 12;
+// Above this many accessories, the rest open on request.
+const MAX_ACC = 12;
 
 // One product: picture, key facts and the choice of size or model first, then part codes, ratings, notes, accessories and a comparison.
 export default function ItemDetail({ item, brand }) {
@@ -27,11 +35,15 @@ export default function ItemDetail({ item, brand }) {
   const choices = [...nearbyItems(item, 5), item].sort((a, b) => a.h - b.h || a.w - b.w || a.d - b.d);
   // Models of the same range, for ranges that are compared by model and not by size.
   const models = itemModels(item);
-  const at = Math.max(0, Math.min(models.indexOf(item) - 3, models.length - 9));
-  const picks = item.options ? [] : models.length > 9 ? models.slice(at, at + 9) : models;
+  const codes = item.codes;
+  // One terminal in several colours: the choice beside the photo is the colour, not another size.
+  const variants = codeVariants(item, brand.name);
+  const colours = item.brandSlug === 'connectwell' && variants.length > 1 && codes.cols.includes('Colour') ? variants : [];
+  const same = itemPicks(item);
+  const at = Math.max(0, Math.min(same.indexOf(item) - 3, same.length - 9));
+  const picks = item.options || colours.length ? [] : same.length > 9 ? same.slice(at, at + 9) : same;
   const choose = itemChoices(item);
   const versions = itemVersions(item);
-  const codes = item.codes;
   const guides = productGuides(item.brandSlug, item.page);
   const showPlate = nearby.some((n) => n.plateH);
   const showWeight = nearby.some((n) => n.weight);
@@ -49,6 +61,25 @@ export default function ItemDetail({ item, brand }) {
     ...(item.box ? [{ label: 'Dimensions', node: <ItemDrawing item={{ ...item.box, mpn: item.mpn }} />, caption: `${item.box.note} Drawn to scale.` }] : []),
   ];
 
+  // One accessory: its photo, part code, description and links.
+  const card = (a) => {
+      const page = itemByMpn(item.brandSlug, a.mpn);
+      const thumb = accessoryThumb(item.brandSlug, a.mpn);
+      return (
+        <li key={a.mpn}>
+          {thumb && (page ? <Link prefetch={false} href={itemPath(page)} tabIndex={-1} aria-hidden="true"><Thumb src={thumb} size={96} /></Link> : <Thumb src={thumb} size={96} />)}
+          <div>
+            <h3>{page ? <Link prefetch={false} href={itemPath(page)}>{a.mpn}</Link> : a.mpn}</h3>
+            <p>{a.name}</p>
+            <div className="it-acc-links">
+              {page && <Link prefetch={false} className="ui-link" href={itemPath(page)} aria-label={`View ${a.mpn}`}>View details</Link>}
+              <Link prefetch={false} className="ui-link" href={enquiryPath(brand.slug, `${brand.name} ${a.mpn}`)} rel="nofollow" aria-label={`Enquire about ${a.mpn}`}>Enquire</Link>
+            </div>
+          </div>
+        </li>
+      );
+  };
+
   return (
     <main className="page-product page-item" style={{ '--brand': brand.accent }}>
       <div className="it-top">
@@ -60,6 +91,7 @@ export default function ItemDetail({ item, brand }) {
           <span className="pd-bc-current">{item.mpn}</span>
         </nav>
 
+        <VariantProvider key={item.slug} first={colours.find((v) => v.code === item.mpn)}>
         <div className="it-buy">
           <ItemGallery key={item.slug} views={views} />
 
@@ -139,10 +171,17 @@ export default function ItemDetail({ item, brand }) {
               </div>
             )}
 
-            <div className="it-actions">
-              <Link href={enquire} rel="nofollow" className="pd-btn-primary">Enquire about {item.mpn}</Link>
-              {WA && <a href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hi SSC Control, I have a question about ${full}.`)}`} className="pd-btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp us</a>}
-            </div>
+            {colours.length > 0 && (
+              <div className="it-choose">
+                <div className="it-choose-head">
+                  <h2>{range.choose} <span>{sameRating(item) ? `All ${sameRating(item)}, ` : ''}{codes.cols.length > 1 ? 'choose the version and colour' : 'choose the colour'}</span></h2>
+                  {colours.length > MAX_COLOURS ? <a href="#part-codes">All {colours.length} part codes</a> : models.length > 1 && <a href="#models">Other sizes</a>}
+                </div>
+                <VariantChoices list={colours.slice(0, MAX_COLOURS)} />
+              </div>
+            )}
+
+            <VariantActions brand={{ name: brand.name, slug: brand.slug }} mpn={item.mpn} wa={WA} />
 
             <ul className="it-assure">
               <li>Available from SSC Control, authorised {brand.name} channel partner and distributor in Ahmedabad and Vadodara, supplying across India</li>
@@ -155,6 +194,7 @@ export default function ItemDetail({ item, brand }) {
             </ul>
           </div>
         </div>
+        </VariantProvider>
       </div>
 
       <div className="it-bar">
@@ -181,9 +221,9 @@ export default function ItemDetail({ item, brand }) {
               <table className="pd-table it-table">
                 <thead><tr><th scope="col">Part code</th>{codes.cols.map((c) => <th scope="col" key={c}>{c}</th>)}<th scope="col"><span className="it-vh">Enquire</span></th></tr></thead>
                 <tbody>
-                  {codes.rows.map(([code, ...cells]) => (
+                  {codes.rows.map(([code, ...cells], row) => (
                     <tr key={code}>
-                      <th scope="row">{code}</th>
+                      <th scope="row"><span className="it-code"><CodePic v={variants[row]} size={48} />{code}</span></th>
                       {cells.map((v, n) => <td key={codes.cols[n]}>{v}</td>)}
                       <td><Link prefetch={false} href={enquiryPath(brand.slug, `${brand.name} ${code}`)} rel="nofollow" aria-label={`Enquire about ${code}`}>Enquire</Link></td>
                     </tr>
@@ -228,20 +268,14 @@ export default function ItemDetail({ item, brand }) {
         <section className="it-section" id="accessories">
           <div className="pd-inner">
             <h2 className="it-h2">{accTitle} {item.h ? 'for ' : ''}{item.mpn}</h2>
-            <ul className="it-acc">
-              {accessories.map((a) => {
-                const page = itemByMpn(item.brandSlug, a.mpn);
-                return (
-                  <li key={a.mpn}>
-                    <h3>{a.mpn}</h3>
-                    <p>{a.name}</p>
-                    {page
-                      ? <Link className="ui-link" href={itemPath(page)} aria-label={`View ${a.mpn}`}>View details</Link>
-                      : <Link className="ui-link" href={enquiryPath(brand.slug, `${brand.name} ${a.mpn}`)} rel="nofollow" aria-label={`Enquire about ${a.mpn}`}>Enquire</Link>}
-                  </li>
-                );
-              })}
-            </ul>
+            <ul className="it-acc">{accessories.slice(0, accessories.length > MAX_ACC + 2 ? MAX_ACC : undefined).map(card)}</ul>
+            {accessories.length > MAX_ACC + 2 && (
+              <details className="it-more">
+                <summary>Show {accessories.length - MAX_ACC} more</summary>
+                <ul className="it-acc">{accessories.slice(MAX_ACC).map(card)}</ul>
+              </details>
+            )}
+            {accessories.some((a) => accessoryThumb(item.brandSlug, a.mpn)) && <p className="it-foot">Photos show the type of accessory. The size, colour and number of poles can differ.</p>}
             {item.h && <p className="it-foot">Selected from the nVent Hoffman range by enclosure type and size. Our engineers confirm the fit with your enquiry.</p>}
             {models.length > 0 && <p className="it-foot">Matched to {item.mpn} from the {brand.name} catalogue. Our engineers confirm the exact code with your enquiry.</p>}
           </div>
@@ -258,7 +292,7 @@ export default function ItemDetail({ item, brand }) {
                 <tbody>
                   {sizes.map((i) => (
                     <tr key={i.slug} className={i.slug === item.slug ? 'it-current' : undefined}>
-                      <th scope="row">{i.slug === item.slug ? <>{i.mpn} <span className="it-this">This page</span></> : <Link href={itemPath(i)}>{i.mpn}</Link>}</th>
+                      <th scope="row">{i.slug === item.slug ? <span className="it-code"><Thumb src={itemThumb(i)} size={48} /><span>{i.mpn} <span className="it-this">This page</span></span></span> : <Link className="it-code" href={itemPath(i)}><Thumb src={itemThumb(i)} size={48} />{i.mpn}</Link>}</th>
                       <td>{itemSize(i)}</td>
                       {showPlate && <td>{i.plateH ? `${i.plateH} x ${i.plateW} mm` : 'None'}</td>}
                       {showWeight && <td>{i.weight ? `${i.weight} kg` : ''}</td>}
@@ -281,7 +315,7 @@ export default function ItemDetail({ item, brand }) {
                 <tbody>
                   {models.map((i) => (
                     <tr key={i.slug} className={i.slug === item.slug ? 'it-current' : undefined}>
-                      <th scope="row">{i.slug === item.slug ? <>{i.mpn} <span className="it-this">This page</span></> : <Link href={itemPath(i)}>{i.mpn}</Link>}</th>
+                      <th scope="row">{i.slug === item.slug ? <span className="it-code"><Thumb src={itemThumb(i)} size={48} /><span>{i.mpn} <span className="it-this">This page</span></span></span> : <Link className="it-code" href={itemPath(i)}><Thumb src={itemThumb(i)} size={48} />{i.mpn}</Link>}</th>
                       {i.compare.map((v, n) => <td key={range.compare[n]}>{v}</td>)}
                     </tr>
                   ))}
