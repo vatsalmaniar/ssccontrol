@@ -111,7 +111,8 @@ export default async function InsightPost({ params }) {
       dateModified: post.updated || post.date,
       image: [...(post.cover ? [`${SITE_URL}${post.cover}`] : []), `${url}opengraph-image`],
       ...(products.length
-        ? { mentions: products.map((p) => ({ '@type': 'Product', name: p.name, url: `${SITE_URL}${p.href}/` })) }
+        // WebPage, not Product: Google asks every Product for a price, review or rating.
+        ? { mentions: products.map((p) => ({ '@type': 'WebPage', name: p.name, url: `${SITE_URL}${p.href}/` })) }
         : {}),
       author,
       ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy, worksFor: orgRef } } : {}),
