@@ -48,6 +48,12 @@ const umc = {
   ctaTitle: 'Planning a motor control centre?',
   ctaText: 'Tell us the motors, the starters and the network of your PLC. Our engineers will match the controllers, modules and interfaces.',
 };
+const starter = {
+  ctaTitle: 'Building a motor starter?',
+  ctaText: 'Tell us the motor kW, the nameplate current and the starting method. Our engineers will match the starter, contactor and overload relay.',
+  compare: ['Setting range', 'Breaking capacity', 'Motor at 415 V', 'Order code'],
+};
+const relay = { ...starter, titleType: 'Overload Relay', compareTitle: 'Compare setting ranges of this relay', compare: ['Setting range', 'Motors at 400/415 V', 'Contactors', 'Order code'] };
 const PD = 'Pilot Devices';
 
 export const ABB_SERIES = {
@@ -89,6 +95,11 @@ export const ABB_SERIES = {
   UMCB: { ...umc, name: 'Communication Interfaces', type: 'Communication Interface', titleType: 'Interface', taxonomy: [lv, 'Motor Management', 'Communication Interfaces'], compareTitle: 'Compare UMC100.3 interfaces', compare: ['Network', 'Controllers', 'Mounting', 'Order code'] },
   UMCE: { ...umc, name: 'Earth Fault Monitors', type: 'Earth Fault Monitor', taxonomy: [lv, 'Motor Management', 'Earth Fault Monitors'], compareTitle: 'Compare CEM11 earth fault monitors', compare: ['Through hole', 'Threshold', 'Mounting', 'Order code'] },
   UMCT: { ...umc, name: 'Current Transformers', type: 'Current Transformer', taxonomy: [lv, 'Motor Management', 'Current Transformers'], compareTitle: 'Compare current transformers', compare: ['Current range', 'Phases', 'Type', 'Order code'] },
+  MMS: { ...starter, name: 'MS Manual Motor Starters', type: 'Manual Motor Starter', titleType: 'Motor Starter', taxonomy: [lv, 'Manual Motor Starters', 'MS'], compareTitle: 'Compare setting ranges of this type' },
+  MMO: { ...starter, name: 'MO Magnetic Only Starters', type: 'Manual Motor Starter', titleType: 'Motor Starter', taxonomy: [lv, 'Manual Motor Starters', 'MO Magnetic Only'], compareTitle: 'Compare ratings of this type', compare: ['Rated current', 'Breaking capacity', 'Motor at 415 V', 'Order code'] },
+  MMT: { ...starter, name: 'MS132-T for Transformers', type: 'Transformer Protection Breaker', titleType: 'Transformer Breaker', taxonomy: [lv, 'Manual Motor Starters', 'MS132-T'], compareTitle: 'Compare setting ranges of this type', compare: ['Setting range', 'Breaking capacity', 'Use', 'Order code'], ctaTitle: 'Protecting a control transformer?', ctaText: 'Tell us the transformer VA and its primary voltage. Our engineers will match the breaker and the secondary protection.' },
+  OLT: { ...relay, name: 'Thermal Overload Relays', type: 'Thermal Overload Relay', taxonomy: [lv, 'Overload Relays', 'Thermal'] },
+  OLE: { ...relay, name: 'Electronic Overload Relays', type: 'Electronic Overload Relay', taxonomy: [lv, 'Overload Relays', 'Electronic'] },
   CP: { ...pilot, name: 'Compact Pushbuttons', type: 'Compact Pushbutton', titleType: 'Pushbutton', taxonomy: [PD, 'Compact Range', 'Pushbuttons'], compareTitle: 'Compare compact pushbuttons', compare: ['Button', 'Action', 'Contacts', 'Colours'] },
   PL: { ...pilot, name: 'Signalling', type: 'Signalling Device', taxonomy: [PD, 'Signalling'], compareTitle: 'Compare lamps and buzzers', compare: ['What it is', 'Voltage', 'Colours'] },
   CE: { ...pilot, name: 'Compact Stops', type: 'Stop Button', taxonomy: [PD, 'Compact Range', 'Emergency and Machine Stops'], compareTitle: 'Compare compact stop buttons', compare: ['Head', 'Release', 'Contacts', 'Colour'] },

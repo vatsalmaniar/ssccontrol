@@ -4343,79 +4343,106 @@ export const PRODUCT_PAGES = {
     "brandSlug": "abb",
     "slug": "manual-motor-starters",
     "category": "Manual Motor Starters",
-    "label": "MS132 / MS165 MMS",
+    "label": "MS116, MS132, MS165 and MO",
     "title": "Manual Motor",
     "titleEm": "Starters",
-    "tagline": "MS and MO manual motor starters and protectors, up to 100A.",
-    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "/products/abb/manual-motor-starters-ms496.webp",
+    "tagline": "MS starters with overload protection and MO magnetic only starters, 0.1 to 80 A.",
+    "intro": "A manual motor starter switches a motor by hand, isolates it, and protects it from overload, phase loss and short circuit in one device. ABB lists MS116, MS132 and MS165 for motors, MO132 and MO165 for short circuit protection only, and MS132-T for control transformers. SSC Control matches the starter to your motor, contactor and fault level.",
+    "heroImage": "/products/abb/models/ms132.webp",
     "seriesLabel": "MMS Lineup",
     "seriesTitle": "Manual Motor Starter Series",
     "series": [
       {
         "name": "MS116",
-        "tag": "0.1 to 32A",
-        "desc": "Compact and economic manual motor starter for motor protection up to 32A.",
+        "tag": "0.1 to 32 A",
+        "desc": "For motors up to 15.5 kW at 415 V, where the fault level is moderate.",
         "features": [
-          "Setting: 0.1 to 32 A",
-          "Breaking: 50 kA at 400V",
+          "Setting: 0.1 to 32 A in 15 sizes",
+          "Breaking: 10 to 50 kA",
           "Poles: 3",
-          "Terminal: screw",
-          "Use: motor protection with built in disconnect"
+          "Protection: overload, phase loss and short circuit"
         ],
-        "image": "/products/abb/manual-motor-starters-ms116.webp"
+        "image": "/products/abb/models/ms116.webp",
+        "family": "MS116"
       },
       {
         "name": "MS132",
-        "tag": "0.1 to 32A",
-        "desc": "Powerful manual motor starter offering very high breaking capacity in a 45mm width.",
+        "tag": "0.1 to 32 A, up to 100 kA",
+        "desc": "The same sizes as MS116 with a much higher breaking capacity.",
         "features": [
-          "Setting: 0.1 to 32 A",
-          "Breaking: 100 kA at 400V",
+          "Setting: 0.1 to 32 A in 15 sizes",
+          "Breaking: 50 or 100 kA",
           "Poles: 3",
-          "Terminal: screw",
-          "Use: motor protection and fuseless short circuit protection"
+          "Protection: overload, phase loss and short circuit"
         ],
-        "image": "/products/abb/manual-motor-starters-ms132.webp"
+        "image": "/products/abb/models/ms132.webp",
+        "family": "MS132"
       },
       {
         "name": "MS165",
-        "tag": "10 to 80A",
-        "desc": "Compact and powerful manual motor starter for currents up to 80A.",
+        "tag": "10 to 80 A",
+        "desc": "For larger motors, up to 45 kW at 415 V.",
         "features": [
-          "Setting: 10 to 80 A",
-          "Breaking: 50 kA at 400V",
+          "Setting: 10 to 80 A in 9 sizes",
+          "Breaking: 100 kA to 32 A, 50 kA to 65 A",
           "Poles: 3",
-          "Terminal: screw",
-          "Use: motor protection up to 45 kW with disconnect"
+          "Protection: overload, phase loss and short circuit"
         ],
-        "image": "/products/abb/manual-motor-starters-ms165.webp"
+        "image": "/products/abb/models/ms165.webp",
+        "family": "MS165"
+      },
+      {
+        "name": "MO132",
+        "tag": "0.16 to 32 A, magnetic only",
+        "desc": "Short circuit protection only, for feeders with a separate overload relay.",
+        "features": [
+          "Setting: fixed, 0.16 to 32 A in 15 ratings",
+          "Breaking: 50 or 100 kA",
+          "Poles: 3",
+          "Use: above a contactor and overload relay"
+        ],
+        "image": "/products/abb/models/mo132.webp",
+        "family": "MO132"
       },
       {
         "name": "MO165",
-        "tag": "0.16 to 80A",
-        "desc": "Magnetic only manual motor starter providing short circuit protection and switching.",
+        "tag": "16 to 80 A, magnetic only",
+        "desc": "The larger short circuit only version, for motor feeders up to 80 A.",
         "features": [
-          "Frame: 0.16 to 80 A magnetic",
-          "Breaking: up to 100 kA at 400V",
+          "Setting: fixed, 16 to 80 A in 8 ratings",
+          "Breaking: 30 to 100 kA",
           "Poles: 3",
-          "Terminal: screw",
-          "Use: short circuit protection and disconnect for feeders"
+          "Use: above a contactor and overload relay"
         ],
-        "image": "/products/abb/manual-motor-starters-mo165.webp"
+        "image": "/products/abb/models/mo165.webp",
+        "family": "MO165"
       },
       {
-        "name": "MS496",
-        "tag": "28 to 100A",
-        "desc": "High power manual motor starter with trip class 20 for heavy duty motors.",
+        "name": "MS132-T",
+        "tag": "0.1 to 25 A, for transformers",
+        "desc": "Protects the primary of a control transformer and rides through its switching on current.",
+        "features": [
+          "Setting: 0.1 to 25 A in 14 sizes",
+          "Breaking: 50 or 100 kA",
+          "Poles: 3",
+          "Short circuit trip: 20 times the operating current",
+          "Use: control transformer primary"
+        ],
+        "image": "/products/abb/models/ms132-t.webp",
+        "family": "MS132-T"
+      },
+      {
+        "name": "MS495 and MS496",
+        "tag": "28 to 100 A",
+        "desc": "High power manual motor starter for large motors. Ask us for the exact type and its availability.",
         "features": [
           "Setting: 28 to 100 A",
           "Breaking: 50 kA Ics at 400V",
           "Poles: 3",
-          "Terminal: screw",
-          "Use: motor protection for large motors up to 45 kW"
+          "Use: motor protection for motors up to 45 kW"
         ],
-        "image": "/products/abb/manual-motor-starters-ms496.webp"
+        "image": "/products/abb/models/ms495.webp",
+        "family": false
       }
     ],
     "highlights": [
@@ -4437,7 +4464,7 @@ export const PRODUCT_PAGES = {
       }
     ],
     "ctaTitle": "Need a manual motor starter?",
-    "ctaText": "Our team can size the MMS rating and trip class for your motor."
+    "ctaText": "Tell us the motor kW, nameplate current and fault level. Our engineers will match the starter, contactor and accessories."
   },
   "abb/mccb": {
     "brandSlug": "abb",
@@ -5980,79 +6007,144 @@ export const PRODUCT_PAGES = {
     "brandSlug": "abb",
     "slug": "overload-relays",
     "category": "Overload Relays",
-    "label": "Thermal & Electronic OLR",
+    "label": "Thermal and Electronic Relays",
     "title": "Overload",
     "titleEm": "Relays",
-    "tagline": "TF thermal and EF electronic overload relays.",
-    "intro": "ABB is a global leader in electrification and automation, supplying contactors, circuit breakers, switches, metering and control products for industrial and building installations. SSC Control is an authorised ABB partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "/products/abb/overload-relays-tf42-thermal-overload-relay.webp",
+    "tagline": "TF, TA and T16 thermal relays, E and EF electronic relays, 0.1 to 1250 A.",
+    "intro": "An overload relay sits below the contactor and trips it when the motor draws too much current or loses a phase. TF relays suit AF contactors, and TA relays suit A and AX contactors. E and EF electronic relays cover a wide range, with a trip class for normal or long starts. SSC Control matches the relay to your contactor and motor.",
+    "heroImage": "/products/abb/models/tf42.webp",
     "seriesLabel": "OLR Lineup",
     "seriesTitle": "ABB Overload Relays",
     "series": [
       {
-        "name": "TF42 Thermal Overload Relay",
-        "tag": "0.1 to 38A",
-        "desc": "Compact bimetallic overload relay for AF09 to AF38 contactors, protecting motors against overload and phase failure.",
+        "name": "TF42",
+        "tag": "0.1 to 38 A, for AF contactors",
+        "desc": "Thermal relay that mounts directly on AF09 to AF38.",
         "features": [
-          "Setting: 0.1 to 38 A",
-          "Poles: 3",
-          "Type: thermal bimetal",
-          "Reset: manual or auto selectable",
-          "Use: motor overload and phase loss protection"
+          "Setting: 0.1 to 38 A in 23 sizes",
+          "Trip class: 10",
+          "Reset: manual or automatic",
+          "Contactors: AF09 to AF38"
         ],
-        "image": "/products/abb/overload-relays-tf42-thermal-overload-relay.webp"
+        "image": "/products/abb/models/tf42.webp",
+        "family": "TF42"
       },
       {
-        "name": "TF65 Thermal Overload Relay",
-        "tag": "13 to 67A",
-        "desc": "Bimetallic overload relay for AF40 to AF65 contactors with trip class 10A and temperature compensation.",
+        "name": "TF65 and TF96",
+        "tag": "22 to 96 A, for AF contactors",
+        "desc": "Thermal relays for the middle AF contactors.",
         "features": [
-          "Setting: 13 to 67 A",
-          "Poles: 3",
-          "Type: thermal bimetal",
-          "Reset: manual or auto selectable",
-          "Use: motor protection on AF40 to AF65 contactors"
+          "Setting: TF65 22 to 67 A, TF96 40 to 96 A",
+          "Trip class: 10",
+          "Reset: manual or automatic",
+          "Contactors: AF40 to AF65, AF80 and AF96"
         ],
-        "image": "/products/abb/overload-relays-tf65-thermal-overload-relay.webp"
+        "image": "/products/abb/models/tf65.webp",
+        "family": "TF65 and TF96"
       },
       {
-        "name": "TF96 Thermal Overload Relay",
-        "tag": "28 to 96A",
-        "desc": "Bimetallic overload relay for AF80 to AF96 contactors offering reliable overload and phase failure protection.",
+        "name": "TF140DU",
+        "tag": "66 to 142 A, for AF contactors",
+        "desc": "Thermal relay for AF116 and AF140.",
         "features": [
-          "Setting: 28 to 96 A",
-          "Poles: 3",
-          "Type: thermal bimetal",
-          "Reset: manual or auto selectable",
-          "Use: motor protection on AF80 to AF96 contactors"
+          "Setting: 66 to 142 A in 4 sizes",
+          "Trip class: ask us to confirm",
+          "Reset: manual or automatic",
+          "Contactors: AF116, AF140"
         ],
-        "image": "/products/abb/overload-relays-tf96-thermal-overload-relay.webp"
+        "image": "/products/abb/models/tf140.webp",
+        "family": "TF140DU"
       },
       {
-        "name": "TF140DU Thermal Overload Relay",
-        "tag": "100 to 135A",
-        "desc": "Electromechanical overload relay for AF116 to AF146 contactors with fast trip class 10A protection.",
+        "name": "EF19 to EF146",
+        "tag": "0.1 to 150 A, electronic",
+        "desc": "Electronic relays for AF contactors, with one relay covering a wide setting range.",
         "features": [
-          "Setting: 100 to 135 A",
-          "Poles: 3",
-          "Type: thermal bimetal",
-          "Reset: manual or auto selectable",
-          "Use: motor protection on AF116 to AF146 contactors"
+          "Setting: 0.1 to 150 A in 10 sizes",
+          "Trip class: 10E, 20E or 30E, selectable",
+          "Contactors: AF09 to AF146",
+          "Reset: manual or automatic"
         ],
-        "image": "/products/abb/overload-relays-tf140du-thermal-overload-relay.webp"
+        "image": "/products/abb/models/ef65.webp",
+        "family": "EF19 to EF146"
       },
       {
-        "name": "EF19 / EF45 Electronic Overload Relay",
-        "tag": "0.1 to 45A",
-        "desc": "Self supplied electronic overload relay with wide setting range and selectable trip class for AF09 to AF38 contactors.",
+        "name": "EF205 to E1250DU",
+        "tag": "63 to 1250 A, electronic",
+        "desc": "Electronic relays for the largest motors.",
         "features": [
-          "Setting: 0.1 to 45 A",
-          "Poles: 3",
-          "Type: electronic",
-          "Reset: manual, auto or remote",
-          "Use: accurate motor protection, trip class 10E to 30E"
+          "Setting: 63 to 1250 A in 5 sizes",
+          "Trip class: 10E, 20E or 30E, selectable",
+          "Contactors: AF190 to AF1650",
+          "Reset: manual or automatic"
         ],
-        "image": "/products/abb/overload-relays-ef19-ef45-electronic-overload-relay.webp"
+        "image": "/products/abb/models/ef-large.webp",
+        "family": "EF205 to E1250DU"
+      },
+      {
+        "name": "TA25DU",
+        "tag": "0.1 to 32 A, for A and AX contactors",
+        "desc": "Thermal relay that mounts directly on A9 to A40 and AX9 to AX40.",
+        "features": [
+          "Setting: 0.1 to 32 A in 18 sizes",
+          "Trip class: 10A",
+          "Reset: manual or automatic",
+          "Contactors: A9 to A40, AX9 to AX40"
+        ],
+        "image": "/products/abb/models/ta25.webp",
+        "family": "TA25DU"
+      },
+      {
+        "name": "TA42DU and TA75DU",
+        "tag": "18 to 80 A, for A and AX contactors",
+        "desc": "Thermal relays for the middle A and AX contactors.",
+        "features": [
+          "Setting: TA42DU 18 to 42 A, TA75DU 22 to 80 A",
+          "Trip class: 10A",
+          "Reset: manual or automatic",
+          "Contactors: A30 to A75, AX32 to AX80"
+        ],
+        "image": "/products/abb/models/ta42.webp",
+        "family": "TA42DU and TA75DU"
+      },
+      {
+        "name": "TA80DU to TA200DU",
+        "tag": "29 to 200 A, for A and AX contactors",
+        "desc": "Thermal relays for the large A and AX contactors. TA200DU also fits AF190 and AF205.",
+        "features": [
+          "Setting: 29 to 200 A in 12 sizes",
+          "Trip class: 10A",
+          "Reset: manual or automatic",
+          "Contactors: A95 to A185, AX95 to AX205"
+        ],
+        "image": "/products/abb/models/ta75.webp",
+        "family": "TA80DU to TA200DU"
+      },
+      {
+        "name": "E16DU to E140DU",
+        "tag": "0.1 to 140 A, electronic",
+        "desc": "Electronic relays for A contactors.",
+        "features": [
+          "Setting: 0.1 to 140 A in 9 sizes",
+          "Trip class: 10E, 20E or 30E, selectable",
+          "Contactors: A9 to A110, and B6 and B7 minis",
+          "Reset: manual or automatic"
+        ],
+        "image": "/products/abb/models/e16.webp",
+        "family": "E16DU to E140DU"
+      },
+      {
+        "name": "T16",
+        "tag": "0.1 to 16 A, for mini contactors",
+        "desc": "Thermal relay for the B6, B7 and AS mini contactors.",
+        "features": [
+          "Setting: 0.1 to 16 A in 18 sizes",
+          "Trip class: 10",
+          "Reset: manual or automatic",
+          "Contactors: B6, B7, AS and ASL"
+        ],
+        "image": "/products/abb/models/t16.webp",
+        "family": "T16"
       }
     ],
     "highlights": [
@@ -6074,7 +6166,7 @@ export const PRODUCT_PAGES = {
       }
     ],
     "ctaTitle": "Need an overload relay?",
-    "ctaText": "Our team can match the TF or EF overload relay to your contactor and motor rating."
+    "ctaText": "Tell us the contactor and the motor nameplate current. Our engineers will match the relay and trip class."
   },
   "schmersal/separate-actuator-switches": {
     "brandSlug": "schmersal",
