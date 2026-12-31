@@ -8851,7 +8851,9 @@ export const PRODUCT_PAGES = {
           "Wear adjusting disc",
           "Length 220 mm, 0.635 kg"
         ],
-        "image": "/products/klauke/klauke-k507-crimping-tool.jpg"
+        "image": "/products/klauke/models/k507.webp",
+        "item": "k507",
+        "family": false
       },
       {
         "name": "K507WF",
@@ -8864,7 +8866,9 @@ export const PRODUCT_PAGES = {
           "One crimp profile for all sizes",
           "Length 220 mm, 0.657 kg"
         ],
-        "image": "/products/klauke/klauke-k507wf-crimping-tool.jpg"
+        "image": "/products/klauke/models/k507wf.webp",
+        "item": "k507wf",
+        "family": false
       },
       {
         "name": "K50",
@@ -8877,7 +8881,9 @@ export const PRODUCT_PAGES = {
           "Slip guard handle",
           "Length 220 mm, 0.6 kg, case MK55"
         ],
-        "image": "/products/klauke/klauke-k50-crimping-tool.jpg"
+        "image": "/products/klauke/models/k50.webp",
+        "item": "k50",
+        "family": false
       },
       {
         "name": "K30/3 (K303)",
@@ -8890,7 +8896,9 @@ export const PRODUCT_PAGES = {
           "Lateral insertion, ratchet",
           "Length 190 mm, 0.3 kg"
         ],
-        "image": "/products/klauke/klauke-k303-ferrule-crimping-tool.jpg"
+        "image": "/products/klauke/models/k303.webp",
+        "item": "k303",
+        "family": false
       },
       {
         "name": "K30/4 K (K304K)",
@@ -8903,7 +8911,9 @@ export const PRODUCT_PAGES = {
           "Positioner for small sleeves",
           "Length 215 mm, 0.5 kg"
         ],
-        "image": "/products/klauke/klauke-k304k-ferrule-crimping-tool.jpg"
+        "image": "/products/klauke/models/k304k.webp",
+        "item": "k304k",
+        "family": false
       },
       {
         "name": "K32 TWIST-it",
@@ -8916,7 +8926,9 @@ export const PRODUCT_PAGES = {
           "For push-in, spring clamp and screw terminals",
           "Length 177 mm, 0.298 kg"
         ],
-        "image": "/products/klauke/klauke-k32-twist-it-crimping-tool.jpg"
+        "image": "/products/klauke/models/k32.webp",
+        "item": "k32",
+        "family": false
       },
       {
         "name": "K36",
@@ -8929,7 +8941,9 @@ export const PRODUCT_PAGES = {
           "Spring opening handles",
           "Length 200 mm, 0.22 kg"
         ],
-        "image": "/products/klauke/klauke-k36-ferrule-crimping-tool.jpg"
+        "image": "/products/klauke/models/k36.webp",
+        "item": "k36",
+        "family": false
       }
     ],
     "highlights": [
@@ -8975,7 +8989,8 @@ export const PRODUCT_PAGES = {
           "R502: 4 to 10 mm²",
           "Indent profile"
         ],
-        "image": "/products/klauke/klauke-r501-crimping-die.jpg"
+        "image": "/products/klauke/klauke-r501-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "R50 hexagon",
@@ -8986,7 +9001,8 @@ export const PRODUCT_PAGES = {
           "R505: 16 to 25 mm²",
           "Hexagon profile"
         ],
-        "image": "/products/klauke/klauke-r504-crimping-die.jpg"
+        "image": "/products/klauke/klauke-r504-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "D50 hexagon",
@@ -8997,7 +9013,8 @@ export const PRODUCT_PAGES = {
           "D505: 16 to 25 mm²",
           "DIN 46235 / DIN 46267-1"
         ],
-        "image": "/products/klauke/klauke-d504-crimping-die.jpg"
+        "image": "/products/klauke/klauke-d504-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "Q50",
@@ -9007,7 +9024,8 @@ export const PRODUCT_PAGES = {
           "Q501: 0.5 to 10 mm²",
           "DIN 46234 / 46230 / 46341"
         ],
-        "image": "/products/klauke/klauke-q501-crimping-die.jpg"
+        "image": "/products/klauke/klauke-q501-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "M50",
@@ -9017,7 +9035,8 @@ export const PRODUCT_PAGES = {
           "M50154: 1.5 to 4 mm²",
           "M50610: 6 to 10 mm²"
         ],
-        "image": "/products/klauke/klauke-m50-crimping-die.jpg"
+        "image": "/products/klauke/klauke-m50-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "AE507",
@@ -9028,7 +9047,8 @@ export const PRODUCT_PAGES = {
           "AE5072: 10 to 25 mm²",
           "AE5073: 35 to 50 mm²"
         ],
-        "image": "/products/klauke/klauke-ae507-crimping-die.jpg"
+        "image": "/products/klauke/klauke-ae507-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "ZAE507",
@@ -9037,7 +9057,8 @@ export const PRODUCT_PAGES = {
         "features": [
           "ZAE5072: 2×6 to 2×16 mm²"
         ],
-        "image": "/products/klauke/klauke-zae507-crimping-die.jpg"
+        "image": "/products/klauke/klauke-zae507-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "IS50 single",
@@ -9048,7 +9069,8 @@ export const PRODUCT_PAGES = {
           "IS505: 4 to 6 mm²",
           "IS5072: 10 to 16 mm²"
         ],
-        "image": "/products/klauke/klauke-is50-single-crimping-die.jpg"
+        "image": "/products/klauke/klauke-is50-single-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "IS50 double",
@@ -9058,7 +9080,8 @@ export const PRODUCT_PAGES = {
           "IS503: 0.1 to 1 mm²",
           "IS5071: 0.5 to 6 mm²"
         ],
-        "image": "/products/klauke/klauke-is50-double-crimping-die.jpg"
+        "image": "/products/klauke/klauke-is50-double-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "CR50",
@@ -9070,7 +9093,8 @@ export const PRODUCT_PAGES = {
           "CR504: 0.5 to 2.5 mm² (6.3)",
           "CR505: 0.5 to 1.5 mm² (6.3)"
         ],
-        "image": "/products/klauke/klauke-cr50-crimping-die.jpg"
+        "image": "/products/klauke/klauke-cr50-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "SB50",
@@ -9079,7 +9103,8 @@ export const PRODUCT_PAGES = {
         "features": [
           "SB501: 0.1 to 1, 1.5 to 2.5, 4 mm²"
         ],
-        "image": "/products/klauke/klauke-sb50-crimping-die.jpg"
+        "image": "/products/klauke/klauke-sb50-crimping-die.jpg",
+        "family": false
       },
       {
         "name": "BNC50",
@@ -9088,7 +9113,8 @@ export const PRODUCT_PAGES = {
         "features": [
           "BNC501"
         ],
-        "image": "/products/klauke/klauke-bnc50-crimping-die.jpg"
+        "image": "/products/klauke/klauke-bnc50-crimping-die.jpg",
+        "family": false
       }
     ],
     "highlights": [
@@ -9136,7 +9162,9 @@ export const PRODUCT_PAGES = {
           "Solid class 1 up to 10 mm²",
           "Length 165 mm, 0.17 kg"
         ],
-        "image": "/products/klauke/klauke-k118-cable-cutter.jpg"
+        "image": "/products/klauke/models/k118.webp",
+        "item": "k118",
+        "family": false
       },
       {
         "name": "K100",
@@ -9147,7 +9175,9 @@ export const PRODUCT_PAGES = {
           "Two hand operation",
           "Length 280 mm, 0.55 kg"
         ],
-        "image": "/products/klauke/klauke-k100-cable-cutter.jpg"
+        "image": "/products/klauke/models/k100.webp",
+        "item": "k100",
+        "family": false
       },
       {
         "name": "K102",
@@ -9160,7 +9190,9 @@ export const PRODUCT_PAGES = {
           "Two hand locking",
           "Length 210 mm, 0.38 kg"
         ],
-        "image": "/products/klauke/klauke-k102-cable-cutter.jpg"
+        "image": "/products/klauke/models/k102.webp",
+        "item": "k102",
+        "family": false
       }
     ],
     "highlights": [
@@ -9208,7 +9240,9 @@ export const PRODUCT_PAGES = {
           "K432E3 cassette (red): 4 to 16 mm²",
           "Integrated side cutter, 140 g"
         ],
-        "image": "/products/klauke/klauke-k432-wire-stripper.jpg"
+        "image": "/products/klauke/models/k432.webp",
+        "item": "k432",
+        "family": false
       },
       {
         "name": "K43/2 U (K432U)",
@@ -9221,7 +9255,9 @@ export const PRODUCT_PAGES = {
           "Adjustable stop, metric and imperial",
           "Length 190 mm, 140 g"
         ],
-        "image": "/products/klauke/klauke-k432u-wire-stripper.jpg"
+        "image": "/products/klauke/models/k432u.webp",
+        "item": "k432u",
+        "family": false
       }
     ],
     "highlights": [

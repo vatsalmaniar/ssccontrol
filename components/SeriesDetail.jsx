@@ -53,7 +53,7 @@ export default function SeriesDetail({ product, brand }) {
       <section className="sr-ranges" aria-label={product.seriesTitle}>
         <div className={`pd-inner sr-grid ${cols}`}>
           {product.series.map((s) => {
-            // `family` names the part number list of a tile; false means the parts are not listed yet.
+            // `family` names the part number list of a tile; false means the tile has no list of its own. `item` is the page of a single part.
             const f = s.family === undefined ? familyOf(s.name, families) : families.find((x) => x.name === s.family);
             const src = s.image || brand.logo;
             return (
@@ -74,6 +74,7 @@ export default function SeriesDetail({ product, brand }) {
                     </ul>
                   )}
                   <div className="sr-links">
+                    {s.item && <Link className="ui-link" href={`/partners/${brand.slug}/${s.item}`} aria-label={`View details of ${s.name}`}>View details</Link>}
                     {f && <a className="ui-link" href={`#sizes-${f.id}`}>See {f.rows.length} {f.name} {f.rows.length === 1 ? 'part number' : 'part numbers'}</a>}
                     <Link className="ui-link" href={enquiryPath(brand.slug, `${brand.name} ${s.name}`)} rel="nofollow" aria-label={`Enquire about ${s.name}`}>Enquire</Link>
                   </div>

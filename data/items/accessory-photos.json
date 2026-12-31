@@ -879,5 +879,32 @@
 "BGQ254": "q-motors-basket-grill",
 "AI30028S": "aluminium-blades",
 "BGQ300": "q-motors-basket-grill"
+},
+"klauke": {
+"R501": "r501",
+"R502": "r501",
+"R504": "r504",
+"R505": "r504",
+"D504": "d504",
+"D505": "d504",
+"Q501": "q501",
+"Q5071": "q501",
+"M50154": "m50",
+"M50610": "m50",
+"AE5071": "ae507",
+"AE5072": "ae507",
+"AE5073": "ae507",
+"ZAE5072": "zae507",
+"IS504": "is50-single",
+"IS505": "is50-single",
+"IS5072": "is50-single",
+"IS503": "is50-double",
+"IS5071": "is50-double",
+"CR501": "cr50",
+"CR502": "cr50",
+"CR504": "cr50",
+"CR505": "cr50",
+"SB501": "sb50",
+"BNC501": "bnc50"
 }
 }
