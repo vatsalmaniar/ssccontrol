@@ -16,6 +16,22 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
 ];
 
+// sscautomation.com (our sister concern's old site) points at this project.
+// Each old page goes straight to its closest page here; anything else lands on
+// Panel Manufacturing. Matches only that domain, never ssccontrol.com.
+const SITE = 'https://www.ssccontrol.com';
+const PANELS = `${SITE}/solutions/panel-manufacturing/`;
+const oldSite = [{ type: 'host', value: '(?:www\\.)?sscautomation\\.com' }];
+const oldSiteRedirects = [
+  ['/power-panels', `${PANELS}#power`],
+  ['/machine-automation', `${SITE}/solutions/industrial-automation/`],
+  ['/factory-automation', `${SITE}/solutions/industrial-automation/`],
+  ['/system-integration', `${SITE}/solutions/industrial-automation/`],
+  ['/projects/:path*', `${SITE}/insights/`],
+  ['/contact-us', `${SITE}/contact/`],
+  ['/:path*', PANELS],
+].map(([source, destination]) => ({ source, destination, has: oldSite, statusCode: 301 }));
+
 const nextConfig = {
   // Runs on Vercel's Next.js runtime (serverless) so the contact form can use a
   // real API route (app/api/contact) to send email via Resend.
@@ -23,6 +39,9 @@ const nextConfig = {
   trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    return oldSiteRedirects;
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
