@@ -87,9 +87,8 @@ export default async function InsightPost({ params }) {
 
   const url = `${SITE_URL}/insights/${slug}/`;
   const products = productsInPost(post);
-  // Guides are technical articles; announcements are news.
-  const articleType =
-    post.category === 'Technical Guides' ? 'TechArticle' : post.category === 'News & Awards' ? 'NewsArticle' : 'Article';
+  // Google supports Article, NewsArticle and BlogPosting, not TechArticle.
+  const articleType = post.category === 'News & Awards' ? 'NewsArticle' : 'Article';
   // A named engineer is a Person who works for SSC; a team byline is the company itself.
   const isOrgByline = /^SSC Control/i.test(post.author);
   const author = isOrgByline

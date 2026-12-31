@@ -190,7 +190,7 @@ lowercase keyword words. **Never rename a published post**: that breaks its URL 
 
 ## 10. What the site does automatically (don't do by hand)
 
-- Article structured data (`TechArticle` for guides, `NewsArticle` for news), linked to the
+- Article structured data (`Article` for guides, `NewsArticle` for news), linked to the
   company entity, with author, reviewer and dates.
 - FAQ structured data from `faq`, breadcrumbs, canonical URL, Open Graph and Twitter cards.
 - Sitemap entry with the post date.
