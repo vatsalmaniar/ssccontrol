@@ -30,10 +30,7 @@ export async function generateMetadata(props) {
     twitter: { card: 'summary_large_image', title, description },
     keywords: [
       b.name,
-      `${b.name} distributor`,
-      `${b.name} authorised partner`,
-      `${b.name} dealer`,
-      `${b.name} channel partner`,
+      ...(b.supplyOnly ? [] : [`${b.name} distributor`, `${b.name} authorised partner`, `${b.name} dealer`, `${b.name} channel partner`]),
       `${b.name} Ahmedabad`,
       `${b.name} Baroda`,
       `${b.name} Vadodara`,
@@ -57,7 +54,7 @@ export default async function Page(props) {
     webPageNode({
       type: 'CollectionPage',
       path,
-      name: `${b.name} authorised channel partner, SSC Control`,
+      name: b.supplyOnly ? `${b.name} products from SSC Control` : `${b.name} authorised channel partner, SSC Control`,
       description: b.partnerNote || b.heroSub,
       extra: { about: { '@type': 'Brand', name: b.name }, mainEntity: { '@id': `${abs(path)}#lines` } },
     }),

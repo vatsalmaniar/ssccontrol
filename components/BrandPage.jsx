@@ -70,7 +70,7 @@ export default function BrandPage({ brand }) {
                   {brand.logoText || brand.name}
                 </span>
               )}
-              <div className="partner-txt">{brand.since ? `Partner Since ${brand.since}` : 'Authorised Partner'}</div>
+              <div className="partner-txt">{brand.supplyOnly ? 'Supplied by SSC Control' : brand.since ? `Partner Since ${brand.since}` : 'Authorised Partner'}</div>
               <div className="hstats">
                 {brand.stats.map((s) => (
                   <div className="hstat" key={s.label}>

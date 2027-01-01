@@ -3328,6 +3328,745 @@ export const PRODUCT_PAGES = {
     "ctaTitle": "Need panel accessories?",
     "ctaText": "Our team can specify climate control, lighting, locks, hinges and hardware to match your enclosure build."
   },
+  "secure/digital-panel-meters": {
+    "brandSlug": "secure",
+    "slug": "digital-panel-meters",
+    "category": "Digital Panel Meters",
+    "label": "DPM Series",
+    "title": "Digital",
+    "titleEm": "Panel Meters",
+    "tagline": "LED and LCD meters that show one value clearly on the panel door.",
+    "intro": "DPM meters show voltage, current, frequency, power, power factor or energy. Choose by what you want to read, then by the front size and display. CT and PT ratios are set at site.",
+    "heroImage": "/products/secure/models/dpm-led.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "DPM meters",
+    "series": [
+      {
+        "name": "LED, single phase",
+        "tag": "96 x 96 and 96 x 48 mm",
+        "desc": "Bright LED meters for one AC or DC value.",
+        "features": [
+          "Measures: AC or DC voltage and current, frequency, power",
+          "Front: 96 x 96 or 96 x 48 mm",
+          "Accuracy: 0.5, 0.2 for DC, 0.1 for frequency"
+        ],
+        "image": "/products/secure/models/dpm-led.webp",
+        "family": "LED single phase"
+      },
+      {
+        "name": "LED, three phase",
+        "tag": "96 x 96 and 96 x 48 mm",
+        "desc": "Three phase LED meters, including one for energy with Modbus.",
+        "features": [
+          "Measures: voltage, current, power, power factor, VAr, energy",
+          "Front: 96 x 96 or 96 x 48 mm",
+          "Accuracy: 0.5, 1.0 for energy"
+        ],
+        "image": "/products/secure/models/dpm-led.webp",
+        "family": "LED three phase"
+      },
+      {
+        "name": "LCD, single phase",
+        "tag": "96 x 96, 72 x 72 and 96 x 48 mm",
+        "desc": "Backlit LCD meters with a bar graph.",
+        "features": [
+          "Measures: voltage, current, power, frequency",
+          "Front: 96 x 96, 72 x 72 or 96 x 48 mm",
+          "Accuracy: 0.5, 0.1 for frequency"
+        ],
+        "image": "/products/secure/models/dpm-lcd.webp",
+        "family": "LCD single phase"
+      },
+      {
+        "name": "LCD, three phase",
+        "tag": "96 x 96 mm",
+        "desc": "Three lines on one LCD, with a bar graph.",
+        "features": [
+          "Measures: voltage, current, power, power factor, VAr",
+          "Front: 96 x 96 mm",
+          "Accuracy: 0.5"
+        ],
+        "image": "/products/secure/models/dpm-lcd.webp",
+        "family": "LCD three phase"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a panel meter?",
+    "ctaText": "Tell us what you want to read and the space on the door. Our engineers will suggest the meter."
+  },
+  "secure/multifunction-meters": {
+    "brandSlug": "secure",
+    "slug": "multifunction-meters",
+    "category": "Multifunction Meters",
+    "label": "Elite 100, 300 and 440",
+    "title": "Multifunction",
+    "titleEm": "Meters",
+    "tagline": "One 96 x 96 mm meter for voltage, current, power, demand and energy.",
+    "intro": "A multifunction meter replaces a row of single meters and can send its readings to a PLC or SCADA system. Choose by accuracy class, by the energy values you need and by communication.",
+    "heroImage": "/products/secure/models/elite-100.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Elite meters",
+    "series": [
+      {
+        "name": "Elite 100",
+        "tag": "LED, class 1.0",
+        "desc": "Four line LED multifunction meters for everyday feeder metering.",
+        "features": [
+          "Display: LED, 4 lines",
+          "Accuracy: class 1.0",
+          "Communication: Modbus, pulse or alarm, by model",
+          "Front: 96 x 96 mm"
+        ],
+        "image": "/products/secure/models/elite-100.webp",
+        "family": "Elite 100"
+      },
+      {
+        "name": "Elite 300",
+        "tag": "LCD, class 1.0 or 0.5s",
+        "desc": "LCD multifunction meters, with class 0.5s for closer energy figures.",
+        "features": [
+          "Display: LCD, 4 lines",
+          "Accuracy: class 1.0 or 0.5s",
+          "Communication: Modbus, pulse or alarm, by model",
+          "Front: 96 x 96 mm"
+        ],
+        "image": "/products/secure/models/elite-300.webp",
+        "family": "Elite 300"
+      },
+      {
+        "name": "Elite 440",
+        "tag": "LCD, class 0.5s or 0.2s",
+        "desc": "Meters with Modbus as standard and plug in modules for Ethernet and I/O. Includes the Maxchek 400 demand controller.",
+        "features": [
+          "Display: backlit LCD, 4 lines",
+          "Accuracy: class 0.5s or 0.2s",
+          "Communication: RS-485 Modbus, Ethernet module",
+          "Front: 96 x 96 mm"
+        ],
+        "image": "/products/secure/models/elite-440.webp",
+        "family": "Elite 440"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a multifunction meter?",
+    "ctaText": "Tell us the number of feeders and where the readings should go. Our engineers will suggest the meters and CTs."
+  },
+  "secure/power-quality-meters": {
+    "brandSlug": "secure",
+    "slug": "power-quality-meters",
+    "category": "Power Quality Meters",
+    "label": "Elite 500",
+    "title": "Power Quality",
+    "titleEm": "Meters",
+    "tagline": "Elite 500 meters with harmonics, power quality values and network modules.",
+    "intro": "Elite 500 shows individual harmonics and, in two versions, power quality events such as sag and swell. It works with conventional CTs or with Rogowski coils, which fit around a busbar without taking it apart.",
+    "heroImage": "/products/secure/models/elite-500.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Elite 500 meters",
+    "series": [
+      {
+        "name": "Elite 500 for CTs",
+        "tag": "Class 0.5s or 0.2s",
+        "desc": "For conventional CTs, in four software versions.",
+        "features": [
+          "Accuracy: class 0.5s or 0.2s",
+          "Current: 10 mA to 6 A from the CT",
+          "Harmonics: up to the 15th or 31st",
+          "Communication: Modbus RTU, modules for other networks"
+        ],
+        "image": "/products/secure/models/elite-500.webp",
+        "family": "For conventional CTs"
+      },
+      {
+        "name": "Elite 500 with Rogowski coils",
+        "tag": "1000 or 4000 A",
+        "desc": "Supplied with three Rogowski coils, 70 to 200 mm in diameter.",
+        "features": [
+          "Accuracy: class 0.5s",
+          "Current: 1000 or 4000 A coils",
+          "Harmonics: up to the 15th or 31st",
+          "Communication: Modbus RTU, modules for other networks"
+        ],
+        "image": "/products/secure/models/elite-500.webp",
+        "family": "With Rogowski coils"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need to find a power quality problem?",
+    "ctaText": "Tell us what goes wrong and where. Our engineers will suggest what to measure and for how long."
+  },
+  "secure/transducers": {
+    "brandSlug": "secure",
+    "slug": "transducers",
+    "category": "Transducers",
+    "label": "PT1 and PT3",
+    "title": "Electrical",
+    "titleEm": "Transducers",
+    "tagline": "Turn voltage, current and power into mA or V signals.",
+    "intro": "A transducer gives a PLC, indicator or recorder a standard signal from an electrical value. PT1 is for single phase and DC, PT3 for three phase. The outputs are isolated from the input and do not depend on the load.",
+    "heroImage": "/products/secure/models/transducers.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "PT transducers",
+    "series": [
+      {
+        "name": "PT1",
+        "tag": "Single phase and DC",
+        "desc": "Two outputs, for AC and DC voltage and current, frequency, power or resistance.",
+        "features": [
+          "Outputs: 2",
+          "Accuracy: class 0.5 or 0.2",
+          "Supply: high, low or self powered",
+          "Setup: Micro USB"
+        ],
+        "image": "/products/secure/models/transducers.webp",
+        "family": "PT1 single phase"
+      },
+      {
+        "name": "PT3",
+        "tag": "Three phase",
+        "desc": "Two or four outputs, for voltage, current, power, reactive power or power factor.",
+        "features": [
+          "Outputs: 2 or 4",
+          "Accuracy: class 0.5 or 0.2",
+          "Supply: high or low",
+          "Setup: Micro USB"
+        ],
+        "image": "/products/secure/models/transducers.webp",
+        "family": "PT3 three phase"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a transducer?",
+    "ctaText": "Tell us the value and the PLC input. Our engineers will work out the ordering code.",
+    "finderNote": "An X in a code stands for the supply or output you choose."
+  },
+  "secure/current-transformers": {
+    "brandSlug": "secure",
+    "slug": "current-transformers",
+    "category": "Current Transformers",
+    "label": "MCT Series",
+    "title": "Low Voltage",
+    "titleEm": "Current Transformers",
+    "tagline": "CTs from 30 to 4000 A for panel meters and energy meters.",
+    "intro": "A CT brings a large current down to 5 A for the meter. Choose the opening that fits the cable or busbar, then the ratio, accuracy class and burden. System voltage is up to 720 V.",
+    "heroImage": "/products/secure/models/mct-current-transformers.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "CT sizes",
+    "series": [
+      {
+        "name": "MCT45-14(40)",
+        "tag": "14 mm opening",
+        "desc": "For currents from 30 to 300 A.",
+        "features": [
+          "Primary: 30 to 300 A",
+          "Class: 0.5 or 1.0",
+          "Length: 45 mm",
+          "Depth: 40 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct45-14-40",
+        "family": "MCT45-14(40)"
+      },
+      {
+        "name": "MCT45-21(40)",
+        "tag": "21 mm opening",
+        "desc": "For currents from 50 to 400 A.",
+        "features": [
+          "Primary: 50 to 400 A",
+          "Class: 0.5 or 1.0",
+          "Length: 45 mm",
+          "Depth: 40 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct45-21-40",
+        "family": "MCT45-21(40)"
+      },
+      {
+        "name": "MCT50-21(30)",
+        "tag": "21 mm opening",
+        "desc": "For currents from 50 to 400 A.",
+        "features": [
+          "Primary: 50 to 400 A",
+          "Class: 0.5 or 1.0",
+          "Length: 50 mm",
+          "Depth: 30 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct50-21-30",
+        "family": "MCT50-21(30)"
+      },
+      {
+        "name": "MCT50-30(30)",
+        "tag": "30 mm opening",
+        "desc": "For currents from 75 to 600 A.",
+        "features": [
+          "Primary: 75 to 600 A",
+          "Class: 0.5 or 1.0",
+          "Length: 50 mm",
+          "Depth: 30 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct50-30-30",
+        "family": "MCT50-30(30)"
+      },
+      {
+        "name": "MCT62-30(40)",
+        "tag": "30 mm opening",
+        "desc": "For currents from 50 to 800 A.",
+        "features": [
+          "Primary: 50 to 800 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 62 mm",
+          "Depth: 40 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct62-30-40",
+        "family": "MCT62-30(40)"
+      },
+      {
+        "name": "MCT62-40(40)",
+        "tag": "40 mm opening",
+        "desc": "For currents from 100 to 800 A.",
+        "features": [
+          "Primary: 100 to 800 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 62 mm",
+          "Depth: 40 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct62-40-40",
+        "family": "MCT62-40(40)"
+      },
+      {
+        "name": "MCT74-30(45)",
+        "tag": "30 mm opening",
+        "desc": "For currents from 40 to 800 A.",
+        "features": [
+          "Primary: 40 to 800 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 74 mm",
+          "Depth: 45 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct74-30-45",
+        "family": "MCT74-30(45)"
+      },
+      {
+        "name": "MCT74-40(45)",
+        "tag": "40 mm opening",
+        "desc": "For currents from 40 to 1000 A.",
+        "features": [
+          "Primary: 40 to 1000 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 74 mm",
+          "Depth: 45 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct74-40-45",
+        "family": "MCT74-40(45)"
+      },
+      {
+        "name": "MCT86-60(45)",
+        "tag": "60 mm opening",
+        "desc": "For currents from 100 to 1600 A.",
+        "features": [
+          "Primary: 100 to 1600 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 86 mm",
+          "Depth: 45 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct86-60-45",
+        "family": "MCT86-60(45)"
+      },
+      {
+        "name": "MCT104-80(45)",
+        "tag": "80 mm opening",
+        "desc": "For currents from 200 to 2000 A.",
+        "features": [
+          "Primary: 200 to 2000 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 104 mm",
+          "Depth: 45 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct104-80-45",
+        "family": "MCT104-80(45)"
+      },
+      {
+        "name": "MCT140-100H(45)",
+        "tag": "100 mm opening",
+        "desc": "For currents from 200 to 4000 A.",
+        "features": [
+          "Primary: 200 to 4000 A",
+          "Class: 0.2s, 0.2, 0.5 or 1.0",
+          "Length: 140 mm",
+          "Depth: 45 mm"
+        ],
+        "image": "/products/secure/models/mct-current-transformers.webp",
+        "item": "mct140-100h-45",
+        "family": "MCT140-100H(45)"
+      },
+      {
+        "name": "Ring type CTs",
+        "tag": "Round opening",
+        "desc": "Round CTs in a plastic casing, in sizes from 75-30 to 175-130. Tell us the ratio, class and burden, and we will confirm the code.",
+        "features": [
+          "Casing: plastic",
+          "Secondary: 5 A"
+        ],
+        "image": "/products/secure/models/ring-current-transformers.webp",
+        "family": false
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a CT?",
+    "ctaText": "Tell us the load current, the cable or busbar size and the meter. Our engineers will match the CT.",
+    "finderNote": "Ratios are for a 5 A secondary. Ask us for 1 A."
+  },
+  "secure/analogue-meters": {
+    "brandSlug": "secure",
+    "slug": "analogue-meters",
+    "category": "Analogue Panel Meters",
+    "label": "Moving Iron and Moving Coil",
+    "title": "Analogue",
+    "titleEm": "Panel Meters",
+    "tagline": "Pointer meters that show a trend at a glance.",
+    "intro": "A pointer makes a change easy to see from across the room. These meters come with a 90° or 240° scale in 48, 72 and 96 mm fronts. Tell us the range and the scale you want.",
+    "heroImage": "/products/secure/models/analogue-meters.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Analogue meters",
+    "series": [
+      {
+        "name": "Moving iron AC, IQ",
+        "tag": "Voltage and current",
+        "desc": "AC voltmeters and ammeters, direct or from a CT or PT.",
+        "features": [
+          "Scale: 90°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 6 to 800 V, 250 mA to 60 A, or CT operated",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Moving coil DC, CQ",
+        "tag": "Voltage and current",
+        "desc": "DC voltmeters and ammeters, including 4 to 20 mA.",
+        "features": [
+          "Scale: 90°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 60 mV to 600 V, 15 µA to 600 mA",
+          "Accuracy: class 1.5, 2.5 for µA"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Moving coil with rectifier, CQR",
+        "tag": "AC voltage and current",
+        "desc": "For small AC signals, and AC voltage.",
+        "features": [
+          "Scale: 90°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 6 to 600 V, 1 mA to 10 A",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Long scale DC, CL",
+        "tag": "Voltage and current",
+        "desc": "DC meters with a long circular scale that is easier to read.",
+        "features": [
+          "Scale: 240°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 60 mV to 600 V, 500 µA to 25 A",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Long scale AC, CLR",
+        "tag": "Voltage and current",
+        "desc": "AC meters with a rectifier and a long circular scale.",
+        "features": [
+          "Scale: 240°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 6 to 600 V, 1 mA to 6 A, or CT operated",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Frequency, FQ and FL",
+        "tag": "Hz",
+        "desc": "Frequency meters for mains and generator panels.",
+        "features": [
+          "Scale: 90° or 240°",
+          "Front: 48, 72 or 96 mm, 240° in 96 mm only",
+          "Range: 46 to 54 Hz or 56 to 64 Hz",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Power factor, PFQ and PFL",
+        "tag": "Cos φ",
+        "desc": "Power factor meters for balanced loads.",
+        "features": [
+          "Scale: 90° or 240°",
+          "Front: 96 mm",
+          "Range: 0.5 lead to 0.5 lag",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Active power, PQ and PL",
+        "tag": "Watts",
+        "desc": "For single phase and three phase loads, balanced or unbalanced.",
+        "features": [
+          "Scale: 90° or 240°",
+          "Front: 96 mm",
+          "Range: To suit the CT and PT",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Reactive power, QQ and QL",
+        "tag": "VAr",
+        "desc": "For three phase loads, balanced or unbalanced.",
+        "features": [
+          "Scale: 90° or 240°",
+          "Front: 96 mm",
+          "Range: To suit the CT and PT",
+          "Accuracy: class 1.5"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      },
+      {
+        "name": "Maximum demand, QB and IQB",
+        "tag": "Current",
+        "desc": "Ammeters that hold the highest 15 minute demand. IQB also shows the present current.",
+        "features": [
+          "Scale: 90°",
+          "Front: 48, 72 or 96 mm",
+          "Range: 1 A or 5 A CT operated",
+          "Accuracy: class 3 for demand, 1.5 for current"
+        ],
+        "image": "/products/secure/models/analogue-meters.webp"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need an analogue meter?",
+    "ctaText": "Tell us the range, the scale and the front size. Our engineers will confirm the model."
+  },
+  "secure/position-indicators": {
+    "brandSlug": "secure",
+    "slug": "position-indicators",
+    "category": "Position Indicators",
+    "label": "PI Series",
+    "title": "Position",
+    "titleEm": "Indicators",
+    "tagline": "Show open and closed at a glance on a mimic panel.",
+    "intro": "A semaphore indicator turns a disc to show whether a breaker or isolator is open or closed. Choose the front size, the disc and the control voltage.",
+    "heroImage": "/products/secure/models/position-indicators.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "PI indicators",
+    "series": [
+      {
+        "name": "PI24",
+        "tag": "24 x 24 mm, square",
+        "desc": "Semaphore indicator, 24 x 24 mm, square.",
+        "features": [
+          "Front: 24 x 24 mm, square",
+          "Disc: bar",
+          "Voltage: 24 to 230 V AC or DC",
+          "Protection: IP54"
+        ],
+        "image": "/products/secure/models/position-indicators.webp",
+        "item": "pi24",
+        "family": false
+      },
+      {
+        "name": "PI25",
+        "tag": "25 x 25 mm, square",
+        "desc": "Semaphore indicator, 25 x 25 mm, square.",
+        "features": [
+          "Front: 25 x 25 mm, square",
+          "Disc: bar or disconnector",
+          "Voltage: 24 to 230 V AC or DC",
+          "Protection: IP54"
+        ],
+        "image": "/products/secure/models/position-indicators.webp",
+        "item": "pi25",
+        "family": false
+      },
+      {
+        "name": "PI29",
+        "tag": "29 mm, round",
+        "desc": "Semaphore indicator, 29 mm, round.",
+        "features": [
+          "Front: 29 mm, round",
+          "Voltage: 24 to 230 V AC or DC",
+          "Protection: IP54"
+        ],
+        "image": "/products/secure/models/position-indicators.webp",
+        "item": "pi29",
+        "family": false
+      },
+      {
+        "name": "PI36",
+        "tag": "36 x 36 mm, square",
+        "desc": "Semaphore indicator, 36 x 36 mm, square.",
+        "features": [
+          "Front: 36 x 36 mm, square",
+          "Disc: bar or disconnector",
+          "Voltage: 24 to 230 V AC or DC",
+          "Protection: IP54"
+        ],
+        "image": "/products/secure/models/position-indicators.webp",
+        "item": "pi36",
+        "family": false
+      },
+      {
+        "name": "PI39",
+        "tag": "39 mm, round",
+        "desc": "Semaphore indicator, 39 mm, round.",
+        "features": [
+          "Front: 39 mm, round",
+          "Voltage: 24 to 230 V AC or DC",
+          "Protection: IP54"
+        ],
+        "image": "/products/secure/models/position-indicators.webp",
+        "item": "pi39",
+        "family": false
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Meter and CT together",
+        "text": "We match the CT ratio, class and burden to the meter, so the readings are right."
+      },
+      {
+        "title": "Data to your SCADA",
+        "text": "Our engineers can bring the readings into your PLC or SCADA system."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us what you want to know about your energy, and we suggest where to measure."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need position indicators?",
+    "ctaText": "Tell us the control voltage and the mimic colours. Our engineers will confirm the version."
+  },
   "unison/single-phase-ssr": {
     "brandSlug": "unison",
     "slug": "single-phase-ssr",
@@ -3587,35 +4326,119 @@ export const PRODUCT_PAGES = {
     "label": "Thermal Accessories",
     "title": "Heatsinks",
     "titleEm": "and Accessories",
-    "tagline": "Aluminium heatsinks and thermal accessories for SSRs.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
+    "tagline": "Aluminium heatsinks for Unison solid state relays, from 8 A to 240 A.",
+    "intro": "A solid state relay gives off heat whenever it carries current, and the heatsink sets how much it can carry. Choose by relay model and current, then check the size. SSC Control is an authorised Unison partner, and our engineers can check the choice for your panel.",
     "heroImage": "",
     "seriesLabel": "Heatsink Lineup",
-    "seriesTitle": "Heatsinks & Accessories",
+    "seriesTitle": "Unison heatsink types",
     "series": [
       {
-        "name": "Heat Sink G-68",
-        "tag": "44mm, DIN rail",
-        "desc": "Aluminium SSR heatsink with DIN rail mounting for standard single phase solid state relays.",
+        "name": "A type",
+        "tag": "Up to 240 A",
+        "desc": "The largest Unison heatsinks, for several relays side by side or one large relay. Each size comes with or without a fan.",
         "features": [
-          "Extruded aluminium, natural convection",
-          "Size: 44 mm W x 68 mm L x 32 mm H",
-          "35 mm DIN rail mounting, fan less",
-          "Larger fan cooled options for higher current SSRs"
+          "Current: 80 to 240 A",
+          "Relays: Model 301, 803, 901 or 905",
+          "Length: 87 mm",
+          "Height: 80 mm, plus the relay",
+          "Fan: with or without"
         ],
-        "image": ""
+        "image": "/products/unison/models/heatsink-a-285-fan.webp",
+        "family": "A type"
       },
       {
-        "name": "Heat Sink V-87",
-        "tag": "24mm, DIN rail",
-        "desc": "Slim aluminium SSR heatsink with DIN rail mounting for narrow single phase relays.",
+        "name": "B type",
+        "tag": "Up to 80 A",
+        "desc": "Deep finned heatsinks for slim and 45 mm relays, mounted on a DIN rail.",
         "features": [
-          "Extruded aluminium construction",
-          "Size: 24 mm W x 87 mm L x 30 mm H",
-          "35 mm DIN rail mounting, no fan",
-          "Matches slim Unison SSR modules"
+          "Current: 30 to 80 A",
+          "Relays: Model 803 or 901",
+          "Length: 87 mm",
+          "Height: 80 mm, plus the relay",
+          "Fan: option on B-72"
         ],
-        "image": ""
+        "image": "/products/unison/models/heatsink-b-72.webp",
+        "family": "B type"
+      },
+      {
+        "name": "D type",
+        "tag": "Up to 36 A",
+        "desc": "A flat heatsink for one Model 301 relay, mounted on a DIN rail.",
+        "features": [
+          "Current: 36 A",
+          "Relays: Model 301",
+          "Length: 130 mm",
+          "Height: 18 mm, plus the relay",
+          "Fan: none"
+        ],
+        "image": "/products/unison/models/heatsink-d-67-5.webp",
+        "item": "heatsink-d-67-5",
+        "family": false
+      },
+      {
+        "name": "E type",
+        "tag": "Up to 21 A",
+        "desc": "Low profile heatsinks for small currents where panel depth is short.",
+        "features": [
+          "Current: 14 to 21 A",
+          "Relays: Model 808, 901 or 905",
+          "Length: 68 to 75 mm",
+          "Height: 10 to 15 mm, plus the relay",
+          "Fan: none"
+        ],
+        "image": "/products/unison/models/heatsink-e-75.webp",
+        "family": "E type"
+      },
+      {
+        "name": "G type",
+        "tag": "Up to 26 A",
+        "desc": "Small DIN rail heatsinks for one relay at low current.",
+        "features": [
+          "Current: 8 to 26 A",
+          "Relays: Model 807, 808 or 901",
+          "Length: 44 to 68 mm",
+          "Height: 32 mm, plus the relay",
+          "Fan: none"
+        ],
+        "image": "/products/unison/models/heatsink-g-68.webp",
+        "family": "G type"
+      },
+      {
+        "name": "T type",
+        "tag": "Up to 140 A",
+        "desc": "Finned heatsinks from one slim relay up to four Model 901 relays. The two largest sizes also come with an AC fan.",
+        "features": [
+          "Current: 28 to 140 A",
+          "Relays: Model 101, 301, 803, 901 or 905",
+          "Length: 87 mm",
+          "Height: 76 mm, plus the relay",
+          "Fan: option on T-130 and T-190"
+        ],
+        "image": "/products/unison/models/heatsink-t-190.webp",
+        "family": "T type"
+      },
+      {
+        "name": "V type",
+        "tag": "Up to 20 A",
+        "desc": "A slim heatsink for one Model 803 relay, mounted on a DIN rail.",
+        "features": [
+          "Current: 20 A",
+          "Relays: Model 803",
+          "Length: 87 mm",
+          "Height: 30 mm, plus the relay",
+          "Fan: none"
+        ],
+        "image": "/products/unison/models/heatsink-v-87.webp",
+        "item": "heatsink-v-87",
+        "family": false
+      },
+      {
+        "name": "DIN rail mounts",
+        "tag": "10, 22.5 and 42 mm",
+        "desc": "Plastic mounts that hold a heatsink or relay on a DIN rail.",
+        "features": [],
+        "image": "/products/unison/models/din-rail-mounts.webp",
+        "family": "DIN rail mount"
       }
     ],
     "highlights": [
@@ -3637,7 +4460,8 @@ export const PRODUCT_PAGES = {
       }
     ],
     "ctaTitle": "Need an SSR heatsink?",
-    "ctaText": "Our team can match the heatsink size and cooling to your SSR current."
+    "ctaText": "Our team can match the heatsink size and cooling to your SSR current.",
+    "finderNote": "Currents are at a temperature difference (ΔT) of 60 °C."
   },
   "unison/interface-cards": {
     "brandSlug": "unison",

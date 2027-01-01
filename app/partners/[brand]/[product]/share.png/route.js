@@ -50,7 +50,7 @@ export async function GET(_request, props) {
               marginBottom: 18,
             }}
           >
-            {`${brandName} · Authorised Partner`}
+            {b?.supplyOnly ? brandName : `${brandName} · Authorised Partner`}
           </div>
           <div style={{ fontSize: 76, fontWeight: 800, color: '#fff', lineHeight: 1.08 }}>{category}</div>
           {seriesShort ? (
@@ -60,7 +60,7 @@ export async function GET(_request, props) {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ fontSize: 30, fontWeight: 700, color: '#fff' }}>SSC Control Pvt Ltd</div>
-          <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.65)' }}>Genuine · Warranty · Ahmedabad, Gujarat</div>
+          <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.65)' }}>{b?.supplyOnly ? 'Ahmedabad and Vadodara, Gujarat' : 'Genuine · Warranty · Ahmedabad, Gujarat'}</div>
         </div>
       </div>
     ),

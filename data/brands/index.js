@@ -10,6 +10,7 @@ import mitsubishi from './mitsubishi';
 import novotecnik from './novotecnik';
 import nvent from './nvent';
 import schmersal from './schmersal';
+import secure from './secure';
 import unison from './unison';
 
 // Hidden for now (owner, 29 Nov 2026): axelon. Its data file stays; to show it again,
@@ -27,6 +28,7 @@ export const brands = {
   novotecnik,
   nvent,
   schmersal,
+  secure,
   unison,
 };
 

@@ -16,17 +16,18 @@ export const dynamicParams = false;
 
 // Description that fits a search result (about 155 characters): as many series names as fit.
 const TAIL = '. Genuine, with warranty and selection help from SSC Control.';
-function metaDescription(base, names, max = 155) {
+const PLAIN_TAIL = '. Selection help and supply from SSC Control.';
+function metaDescription(base, names, tail = TAIL, max = 155) {
   let list = '';
   for (let i = 0; i < names.length; i++) {
     const next = list ? `${list}, ${names[i]}` : names[i];
     const more = i < names.length - 1 ? ' and more' : '';
-    if (`${base}: ${next}${more}${TAIL}`.length > max) break;
+    if (`${base}: ${next}${more}${tail}`.length > max) break;
     list = next;
   }
-  if (!list) return `${base}${TAIL}`;
+  if (!list) return `${base}${tail}`;
   const shown = list.split(', ').length;
-  return `${base}: ${list}${shown < names.length ? ' and more' : ''}${TAIL}`;
+  return `${base}: ${list}${shown < names.length ? ' and more' : ''}${tail}`;
 }
 
 export function generateStaticParams() {
@@ -82,7 +83,7 @@ export async function generateMetadata(props) {
   // Search results show about 60 characters of title (with " | SSC Control") and 155 of description.
   const base = `${brand.name} ${product.category}`;
   const title = product.metaTitle || (base.length <= 26 ? `${base}: Models and Selection` : base);
-  const description = product.metaDescription || metaDescription(base, product.series.map((s) => s.name));
+  const description = product.metaDescription || metaDescription(base, product.series.map((s) => s.name), brand.supplyOnly ? PLAIN_TAIL : TAIL);
   const url = `/partners/${params.brand}/${params.product}`;
   return withOg({
     title,
@@ -93,7 +94,7 @@ export async function generateMetadata(props) {
     keywords: [
       `${brand.name} ${product.category}`,
       ...product.series.map((s) => s.name),
-      `${brand.name} ${product.category} distributor`,
+      ...(brand.supplyOnly ? [] : [`${brand.name} ${product.category} distributor`]),
       `${brand.name} ${product.category} Ahmedabad`,
       `${brand.name} ${product.category} Baroda`,
       `${brand.name} ${product.category} Gujarat`,
@@ -116,7 +117,7 @@ export default async function Page(props) {
 
   const path = `/partners/${params.brand}/${params.product}`;
   const name = `${brand.name} ${product.category}`;
-  const description = `${name}: ${seriesNames}. Available from SSC Control, authorised channel partner and distributor in Ahmedabad, Vadodara, Gujarat and across India.`;
+  const description = `${name}: ${seriesNames}. Available from SSC Control${brand.supplyOnly ? '' : ', authorised channel partner and distributor'} in Ahmedabad, Vadodara, Gujarat and across India.`;
 
   const faqs = productFaqs(params.brand, params.product);
 

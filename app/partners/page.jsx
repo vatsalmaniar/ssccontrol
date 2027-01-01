@@ -145,13 +145,14 @@ const CARDS = [
     */
     {
       brand: 'secure',
+      also: true,
       bc: '#782050',
       cat: 'Power',
       pcat: `Energy Meters`,
-      pname: `Secure`,
-      pdesc: `Smart energy meters, power quality analysers, and grid management solutions.`,
-      logo: (<img src="/logos/secure.png" alt="Secure" className="psvg" style={{maxHeight: "38px", maxWidth: "150px", width: "auto", height: "auto"}} />),
-      link: (<a href="#" className="plink">Know More →</a>),
+      pname: `Secure Meters`,
+      pdesc: `Panel meters, multifunction meters, transducers and current transformers.`,
+      logo: (<img src="/logos/secure.png" alt="Secure Meters" className="psvg" style={{maxHeight: "38px", maxWidth: "150px", width: "auto", height: "auto"}} />),
+      link: (<Link href="/partners/secure" className="plink">Know More →</Link>),
     },
     {
       brand: 'klauke',
@@ -169,6 +170,27 @@ export default function PartnersPage() {
   const [active, setActive] = useState('all');
 
   const visible = active === 'all' ? CARDS : CARDS.filter(c => c.cat === active);
+
+  const card = (c) => (
+            <div
+              key={c.brand}
+              className={`pcard brand-${c.brand}`}
+              style={{ '--bc': c.bc }}
+              onClick={() => {
+                if (c.brand in { abb:1,axelon:1,connectwell:1,gic:1,hicool:1,hummel:1,klauke:1,mitsubishi:1,novotecnik:1,nvent:1,schmersal:1,secure:1,unison:1 }) {
+                  window.location.href = `/partners/${c.brand}`;
+                }
+              }}
+            >
+              <div className="plogo">{c.logo}</div>
+              <div className="pbody">
+                <div className="pcat">{c.pcat}</div>
+                <div className="pname">{c.pname}</div>
+                <div className="pdesc">{c.pdesc}</div>
+                {c.link}
+              </div>
+            </div>
+  );
 
   return (
     <main className="page-partners">
@@ -207,29 +229,17 @@ export default function PartnersPage() {
         <div className="pwrap-inner">
         <div className="slabel">Our Partners</div>
         <div className="stitle">Authorised Channel Partners</div>
-        <div className="ssub">Every brand below comes with full manufacturer warranty, technical support, and genuine certification.</div>
+        <div className="ssub">Every brand in this section comes with full manufacturer warranty, technical support, and genuine certification.</div>
         <div className="pgrid">
-          {visible.map(c => (
-            <div
-              key={c.brand}
-              className={`pcard brand-${c.brand}`}
-              style={{ '--bc': c.bc }}
-              onClick={() => {
-                if (c.brand in { abb:1,axelon:1,connectwell:1,gic:1,hicool:1,hummel:1,klauke:1,mitsubishi:1,novotecnik:1,nvent:1,schmersal:1,unison:1 }) {
-                  window.location.href = `/partners/${c.brand}`;
-                }
-              }}
-            >
-              <div className="plogo">{c.logo}</div>
-              <div className="pbody">
-                <div className="pcat">{c.pcat}</div>
-                <div className="pname">{c.pname}</div>
-                <div className="pdesc">{c.pdesc}</div>
-                {c.link}
-              </div>
-            </div>
-          ))}
+          {visible.filter(c => !c.also).map(card)}
         </div>
+        {visible.some(c => c.also) && (
+          <>
+            <div className="stitle" style={{ marginTop: 56 }}>Also supplied by SSC Control</div>
+            <div className="ssub">Our engineers help you select these products for your panel or plant.</div>
+            <div className="pgrid">{visible.filter(c => c.also).map(card)}</div>
+          </>
+        )}
         </div>
       </div>
 

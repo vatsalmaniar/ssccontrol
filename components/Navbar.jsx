@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 import { NAV_LINKS, ROUTES, SOLUTION_LINKS, BRAND_LINKS, ABOUT_LINKS, TOOL_LINKS, AUDIENCE_LINKS } from '@/lib/routes';
 import { COMPANY } from '@/data/site';
 
+const MENU_BRANDS = BRAND_LINKS.filter((b) => b.menu !== false);
+
 function isActive(pathname, href) {
   if (!href || href === '#') return false;
   if (href === '/') return pathname === '/';
@@ -111,7 +113,7 @@ function MegaPanel({ which, onNavigate }) {
       <div className="mega-cols">
         <div className="mega-head">Our Brands</div>
         <div className="mega-grid mega-grid-3">
-          {BRAND_LINKS.map((b) => (
+          {MENU_BRANDS.map((b) => (
             <Link key={b.label} href={b.href} className="mega-item" onClick={onNavigate}>
               <span className="mega-item-label">{b.label}</span>
             </Link>
@@ -131,7 +133,7 @@ function MegaPanel({ which, onNavigate }) {
 // Mobile menu sub-items (same lists as the desktop mega menus).
 const MOBILE_SUBS = {
   solutions: [{ heading: 'What We Do' }, ...SOLUTION_LINKS, { heading: 'Who We Serve' }, ...AUDIENCE_LINKS],
-  partners: [{ label: 'All partners', href: ROUTES.partners }, ...BRAND_LINKS],
+  partners: [{ label: 'All partners', href: ROUTES.partners }, ...MENU_BRANDS],
   tools: TOOL_LINKS,
   about: ABOUT_LINKS,
 };

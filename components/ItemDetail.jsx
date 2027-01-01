@@ -184,8 +184,12 @@ export default function ItemDetail({ item, brand }) {
             <VariantActions brand={{ name: brand.name, slug: brand.slug }} mpn={item.mpn} wa={WA} />
 
             <ul className="it-assure">
-              <li>Available from SSC Control, authorised {brand.name} channel partner and distributor in Ahmedabad and Vadodara, supplying across India</li>
-              <li>Genuine {brand.name}, with manufacturer warranty</li>
+              {brand.supplyOnly ? <li>Supplied by SSC Control from Ahmedabad and Vadodara, across India</li> : (
+                <>
+                  <li>Available from SSC Control, authorised {brand.name} channel partner and distributor in Ahmedabad and Vadodara, supplying across India</li>
+                  <li>Genuine {brand.name}, with manufacturer warranty</li>
+                </>
+              )}
               <li>Selection help from our engineers</li>
               {item.datasheet && <li><a href={item.datasheet} target="_blank" rel="noopener noreferrer">Manufacturer datasheet{item.datasheetFor ? ` for ${item.datasheetFor}` : ''} (PDF)</a></li>}
               {item.manual && <li><a href={item.manual} target="_blank" rel="noopener noreferrer">Manufacturer operating instructions (PDF)</a></li>}

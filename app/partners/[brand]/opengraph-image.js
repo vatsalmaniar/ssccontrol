@@ -3,7 +3,7 @@ import { brandSlugs, getBrand } from '@/data/brands';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'SSC Control — Authorised Channel Partner';
+export const alt = 'SSC Control, industrial automation and electrical products';
 
 // All slugs are known at build time; any other path is a 404.
 export const dynamicParams = false;
@@ -47,7 +47,7 @@ export default async function Image(props) {
               marginBottom: 18,
             }}
           >
-            {'Authorised Channel Partner & Distributor'}
+            {b?.supplyOnly ? 'Supplied by SSC Control' : 'Authorised Channel Partner & Distributor'}
           </div>
           <div style={{ fontSize: 96, fontWeight: 800, color: '#fff', lineHeight: 1.05 }}>{name}</div>
           <div style={{ fontSize: 40, color: '#9ec4f0', marginTop: 14 }}>{sub}</div>
