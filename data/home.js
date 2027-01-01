@@ -36,6 +36,22 @@ export const CLIENTS = [
 export const TESTIMONIALS = [
   {
     quote:
+      'As an LT panel manufacturer, we cannot let a panel wait for one breaker. SSC Control keeps the higher size switchgear in stock, so we get it when we need it. Their service is just as dependable, and the team responds quickly whenever we call.',
+    author: 'Vijay Vora',
+    role: 'Director',
+    company: 'Nutral Power Tech',
+    image: null,
+  },
+  {
+    quote:
+      'SSC delivered a factory automation solution that helped us achieve 90% efficiency on one of our machine lines. Their technical understanding made a measurable difference.',
+    author: 'Pranav Shah',
+    role: 'Plant Head',
+    company: 'Blue Star',
+    image: null,
+  },
+  {
+    quote:
       'We have worked with SSC for more than 20 years, and they have consistently come back to us with unique, innovative solutions, never just a product, but the right answer for the problem.',
     author: 'Divy Shah',
     role: 'COO',
@@ -48,14 +64,6 @@ export const TESTIMONIALS = [
     author: 'Vishesh Bhuptani',
     role: 'Managing Director',
     company: 'Matis Hospital',
-    image: null,
-  },
-  {
-    quote:
-      'SSC delivered a factory automation solution that helped us achieve 90% efficiency on one of our machine lines. Their technical understanding made a measurable difference.',
-    author: 'Pravan Shah',
-    role: 'Plant Head',
-    company: 'Blue Star',
     image: null,
   },
 ];

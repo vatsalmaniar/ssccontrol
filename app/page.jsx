@@ -6,6 +6,7 @@ import { ROUTES } from '@/lib/routes';
 import AwardsShowcase from '@/components/AwardsShowcase';
 import CadBackdrop from '@/components/CadBackdrop';
 import JsonLd from '@/components/JsonLd';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
 import { graph, webPageNode, offerCatalogNode, orgRef } from '@/lib/schema';
 
 export const metadata = {
@@ -215,17 +216,7 @@ export default function HomePage() {
       <section className="hp-band hp-grey">
         <div className="hp-in">
           <header className="hp-head"><h2>Relationships built over six decades</h2></header>
-          <div className="testi-grid">
-            {TESTIMONIALS.map((t) => (
-              <figure className="testi-card" key={t.author}>
-                <blockquote className="testi-quote">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption>
-                  <div className="testi-author">{t.author}</div>
-                  <div className="testi-role">{t.role}, {t.company}</div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <TestimonialCarousel items={TESTIMONIALS} />
           <Prompt>Have a problem that needs the right answer?</Prompt>
         </div>
       </section>
