@@ -83,25 +83,32 @@ export default function PanelACPage() {
   const maxBar = r ? Math.max(r.Qs, r.Qi, margin, 1) : 1;
 
   const report = () => r && downloadReport('Panel_AC_Selection', {
-    title: 'Panel AC',
+    title: 'Panel AC Selection Report',
     tool: 'Panel AC Selection Tool',
-    basis: `Wall heat (k = ${r.k} W/m²·°C) plus equipment heat`,
+    label: none ? 'Result' : 'Recommended panel AC',
     headline: none ? 'No panel AC needed' : custom ? 'Multiple units' : r.rec.label,
     sub: none ? 'Natural convection is enough.' : custom ? 'Above 10 kW: split the load across units.' : 'nVent Hoffman panel air conditioner',
     inputs: [
       ['Enclosure', `${mat.name}, ${mount === 'wall' ? 'wall-mounted' : 'floor-standing'}`],
-      ['Outside size', `${w} x ${h} x ${d} mm (W x H x D), exposed area ${r.area.toFixed(2)} m²`],
+      ['Outside size', `${w} x ${h} x ${d} mm (W x H x D)`],
       ['Temperature', `${r.tIn} °C inside, ${r.tOut} °C outside`],
       ['Heat from equipment', `${r.Qi.toFixed(0)} W`],
       ['Altitude and margin', `Altitude factor ${r.A}, safety margin ${r.S}%`],
     ],
-    results: [
+    key: [
+      ...(!none && !custom ? [['Cooling capacity', r.rec.wLabel], ['Headroom', `${(r.rec.w - r.Qt).toFixed(0)} W`]] : []),
+      ['Total heat load', `${r.Qt.toFixed(0)} W`],
+    ],
+    specs: [['Heat load', [
       ['Through the walls', `${r.Qs.toFixed(0)} W`],
       ['Equipment inside', `${r.Qi.toFixed(0)} W`],
       ['Altitude and margin', `${margin.toFixed(0)} W`],
-      ['Total heat load', `${r.Qt.toFixed(0)} W`],
-    ],
-    total: ['Recommended', none ? 'No panel AC needed' : custom ? 'Multiple units' : r.rec.label],
+    ]], ['Basis', [
+      ['Wall material', `${mat.name}, k = ${r.k} W/m²·°C`],
+      ['Exposed area', `${r.area.toFixed(2)} m²`],
+      ['Temperature difference', `${r.dT.toFixed(1)} °C`],
+    ]]],
+    specsTitle: 'Heat load calculation',
     note: none ? 'Check the result again if the equipment or the site temperature changes.' : 'Panel AC sizes are typical steps. We will confirm the exact nVent Hoffman model, voltage and mounting.',
   });
 

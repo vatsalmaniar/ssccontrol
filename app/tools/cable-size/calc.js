@@ -126,3 +126,21 @@ export function selectCable(q) {
   }
   return { none: true, ...first };
 }
+
+// Data of one cable size for the report, from the same tables as the selection.
+export function cableSpecs(q, size) {
+  const c = RATINGS[q.ins][q.mat][family(q.cores)].find((r) => r.s === size);
+  const hot = q.ins === 'xlpe' ? 90 : 70;
+  return [
+    ['Conductor', `${q.mat === 'cu' ? 'Copper' : 'Aluminium'}, ${size} sq mm`],
+    ['Insulation', `${q.ins.toUpperCase()}, conductor up to ${hot} \u00b0C`],
+    ['Voltage grade', '1.1 kV'],
+    ['Standard', q.ins === 'xlpe' ? 'IS 7098 (Part 1)' : 'IS 1554 (Part 1)'],
+    ['Rating in air, 40 \u00b0C', `${c.air} A`],
+    ['Rating in ground, 30 \u00b0C', `${c.ground} A`],
+    ['Rating in duct, 30 \u00b0C', `${c.duct} A`],
+    [`AC resistance at ${hot} \u00b0C`, `${R_AC[q.ins][q.mat][size]} ohm/km`],
+    ['Reactance, 50 Hz', `${X_AC[q.ins][layout(q.cores)][size]} ohm/km`],
+    ['Short circuit, 1 s', `${(Math.floor(K_SC[q.ins][q.mat] * size / 100) / 10).toFixed(1)} kA`],
+  ];
+}

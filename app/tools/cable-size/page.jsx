@@ -7,7 +7,7 @@ import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState
 import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 import { enquiryPath } from '@/lib/routes';
-import { CORES, KW_PER_HP, spacings, selectCable } from './calc';
+import { CORES, KW_PER_HP, spacings, selectCable, cableSpecs } from './calc';
 
 const START = {
   load: '15', unit: 'kw', phase: '3', volts: '415', pf: '0.85', eff: '90', prot: '',
@@ -138,9 +138,9 @@ export default function CableSizePage() {
   const lug = pick && (q.mat === 'cu' ? `Copper, ${pick.size} sq mm` : `Aluminium, ${pick.size} sq mm`);
 
   const report = () => pick && downloadReport('Cable_Size', {
-    title: 'Cable Size',
+    title: 'Cable Size Report',
     tool: 'Cable Size Calculator',
-    basis: q.fault ? 'Current after derating, voltage drop and short circuit' : 'Current after derating and voltage drop',
+    label: 'Recommended cable',
     headline,
     sub,
     inputs: [
@@ -151,15 +151,20 @@ export default function CableSizePage() {
       ['Breaker rating', q.prot ? `${q.prot} A` : 'Not entered'],
       ['Fault current', q.fault ? `${q.fault} kA for ${q.time} s` : 'Not entered'],
     ],
-    results: [
-      ['Decided by', DECIDED[res.decidedBy]],
-      ['Design current', `${r1(res.ib)} A`, res.need > res.ib ? `sized for the ${q.prot} A breaker` : null],
-      ['Rating after derating', `${floor1(pick.derated)} A`, `${pick.rated} A x ${res.k.toFixed(3)}${res.runs > 1 ? ', each run' : ''}`],
-      ['Voltage drop', `${ceil2(pick.dropPct)}%`, `${r2(pick.dv)} V, limit ${q.drop}%`],
-      ['Short circuit', pick.withstand ? `${floor1(pick.withstand)} kA` : 'Not checked', pick.withstand ? `for ${q.time} s, against ${q.fault} kA${res.runs > 1 ? ', each run' : ''}` : null],
-      ['Lug size', lug, q.mat === 'al' ? 'bimetal type on copper terminals' : null],
+    specs: [['Cable', cableSpecs(q, pick.size)], ['Checks', [
+      ['Size decided by', DECIDED[res.decidedBy]],
+      ['Design current', `${r1(res.ib)} A${res.need > res.ib ? `, sized for the ${q.prot} A breaker` : ''}`],
+      ['Rating after derating', `${pick.rated} A x ${res.k.toFixed(3)} = ${floor1(pick.derated)} A${res.runs > 1 ? ' in each run' : ''}`],
+      ['Voltage drop', `${r2(pick.dv)} V, ${ceil2(pick.dropPct)}% (limit ${q.drop}%)`],
+      ['Short circuit', pick.withstand ? `${floor1(pick.withstand)} kA for ${q.time} s, against ${q.fault} kA${res.runs > 1 ? ', each run' : ''}` : 'Not checked, no fault current entered'],
+      ['Lug size', `${lug}${q.mat === 'al' ? ', bimetal type on copper terminals' : ''}`],
+    ]]],
+    key: [
+      ['Rating after derating', `${floor1(pick.derated)} A${res.runs > 1 ? ' each run' : ''}`],
+      ['Voltage drop', `${ceil2(pick.dropPct)}%`],
+      ['Short circuit', pick.withstand ? `${floor1(pick.withstand)} kA for ${q.time} s` : 'Not checked'],
+      ['Lug size', lug],
     ],
-    total: ['Cable size', headline],
     warning: res.runs > 1 ? 'One cable is not enough. Parallel runs must be the same size, type and length, and need a protection check by an engineer.' : '',
     note: 'For guidance. Final selection must be checked by a qualified engineer.',
   });

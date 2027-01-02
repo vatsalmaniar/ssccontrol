@@ -166,27 +166,26 @@ export default function VfdPage() {
 
   const tableSeries = candidates(supply, familyEff);
   const report = () => row && downloadReport('VFD_Selection', {
-    title: 'VFD Selection',
+    title: 'VFD Selection Report',
     tool: 'VFD Selection Tool',
-    basis: `${duty} rating, ${amb} ambient`,
+    label: 'Recommended VFD',
     headline: `Mitsubishi Electric ${row[0]}`,
-    sub: `${ser.name} series, ${duty} rating. SSC Control is an authorised Mitsubishi Electric partner.`,
+    sub: `${ser.name} series variable frequency drive, ${duty} (${dName}) rating`,
     inputs: [
       ['Supply', SUPPLIES.find((s) => s.key === supply).name],
       ['Motor power', `${fmt(kwN)} kW (${fmt(kwN * HP_PER_KW, 1)} HP)`],
       ['Duty', `${duty}, ${dName}`],
     ],
-    results: [
-      ['Rated output', `${row[1]} kW`, `${fmt(row[1] * HP_PER_KW, 1)} HP`],
-      ['Rated current', `${row[2]} A`, `at ${amb} ambient`],
+    key: [
+      [`Rated output (${duty})`, `${row[1]} kW`],
+      [`Rated current (${duty})`, `${row[2]} A at ${amb}`],
       ['Overload', ol],
-      ['Output', ser.out],
-      ...(alt ? [['FR-A800 option', alt.row[0], `${alt.row[2]} A`]] : []),
     ],
-    total: ['Recommended VFD', row[0]],
-    note: supply === '1ph'
+    parts: [['VFD', row[0]]],
+    note: (supply === '1ph'
       ? `Single-phase in, three-phase 230 V out: the motor must be a 230 V three-phase motor (delta). Check that its nameplate current is no more than ${row[2]} A.`
-      : `Check that your motor nameplate current is no more than ${row[2]} A.`,
+      : `Check that your motor nameplate current is no more than ${row[2]} A.`)
+      + (alt ? ` If you need the FR-A800 series, the match is ${alt.row[0]}, ${alt.row[2]} A.` : ''),
   });
 
   const emptyMsg = !(kwN > 0)

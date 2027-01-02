@@ -207,18 +207,26 @@ export default function MotorStarterPage() {
   const product = row ? `ABB ${row[2]} + ${[...new Set(parts)].join(' + ')}, ${row[0]} kW ${st.short} Type 2` : '';
 
   const report = () => row && downloadReport('Starter_Selection', {
-    title: 'Motor Starter',
+    title: 'Motor Starter Selection Report',
     tool: 'Motor Starter Selection Tool',
-    basis: 'ABB IEC 60947-4-1 Type 2 coordination, 400/415 V, up to 50 kA',
+    label: 'Recommended starter',
     headline: `ABB ${row[2]}`,
-    sub: `${dv.name} for ${row[0]} kW, ${row[1]} A, ${st.name.toLowerCase()}. SSC Control is an authorised ABB partner.`,
+    sub: `${dv.name} for ${row[0]} kW, ${row[1]} A, ${st.name.toLowerCase()}. ABB IEC 60947-4-1 Type 2 combination, 400/415 V, up to 50 kA.`,
     inputs: [
       ['Starting method', st.name],
       ['Short circuit protection', dv.name],
       ['Motor', `${row[0]} kW, ${row[1]} A${moved ? ` (next size up from ${kw} kW)` : ''}`],
     ],
-    results: table.resultCols.slice(1).map((c) => [LABEL[c.l] || c.l, String(row[c.k]) + (/Im|Range/.test(c.l) ? ' A' : '')]),
-    total: [device === 'MMS' ? 'Motor starter' : 'MCCB', `ABB ${row[2]}`],
+    key: table.resultCols.slice(1).map((c) => [LABEL[c.l] || c.l, /Range/.test(c.l) ? `${row[c.k].split('-').map(Number).join(' to ')} A` : String(row[c.k]) + (/Im/.test(c.l) ? ' A' : '')]),
+    parts: [
+      [device === 'MMS' ? 'Motor starter' : 'MCCB', row[2]],
+      ...table.resultCols.slice(1).filter((c) => !/Im|Range/.test(c.l)).map((c) => [LABEL[c.l] || c.l, row[c.k]])
+        .reduce((all, [role, model]) => {
+          const same = all.find((p) => p[1] === model);
+          if (same) same[0] = 'Contactors'; else all.push([role, model]);
+          return all;
+        }, []),
+    ],
     warning: needsCheck(row) ? CHECK_NOTE : '',
     note: 'Confirm that the overload range covers the current on your motor nameplate.',
   });

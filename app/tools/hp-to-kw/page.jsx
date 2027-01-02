@@ -56,12 +56,11 @@ export default function HpToKwPage() {
   const ampRow = ['Approx. full load current', i === null ? 'Check step 2' : `${amps(i)} A`, i === null ? null : `three-phase, ${volts} V`];
 
   const report = () => !err && downloadReport('HP_to_kW', {
-    kind: 'CONVERSION REPORT',
-    title: unit === 'hp' ? 'HP to kW' : 'kW to HP',
+    title: 'Motor Power Report',
     tool: 'HP to kW Converter',
-    basis: `1 HP = ${KW_PER_HP} kW`,
+    label: unit === 'hp' ? 'HP to kW' : 'kW to HP',
     headline: to,
-    sub: `${from} = ${to}`,
+    sub: `${from} = ${to}, at 1 HP = ${KW_PER_HP} kW`,
     inputs: [
       ['Motor power', from],
       ...(i === null ? [] : [
@@ -69,12 +68,11 @@ export default function HpToKwPage() {
         ['Motor data', `Efficiency ${eff}%, power factor ${pf}`],
       ]),
     ],
-    results: [
-      ...sizeRows,
-      ...(i === null ? [] : [['Approx. full load current', `${amps(i)} A`, `three-phase, ${volts} V`]]),
-      ...(ref ? [['ABB table current', `${ref} A`, `${std.match[0]} kW at 400/415 V`]] : []),
+    key: [
+      ...sizeRows.map(([l, v, s]) => [l, `${v} (${s})`]),
+      ...(i === null ? [] : [['Approx. full load current', `${amps(i)} A`]]),
+      ...(ref ? [[`ABB table current, ${std.match[0]} kW`, `${ref} A at 400/415 V`]] : []),
     ],
-    total: [from, to],
     note: 'The current is approximate. Small motors usually draw more than the formula shows. Use the current on the motor nameplate to select the starter, cable or drive.',
   });
 
