@@ -1,16 +1,20 @@
 // SSC Product Catalogue generator.
-// Reads the live website data (data/brands/*.js + data/products.js) and emits a
-// print-ready, A4 HTML catalogue you open in a browser and "Save as PDF".
+// Reads the live website data (data/brands/*.js + data/products.js) and emits
+// print-ready A4 HTML catalogues. Every brand goes down to its category pages:
+// each category lists its ranges with photo, description and ratings. Single
+// part numbers stay on the website; each category links to its page there.
 //
-//   node catalogue/generate.mjs            -> builds Mitsubishi (default)
-//   node catalogue/generate.mjs mitsubishi abb   -> builds the listed brands
+//   node catalogue/generate.mjs                  -> every brand + complete + index
+//   node catalogue/generate.mjs mitsubishi abb   -> only the listed brands
+//   node catalogue/generate.mjs --combined       -> only the complete catalogue
 //
-// Output: catalogue/ssc-catalogue.html  (self-contained except product images,
-// which are loaded from the same CDN URLs the website already uses).
+// The pages are filled in the browser (script at the end of each file), so a
+// category never splits from its heading and page numbers are always right.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { PRODUCT_PAGES } from '../data/products.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,24 +31,19 @@ const COMPANY = {
   phoneHref: '+919313080866',
   address: ['E-12, Siddhivinayak Tower,', 'S.G. Highway, Makarba,', 'Ahmedabad, Gujarat 380051'],
   blurb:
-    'Leading industrial automation, safety solutions, and electrical distribution for over 60 years. Your link to excellence.',
+    'SSC Control has worked in industrial automation, machine safety and electrical distribution for 60 years, from Ahmedabad and Vadodara.',
 };
 
 // ---- CLI ------------------------------------------------------------------
-//   node generate.mjs                  -> one catalogue file per brand + index
-//   node generate.mjs mitsubishi abb   -> those brands, one file each + index
-//   node generate.mjs --combined [...] -> a single master file (all, or listed)
 // Brand order (owner, 29 Nov 2026): Mitsubishi, nVent Hoffman, Schmersal, Hicool,
 // Connectwell, ABB, then the rest.
 const ALL_SLUGS = [
   'mitsubishi', 'nvent', 'schmersal', 'hicool', 'connectwell', 'abb',
-  'gic', 'klauke', 'hummel', 'novotecnik', 'unison',
+  'secure', 'gic', 'klauke', 'hummel', 'novotecnik', 'unison',
   // 'axelon', // hidden for now (owner, 29 Nov 2026)
 ];
 const argv = process.argv.slice(2).filter(Boolean);
 const combined = argv.includes('--combined');
-const perArg = argv.find((a) => a.startsWith('--per='));
-const PER_PAGE = Math.min(5, Math.max(2, perArg ? parseInt(perArg.split('=')[1], 10) || 4 : 4));
 const picked = argv.filter((a) => !a.startsWith('--'));
 const unknown = picked.filter((s) => !ALL_SLUGS.includes(s));
 if (unknown.length) {
@@ -63,23 +62,40 @@ for (const slug of slugs) {
 // ---- helpers -------------------------------------------------------------
 const esc = (s = '') =>
   String(s)
+    .replace(/mm2\b/g, 'mm²')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-// Local image cache (from fetch-images.mjs): remote URL -> local relative path.
-// Falls back to the remote URL if an image isn't cached. Keeps PDF rendering
-// instant/offline instead of waiting on manufacturer CDNs.
-let IMG_MAP = {};
-try {
-  IMG_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'assets/img/manifest.json'), 'utf8'));
-} catch {
-  console.warn('No image manifest found — run `node catalogue/fetch-images.mjs` first for fast offline rendering.');
+// Photos are read from public/ and downscaled once into assets/thumbs, so the
+// PDFs stay small. A query string on a photo address is ignored.
+const THUMBS = path.join(__dirname, 'assets/thumbs');
+fs.mkdirSync(THUMBS, { recursive: true });
+const IMG_MAP = {};
+async function makeThumb(url) {
+  const src = path.join(ROOT, 'public', url.split('?')[0]);
+  if (!fs.existsSync(src)) throw new Error(`Photo not found: ${url}`);
+  const name = `${url.split('?')[0].replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-')}.jpg`;
+  const out = path.join(THUMBS, name);
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs) {
+    await sharp(src).flatten({ background: '#ffffff' })
+      .resize(380, 380, { fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 84, mozjpeg: true }).toFile(out);
+  }
+  IMG_MAP[url] = `assets/thumbs/${name}`;
 }
-// Photos hosted on the site (/products/...) are read from public/.
-const img = (url) => IMG_MAP[url] || (url?.startsWith('/') ? `../public${url}` : url) || '';
+const photos = new Set();
+for (const b of Object.values(brands)) {
+  for (const c of b.categories || []) {
+    const page = PRODUCT_PAGES[`${b.slug}/${c.slug}`];
+    if (page) page.series.forEach((r) => r.image && photos.add(r.image));
+    else if (c.image) photos.add(c.image);
+  }
+}
+await Promise.all([...photos].map(makeThumb));
+const img = (url) => IMG_MAP[url] || '';
 
 // SSC 60th-anniversary logo (downscaled copies in catalogue/assets), inlined ONCE
 // in the stylesheet as background-images so they aren't repeated per page.
@@ -139,8 +155,8 @@ html,body{background:#d2d2d7;font-family:var(--font);color:var(--ink);-webkit-fo
 
 /* ---- A4 page frame ---- */
 .page{
-  position:relative;width:210mm;min-height:297mm;background:#fff;
-  margin:10mm auto;padding:18mm 16mm 15mm;overflow:hidden;
+  position:relative;width:210mm;height:297mm;background:#fff;
+  margin:10mm auto;padding:14mm 14mm 11mm;overflow:hidden;
   box-shadow:0 4px 24px rgba(0,0,0,.16);
   display:flex;flex-direction:column;
 }
@@ -189,18 +205,19 @@ html,body{background:#d2d2d7;font-family:var(--font);color:var(--ink);-webkit-fo
 .cover-catline{margin-top:12px;font-size:19px;font-weight:500;color:var(--ink);letter-spacing:-.01em;}
 
 /* ---- page header / footer ---- */
-.ph{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:20px;}
+.ph{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:14px;}
 .ph-logo{height:46px;width:82px;margin:-6px 0 -6px -14px;}
 .ph-brand{display:flex;flex-direction:column;line-height:1.25;margin-left:auto;text-align:right;}
 .ph-brand-name{font-size:13.5px;font-weight:600;color:var(--ink);}
 .ph-brand-sub{font-size:10.5px;color:var(--ink-2);}
+.pf-n{min-width:20px;text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
 .pf{margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;font-size:10px;color:var(--ink-3);}
 
 /* ---- intro / about ---- */
 .intro{margin-bottom:22px;}
 .intro-h{font-size:28px;font-weight:600;letter-spacing:-.035em;color:var(--ink);line-height:1.12;max-width:80%;}
 .intro-p{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--ink-2);max-width:96%;}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;}
 .stat{padding:4px 14px 2px;border-left:1px solid var(--hair);}
 .stat:first-child{border-left:0;padding-left:0;}
 .stat-n{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--action);}
@@ -213,24 +230,48 @@ html,body{background:#d2d2d7;font-family:var(--font);color:var(--ink);-webkit-fo
 .toc-n{font-size:11.5px;font-weight:600;color:var(--action);width:24px;flex:none;font-variant-numeric:tabular-nums;}
 .toc-name{font-size:13.5px;font-weight:600;color:var(--ink);}
 .toc-label{margin-left:auto;font-size:11px;color:var(--ink-2);}
+.toc a,.principals a{flex:1;display:flex;align-items:inherit;gap:14px;color:inherit;text-decoration:none;}
+.toc-p{width:26px;flex:none;text-align:right;font-size:12px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;}
+.toc.long li{padding:3px 2px;}.toc.long .toc-name{font-size:12.5px;}
+.toc.two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin-top:26px;}
+.toc.two .toc-name{font-size:11.5px;}.toc.two .toc-p{margin-left:auto;}
 
-/* ---- category tiles (flat, ~4 per A4 page) ---- */
-.cats{display:flex;flex-direction:column;gap:8px;}
-.cat{display:grid;grid-template-columns:40mm 1fr;gap:14px;background:var(--surface);border-radius:14px;overflow:hidden;padding:7px;}
-.cat-media{position:relative;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;min-height:34mm;}
-.cat-media img{max-width:100%;max-height:34mm;object-fit:contain;}
-.cat-num{position:absolute;top:7px;left:9px;font-size:10px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;}
-.cat-body{padding:6px 10px 6px 0;display:flex;flex-direction:column;}
-.cat-eyebrow{font-size:10px;font-weight:500;color:var(--ink-2);margin-bottom:2px;}
-.cat-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.15;}
-.cat-desc{margin-top:4px;font-size:10.5px;line-height:1.45;color:var(--ink-2);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.series{margin-top:8px;}
-.series-label{font-size:9.5px;font-weight:500;color:var(--ink-3);margin-bottom:5px;}
-.series-list{display:flex;flex-wrap:wrap;gap:4px;}
-.series-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:980px;padding:3px 9px;}
-.sc-name{font-size:9.8px;font-weight:600;color:var(--ink);}
-.sc-tag{font-size:9px;font-weight:500;color:var(--ink-2);border-left:1px solid var(--hair);padding-left:5px;}
+/* ---- category sections: heading, then two range cards per row ---- */
+.body{flex:1;min-height:0;}
+.sec{padding:0 0 10px;}
+.body > .sec:not(:first-child){padding-top:16px;}
+.sec-top{display:flex;align-items:baseline;gap:10px;}
+.sec-n{font-size:13px;font-weight:600;color:var(--action);font-variant-numeric:tabular-nums;}
+.sec-name{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink);}
+.sec-cont{font-size:11px;font-weight:500;color:var(--ink-3);}
+.sec-link{margin-left:auto;font-size:10px;font-weight:500;color:var(--action);text-decoration:none;white-space:nowrap;}
+.sec-p{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--ink-2);max-width:165mm;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-bottom:7px;}
+.row.one{grid-template-columns:1fr;}
+.rc{display:flex;gap:10px;background:var(--surface);border-radius:12px;padding:6px;}
+.rc-media{flex:none;width:27mm;min-height:29mm;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.rc-media img{width:24mm;height:26mm;object-fit:contain;}
+.rc-body{flex:1;min-width:0;padding:5px 6px 5px 0;}
+.rc.plain .rc-body{padding-left:8px;}
+.rc-name{font-size:13px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink);}
+.rc-tag{margin-top:1px;font-size:10.2px;font-weight:500;line-height:1.35;color:var(--action);}
+.rc-desc{margin-top:3px;font-size:10px;line-height:1.4;color:var(--ink-2);}
+.rc-specs{margin-top:5px;border-top:1px solid var(--hair);padding-top:4px;}
+.rc-specs div{display:flex;gap:6px;font-size:9.9px;line-height:1.45;color:var(--ink);}
+.rc-specs b{flex:none;width:16mm;font-weight:500;color:var(--ink-2);}
+.rc-specs span{flex:1;min-width:0;}
+.rc-specs b.w{width:auto;white-space:nowrap;}
+/* category without its own page: one wide tile */
+.wide{display:flex;gap:16px;background:var(--surface);border-radius:14px;padding:7px;margin-bottom:8px;}
+.wide .rc-media{width:46mm;min-height:33mm;}
+.wide .rc-media img{width:40mm;height:30mm;}
+.wide .rc-body{padding:6px 12px 6px 0;}
+.wide.plain .rc-body{padding-left:12px;}
+.wide .sec-name{font-size:17px;}
+.wide .rc-tag{font-size:11px;margin-top:3px;}
+.wide .rc-desc{font-size:11.5px;line-height:1.5;margin-top:6px;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.chips span{font-size:10px;font-weight:500;background:#fff;border-radius:980px;padding:4px 10px;}
 
 /* ---- back cover: black drafting sheet ---- */
 .back{background:#000;color:#f5f5f7;justify-content:center;}
@@ -263,8 +304,8 @@ html,body{background:#d2d2d7;font-family:var(--font);color:var(--ink);-webkit-fo
 
 /* ---- brand divider (combined): white sheet, grid, small brand accent ---- */
 .divider{padding:0;justify-content:center;}
-.divider .dv-accent{position:absolute;left:34mm;top:96mm;width:16mm;height:3px;border-radius:2px;background:var(--ac,var(--action));}
-.divider .dv-inner{position:relative;z-index:1;padding:0 22mm 0 34mm;}
+.divider .dv-accent{margin-bottom:14px;width:16mm;height:3px;border-radius:2px;background:var(--ac,var(--action));}
+.divider .dv-inner{position:relative;z-index:1;padding:0 20mm 0 24mm;}
 .dv-kicker{font-size:13px;font-weight:600;color:var(--action);margin-bottom:12px;}
 .dv-title{font-size:52px;font-weight:600;line-height:1.03;letter-spacing:-.045em;color:var(--ink);}
 .dv-title em{font-style:normal;color:var(--ink-3);}
@@ -274,15 +315,20 @@ html,body{background:#d2d2d7;font-family:var(--font);color:var(--ink);-webkit-fo
 .dv-stats > div:first-child{padding-left:0;border-left:0;}
 .dv-n{font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--action);}
 .dv-l{margin-top:6px;font-size:11px;font-weight:500;color:var(--ink-2);}
-.divider .pf{position:absolute;left:34mm;right:22mm;bottom:15mm;}
+.divider .pf{position:absolute;left:14mm;right:14mm;bottom:11mm;}
 `;
 
-// Pull the per-series breakdown for a category out of products.js.
-function seriesFor(brandSlug, catSlug) {
-  const p = PRODUCT_PAGES[`${brandSlug}/${catSlug}`];
-  if (!p || !p.series) return [];
-  return p.series.map((s) => ({ name: s.name, tag: s.tag }));
-}
+const SITE = 'www.ssccontrol.com';
+const lines = (brand) => (brand.categories || []).length;
+// `supplyOnly` brands (no signed agreement) never carry partner or warranty wording.
+const partner = (brand) => (brand.supplyOnly ? '' : 'Authorised Channel Partner');
+const stats = (brand) => (brand.stats || []).map((x) => (/product\s*line/i.test(x.label) ? { ...x, num: lines(brand) }
+  // "From / Germany" reads better with the country as the large word
+  : /^(from|made in)$/i.test(x.num) ? { num: x.label, label: x.num } : x));
+const note = (brand) => (brand.partnerNote || '').replace('genuine products, competitive pricing and', 'genuine products and');
+const no = (i) => String(i + 1).padStart(2, '0');
+const catId = (brand, i) => `${brand.slug}-${i + 1}`;
+const pageOf = (id) => `<span class="toc-p" data-page="${esc(id)}"></span>`;
 
 // ---- page builders -------------------------------------------------------
 function coverPage(brand) {
@@ -295,7 +341,7 @@ function coverPage(brand) {
       <div class="cover-tag">Engineering Industry. Powering Progress.</div>
     </div>
     <div class="cover-mid">
-      <div class="cover-kicker">Product Profile</div>
+      <div class="cover-kicker">Product Catalogue &middot; 2026&ndash;27</div>
       <h1 class="cover-title">${esc(brand.title)} <em>${esc(brand.titleEm || '')}</em></h1>
       <p class="cover-sub">${esc(brand.heroSub || brand.partnerNote || '')}</p>
       <div class="cover-badges">
@@ -304,7 +350,7 @@ function coverPage(brand) {
     </div>
     <div class="cover-foot">
       <span>${esc(COMPANY.legalName)}</span>
-      <span>Authorised Channel Partner${brand.since ? ` &middot; Since ${brand.since}` : ''}</span>
+      <span>${partner(brand) ? `${partner(brand)}${brand.since ? ` &middot; Since ${brand.since}` : ''}` : SITE}</span>
     </div>
   </section>`;
 }
@@ -316,68 +362,77 @@ function introPage(brand) {
     ${pageHeader(brand)}
     <div class="intro">
       <div class="kicker">About SSC Control</div>
-      <h2 class="intro-h">${esc(brand.partnerNote ? 'Your single source for ' + brand.name : COMPANY.name)}</h2>
-      <p class="intro-p">${esc(COMPANY.blurb)} ${esc(brand.partnerNote || '')}</p>
+      <h2 class="intro-h">${esc(brand.name)} from SSC Control</h2>
+      <p class="intro-p">${esc(COMPANY.blurb)} ${esc(note(brand))}</p>
       <div class="stats">
-        ${(brand.stats || []).map((s) => `<div class="stat"><div class="stat-n">${esc(s.num)}</div><div class="stat-l">${esc(s.label)}</div></div>`).join('')}
+        ${stats(brand).map((s) => `<div class="stat"><div class="stat-n">${esc(s.num)}</div><div class="stat-l">${esc(s.label)}</div></div>`).join('')}
       </div>
     </div>
     <div class="contents">
       <div class="kicker">${esc(brand.catsLabel || 'Product Range')}</div>
-      <h3 class="contents-h">${esc(brand.catsTitle || 'Product Portfolio')}</h3>
-      <ol class="toc">
-        ${cats.map((c, i) => `<li><span class="toc-n">${String(i + 1).padStart(2, '0')}</span><span class="toc-name">${esc(c.name)}</span><span class="toc-label">${esc(c.label || '')}</span></li>`).join('')}
+      <h3 class="contents-h">Contents</h3>
+      <ol class="toc${cats.length > 16 ? ' long' : ''}">
+        ${cats.map((c, i) => `<li><a href="#${catId(brand, i)}"><span class="toc-n">${no(i)}</span><span class="toc-name">${esc(c.name)}</span><span class="toc-label">${esc(c.label || '')}</span>${pageOf(catId(brand, i))}</a></li>`).join('')}
       </ol>
     </div>
-    ${pageFooter(1)}
+    ${pageFooter(partner(brand))}
   </section>`;
 }
 
-function categoryCard(brand, cat, index) {
-  const series = seriesFor(brand.slug, cat.slug);
-  const seriesHtml = series.length
-    ? `<div class="series">
-         <div class="series-label">Series</div>
-         <div class="series-list">
-           ${series.map((s) => `<div class="series-chip"><span class="sc-name">${esc(s.name)}</span>${s.tag ? `<span class="sc-tag">${esc(s.tag)}</span>` : ''}</div>`).join('')}
-         </div>
-       </div>`
-    : (cat.tags && cat.tags.length
-        ? `<div class="series"><div class="series-label">Range</div><div class="series-list">${cat.tags.map((t) => `<div class="series-chip"><span class="sc-name">${esc(t)}</span></div>`).join('')}</div></div>`
-        : '');
-
-  return `
-    <article class="cat">
-      <div class="cat-media">
-        ${cat.image ? `<img src="${esc(img(cat.image))}" alt="${esc(cat.name)}" loading="lazy" />` : ''}
-        <span class="cat-num" style="--ac:${esc(cat.color || brand.accent)}">${String(index + 1).padStart(2, '0')}</span>
-      </div>
-      <div class="cat-body">
-        <div class="cat-eyebrow" style="--ac:${esc(cat.color || brand.accent)}">${esc(cat.label || '')}</div>
-        <h4 class="cat-name">${esc(cat.name)}</h4>
-        <p class="cat-desc">${esc(cat.desc || '')}</p>
-        ${seriesHtml}
+// One range inside a category: photo, name, description and its ratings.
+function rangeCard(r) {
+  const specs = (r.features || []).map((f) => {
+    const at = f.indexOf(': ');
+    return at > 0 && at < 22
+      ? `<div><b${f.slice(0, at).split(' ').some((w) => w.length > 11) ? ' class="w"' : ''}>${esc(f.slice(0, at))}</b><span>${esc(f.slice(at + 2))}</span></div>`
+      : `<div><span>${esc(f)}</span></div>`;
+  }).join('');
+  return `<article class="rc${r.image ? '' : ' plain'}">
+      ${r.image ? `<div class="rc-media"><img src="${esc(img(r.image))}" alt="${esc(r.name)}" /></div>` : ''}
+      <div class="rc-body">
+        <h4 class="rc-name">${esc(r.name)}</h4>
+        ${r.tag ? `<div class="rc-tag">${esc(r.tag)}</div>` : ''}
+        ${r.desc ? `<p class="rc-desc">${esc(r.desc)}</p>` : ''}
+        ${specs ? `<div class="rc-specs">${specs}</div>` : ''}
       </div>
     </article>`;
 }
 
-// PER_PAGE category cards per content page.
-function categoryPages(brand) {
-  const cats = brand.categories || [];
-  const pages = [];
-  for (let i = 0; i < cats.length; i += PER_PAGE) {
-    const chunk = cats.slice(i, i + PER_PAGE);
-    const pageNo = 2 + Math.floor(i / PER_PAGE);
-    pages.push(`
-  <section class="page">
-    ${pageHeader(brand)}
-    <div class="cats">
-      ${chunk.map((c, j) => categoryCard(brand, c, i + j)).join('')}
-    </div>
-    ${pageFooter(pageNo)}
-  </section>`);
+// Blocks for one category. `data-keep` holds a heading together with the next block.
+function categoryBlocks(brand, cat, i) {
+  const page = PRODUCT_PAGES[`${brand.slug}/${cat.slug}`];
+  const id = catId(brand, i);
+  if (!page) {
+    return `<div class="wide${cat.image ? '' : ' plain'}" id="${id}">
+      ${cat.image ? `<div class="rc-media"><img src="${esc(img(cat.image))}" alt="${esc(cat.name)}" /></div>` : ''}
+      <div class="rc-body">
+        <div class="sec-top"><span class="sec-n">${no(i)}</span><h3 class="sec-name">${esc(cat.name)}</h3></div>
+        <div class="rc-tag">${esc(cat.label || '')}</div>
+        <p class="rc-desc">${esc(cat.desc || '')}</p>
+        <div class="chips">${(cat.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+      </div>
+    </div>`;
   }
-  return pages.join('');
+  const url = `${SITE}/partners/${brand.slug}/${cat.slug}`;
+  const head = `<div class="sec" id="${id}" data-keep data-name="${esc(cat.name)}" data-no="${no(i)}">
+      <div class="sec-top"><span class="sec-n">${no(i)}</span><h3 class="sec-name">${esc(cat.name)}</h3><a class="sec-link" href="https://${url}/">${url}</a></div>
+      <p class="sec-p">${esc(cat.desc || page.tagline || '')}</p>
+    </div>`;
+  const rows = [];
+  for (let k = 0; k < page.series.length; k += 2) {
+    const pair = page.series.slice(k, k + 2);
+    rows.push(`<div class="row${pair.length === 1 ? ' one' : ''}">${pair.map(rangeCard).join('')}</div>`);
+  }
+  return head + rows.join('');
+}
+
+// All categories of a brand in one long run; the page script cuts it into A4 pages.
+function categoryPages(brand, foot = partner(brand)) {
+  return `
+  <div class="flow">
+    <section class="page">${pageHeader(brand)}<div class="body"></div>${pageFooter(foot)}</section>
+    <div class="blocks">${(brand.categories || []).map((c, i) => categoryBlocks(brand, c, i)).join('')}</div>
+  </div>`;
 }
 
 function backPage(brand) {
@@ -388,7 +443,7 @@ function backPage(brand) {
       <span class="back-logo ssc-logo white" role="img" aria-label="SSC Control"></span>
       <div class="back-dim"><span class="back-dim-y">1966</span><span class="back-dim-l"><span>60 YEARS</span></span><span class="back-dim-y">2026</span></div>
       <h2 class="back-h">Let's power your next project.</h2>
-      <p class="back-p">${esc(brand.ctaText || 'Our engineers can help with product selection, pricing and technical guidance. Authorised partner, genuine products, full warranty.')}</p>
+      <p class="back-p">${esc(brand.supplyOnly ? brand.ctaText : `Tell us the machine, the load or the site condition. Our engineers will suggest the right product and help with sizing and technical questions.${brand.slug ? ' Genuine products, full warranty.' : ''}`)}</p>
       <div class="back-grid">
         <div class="back-col">
           <div class="bc-label">Ahmedabad (Head Office)</div>
@@ -414,16 +469,17 @@ function pageHeader(brand) {
       <span class="ph-logo ssc-logo color" role="img" aria-label="SSC Control"></span>
       <div class="ph-brand">
         <span class="ph-brand-name">${esc(brand.name)}</span>
-        <span class="ph-brand-sub">Product Profile</span>
+        <span class="ph-brand-sub">Product Catalogue 2026&ndash;27</span>
       </div>
     </header>`;
 }
 
-function pageFooter(n) {
+function pageFooter(label) {
   return `
     <footer class="pf">
-      <span>${esc(COMPANY.legalName)} &middot; Authorised Channel Partner</span>
-      <span>${esc(COMPANY.email)} &middot; www.ssccontrol.com</span>
+      <span>${esc(COMPANY.legalName)}${label ? ` &middot; ${label}` : ''}</span>
+      <span>${esc(COMPANY.email)} &middot; ${SITE}</span>
+      <span class="pf-n"></span>
     </footer>`;
 }
 
@@ -438,64 +494,60 @@ function masterCover(list) {
       <div class="cover-tag">Engineering Industry. Powering Progress.</div>
     </div>
     <div class="cover-mid">
-      <div class="cover-kicker">Authorised Partner &amp; Distributor</div>
+      <div class="cover-kicker">Industrial automation, safety and electrical</div>
       <h1 class="cover-title">SSC Control <em>Pvt. Ltd.</em></h1>
       <div class="cover-catline">Product Catalogue &middot; 2026&ndash;27</div>
-      <p class="cover-sub">${esc(COMPANY.blurb)} A single source for factory automation, machine safety, electrical distribution and robotics, across ${list.length} world-class principals.</p>
+      <p class="cover-sub">${esc(COMPANY.blurb)} Factory automation, machine safety, switchgear, enclosures, metering and robotics, across ${list.length} brands.</p>
       <div class="cover-badges">
         ${list.map((b) => `<span>${esc(b.name)}</span>`).join('')}
       </div>
     </div>
     <div class="cover-foot">
       <span>${esc(COMPANY.legalName)}</span>
-      <span>Authorised Channel Partner &amp; Distributor</span>
+      <span>${SITE}</span>
     </div>
   </section>`;
 }
 
-function principalsPage(list) {
-  let n = 0;
-  const rows = list
-    .map((b) => {
-      n += 1;
-      return `<li>
+const rangeCount = (b) => (b.categories || []).reduce((n, c) => n + (PRODUCT_PAGES[`${b.slug}/${c.slug}`]?.series.length || 0), 0);
+
+function brandsPage(list) {
+  const rows = list.map((b) => `<li><a href="#brand-${b.slug}">
         <span class="pr-bar" style="background:${esc(b.accent || '#1466c4')}"></span>
         <span class="pr-name">${esc(b.name)}</span>
-        <span class="pr-cat">${(b.categories || []).length} product lines</span>
-      </li>`;
-    })
-    .join('');
+        <span class="pr-cat">${lines(b)} categories${rangeCount(b) ? `, ${rangeCount(b)} ranges` : ''}</span>
+        ${pageOf(`brand-${b.slug}`)}</a></li>`).join('');
   return `
   <section class="page">
     <header class="ph">
       <span class="ph-logo ssc-logo color" role="img" aria-label="SSC Control"></span>
-      <div class="ph-brand"><span class="ph-brand-name">${esc(COMPANY.legalName)}</span><span class="ph-brand-sub">Product Catalogue</span></div>
+      <div class="ph-brand"><span class="ph-brand-name">${esc(COMPANY.legalName)}</span><span class="ph-brand-sub">Product Catalogue 2026&ndash;27</span></div>
     </header>
     <div class="intro">
-      <div class="kicker">Our Principals</div>
-      <h2 class="intro-h">${list.length} brands. One trusted partner.</h2>
-      <p class="intro-p">SSC Control is an authorised channel partner and distributor for the following manufacturers. Each section that follows covers the full product range we supply, with genuine products, competitive pricing and expert technical support.</p>
+      <div class="kicker">Brands in this catalogue</div>
+      <h2 class="intro-h">${list.length} brands. One engineering team.</h2>
+      <p class="intro-p">Each section opens with its list of categories. Every category then shows its ranges with a photo, a short description and the main ratings. The web address beside a category opens the same page on our website, with part numbers and datasheets where we have them.</p>
     </div>
     <ol class="principals">${rows}</ol>
-    ${pageFooter(1)}
+    ${pageFooter('')}
   </section>`;
 }
 
 function brandDivider(brand) {
   return `
-  <section class="page divider" style="--ac:${esc(brand.accent || '#0a62d9')}">
+  <section class="page divider" id="brand-${brand.slug}" style="--ac:${esc(brand.accent || '#0a62d9')}">
     <div class="grid-bg"></div>
-    <div class="dv-accent"></div>
     <div class="dv-inner">
-      <div class="dv-kicker">Authorised Partner${brand.since ? ` &middot; Since ${brand.since}` : ''}</div>
+      <div class="dv-accent"></div>
+      <div class="dv-kicker">${partner(brand) ? `${partner(brand)}${brand.since ? ` &middot; Since ${brand.since}` : ''}` : esc(brand.heroTag || '')}</div>
       <h2 class="dv-title">${esc(brand.title)} <em>${esc(brand.titleEm || '')}</em></h2>
-      <p class="dv-sub">${esc(brand.partnerNote || brand.heroSub || '')}</p>
+      <p class="dv-sub">${esc(brand.heroSub || note(brand))}</p>
       <div class="dv-stats">
-        ${(brand.stats || []).map((s) => `<div><span class="dv-n">${esc(s.num)}</span><span class="dv-l">${esc(s.label)}</span></div>`).join('')}
-        ${(brand.stats || []).some((s) => /product\s*line/i.test(s.label)) ? '' : `<div><span class="dv-n">${(brand.categories || []).length}</span><span class="dv-l">Product Lines</span></div>`}
+        ${stats(brand).map((s) => `<div><span class="dv-n">${esc(s.num)}</span><span class="dv-l">${esc(s.label)}</span></div>`).join('')}
       </div>
+      <ol class="toc two">${(brand.categories || []).map((c, i) => `<li><a href="#${catId(brand, i)}"><span class="toc-n">${no(i)}</span><span class="toc-name">${esc(c.name)}</span>${pageOf(catId(brand, i))}</a></li>`).join('')}</ol>
     </div>
-    ${pageFooter(0)}
+    ${pageFooter('')}
   </section>`;
 }
 
@@ -508,20 +560,56 @@ function buildBrand(brand) {
   return [coverPage(brand), introPage(brand), categoryPages(brand), backPage(brand)].join('\n');
 }
 
-// Combined: one master cover + principals index + per-brand (divider + cats) + one back.
+// Combined: one cover + list of brands + per brand (divider + categories) + one back.
 function buildCombined(list) {
   return [
     masterCover(list),
-    principalsPage(list),
-    list.map((b) => [brandDivider(b), categoryPages(b)].join('\n')).join('\n'),
+    brandsPage(list),
+    list.map((b) => [brandDivider(b), categoryPages(b, '')].join('\n')).join('\n'),
     masterBack(),
   ].join('\n');
 }
 
-// Count printed pages for a brand: cover + intro + (PER_PAGE cats/page) + back.
-function pageCount(brand) {
-  return 3 + Math.ceil((brand.categories || []).length / PER_PAGE);
-}
+// Runs in the browser: cuts each brand's run of blocks into A4 pages, repeats the
+// category name on a continued page, then numbers pages and fills the contents.
+const PAGINATE = `
+document.fonts.ready.then(() => {
+  for (const flow of document.querySelectorAll('.flow')) {
+    const tpl = flow.querySelector('.page');
+    const blocks = [...flow.querySelector('.blocks').children];
+    let page, body, head = null;
+    const open = () => { page = tpl.cloneNode(true); body = page.querySelector('.body'); flow.before(page); };
+    const over = () => body.lastElementChild.getBoundingClientRect().bottom > body.getBoundingClientRect().top + room;
+    const room = tpl.querySelector('.body').getBoundingClientRect().height;
+    open();
+    for (let i = 0; i < blocks.length; i++) {
+      const group = [blocks[i]];
+      if (blocks[i].hasAttribute('data-keep')) { head = blocks[i]; group.push(blocks[++i]); }
+      else if (blocks[i].classList.contains('wide')) head = null;
+      body.append(...group);
+      if (over() && body.children.length > group.length) {
+        open();
+        if (head && !group.includes(head)) {
+          const c = document.createElement('div');
+          c.className = 'sec';
+          c.innerHTML = '<div class="sec-top"><span class="sec-n"></span><h3 class="sec-name"></h3><span class="sec-cont">continued</span></div>';
+          c.querySelector('.sec-n').textContent = head.dataset.no;
+          c.querySelector('.sec-name').textContent = head.dataset.name;
+          body.append(c);
+        }
+        body.append(...group);
+      }
+      if (over()) document.documentElement.dataset.overflow = (document.documentElement.dataset.overflow || '') + blocks[i].textContent.trim().slice(0, 40) + ';';
+    }
+    flow.remove();
+  }
+  const pages = [...document.querySelectorAll('.page')];
+  pages.forEach((p, i) => { const n = p.querySelector('.pf-n'); if (n) n.textContent = i + 1; });
+  for (const el of document.querySelectorAll('[data-page]')) {
+    el.textContent = pages.indexOf(document.getElementById(el.dataset.page).closest('.page')) + 1;
+  }
+  document.documentElement.dataset.ready = pages.length;
+});`;
 
 function htmlDoc(title, body) {
   return `<!DOCTYPE html>
@@ -540,6 +628,7 @@ ${CSS}
   <button onclick="window.print()">Save as PDF / Print</button>
 </div>
 ${body}
+<script>${PAGINATE}</script>
 </body>
 </html>`;
 }
@@ -556,7 +645,7 @@ if (combined) {
   // One master file: master cover + principals + per-brand sections + back.
   const body = buildCombined(present);
   const title = `SSC Control · Product Catalogue · Complete Range`;
-  console.log(`Building combined master catalogue (${PER_PAGE}/page):`);
+  console.log(`Building combined master catalogue :`);
   write('ssc-catalogue.html', htmlDoc(title, body));
 } else {
   // One catalogue file per brand + the consolidated master + an index hub.
@@ -564,26 +653,24 @@ if (combined) {
   const entries = [];
   for (const brand of present) {
     const file = `ssc-catalogue-${brand.slug}.html`;
-    const title = `SSC Control · ${brand.name} · Product Profile`;
+    const title = `SSC Control · ${brand.name} · Product Catalogue`;
     write(file, htmlDoc(title, buildBrand(brand)));
-    entries.push({ brand, file, pages: pageCount(brand) });
+    entries.push({ brand, file });
   }
   // Consolidated catalogue (all brands in one file) — linked from the hub too.
-  const masterPages = 2 + present.reduce((n, b) => n + 1 + Math.ceil((b.categories || []).length / PER_PAGE), 0) + 1;
   write('ssc-catalogue.html', htmlDoc('SSC Control · Product Catalogue · Complete Range', buildCombined(present)));
-  write('index.html', indexPage(entries, { file: 'ssc-catalogue.html', pages: masterPages }));
+  write('index.html', indexPage(entries, { file: 'ssc-catalogue.html' }));
 }
 
 // ---- catalogue index hub --------------------------------------------------
 function indexPage(entries, master) {
-  const total = entries.reduce((n, e) => n + e.pages, 0);
   const featured = master
     ? `
       <a class="ix-featured" href="${esc(master.file)}">
         <span class="ixf-left">
           <span class="ixf-kicker">Consolidated</span>
           <span class="ixf-name">Complete Catalogue &mdash; All ${entries.length} Brands</span>
-          <span class="ixf-meta">Every product line in one document &middot; ${master.pages} pages</span>
+          <span class="ixf-meta">Every category in one document</span>
         </span>
         <span class="ixf-go">Open &rarr;</span>
       </a>`
@@ -595,7 +682,7 @@ function indexPage(entries, master) {
         <span class="ix-accent" style="background:${esc(e.brand.accent || '#1466c4')}"></span>
         <span class="ix-body">
           <span class="ix-name">${esc(e.brand.name)}</span>
-          <span class="ix-meta">${(e.brand.categories || []).length} product lines &middot; ${e.pages} pages</span>
+          <span class="ix-meta">${lines(e.brand)} categories &middot; ${rangeCount(e.brand)} ranges</span>
         </span>
         <span class="ix-go">Open &rarr;</span>
       </a>`
@@ -607,8 +694,8 @@ function indexPage(entries, master) {
       <span class="ix-logo ssc-logo color" role="img" aria-label="SSC Control"></span>
       <div>
         <div class="ix-kicker">Product Catalogues</div>
-        <h1 class="ix-title">Brand Product Profiles</h1>
-        <p class="ix-sub">${esc(COMPANY.legalName)} &middot; ${entries.length} brand catalogues &middot; ${total} pages total. Open a catalogue, then use “Save as PDF”.</p>
+        <h1 class="ix-title">Brand Catalogues</h1>
+        <p class="ix-sub">${esc(COMPANY.legalName)} &middot; ${entries.length} brand catalogues Open a catalogue, then use “Save as PDF”.</p>
       </div>
     </header>
     ${featured}

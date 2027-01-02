@@ -8,8 +8,8 @@ export const DOWNLOADS = [
     brand: 'SSC Control',
     category: 'Catalogues',
     file: '/downloads/ssc-complete-catalogue-2026.pdf',
-    effective: 'Edition 2026–27 · All 11 brands',
-    size: '11 MB',
+    effective: 'Edition 2026–27 · All 12 brands',
+    size: '9.5 MB',
     type: 'PDF',
   },
   {
@@ -20,7 +20,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-mitsubishi-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '2.0 MB',
+    size: '1.3 MB',
     type: 'PDF',
   },
   {
@@ -30,7 +30,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-nvent-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '0.7 MB',
+    size: '0.9 MB',
     type: 'PDF',
   },
   {
@@ -40,7 +40,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-schmersal-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '1.4 MB',
+    size: '2.2 MB',
     type: 'PDF',
   },
   {
@@ -51,7 +51,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-hicool-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '1.5 MB',
+    size: '1.0 MB',
     type: 'PDF',
   },
   {
@@ -61,7 +61,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-connectwell-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '0.9 MB',
+    size: '0.7 MB',
     type: 'PDF',
   },
   {
@@ -71,7 +71,17 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-abb-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '1.3 MB',
+    size: '2.1 MB',
+    type: 'PDF',
+  },
+  {
+    title: 'Secure Meters, Product Catalogue',
+    brand: 'Secure Meters',
+    brandSlug: 'secure',
+    category: 'Catalogues',
+    file: '/downloads/ssc-secure-catalogue-2026.pdf',
+    effective: 'Edition 2026–27',
+    size: '0.7 MB',
     type: 'PDF',
   },
   {
@@ -82,7 +92,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-gic-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '0.9 MB',
+    size: '0.5 MB',
     type: 'PDF',
   },
   {
@@ -93,7 +103,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-klauke-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '1.3 MB',
+    size: '0.6 MB',
     type: 'PDF',
   },
   {
@@ -104,7 +114,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-hummel-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '1.4 MB',
+    size: '0.5 MB',
     type: 'PDF',
   },
   {
@@ -114,7 +124,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-novotechnik-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '0.5 MB',
+    size: '0.4 MB',
     type: 'PDF',
   },
   {
@@ -125,7 +135,7 @@ export const DOWNLOADS = [
     category: 'Catalogues',
     file: '/downloads/ssc-unison-catalogue-2026.pdf',
     effective: 'Edition 2026–27',
-    size: '0.4 MB',
+    size: '1.1 MB',
     type: 'PDF',
   },
   /* Axelon hidden for now (owner, 29 Nov 2026), restore by un-commenting:
