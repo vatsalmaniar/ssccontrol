@@ -4071,253 +4071,716 @@ export const PRODUCT_PAGES = {
     "brandSlug": "unison",
     "slug": "single-phase-ssr",
     "category": "Single Phase Solid State Relays",
-    "label": "1-Phase SSR",
+    "label": "Model 901, 803, 101 and 108",
     "title": "Single Phase",
     "titleEm": "Solid State Relays",
-    "tagline": "Zero cross SSRs from 25A to 200A for single phase loads.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "",
-    "seriesLabel": "SSR Lineup",
-    "seriesTitle": "Single Phase SSR Models",
+    "tagline": "Relays from 3 A to 200 A with no moving contacts, for heaters and other AC loads.",
+    "intro": "A solid state relay switches a heater thousands of times a day without wearing out. Choose by load current and voltage, then by the control signal, then match the heatsink. SSC Control is an authorised Unison partner.",
+    "heroImage": "/products/unison/models/ssr-901-dc.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison single phase relays",
     "series": [
       {
-        "name": "Model 101",
-        "tag": "25A, 45mm",
-        "desc": "45mm single phase zero cross solid state relay rated 25A for panel or DIN rail mounting.",
+        "name": "Model 901",
+        "tag": "25 to 200 A",
+        "desc": "The standard panel relay, with DC or AC control and a random turn on version.",
         "features": [
-          "Load: 25 A",
-          "Output: 24 to 480 V AC",
-          "Input: 4 to 32 V DC",
-          "Switching: zero cross",
-          "Width: 45 mm",
-          "Mount: panel / DIN rail"
+          "Current: 25 to 200 A",
+          "Output: 24 to 480 or 600 V AC",
+          "Input: 4 to 32 V DC or 100 to 280 V AC",
+          "Switching: zero cross or random"
         ],
-        "image": ""
-      },
-      {
-        "name": "Model 102",
-        "tag": "40A, 45mm",
-        "desc": "45mm single phase zero cross solid state relay rated up to 40A.",
-        "features": [
-          "Load: 40 A",
-          "Output: 24 to 480 V AC",
-          "Input: 4 to 32 V DC",
-          "Switching: zero cross",
-          "Width: 45 mm",
-          "Mount: panel / DIN rail"
-        ],
-        "image": ""
+        "image": "/products/unison/models/ssr-901-dc.webp",
+        "family": "Model 901"
       },
       {
         "name": "Model 803",
-        "tag": "Up to 200A, 22.5mm",
-        "desc": "Slim 22.5mm DIN rail single phase zero cross solid state relay available up to 200A.",
+        "tag": "25 to 200 A",
+        "desc": "A slim relay for panels with many heater zones, also in a UL version.",
         "features": [
-          "Load: 25 to 200 A",
-          "Output: 24 to 580 V AC",
-          "Input: 4 to 32 V DC",
-          "Switching: zero cross",
-          "Width: 22.5 mm",
-          "Isolation: 8 kV input to output"
+          "Current: 25 to 200 A",
+          "Output: 24 to 480, 550 or 580 V AC",
+          "Input: 4 to 32 V DC or 20 to 260 V AC",
+          "Switching: zero cross"
         ],
-        "image": ""
+        "image": "/products/unison/models/ssr-803-ul.webp",
+        "family": "Model 803"
+      },
+      {
+        "name": "Model 101",
+        "tag": "25 to 50 A",
+        "desc": "A compact relay for everyday heater loads, with a random turn on version.",
+        "features": [
+          "Current: 25 to 50 A",
+          "Output: 24 to 480 or 600 V AC",
+          "Input: 4 to 32 V DC",
+          "Switching: zero cross or random"
+        ],
+        "image": "/products/unison/models/ssr-101.webp",
+        "family": "Model 101"
+      },
+      {
+        "name": "Model 108",
+        "tag": "25 and 40 A",
+        "desc": "A smaller body with a 3 mm aluminium base plate.",
+        "features": [
+          "Current: 25 or 40 A",
+          "Output: 24 to 480 or 600 V AC",
+          "Input: 4 to 32 V DC",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-108.webp",
+        "family": "Model 108"
+      },
+      {
+        "name": "PCB and slim relays",
+        "tag": "3 to 8 A",
+        "desc": "Small relays for circuit boards and sockets: Models 802, 806, 807, 703 and 704.",
+        "features": [
+          "Current: 3 to 8 A",
+          "Output: 24 to 330 or 480 V AC",
+          "Input: 3 or 4 to 32 V DC",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-806.webp",
+        "family": "PCB relays"
+      },
+      {
+        "name": "Fault detection relays",
+        "tag": "40 to 90 A",
+        "desc": "Model 901 and 803 relays with an isolated alarm output for the PLC.",
+        "features": [
+          "Current: 40 to 90 A",
+          "Output: 24 to 600 or 80 to 580 V AC",
+          "Input: 4 to 32 V DC",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-901-fault-detection.webp",
+        "family": "Fault detection relays"
       }
     ],
     "highlights": [
       {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
         "title": "Genuine Unison",
-        "text": "Authentic Unison products with full manufacturer warranty."
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
       },
       {
-        "title": "Authorised Unison Partner",
-        "text": "SSC Control is an authorised channel partner for Unison."
-      },
-      {
-        "title": "Stock & Fast Delivery",
-        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
-      },
-      {
-        "title": "Application Sizing",
-        "text": "SSR and thyristor sizing support from our engineering team."
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
       }
     ],
-    "ctaTitle": "Need a single phase SSR?",
-    "ctaText": "Our team can size the relay current, voltage and control for your heating load."
+    "ctaTitle": "Need a single phase relay?",
+    "ctaText": "Tell us the load, its voltage and current, and the control signal. Our engineers will match the relay and the heatsink.",
+    "finderNote": "Currents are at 20 °C and need a matching heatsink."
+  },
+  "unison/dual-phase-ssr": {
+    "brandSlug": "unison",
+    "slug": "dual-phase-ssr",
+    "category": "Dual Solid State Relays",
+    "label": "Model 102",
+    "title": "Dual",
+    "titleEm": "Solid State Relays",
+    "tagline": "Two relays in one body, for two loads or two phases.",
+    "intro": "Model 102 holds two relays in one body, so it takes less space than two single relays. Choose one input per channel, or a single input that switches both together.",
+    "heroImage": "/products/unison/models/ssr-102.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Model 102 versions",
+    "series": [
+      {
+        "name": "Model 102",
+        "tag": "25 to 50 A per channel",
+        "desc": "Two channels, each with its own input.",
+        "features": [
+          "Current: 25, 40 or 50 A per channel",
+          "Output: 24 to 480 V AC",
+          "Input: 4 to 32 V DC, one per channel",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-102.webp",
+        "family": "Model 102"
+      },
+      {
+        "name": "Model 102 single input",
+        "tag": "40 and 50 A per channel",
+        "desc": "Two channels switched together by one input.",
+        "features": [
+          "Current: 40 or 50 A per channel",
+          "Output: 24 to 480 V AC",
+          "Input: 4 to 32 V DC, one for both",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-102.webp",
+        "family": "Model 102 single input"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
+        "title": "Genuine Unison",
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a dual relay?",
+    "ctaText": "Tell us the load, its voltage and current, and the control signal. Our engineers will match the relay and the heatsink.",
+    "finderNote": "Currents are at 20 °C and need a matching heatsink."
   },
   "unison/three-phase-ssr": {
     "brandSlug": "unison",
     "slug": "three-phase-ssr",
     "category": "Three Phase Solid State Relays",
-    "label": "3-Phase SSR",
+    "label": "Model 905, 301 and 103",
     "title": "Three Phase",
     "titleEm": "Solid State Relays",
-    "tagline": "Three phase SSR modules and solid state starters.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "",
-    "seriesLabel": "SSR Lineup",
-    "seriesTitle": "Three Phase SSR Models",
+    "tagline": "One relay for all three phases, from 25 A to 90 A per phase.",
+    "intro": "A three phase relay switches all three lines of a heater bank from one signal. Choose by the current in each phase and the control signal, then match the heatsink. For motors, see our motor controllers.",
+    "heroImage": "/products/unison/models/ssr-905.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison three phase relays",
     "series": [
       {
-        "name": "Model 901",
-        "tag": "200A, 45mm",
-        "desc": "Three phase 45mm zero cross solid state relay, up to 200A per phase for industrial AC switching.",
-        "features": [
-          "Load: up to 200 A per phase",
-          "Output: 24 to 600 V AC",
-          "Input: 4 to 32 V DC, AC control option",
-          "Switching: zero cross, random variant",
-          "Width: 45 mm",
-          "Mount: panel with heat sink"
-        ],
-        "image": ""
-      },
-      {
         "name": "Model 905",
-        "tag": "Current detection, DOL",
-        "desc": "Three phase zero cross SSR with built in current detection, acting as a solid state DOL starter with overload and single phasing protection.",
+        "tag": "25 to 90 A per phase",
+        "desc": "A wide, low body, with DC, AC or universal control.",
         "features": [
-          "Built in voltage and current detection",
-          "Overload protection set by potentiometer",
-          "Single phasing, unbalance and short circuit protection",
-          "Fault feedback via LED and relay NO / NC",
+          "Current: 25 to 90 A per phase",
           "Output: 24 to 480 V AC",
+          "Input: 4 to 32 V DC, 100 to 280 V AC or 12 to 270 V AC or DC",
           "Switching: zero cross"
         ],
-        "image": ""
+        "image": "/products/unison/models/ssr-905.webp",
+        "family": "Model 905"
+      },
+      {
+        "name": "Model 301",
+        "tag": "25 to 90 A per phase",
+        "desc": "An upright, narrow body, with DC, AC or universal control.",
+        "features": [
+          "Current: 25 to 90 A per phase",
+          "Output: 24 to 480 V AC",
+          "Input: 4 to 32 V DC, 100 to 280 V AC or 12 to 270 V AC or DC",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-301.webp",
+        "family": "Model 301"
+      },
+      {
+        "name": "Model 103",
+        "tag": "25 A per phase",
+        "desc": "A compact three phase relay for a 24 V DC signal.",
+        "features": [
+          "Current: 25 A per phase",
+          "Output: 24 to 480 V AC",
+          "Input: 18 to 32 V DC",
+          "Switching: zero cross"
+        ],
+        "image": "/products/unison/models/ssr-103.webp",
+        "family": "Model 103",
+        "item": "uni-103-3ph-zda-48-25-18"
       }
     ],
     "highlights": [
       {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
         "title": "Genuine Unison",
-        "text": "Authentic Unison products with full manufacturer warranty."
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
       },
       {
-        "title": "Authorised Unison Partner",
-        "text": "SSC Control is an authorised channel partner for Unison."
-      },
-      {
-        "title": "Stock & Fast Delivery",
-        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
-      },
-      {
-        "title": "Application Sizing",
-        "text": "SSR and thyristor sizing support from our engineering team."
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
       }
     ],
-    "ctaTitle": "Need a three phase SSR?",
-    "ctaText": "Our team can size the relay and protection for your three phase load or motor."
+    "ctaTitle": "Need a three phase relay?",
+    "ctaText": "Tell us the load, its voltage and current, and the control signal. Our engineers will match the relay and the heatsink.",
+    "finderNote": "Currents are at 20 °C and need a matching heatsink."
+  },
+  "unison/dc-output-ssr": {
+    "brandSlug": "unison",
+    "slug": "dc-output-ssr",
+    "category": "DC Output Solid State Relays",
+    "label": "Power MOSFET Relays",
+    "title": "DC Output",
+    "titleEm": "Solid State Relays",
+    "tagline": "Switch solenoids, valves, DC heaters and lamps without contacts.",
+    "intro": "These relays use a power MOSFET to switch DC loads up to 200 V DC and 90 A. Choose by load voltage and current, and use the 55 °C figure for a warm panel.",
+    "heroImage": "/products/unison/models/ssr-901-dc-output.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison DC relays",
+    "series": [
+      {
+        "name": "Model 901",
+        "tag": "20 to 90 A",
+        "desc": "The largest DC relays, for high currents.",
+        "features": [
+          "Current: 20 to 90 A at 40 °C",
+          "Output: 5 to 85 or 200 V DC",
+          "Input: 4 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-901-dc-output.webp",
+        "family": "Model 901 DC output"
+      },
+      {
+        "name": "Model 803",
+        "tag": "15 and 25 A",
+        "desc": "Slim DC relays.",
+        "features": [
+          "Current: 15 or 25 A at 20 °C",
+          "Output: 5 to 150 or 200 V DC",
+          "Input: 3 or 4 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-803-dc-output.webp",
+        "family": "Model 803 DC output"
+      },
+      {
+        "name": "Model 101",
+        "tag": "15 A",
+        "desc": "Compact DC relays with a 5 mm aluminium base plate.",
+        "features": [
+          "Current: 15 A at 20 °C",
+          "Output: 5 to 200 V DC",
+          "Input: 3 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-101-dc-output.webp",
+        "family": "Model 101 DC output"
+      },
+      {
+        "name": "Model 108",
+        "tag": "12 A",
+        "desc": "A smaller DC relay.",
+        "features": [
+          "Current: 12 A at 20 °C",
+          "Output: 5 to 200 V DC",
+          "Input: 3 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-108-dc-output.webp",
+        "family": "Model 108 DC output",
+        "item": "uni-108-pmdd-200-12-00"
+      },
+      {
+        "name": "PCB and slim relays",
+        "tag": "5 to 8 A",
+        "desc": "Small DC relays for circuit boards and sockets: Models 802, 806, 807, 703 and 704.",
+        "features": [
+          "Current: 5 to 8 A at 20 °C",
+          "Output: 5 to 100 or 200 V DC",
+          "Input: 3 or 4 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-806-dc-output.webp",
+        "family": "PCB relays, DC output"
+      },
+      {
+        "name": "Model 102 forward reverse",
+        "tag": "8 A",
+        "desc": "An interlocked H bridge that runs a DC load both ways.",
+        "features": [
+          "Current: 8 A at 40 °C",
+          "Output: 5 to 200 V DC",
+          "Input: 4 to 32 V DC"
+        ],
+        "image": "/products/unison/models/ssr-102-forward-reverse.webp",
+        "family": "Model 102 forward reverse",
+        "item": "uni-102-hfr-pmdd-200-08-00"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
+        "title": "Genuine Unison",
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a DC relay?",
+    "ctaText": "Tell us the load, its voltage and current, and the control signal. Our engineers will match the relay and the heatsink."
   },
   "unison/thyristor-controllers": {
     "brandSlug": "unison",
     "slug": "thyristor-controllers",
     "category": "Thyristor Power Controllers",
-    "label": "SCR Power Controllers",
+    "label": "Phase Angle and Burst Fire",
     "title": "Thyristor",
     "titleEm": "Power Controllers",
-    "tagline": "Phase angle SCR controllers and temperature controllers.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "",
-    "seriesLabel": "Controller Lineup",
-    "seriesTitle": "Power & Temperature Controllers",
+    "tagline": "Set the power of a heater, not only on and off.",
+    "intro": "A power controller follows a 4 to 20 mA or 0 to 10 V signal and gives the heater only the power it needs. Choose phase angle for fine control, or burst fire for less electrical noise. SSC Control is an authorised Unison partner.",
+    "heroImage": "/products/unison/models/ssr-901-phase-angle.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison power controllers",
     "series": [
       {
-        "name": "Model 901 Thyristor Controller",
-        "tag": "SCR Power Controller",
-        "desc": "Microcontroller based single phase thyristor power controller with 4 to 20mA or 0 to 10V input and phase angle firing, from 25A to 200A.",
+        "name": "Model 901 phase angle",
+        "tag": "25 to 200 A",
+        "desc": "Follows a 4 to 20 mA signal, for 230 or 440 V AC.",
         "features": [
-          "Firing: phase angle control",
-          "Load: 25 / 40 / 50 / 90 / 150 / 200 A",
-          "Output: 90 to 480 V AC auto detect",
-          "Input: 4 to 20 mA or 0 to 10 V DC",
-          "Isolation: 6 kV input to output",
-          "45mm body, DIN rail / panel with heat sink"
+          "Current: 25 to 200 A",
+          "Output: 230 or 440 V AC",
+          "Signal: 4 to 20 mA",
+          "Control: phase angle"
         ],
-        "image": ""
+        "image": "/products/unison/models/ssr-901-phase-angle.webp",
+        "family": "Model 901 phase angle"
+      },
+      {
+        "name": "Model 803 phase angle",
+        "tag": "25 to 90 A",
+        "desc": "The same control in a slim body.",
+        "features": [
+          "Current: 25 to 90 A",
+          "Output: 230 or 440 V AC",
+          "Signal: 4 to 20 mA",
+          "Control: phase angle"
+        ],
+        "image": "/products/unison/models/ssr-803-phase-angle.webp",
+        "family": "Model 803 phase angle"
+      },
+      {
+        "name": "Model 901 SCR power controller",
+        "tag": "50 to 200 A",
+        "desc": "Phase angle control over a wide voltage range, with a 24 V DC supply.",
+        "features": [
+          "Current: 50 to 200 A",
+          "Output: 90 to 480 V AC",
+          "Signal: 4 to 20 mA or 0 to 10 V DC",
+          "Control: phase angle"
+        ],
+        "image": "/products/unison/models/ssr-901-power-controller.webp",
+        "family": "Model 901 power controller"
+      },
+      {
+        "name": "Model 901 burst fire",
+        "tag": "50 to 200 A",
+        "desc": "Passes whole AC cycles in bursts, with a 24 V DC supply.",
+        "features": [
+          "Current: 50 to 200 A",
+          "Output: 24 to 600 V AC",
+          "Signal: 4 to 20 mA or 0 to 10 V DC",
+          "Control: variable burst"
+        ],
+        "image": "/products/unison/models/ssr-901-burst-fire.webp",
+        "family": "Model 901 burst fire"
+      },
+      {
+        "name": "Model 901 with potentiometer",
+        "tag": "25 to 50 A",
+        "desc": "The operator sets the power by hand.",
+        "features": [
+          "Current: 25 to 50 A",
+          "Output: 110, 230 or 440 V AC",
+          "Signal: potentiometer",
+          "Control: phase angle"
+        ],
+        "image": "/products/unison/models/ssr-901-pot.webp",
+        "family": "Model 901 with potentiometer"
       },
       {
         "name": "Model 901 Temperature Controller",
         "tag": "Modbus SSR Controller",
         "desc": "Zero cross SSR with inbuilt PID temperature controller and RS485 Modbus communication, networking directly to HMI or PLC.",
         "features": [
-          "Inbuilt PID control, heat or heat and cool",
-          "Input: J / K thermocouple, RTD optional, with CJC",
-          "Communication: RS485 Modbus RTU",
-          "Output: 24 to 600 V AC at 90 A, zero cross",
-          "External CT for current and load failure indication",
-          "45mm body, DIN rail / panel"
+          "Current: 90 A",
+          "Output: 24 to 600 V AC",
+          "Signal: J or K thermocouple, RTD optional",
+          "Control: PID, zero cross",
+          "Network: RS-485 Modbus RTU"
         ],
-        "image": ""
+        "image": "",
+        "family": false
       }
     ],
     "highlights": [
       {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
         "title": "Genuine Unison",
-        "text": "Authentic Unison products with full manufacturer warranty."
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
       },
       {
-        "title": "Authorised Unison Partner",
-        "text": "SSC Control is an authorised channel partner for Unison."
-      },
-      {
-        "title": "Stock & Fast Delivery",
-        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
-      },
-      {
-        "title": "Application Sizing",
-        "text": "SSR and thyristor sizing support from our engineering team."
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
       }
     ],
-    "ctaTitle": "Need a power controller?",
-    "ctaText": "Our team can match the thyristor or temperature controller to your process."
+    "ctaTitle": "Need to control a heater?",
+    "ctaText": "Tell us the heater load, its voltage and the signal from your temperature controller. Our engineers will match the controller and the heatsink.",
+    "finderNote": "Currents are at 20 °C and need a matching heatsink."
   },
   "unison/din-rail-ssr": {
     "brandSlug": "unison",
     "slug": "din-rail-ssr",
     "category": "DIN Rail SSR Modules",
-    "label": "DIN Rail SSR",
+    "label": "Model 909",
     "title": "DIN Rail",
     "titleEm": "SSR Modules",
-    "tagline": "DIN rail DC to DC SSR cards with short circuit protection.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "",
-    "seriesLabel": "Module Lineup",
-    "seriesTitle": "DIN Rail SSR Modules",
+    "tagline": "DC output cards that protect themselves against a short circuit.",
+    "intro": "A shorted valve or cable often damages a PLC output. Model 909 sits between the PLC and the load, protects itself and reports the fault.",
+    "heroImage": "/products/unison/models/card-909.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Model 909 cards",
     "series": [
       {
-        "name": "Model 909 DC to DC SSR Card",
-        "tag": "Short Circuit Protect",
-        "desc": "DIN rail MOSFET DC to DC solid state relay card with built in short circuit protection that switches DC loads while detecting open load, overcurrent and fault conditions.",
+        "name": "Model 909 DC output card",
+        "tag": "1, 2, 4 or 8 channels",
+        "desc": "Short circuit protected DC outputs with a fault LED and a status output.",
         "features": [
-          "Input: 3 to 32 V DC with green control LED",
-          "Output: 5 to 55 V DC at 2 A per channel",
-          "Red fault LED plus remote PLC indication",
-          "Short circuit protection with back EMF diode",
-          "Available in 2, 4 and 8 channel versions",
-          "DIN rail mountable plug in card"
+          "Channels: 1, 2, 4 or 8",
+          "Output: 10 to 55 V DC, 100 mA to 2 A",
+          "Input: 3 to 32 V DC",
+          "Width: 18, 27 or 50 mm"
         ],
-        "image": ""
+        "image": "/products/unison/models/card-909.webp",
+        "family": "Model 909"
       }
     ],
     "highlights": [
       {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
         "title": "Genuine Unison",
-        "text": "Authentic Unison products with full manufacturer warranty."
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
       },
       {
-        "title": "Authorised Unison Partner",
-        "text": "SSC Control is an authorised channel partner for Unison."
-      },
-      {
-        "title": "Stock & Fast Delivery",
-        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
-      },
-      {
-        "title": "Application Sizing",
-        "text": "SSR and thyristor sizing support from our engineering team."
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
       }
     ],
-    "ctaTitle": "Need a DIN rail SSR card?",
-    "ctaText": "Our team can specify the channel count and ratings for your PLC outputs."
+    "ctaTitle": "Need protected DC outputs?",
+    "ctaText": "Tell us the loads and the number of outputs. Our engineers will match the card."
+  },
+  "unison/interface-cards": {
+    "brandSlug": "unison",
+    "slug": "interface-cards",
+    "category": "Motor Controllers and Interface Cards",
+    "label": "Starters and Relay Cards",
+    "title": "Motor Controllers",
+    "titleEm": "and Interface Cards",
+    "tagline": "Start and reverse motors, and drive loads from a PLC, without contacts.",
+    "intro": "Solid state motor controllers suit motors that start and stop often, because there are no contacts to wear. Overload and single phasing protection is built in. Interface cards switch several small loads from PLC outputs.",
+    "heroImage": "/products/unison/models/motor-301-forward-reverse.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison motor controllers and cards",
+    "series": [
+      {
+        "name": "Model 301 forward reverse",
+        "tag": "5, 10 and 15 A",
+        "desc": "Runs a three phase motor both ways, with an interlock.",
+        "features": [
+          "Motor current: 5, 10 or 15 A",
+          "Output: 350 to 600 V AC",
+          "Input: 14 to 32 V DC",
+          "Protection: overload and single phasing"
+        ],
+        "image": "/products/unison/models/motor-301-forward-reverse.webp",
+        "family": "Model 301 forward reverse"
+      },
+      {
+        "name": "Model 301 forward",
+        "tag": "5, 10 and 15 A",
+        "desc": "Runs a three phase motor one way.",
+        "features": [
+          "Motor current: 5, 10 or 15 A",
+          "Output: 350 to 600 V AC",
+          "Input: 14 to 32 V DC",
+          "Protection: overload and single phasing"
+        ],
+        "image": "/products/unison/models/motor-301-forward.webp",
+        "family": "Model 301 forward"
+      },
+      {
+        "name": "Model 905 forward reverse",
+        "tag": "5, 10 and 15 A",
+        "desc": "Both directions in the wide, low body.",
+        "features": [
+          "Motor current: 5, 10 or 15 A",
+          "Output: 380 to 480 V AC",
+          "Input: 14 to 32 V DC",
+          "Protection: overload and single phasing"
+        ],
+        "image": "/products/unison/models/motor-905-forward-reverse.webp",
+        "family": "Model 905 forward reverse"
+      },
+      {
+        "name": "Model 905 forward",
+        "tag": "5, 10 and 15 A",
+        "desc": "One direction in the wide, low body.",
+        "features": [
+          "Motor current: 5, 10 or 15 A",
+          "Output: 380 to 480 V AC",
+          "Input: 14 to 32 V DC",
+          "Protection: overload and single phasing"
+        ],
+        "image": "/products/unison/models/motor-905-forward.webp",
+        "family": "Model 905 forward"
+      },
+      {
+        "name": "DC to AC Interface Card",
+        "tag": "Relay card",
+        "desc": "Plug in DC to AC SSR interface relay card that replaces mechanical relays with zero cross solid state switching across 2 to 8 channels.",
+        "features": [
+          "Function: DC to AC interface relay card, 2, 4, 6 or 8 channel, zero cross",
+          "Load: 5 A per channel",
+          "Input: 4 to 32 V DC, polarity free, green input LED",
+          "Output: 24 to 480 V AC, 47 to 63 Hz",
+          "Protection: 3 A replaceable fuse per channel with red fail LED",
+          "Mount: plug in terminal card"
+        ],
+        "image": "/products/unison/models/relay-card-703.webp",
+        "family": "Relay cards"
+      },
+      {
+        "name": "DC to DC Interface Card",
+        "tag": "MOSFET relay card",
+        "desc": "Plug in DC to DC MOSFET interface relay card for fast solid state DC switching across 2 to 8 channels.",
+        "features": [
+          "Function: DC to DC interface relay card, MOSFET output, 2, 4, 6 or 8 channel, back EMF diode",
+          "Load: 5 A per channel",
+          "Input: 4 to 32 V DC, green input LED",
+          "Output: 5 to 100 V DC, turn on 2.5 ms, turn off 40 us",
+          "Protection: 3 A replaceable fuse per channel with red fail LED",
+          "Mount: plug in terminal card"
+        ],
+        "image": "/products/unison/models/relay-card-806.webp",
+        "family": "Relay cards"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
+        "title": "Genuine Unison",
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Need a motor controller?",
+    "ctaText": "Tell us the motor current, the line voltage and whether it must reverse. Our engineers will match the controller."
+  },
+  "unison/current-monitoring": {
+    "brandSlug": "unison",
+    "slug": "current-monitoring",
+    "category": "Current Monitoring",
+    "label": "Model 110 and 710",
+    "title": "Heater Current",
+    "titleEm": "Monitoring",
+    "tagline": "See which heater has failed, before the product is affected.",
+    "intro": "A failed heater draws no current. These modules and current transformers measure each circuit and give the reading to your PLC, by Modbus or as a 0 to 10 V signal.",
+    "heroImage": "/products/unison/models/monitor-110.webp",
+    "seriesLabel": "Range",
+    "seriesTitle": "Unison current monitoring",
+    "series": [
+      {
+        "name": "Model 110",
+        "tag": "3 to 18 channels",
+        "desc": "Measures up to 18 circuits with built in CTs and sends the values over Modbus.",
+        "features": [
+          "Channels: 3, 6, 9, 12, 15 or 18",
+          "Range: 1 to 60 A",
+          "Output: RS-485 Modbus RTU, display",
+          "Supply: 24 V DC"
+        ],
+        "image": "/products/unison/models/monitor-110.webp",
+        "family": "Model 110"
+      },
+      {
+        "name": "Model 710 current transformers",
+        "tag": "10 to 100 A",
+        "desc": "Turns a current into a 0 to 10 V DC signal.",
+        "features": [
+          "Channels: 1",
+          "Range: 0 to 10, 30, 50 or 100 A",
+          "Output: 0 to 10 V DC",
+          "Supply: none, or 14 to 28 V DC with buffer"
+        ],
+        "image": "/products/unison/models/ct-710.webp",
+        "family": "Model 710"
+      },
+      {
+        "name": "Scanner cards",
+        "tag": "8 and 16 inputs",
+        "desc": "Passes 8 or 16 analog signals to one PLC input, one after another.",
+        "features": [
+          "Channels: 8 or 16",
+          "Range: 0 to 10 V DC inputs",
+          "Output: one, 0 to 10 V DC",
+          "Supply: 18 to 28 V DC"
+        ],
+        "image": "/products/unison/models/scanner-card.webp",
+        "family": "Scanner cards"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Relay and heatsink together",
+        "text": "We match the relay, the heatsink and the fuse to your load, so the panel runs cool."
+      },
+      {
+        "title": "Advice before you choose",
+        "text": "Tell us the load and the control signal. Our engineers will suggest the right type."
+      },
+      {
+        "title": "Genuine Unison",
+        "text": "As an authorised Unison partner, we supply genuine products with warranty."
+      },
+      {
+        "title": "Supply across India",
+        "text": "From our Ahmedabad and Vadodara offices."
+      }
+    ],
+    "ctaTitle": "Planning heater monitoring?",
+    "ctaText": "Tell us the number of circuits and where the readings should go. Our engineers will suggest the set."
   },
   "unison/heatsinks": {
     "brandSlug": "unison",
@@ -4462,97 +4925,6 @@ export const PRODUCT_PAGES = {
     "ctaTitle": "Need an SSR heatsink?",
     "ctaText": "Our team can match the heatsink size and cooling to your SSR current.",
     "finderNote": "Currents are at a temperature difference (ΔT) of 60 °C."
-  },
-  "unison/interface-cards": {
-    "brandSlug": "unison",
-    "slug": "interface-cards",
-    "category": "Interface Cards",
-    "label": "Interface & Starter Cards",
-    "title": "Interface",
-    "titleEm": "& Starter Cards",
-    "tagline": "Forward reverse, DOL and plug in relay replacement cards.",
-    "intro": "Unison is an Indian manufacturer of solid state relays and thyristor power controllers for industrial heating and process control, with no moving parts. SSC Control is an authorised Unison partner, supplying the full range with genuine products, warranty and technical support across Gujarat and India.",
-    "heroImage": "",
-    "seriesLabel": "Card Lineup",
-    "seriesTitle": "Interface & Starter Cards",
-    "series": [
-      {
-        "name": "Forward Reverse Card",
-        "tag": "Motor reversing",
-        "desc": "Three phase forward reverse solid state motor starter that switches motor direction with electrical interlock and built in overload and short circuit protection.",
-        "features": [
-          "Function: 3 phase forward reverse semiconductor starter, two interlocked SSR pairs",
-          "Load: up to 5 A, up to 3 HP",
-          "Input: DC control, zero cross switching",
-          "Output: 24 to 480 V AC, 47 to 63 Hz",
-          "Protection: direction interlock, overload, single phasing, short circuit, fault LED with relay contacts",
-          "Mount: panel mounting"
-        ],
-        "image": ""
-      },
-      {
-        "name": "DOL Starter Card",
-        "tag": "Direct on line",
-        "desc": "Single direction direct on line solid state motor starter giving one direction motor control with adjustable overload protection.",
-        "features": [
-          "Function: direct on line semiconductor starter, one direction",
-          "Load: up to 5 A, up to 3 HP",
-          "Input: DC control, zero cross 3 phase SSR",
-          "Output: 24 to 480 V AC, 47 to 63 Hz",
-          "Protection: overload set by potentiometer, single phasing, short circuit, auto or manual reset, fault LED with NO and NC contacts",
-          "Mount: panel mounting"
-        ],
-        "image": ""
-      },
-      {
-        "name": "DC to AC Interface Card",
-        "tag": "Relay card",
-        "desc": "Plug in DC to AC SSR interface relay card that replaces mechanical relays with zero cross solid state switching across 2 to 8 channels.",
-        "features": [
-          "Function: DC to AC interface relay card, 2, 4, 6 or 8 channel, zero cross",
-          "Load: 5 A per channel",
-          "Input: 4 to 32 V DC, polarity free, green input LED",
-          "Output: 24 to 480 V AC, 47 to 63 Hz",
-          "Protection: 3 A replaceable fuse per channel with red fail LED",
-          "Mount: plug in terminal card"
-        ],
-        "image": ""
-      },
-      {
-        "name": "DC to DC Interface Card",
-        "tag": "MOSFET relay card",
-        "desc": "Plug in DC to DC MOSFET interface relay card for fast solid state DC switching across 2 to 8 channels.",
-        "features": [
-          "Function: DC to DC interface relay card, MOSFET output, 2, 4, 6 or 8 channel, back EMF diode",
-          "Load: 5 A per channel",
-          "Input: 4 to 32 V DC, green input LED",
-          "Output: 5 to 100 V DC, turn on 2.5 ms, turn off 40 us",
-          "Protection: 3 A replaceable fuse per channel with red fail LED",
-          "Mount: plug in terminal card"
-        ],
-        "image": ""
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Genuine Unison",
-        "text": "Authentic Unison products with full manufacturer warranty."
-      },
-      {
-        "title": "Authorised Unison Partner",
-        "text": "SSC Control is an authorised channel partner for Unison."
-      },
-      {
-        "title": "Stock & Fast Delivery",
-        "text": "Ready availability from our Ahmedabad and Baroda bases across Gujarat."
-      },
-      {
-        "title": "Application Sizing",
-        "text": "SSR and starter card sizing support from our engineering team."
-      }
-    ],
-    "ctaTitle": "Need an interface or starter card?",
-    "ctaText": "Our team can match the forward reverse, DOL or relay replacement card to your control scheme."
   },
   "connectwell/terminal-blocks": {
     "metaTitle": "Connectwell Terminal Blocks: Screw, Spring and Push-in",
