@@ -3,7 +3,8 @@ import '../tools.css';
 import './hp-to-kw.css';
 import { useState } from 'react';
 import Link from '@/components/SiteLink';
-import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState } from '@/components/ToolKit';
+import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 import { KW_PER_HP, MOTORS, fmt, amps, powerError, rangeError, fullLoad, standardSize, toolLinks } from './calc';
 
@@ -54,21 +55,28 @@ export default function HpToKwPage() {
   const ref = std?.match?.[2] && abbVolts ? std.match[2] : null;
   const ampRow = ['Approx. full load current', i === null ? 'Check step 2' : `${amps(i)} A`, i === null ? null : `three-phase, ${volts} V`];
 
-  const report = () => download('SSC_HP_to_kW_' + new Date().toISOString().slice(0, 10) + '.txt', [
-    'SSC CONTROL PVT LTD, HP TO KW CONVERSION',
-    'Generated: ' + new Date().toLocaleString('en-IN'),
-    '================================================',
-    `${from} = ${to} (1 HP = ${KW_PER_HP} kW)`,
-    ...sizeRows.map(([l, v, s]) => `${l}: ${v} (${s})`),
-    ...(i === null ? [] : [`Approx. full load current: ${amps(i)} A (three-phase, ${volts} V, efficiency ${eff}%, power factor ${pf})`]),
-    ...(ref ? [`ABB table current for ${std.match[0]} kW at 400/415 V: ${ref} A`] : []),
-    '',
-    'The current is approximate. Use the motor nameplate current for selection.',
-    'Link: ' + window.location.href,
-    '',
-    'SSC Control Pvt Ltd',
-    'sales@ssccontrol.com | +91 93130 80866',
-  ].join('\n'));
+  const report = () => !err && downloadReport('HP_to_kW', {
+    kind: 'CONVERSION REPORT',
+    title: unit === 'hp' ? 'HP to kW' : 'kW to HP',
+    tool: 'HP to kW Converter',
+    basis: `1 HP = ${KW_PER_HP} kW`,
+    headline: to,
+    sub: `${from} = ${to}`,
+    inputs: [
+      ['Motor power', from],
+      ...(i === null ? [] : [
+        ['Supply', `Three-phase, ${volts} V`],
+        ['Motor data', `Efficiency ${eff}%, power factor ${pf}`],
+      ]),
+    ],
+    results: [
+      ...sizeRows,
+      ...(i === null ? [] : [['Approx. full load current', `${amps(i)} A`, `three-phase, ${volts} V`]]),
+      ...(ref ? [['ABB table current', `${ref} A`, `${std.match[0]} kW at 400/415 V`]] : []),
+    ],
+    total: [from, to],
+    note: 'The current is approximate. Small motors usually draw more than the formula shows. Use the current on the motor nameplate to select the starter, cable or drive.',
+  });
 
   return (
     <main className="page-hpkw">

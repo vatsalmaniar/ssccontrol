@@ -4,6 +4,7 @@ export const COMPANY = {
   name: 'SSC Control Pvt Ltd',
   legalName: 'SSC Control Pvt. Ltd.',
   cin: 'U51909GJ2021PTC122539',
+  gstin: '24ABGCS0605M1ZE',
   email: 'sales@ssccontrol.com',
   phone: '+91 93130 80866',
   phoneHref: '+919313080866',

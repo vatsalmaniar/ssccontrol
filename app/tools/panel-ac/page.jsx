@@ -3,7 +3,8 @@
 import '../tools.css';
 import './panel-ac.css';
 import { useState } from 'react';
-import { ToolHero, Step, ResultPanel, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { ToolHero, Step, ResultPanel, ToolInfo, useUrlState } from '@/components/ToolKit';
+import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 
 const MATERIALS = [
@@ -81,30 +82,28 @@ export default function PanelACPage() {
   const margin = r ? r.Qt - r.Qs - r.Qi : 0;
   const maxBar = r ? Math.max(r.Qs, r.Qi, margin, 1) : 1;
 
-  const report = () => {
-    if (!r) return;
-    download('SSC_Panel_AC_Selection_' + new Date().toISOString().slice(0, 10) + '.txt', [
-      'SSC CONTROL PVT LTD, PANEL AC SELECTION',
-      'Generated: ' + new Date().toLocaleString('en-IN'),
-      '================================================',
-      `Enclosure: ${mat.name} (k = ${r.k} W/m2.C), ${mount === 'wall' ? 'wall-mounted' : 'floor-standing'}`,
-      `Size: ${w} x ${h} x ${d} mm, exposed area ${r.area.toFixed(2)} m2`,
-      `Inside ${r.tIn} C, outside ${r.tOut} C, difference ${r.dT.toFixed(1)} C`,
-      '',
-      'HEAT LOAD',
-      `Through the walls: ${r.Qs.toFixed(0)} W`,
-      `Equipment inside: ${r.Qi.toFixed(0)} W`,
-      `Altitude factor x${r.A}, safety margin +${r.S}%`,
-      `Total required: ${r.Qt.toFixed(0)} W`,
-      '',
-      `RECOMMENDATION: ${r.rec.label}`,
-      'nVent Hoffman panel air conditioner',
-      '',
-      'Selection link: ' + window.location.href,
-      '',
-      'SSC Control Pvt Ltd | sales@ssccontrol.com | +91 93130 80866',
-    ].join('\n'));
-  };
+  const report = () => r && downloadReport('Panel_AC_Selection', {
+    title: 'Panel AC',
+    tool: 'Panel AC Selection Tool',
+    basis: `Wall heat (k = ${r.k} W/m²·°C) plus equipment heat`,
+    headline: none ? 'No panel AC needed' : custom ? 'Multiple units' : r.rec.label,
+    sub: none ? 'Natural convection is enough.' : custom ? 'Above 10 kW: split the load across units.' : 'nVent Hoffman panel air conditioner',
+    inputs: [
+      ['Enclosure', `${mat.name}, ${mount === 'wall' ? 'wall-mounted' : 'floor-standing'}`],
+      ['Outside size', `${w} x ${h} x ${d} mm (W x H x D), exposed area ${r.area.toFixed(2)} m²`],
+      ['Temperature', `${r.tIn} °C inside, ${r.tOut} °C outside`],
+      ['Heat from equipment', `${r.Qi.toFixed(0)} W`],
+      ['Altitude and margin', `Altitude factor ${r.A}, safety margin ${r.S}%`],
+    ],
+    results: [
+      ['Through the walls', `${r.Qs.toFixed(0)} W`],
+      ['Equipment inside', `${r.Qi.toFixed(0)} W`],
+      ['Altitude and margin', `${margin.toFixed(0)} W`],
+      ['Total heat load', `${r.Qt.toFixed(0)} W`],
+    ],
+    total: ['Recommended', none ? 'No panel AC needed' : custom ? 'Multiple units' : r.rec.label],
+    note: none ? 'Check the result again if the equipment or the site temperature changes.' : 'Panel AC sizes are typical steps. We will confirm the exact nVent Hoffman model, voltage and mounting.',
+  });
 
   return (
     <main className="page-panel-ac">

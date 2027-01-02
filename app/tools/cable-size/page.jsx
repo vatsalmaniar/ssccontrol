@@ -3,7 +3,8 @@ import '../tools.css';
 import './cable-size.css';
 import { useState } from 'react';
 import Link from '@/components/SiteLink';
-import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { ToolHero, Step, NumField, ResultPanel, FullTable, ToolInfo, useUrlState } from '@/components/ToolKit';
+import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 import { enquiryPath } from '@/lib/routes';
 import { CORES, KW_PER_HP, spacings, selectCable } from './calc';
@@ -136,34 +137,32 @@ export default function CableSizePage() {
 
   const lug = pick && (q.mat === 'cu' ? `Copper, ${pick.size} sq mm` : `Aluminium, ${pick.size} sq mm`);
 
-  const report = () => pick && download('SSC_Cable_Size_' + new Date().toISOString().slice(0, 10) + '.txt', [
-    'SSC CONTROL PVT LTD, CABLE SIZE SELECTION',
-    'Generated: ' + new Date().toLocaleString('en-IN'),
-    '================================================',
-    'FOR GUIDANCE. FINAL SELECTION MUST BE CHECKED BY A QUALIFIED ENGINEER.',
-    '',
-    `Load: ${q.load} ${UNIT[q.unit]}, ${three ? 'three-phase' : 'single-phase'}, ${q.volts} V, power factor ${q.pf}${q.unit === 'a' ? '' : `, efficiency ${q.eff}%`}`,
-    `Cable: ${mat}, ${ins}, ${coreName}, ${q.len} m`,
-    `Laying: ${LAY_IN[q.lay]}, ${spaceName(q.space).toLowerCase()}, ${q.group} ${things} together${q.lay === 'air' ? `, trays one above another: ${OPTS.tiers.find((t) => t[0] === q.tiers)[1]}` : ''}, ${q.temp} C`,
-    `Voltage drop limit: ${q.drop}%`,
-    `Breaker rating: ${q.prot ? q.prot + ' A' : 'not entered'}`,
-    `Fault: ${q.fault ? `${q.fault} kA for ${q.time} s` : 'not entered, short circuit not checked'}`,
-    '',
-    'RESULT',
-    `Cable: ${headline}, ${sub}`,
-    `Decided by: ${DECIDED[res.decidedBy]}`,
-    `Design current: ${r1(res.ib)} A`,
-    `Derating factor: ${res.k.toFixed(3)}`,
-    `Rating after derating: ${floor1(pick.derated)} A${res.runs > 1 ? ' in each run' : ''}`,
-    `Voltage drop: ${r2(pick.dv)} V (${ceil2(pick.dropPct)}%)`,
-    ...(pick.withstand ? [`Short circuit withstand: ${floor1(pick.withstand)} kA for ${q.time} s${res.runs > 1 ? ' in each run' : ''}`] : []),
-    `Lug: ${lug}`,
-    '',
-    'Selection link: ' + window.location.href,
-    '',
-    'SSC Control Pvt Ltd',
-    'sales@ssccontrol.com | +91 93130 80866',
-  ].join('\n'));
+  const report = () => pick && downloadReport('Cable_Size', {
+    title: 'Cable Size',
+    tool: 'Cable Size Calculator',
+    basis: q.fault ? 'Current after derating, voltage drop and short circuit' : 'Current after derating and voltage drop',
+    headline,
+    sub,
+    inputs: [
+      ['Load', `${q.load} ${UNIT[q.unit]}, ${three ? 'three-phase' : 'single-phase'}, ${q.volts} V, power factor ${q.pf}${q.unit === 'a' ? '' : `, efficiency ${q.eff}%`}`],
+      ['Cable', `${mat === 'copper' ? 'Copper' : 'Aluminium'}, ${ins}, ${coreName}, ${q.len} m one way`],
+      ['Laying', `${LAY_IN[q.lay][0].toUpperCase()}${LAY_IN[q.lay].slice(1)}, ${Number(q.group) > 1 ? `${q.group} ${things} together, ${spaceName(q.space).toLowerCase()}` : single ? 'one circuit' : 'one cable'}, ${q.temp} °C${q.lay === 'air' && q.tiers !== '1' ? `, trays one above another: ${OPTS.tiers.find((t) => t[0] === q.tiers)[1]}` : ''}`],
+      ['Voltage drop limit', `${q.drop}%`],
+      ['Breaker rating', q.prot ? `${q.prot} A` : 'Not entered'],
+      ['Fault current', q.fault ? `${q.fault} kA for ${q.time} s` : 'Not entered'],
+    ],
+    results: [
+      ['Decided by', DECIDED[res.decidedBy]],
+      ['Design current', `${r1(res.ib)} A`, res.need > res.ib ? `sized for the ${q.prot} A breaker` : null],
+      ['Rating after derating', `${floor1(pick.derated)} A`, `${pick.rated} A x ${res.k.toFixed(3)}${res.runs > 1 ? ', each run' : ''}`],
+      ['Voltage drop', `${ceil2(pick.dropPct)}%`, `${r2(pick.dv)} V, limit ${q.drop}%`],
+      ['Short circuit', pick.withstand ? `${floor1(pick.withstand)} kA` : 'Not checked', pick.withstand ? `for ${q.time} s, against ${q.fault} kA${res.runs > 1 ? ', each run' : ''}` : null],
+      ['Lug size', lug, q.mat === 'al' ? 'bimetal type on copper terminals' : null],
+    ],
+    total: ['Cable size', headline],
+    warning: res.runs > 1 ? 'One cable is not enough. Parallel runs must be the same size, type and length, and need a protection check by an engineer.' : '',
+    note: 'For guidance. Final selection must be checked by a qualified engineer.',
+  });
 
   const none = res.none && (
     <>

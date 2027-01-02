@@ -83,9 +83,12 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
     try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
     track('tool_share', { tool: tool() });
   };
-  const downloadReport = () => {
+  const [making, setMaking] = useState('');
+  const downloadReport = async () => {
+    if (making === 'busy') return;
     track('tool_download', { tool: tool() });
-    onDownload();
+    setMaking('busy');
+    try { await onDownload(); setMaking(''); } catch { setMaking('failed'); }
   };
   return (
     <aside className="tl-result" id="tl-result" aria-live="polite">
@@ -122,7 +125,7 @@ export function ResultPanel({ eyebrow, headline, headlineSub, rows = [], note, e
                 </a>
               )}
               <div className="tl-actions-2">
-                {onDownload && <button type="button" className="tl-btn tl-btn-ghost" onClick={downloadReport}>Download report</button>}
+                {onDownload && <button type="button" className="tl-btn tl-btn-ghost" onClick={downloadReport} aria-busy={making === 'busy'}>{making === 'busy' ? 'Preparing PDF' : making === 'failed' ? 'Try again' : 'Download PDF report'}</button>}
                 <button type="button" className="tl-btn tl-btn-ghost" onClick={copy}>{copied ? 'Link copied' : 'Copy link'}</button>
               </div>
             </div>
@@ -206,11 +209,4 @@ export function useUrlState(values, read) {
     window.history.replaceState(null, '', url);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-}
-
-export function download(name, text) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  a.download = name;
-  a.click();
 }

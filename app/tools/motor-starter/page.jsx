@@ -2,7 +2,8 @@
 import '../tools.css';
 import './motor-starter.css';
 import { useState } from 'react';
-import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState } from '@/components/ToolKit';
+import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 
 /* ─── SELECTION DATA (from type2_selection_tool.html; 30 kW DOL current
@@ -205,26 +206,22 @@ export default function MotorStarterPage() {
   const parts = row ? table.resultCols.slice(1).filter((c) => !/Im|Range/.test(c.l)).map((c) => row[c.k]) : [];
   const product = row ? `ABB ${row[2]} + ${[...new Set(parts)].join(' + ')}, ${row[0]} kW ${st.short} Type 2` : '';
 
-  const report = () => {
-    if (!row) return;
-    download('SSC_Starter_Selection_' + new Date().toISOString().slice(0, 10) + '.txt', [
-      'SSC CONTROL PVT LTD, MOTOR STARTER SELECTION',
-      'Generated: ' + new Date().toLocaleString('en-IN'),
-      '================================================',
-      'Basis: ABB IEC Type 2 coordination, 400/415 V, 50 kA',
-      `Starting: ${st.name} | Protection: ${dv.name}`,
-      `Motor: ${row[0]} kW, ${row[1]} A`,
-      '',
-      'RESULT',
-      ...table.resultCols.map((c) => `${c.l}: ${row[c.k]}`),
-      ...(needsCheck(row) ? ['', 'IMPORTANT: ' + CHECK_NOTE] : []),
-      '',
-      'Selection link: ' + window.location.href,
-      '',
-      'SSC Control Pvt Ltd | Authorised ABB Partner',
-      'sales@ssccontrol.com | +91 93130 80866',
-    ].join('\n'));
-  };
+  const report = () => row && downloadReport('Starter_Selection', {
+    title: 'Motor Starter',
+    tool: 'Motor Starter Selection Tool',
+    basis: 'ABB IEC 60947-4-1 Type 2 coordination, 400/415 V, up to 50 kA',
+    headline: `ABB ${row[2]}`,
+    sub: `${dv.name} for ${row[0]} kW, ${row[1]} A, ${st.name.toLowerCase()}. SSC Control is an authorised ABB partner.`,
+    inputs: [
+      ['Starting method', st.name],
+      ['Short circuit protection', dv.name],
+      ['Motor', `${row[0]} kW, ${row[1]} A${moved ? ` (next size up from ${kw} kW)` : ''}`],
+    ],
+    results: table.resultCols.slice(1).map((c) => [LABEL[c.l] || c.l, String(row[c.k]) + (/Im|Range/.test(c.l) ? ' A' : '')]),
+    total: [device === 'MMS' ? 'Motor starter' : 'MCCB', `ABB ${row[2]}`],
+    warning: needsCheck(row) ? CHECK_NOTE : '',
+    note: 'Confirm that the overload range covers the current on your motor nameplate.',
+  });
 
   return (
     <main className="page-motor-starter">

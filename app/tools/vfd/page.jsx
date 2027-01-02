@@ -2,7 +2,8 @@
 import '../tools.css';
 import './vfd.css';
 import { useState } from 'react';
-import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState, download } from '@/components/ToolKit';
+import { ToolHero, Step, ResultPanel, FullTable, ToolInfo, useUrlState } from '@/components/ToolKit';
+import { downloadReport } from '@/lib/toolReport';
 import { TOOL_INFO } from '@/data/tool-info';
 
 // ── VFD DATA (Mitsubishi FR-A840 / FR-A842, 400V 3-phase)
@@ -164,30 +165,29 @@ export default function VfdPage() {
   const alt = row && supply === '400' && family === 'auto' && ser.family === 'D' ? select(kwN, '400', 'A', duty === 'SLD' || duty === 'ND' ? duty : 'ND') : null;
 
   const tableSeries = candidates(supply, familyEff);
-  const report = () => {
-    if (!row) return;
-    download('SSC_VFD_Selection_' + new Date().toISOString().slice(0, 10) + '.txt', [
-      'SSC CONTROL PVT LTD, VFD SELECTION',
-      'Generated: ' + new Date().toLocaleString('en-IN'),
-      '================================================',
-      `Motor power: ${kwN} kW (${fmt(kwN * HP_PER_KW, 1)} HP)`,
-      `Supply: ${SUPPLIES.find((s) => s.key === supply).name}`,
-      `Duty: ${duty}, ${dName} (${ol}, ${amb} ambient)`,
-      '',
-      'RECOMMENDED VFD',
-      `Model: Mitsubishi Electric ${row[0]} (${ser.name} series)`,
-      `Rated output (${duty}): ${row[1]} kW`,
-      `Rated current (${duty}): ${row[2]} A`,
-      `Output: ${ser.out}`,
-      ...(alt ? ['', `Alternative (FR-A800): ${alt.row[0]}, ${alt.row[2]} A`] : []),
-      '',
-      'Check that the motor nameplate current does not exceed the rated current above.',
-      'Selection link: ' + window.location.href,
-      '',
-      'SSC Control Pvt Ltd | Authorised Mitsubishi Electric Partner',
-      'sales@ssccontrol.com | +91 93130 80866',
-    ].join('\n'));
-  };
+  const report = () => row && downloadReport('VFD_Selection', {
+    title: 'VFD Selection',
+    tool: 'VFD Selection Tool',
+    basis: `${duty} rating, ${amb} ambient`,
+    headline: `Mitsubishi Electric ${row[0]}`,
+    sub: `${ser.name} series, ${duty} rating. SSC Control is an authorised Mitsubishi Electric partner.`,
+    inputs: [
+      ['Supply', SUPPLIES.find((s) => s.key === supply).name],
+      ['Motor power', `${fmt(kwN)} kW (${fmt(kwN * HP_PER_KW, 1)} HP)`],
+      ['Duty', `${duty}, ${dName}`],
+    ],
+    results: [
+      ['Rated output', `${row[1]} kW`, `${fmt(row[1] * HP_PER_KW, 1)} HP`],
+      ['Rated current', `${row[2]} A`, `at ${amb} ambient`],
+      ['Overload', ol],
+      ['Output', ser.out],
+      ...(alt ? [['FR-A800 option', alt.row[0], `${alt.row[2]} A`]] : []),
+    ],
+    total: ['Recommended VFD', row[0]],
+    note: supply === '1ph'
+      ? `Single-phase in, three-phase 230 V out: the motor must be a 230 V three-phase motor (delta). Check that its nameplate current is no more than ${row[2]} A.`
+      : `Check that your motor nameplate current is no more than ${row[2]} A.`,
+  });
 
   const emptyMsg = !(kwN > 0)
     ? 'Enter the motor power to see the matching drive.'
