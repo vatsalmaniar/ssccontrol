@@ -415,9 +415,9 @@ function Rung() {
   );
 }
 
-/* ── Heritage: 1966 → 2026 as a busbar with a junction per decade ───────── */
+/* ── Heritage: 1966 → 2027 as a busbar, a junction per decade and one for today ───────── */
 function Heritage() {
-  const ys = [1966, 1976, 1986, 1996, 2006, 2016, 2026];
+  const ys = [1966, 1976, 1986, 1996, 2006, 2016, 2027];
   const x = (n) => 880 + n * 85;
   return (
     <>
@@ -429,7 +429,7 @@ function Heritage() {
           <T x={x(n)} y={n % 2 ? 308 : 160} a="middle">{y}</T>
         </g>
       ))}
-      <Dim x1={880} x2={1390} y={390} label="60 YEARS" i={8} />
+      <Dim x1={880} x2={1390} y={390} label="60+ YEARS" i={8} />
       <F i={0} d="M860 230 H1410" />
       <Mark x={860} y={60} /><Mark x={1410} y={420} />
     </>

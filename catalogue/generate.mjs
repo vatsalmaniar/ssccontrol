@@ -341,7 +341,7 @@ function coverPage(brand) {
       <div class="cover-tag">Engineering Industry. Powering Progress.</div>
     </div>
     <div class="cover-mid">
-      <div class="cover-kicker">Product Catalogue &middot; 2026&ndash;27</div>
+      <div class="cover-kicker">Product Catalogue &middot; 2026&ndash;2027</div>
       <h1 class="cover-title">${esc(brand.title)} <em>${esc(brand.titleEm || '')}</em></h1>
       <p class="cover-sub">${esc(brand.heroSub || brand.partnerNote || '')}</p>
       <div class="cover-badges">
@@ -441,7 +441,7 @@ function backPage(brand) {
     <div class="grid-bg"></div>
     <div class="back-inner">
       <span class="back-logo ssc-logo white" role="img" aria-label="SSC Control"></span>
-      <div class="back-dim"><span class="back-dim-y">1966</span><span class="back-dim-l"><span>60 YEARS</span></span><span class="back-dim-y">2026</span></div>
+      <div class="back-dim"><span class="back-dim-y">1966</span><span class="back-dim-l"><span>60+ YEARS</span></span><span class="back-dim-y">2027</span></div>
       <h2 class="back-h">Let's power your next project.</h2>
       <p class="back-p">${esc(brand.supplyOnly ? brand.ctaText : `Tell us the machine, the load or the site condition. Our engineers will suggest the right product and help with sizing and technical questions.${brand.slug ? ' Genuine products, full warranty.' : ''}`)}</p>
       <div class="back-grid">
@@ -469,7 +469,7 @@ function pageHeader(brand) {
       <span class="ph-logo ssc-logo color" role="img" aria-label="SSC Control"></span>
       <div class="ph-brand">
         <span class="ph-brand-name">${esc(brand.name)}</span>
-        <span class="ph-brand-sub">Product Catalogue 2026&ndash;27</span>
+        <span class="ph-brand-sub">Product Catalogue 2026&ndash;2027</span>
       </div>
     </header>`;
 }
@@ -496,7 +496,7 @@ function masterCover(list) {
     <div class="cover-mid">
       <div class="cover-kicker">Industrial automation, safety and electrical</div>
       <h1 class="cover-title">SSC Control <em>Pvt. Ltd.</em></h1>
-      <div class="cover-catline">Product Catalogue &middot; 2026&ndash;27</div>
+      <div class="cover-catline">Product Catalogue &middot; 2026&ndash;2027</div>
       <p class="cover-sub">${esc(COMPANY.blurb)} Factory automation, machine safety, switchgear, enclosures, metering and robotics, across ${list.length} brands.</p>
       <div class="cover-badges">
         ${list.map((b) => `<span>${esc(b.name)}</span>`).join('')}
@@ -521,7 +521,7 @@ function brandsPage(list) {
   <section class="page">
     <header class="ph">
       <span class="ph-logo ssc-logo color" role="img" aria-label="SSC Control"></span>
-      <div class="ph-brand"><span class="ph-brand-name">${esc(COMPANY.legalName)}</span><span class="ph-brand-sub">Product Catalogue 2026&ndash;27</span></div>
+      <div class="ph-brand"><span class="ph-brand-name">${esc(COMPANY.legalName)}</span><span class="ph-brand-sub">Product Catalogue 2026&ndash;2027</span></div>
     </header>
     <div class="intro">
       <div class="kicker">Brands in this catalogue</div>
